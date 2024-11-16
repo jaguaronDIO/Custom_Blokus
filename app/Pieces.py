@@ -2,7 +2,7 @@
 
 def creer_pieces()->dict[str, list[list[int]]]:
        """
-       Crée les différentes pièces du jeu blokus et les possibilités d'orientation
+       Créé un dictionnaire des différentes pièces du jeu blokus et les possibilités d'orientation
        n = nord (0°), e = est (90°), s = sud (180°), o = ouest (270°)
        """
        Dpieces = {} 
