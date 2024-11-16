@@ -109,4 +109,5 @@ def placer_piece(plateau:list[list[int]], id_piece:str, x:int, y:int, joueur:int
     else:
         plateau = restaurer_plateau(plateau)
         return False
-
+    
+    
