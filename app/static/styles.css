@@ -49,3 +49,14 @@ h1 {
 body {
   background-color: aliceblue;
 }
+
+.head{
+  background-color: rgb(46, 1, 65);
+  grid-template-columns: repeat(3, 1fr);
+  color: white;
+  display: grid;
+}
+
+.head-elements{
+  background-color: rgb(46, 1, 65);
+}

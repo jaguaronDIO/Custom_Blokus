@@ -8,25 +8,32 @@
     <script src="{{ url_for('static', filename='scripts_main.js') }}"></script>
 </head>
 
+
+
+<div class="head"> <h2 class="head-elements">Pseudo : {{pseudo}}</h2> <h2 class="head-elements">Niveau : {{niveau}}</h2> <h2 class="head-elements">ID de la partie : {{partie_id}}</h2></div>
+
 <h1>BLOKUS GAME</h1>
 
-<div class="grid-container">
-    {% for lines in tab %}
-    {% for e in lines %}
-    {% if e == 0 %}
-    <div class="grid-item-empty"></div>
-    {% elif e == 1 %}
-    <div class="grid-item-red"></div>
-    {% elif e == 2 %}
-    <div class="grid-item-green"></div>
-    {% elif e == 3 %}
-    <div class="grid-item-yellow"></div>
-    {% elif e   == 4 %}
-    <div class="grid-item-blue"></div>
-    {% endif %}
-    {% endfor %}
-    {% endfor %}
-  </div> 
+
+
+    <div class="grid-container">
+        {% for lines in tab %}
+        {% for e in lines %}
+        {% if e == 0 %}
+        <div class="grid-item-empty"></div>
+        {% elif e == 1 %}
+        <div class="grid-item-red"></div>
+        {% elif e == 2 %}
+        <div class="grid-item-green"></div>
+        {% elif e == 3 %}
+        <div class="grid-item-yellow"></div>
+        {% elif e   == 4 %}
+        <div class="grid-item-blue"></div>
+        {% endif %}
+        {% endfor %}
+        {% endfor %}
+    </div> 
+
 
 </body>
 </html>
