@@ -1,0 +1,22 @@
+.grid-container {
+    display: grid;
+    grid-template-columns: auto auto auto auto auto auto auto auto auto auto auto auto auto auto auto auto auto auto auto auto;
+    background-color: white;
+    border: 1px solid black;
+  }
+.grid-item {
+    background-color: white;
+    border: 1px solid black;
+    text-align: center;
+    aspect-ratio: 1;
+  }
+
+h1 {  
+  color: black;
+  text-decoration: overline;
+  text-align: center;
+}
+
+body {
+  background-color: aliceblue;
+}
