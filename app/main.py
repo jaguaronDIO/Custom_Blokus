@@ -9,7 +9,7 @@ tab = array(creer_plateau_vide())
 for i in range(1, 5):
     tab[i,i] = i
 
-
+print(tab)
 
 @app.route('/')
 def main():

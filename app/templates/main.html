@@ -1,5 +1,13 @@
 <!DOCTYPE html>
 <html>
+<body onresize="refresh()">
+
+<script>
+function refresh() {
+    window.location.reload(1);
+}
+</script>
+
 <head>
     <title>Work in progress</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
@@ -8,10 +16,22 @@
 <h1>BLOKUS GAME</h1>
 
 <div class="grid-container">
-    {% for i in range(1, 401) %}
-    <div class="grid-item"></div>
+    {% for lines in tab %}
+    {% for e in lines %}
+    {% if e == 0 %}
+    <div class="grid-item-empty"></div>
+    {% elif e == 1 %}
+    <div class="grid-item-red"></div>
+    {% elif e == 2 %}
+    <div class="grid-item-green"></div>
+    {% elif e == 3 %}
+    <div class="grid-item-blue"></div>
+    {% elif e   == 4 %}
+    <div class="grid-item-yellow"></div>
+    {% endif %}
+    {% endfor %}
     {% endfor %}
   </div> 
 
-
+</body>
 </html>

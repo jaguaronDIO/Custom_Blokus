@@ -1,11 +1,40 @@
 .grid-container {
     display: grid;
-    grid-template-columns: auto auto auto auto auto auto auto auto auto auto auto auto auto auto auto auto auto auto auto auto;
+    grid-template-columns: repeat(20, 1fr);
+    grid-template-rows: repeat(20, 1fr);
     background-color: white;
     border: 1px solid black;
   }
-.grid-item {
+.grid-item-empty {
     background-color: white;
+    border: 1px solid black;
+    text-align: center;
+    aspect-ratio: 1;
+  }
+
+.grid-item-red {
+    background-color: red;
+    border: 1px solid black;
+    text-align: center;
+    aspect-ratio: 1;
+  }
+
+.grid-item-blue {
+    background-color: blue;
+    border: 1px solid black;
+    text-align: center;
+    aspect-ratio: 1;
+  }
+
+.grid-item-green {
+    background-color: green;
+    border: 1px solid black;
+    text-align: center;
+    aspect-ratio: 1;
+  }
+
+.grid-item-yellow {
+    background-color: yellow;
     border: 1px solid black;
     text-align: center;
     aspect-ratio: 1;
