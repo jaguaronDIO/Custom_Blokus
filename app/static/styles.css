@@ -1,4 +1,6 @@
 .grid-container {
+    grid-row: 1/span 2;
+    grid-column: 2;
     display: grid;
     grid-template-columns: repeat(20, 1fr);
     grid-template-rows: repeat(20, 1fr);
@@ -59,4 +61,33 @@ body {
 
 .head-elements{
   background-color: rgb(46, 1, 65);
+}
+
+.plateau-et-joueurs{
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr
+}
+
+.joueur1{
+  border: 1px solid white;
+  color: red;
+  background-color: black;
+}
+
+.joueur2{
+  border: 1px solid white;
+  color: green;
+  background-color: black;
+}
+
+.joueur3{
+  border: 1px solid white;
+  color: yellow;
+  background-color: black;
+}
+
+.joueur4{
+  border: 1px solid white;
+  color: lightblue;
+  background-color: black;
 }
