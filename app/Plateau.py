@@ -103,8 +103,6 @@ def placer_piece(plateau:list[list[int]], id_piece:str, x:int, y:int, joueur:int
                 else:
                     plateau = restaurer_plateau(plateau)
                     return False
-    afficher_plateau_console(plateau)
-    print("\n")  
     # La pièce est placée temporaiement sur le plateau
     # si elle est connectée à un coin d'une pièce de même couleur, on valide son placement
     if coin_valide:

@@ -12,7 +12,9 @@ def test_plateau():
     # placement de la deuxième pièce en respectant la règle 1 et 2
     t3 = placer_piece(plateau, 'P5', 4, 2, 1, 's', False)
     assert t3 == True, 'La pièce aurait pas dû être placée'
-
+    # placement de la troisième pièce en ne respectant pas la règle 2
+    t3 = placer_piece(plateau, 'P20', 10, 10, 1, 'n', False)
+    assert t3 == False, "La pièce n'aurait pas dû être placée (règle 2)"
 
     afficher_plateau_console(plateau)
 
