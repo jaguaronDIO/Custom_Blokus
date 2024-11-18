@@ -98,7 +98,8 @@ def placer_piece(plateau:list[list[int]], id_piece:str, x:int, y:int, joueur:int
                     plateau = restaurer_plateau(plateau)
                     return False
                 if plateau[y+i][x+j] == 0 and verifier_regle1(plateau, x+j, y+i, joueur):  # case non occupée et vérifie la regle de ne pas coller une pièce à une autre de sa couleur
-                    coin_valide = coin_valide or verifier_regle2(plateau, x+j, y+i, joueur, premier_coup)
+                    if not coin_valide:  #  si au moins un coin est connecté à la pièce, on ne vérifie pas les autres
+                        coin_valide = verifier_regle2(plateau, x+j, y+i, joueur, premier_coup)
                     plateau[y+i][x+j] = 5  # placer la pièce sur le plateau en attente de validation
                 else:
                     plateau = restaurer_plateau(plateau)
