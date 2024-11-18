@@ -68,26 +68,21 @@ body {
   grid-template-columns: 1fr 2fr 1fr
 }
 
-.joueur1{
-  border: 1px solid white;
-  color: red;
-  background-color: black;
+.joueur{
+  display: grid;
+  background-color: white;
+  grid-template-columns: repeat(7, auto);
+  justify-content: center;
+  align-items: center;
 }
 
-.joueur2{
-  border: 1px solid white;
-  color: green;
-  background-color: black;
+.pièce-joueur{
+  background-color: white;
+  text-align: center;
+  padding: 1px;
 }
 
-.joueur3{
-  border: 1px solid white;
-  color: yellow;
-  background-color: black;
-}
-
-.joueur4{
-  border: 1px solid white;
-  color: lightblue;
-  background-color: black;
+.img-responsive{
+  max-width: 100%;
+  max-height: 100%;
 }
