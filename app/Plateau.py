@@ -21,10 +21,9 @@ def recuperer_piece(id_piece:str, orientation:int)->list[list[int]]:
     Récupère la géométrie d'une pièce à partir de son identifiant et de son orientation
     """
     global D_pieces
-    cle = str(id_piece) + str(orientation)
-    if not cle in D_pieces:
+    if not id_piece in D_pieces:
         return None
-    return D_pieces[cle]
+    return D_pieces[id_piece][orientation]
  
 
 def verifier_regle1(plateau:list[list[int]], x:int, y:int, joueur:int)->bool:

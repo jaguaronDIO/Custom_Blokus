@@ -1,304 +1,345 @@
 # pièces du jeu blokus
 
-def creer_pieces()->dict[str, list[list[int]]]:
-       """
-       Créé un dictionnaire des différentes pièces du jeu blokus et les possibilités d'orientation
-       n = nord (0°), e = est (90°), s = sud (180°), o = ouest (270°)
-       """
-       Dpieces = {} 
+def creer_pieces()->dict[str, dict[int, list[list[int]]]]:
+        """
+        Créé un dictionnaire des différentes pièces du jeu blokus et les possibilités d'orientation
+        n = nord (0°) = indice 0, e = est (90°) = indice 1, s = sud (180°) = indice 2, o = ouest (270°) = indice 3
+        """
+        Dpieces = {} 
 
-       P1n = [[1]]
-       P1e = P1n
-       P1s = P1n
-       P1o = P1n
-       Dpieces['P1n'] = P1n
-       Dpieces['P1e'] = P1e
-       Dpieces['P1s'] = P1s
-       Dpieces['P1o'] = P1o
+        DP1 = {}
+        P1n = [[1]]
+        P1e = P1n
+        P1s = P1n
+        P1o = P1n
+        DP1[0] = P1n
+        DP1[1] = P1e
+        DP1[2] = P1s
+        DP1[3] = P1o
+        Dpieces['P1'] = DP1
 
-       P2n = [[1,1]]
-       P2e = [[1],
-              [1]]
-       P2s = P2n
-       P2o = P2e
-       Dpieces['P2n'] = P2n
-       Dpieces['P2e'] = P2e
-       Dpieces['P2s'] = P2s
-       Dpieces['P2o'] = P2o
-       
-       P3n = [[1,1],
-              [0,1]]
-       P3e = [[0,1],
-              [1,1]]
-       P3s = [[1,0],
-              [1,1]]
-       P3o = [[1,1],
-              [1,0]]
-       Dpieces['P3n'] = P3n
-       Dpieces['P3e'] = P3e
-       Dpieces['P3s'] = P3s
-       Dpieces['P3o'] = P3o
+        DP2 = {}
+        P2n = [[1,1]]
+        P2e = [[1],
+                [1]]
+        P2s = P2n
+        P2o = P2e
+        DP2[0] = P2n
+        DP2[1] = P2e
+        DP2[2] = P2s
+        DP2[3] = P2o
+        Dpieces['P2'] = DP2
 
-       P4n = [[1, 1, 1]]
-       P4e = [[1],
-              [1],
-              [1]]
-       P4s = P4n
-       P4o = P4e
-       Dpieces['P4n'] = P4n
-       Dpieces['P4e'] = P4e
-       Dpieces['P4s'] = P4s
-       Dpieces['P4o'] = P4o
+        DP3 = {}
+        P3n = [[1,1],
+                [0,1]]
+        P3e = [[0,1],
+                [1,1]]
+        P3s = [[1,0],
+                [1,1]]
+        P3o = [[1,1],
+                [1,0]]
+        DP3[0] = P3n
+        DP3[1] = P3e
+        DP3[2] = P3s
+        DP3[3] = P3o
+        Dpieces['P3'] = DP3
 
-       P5n = [[1, 1],
-              [1, 1]]
-       P5e = P5n
-       P5s = P5n
-       P5o = P5n
-       Dpieces['P5n'] = P5n
-       Dpieces['P5e'] = P5e
-       Dpieces['P5s'] = P5s
-       Dpieces['P5o'] = P5o
+        DP4 = {}
+        P4n = [[1, 1, 1]]
+        P4e = [[1],
+                [1],
+                [1]]
+        P4s = P4n
+        P4o = P4e
+        DP4[0] = P4n
+        DP4[1] = P4e
+        DP4[2] = P4s
+        DP4[3] = P4o
+        Dpieces['P4'] = DP4
 
-       P6n = [[0, 1, 0],
-              [1, 1, 1]]
-       P6e = [[1, 0],
-              [1, 1],
-              [1, 0]]
-       P6s = [[1, 1, 1],
-              [0, 1, 0]]
-       P6o = [[0, 1],
-              [1, 1],
-              [0, 1]]
-       Dpieces['P6n'] = P6n
-       Dpieces['P6e'] = P6e
-       Dpieces['P6s'] = P6s
-       Dpieces['P6o'] = P6o
+        DP5 = {}
+        P5n = [[1, 1],
+                [1, 1]]
+        P5e = P5n
+        P5s = P5n
+        P5o = P5n
+        DP5[0] = P5n
+        DP5[1] = P5e
+        DP5[2] = P5s
+        DP5[3] = P5o
+        Dpieces['P5'] = DP5
 
-       P7n = [[1,1,1,1]]
-       P7e = [[1],
-              [1],
-              [1],
-              [1]]
-       P7s = P7n
-       P7o = P7e
-       Dpieces['P7n'] = P7n
-       Dpieces['P7e'] = P7e
-       Dpieces['P7s'] = P7s
-       Dpieces['P7o'] = P7o
+        DP6 = {}
+        P6n = [[0, 1, 0],
+                [1, 1, 1]]
+        P6e = [[1, 0],
+                [1, 1],
+                [1, 0]]
+        P6s = [[1, 1, 1],
+                [0, 1, 0]]
+        P6o = [[0, 1],
+                [1, 1],
+                [0, 1]]
+        DP6[0] = P6n
+        DP6[1] = P6e
+        DP6[2] = P6s
+        DP6[3] = P6o
+        Dpieces['P6'] = DP6
 
-       P8n = [[0,0,1],
-              [1,1,1]]
-       P8e = [[1,0],
-              [1,0],
-              [1,1]]
-       P8s = [[1,1,1],
-              [1,0,0]]
-       P8o = [[1,1],
-              [0,1],
-              [0,1]]
-       
-       Dpieces['P8n'] = P8n
-       Dpieces['P8e'] = P8e
-       Dpieces['P8s'] = P8s
-       Dpieces['P8o'] = P8o
+        DP7 = {}
+        P7n = [[1,1,1,1]]
+        P7e = [[1],
+                [1],
+                [1],
+                [1]]
+        P7s = P7n
+        P7o = P7e
+        DP7[0] = P7n
+        DP7[1] = P7e
+        DP7[2] = P7s
+        DP7[3] = P7o
+        Dpieces['P7'] = DP7
 
-       P9n = [[0,1,1],
-              [1,1,0]]
-       P9e = [[1,0],
-              [1,1],
-              [0,1]]
-       P9s = P9n
-       P9o = P9e
-       Dpieces['P9n'] = P9n
-       Dpieces['P9e'] = P9e
-       Dpieces['P9s'] = P9s
-       Dpieces['P9o'] = P9o
+        DP8 = {}
+        P8n = [[0,0,1],
+                [1,1,1]]
+        P8e = [[1,0],
+                [1,0],
+                [1,1]]
+        P8s = [[1,1,1],
+                [1,0,0]]
+        P8o = [[1,1],
+                [0,1],
+                [0,1]]
+        DP8[0] = P8n
+        DP8[1] = P8e
+        DP8[2] = P8s
+        DP8[3] = P8o
+        Dpieces['P8'] = DP8
 
-       P10n = [[1,0,0,0],
-               [1,1,1,1]]
-       P10e = [[1,1],
-               [1,0],
-               [1,0],
-               [1,0]]
-       P10s = [[1,1,1,1],
-               [0,0,0,1]]
-       P10o = [[0,1],
-               [0,1],
-               [0,1],
-               [1,1]]
-       Dpieces['P10n'] = P10n
-       Dpieces['P10e'] = P10e
-       Dpieces['P10s'] = P10s
-       Dpieces['P10o'] = P10o
+        DP9 = {}
+        P9n = [[0,1,1],
+                [1,1,0]]
+        P9e = [[1,0],
+                [1,1],
+                [0,1]]
+        P9s = P9n
+        P9o = P9e
+        DP9[0] = P9n
+        DP9[1] = P9e
+        DP9[2] = P9s
+        DP9[3] = P9o
+        Dpieces['P9'] = DP9
 
-       P11n = [[0,1,0],
-               [0,1,0],
-               [1,1,1]]
-       P11e = [[1,0,0],
-               [1,1,1],
-               [1,0,0]]
-       P11s = [[1,1,1],
-               [0,1,0],
-               [0,1,0]]
-       P11o = [[0,0,1],
-               [1,1,1],
-               [0,0,1]]
-       Dpieces['P11n'] = P11n
-       Dpieces['P11e'] = P11e
-       Dpieces['P11s'] = P11s
-       Dpieces['P11o'] = P11o
+        D10 = {}
+        P10n = [[1,0,0,0],
+                [1,1,1,1]]
+        P10e = [[1,1],
+                [1,0],
+                [1,0],
+                [1,0]]
+        P10s = [[1,1,1,1],
+                [0,0,0,1]]
+        P10o = [[0,1],
+                [0,1],
+                [0,1],
+                [1,1]]
+        D10[0] = P10n
+        D10[1] = P10e
+        D10[2] = P10s
+        D10[3] = P10o
+        Dpieces['P10'] = D10
 
-       P12n = [[1,0,0],
-               [1,0,0],
-               [1,1,1]]
-       P12e = [[1,1,1],
-               [1,0,0],
-               [1,0,0]]
-       P12s = [[1,1,1],
-               [0,0,1],
-               [0,0,1]]
-       P12o = [[0,0,1],
-               [0,0,1],
-               [1,1,1]]
-       Dpieces['P12n'] = P12n
-       Dpieces['P12e'] = P12e
-       Dpieces['P12s'] = P12s
-       Dpieces['P12o'] = P12o
+        DP11 = {}
+        P11n = [[0,1,0],
+                [0,1,0],
+                [1,1,1]]
+        P11e = [[1,0,0],
+                [1,1,1],
+                [1,0,0]]
+        P11s = [[1,1,1],
+                [0,1,0],
+                [0,1,0]]
+        P11o = [[0,0,1],
+                [1,1,1],
+                [0,0,1]]
+        DP11[0] = P11n
+        DP11[1] = P11e
+        DP11[2] = P11s
+        DP11[3] = P11o
+        Dpieces['P11'] = DP11
 
-       P13n = [[0,1,1,1],
-               [1,1,0,0]]
-       P13e = [[1,0],
-               [1,1],
-               [0,1],
-               [0,1]]
-       P13s = [[0,0,1,1],
-               [1,1,1,0]]
-       P13o = [[1,0],
-               [1,0],
-               [1,1],
-               [0,1]]
-       Dpieces['P13n'] = P13n
-       Dpieces['P13e'] = P13e
-       Dpieces['P13s'] = P13s
-       Dpieces['P13o'] = P13o
+        DP12 = {}
+        P12n = [[1,0,0],
+                [1,0,0],
+                [1,1,1]]
+        P12e = [[1,1,1],
+                [1,0,0],
+                [1,0,0]]
+        P12s = [[1,1,1],
+                [0,0,1],
+                [0,0,1]]
+        P12o = [[0,0,1],
+                [0,0,1],
+                [1,1,1]]
+        DP12[0] = P12n
+        DP12[1] = P12e
+        DP12[2] = P12s
+        DP12[3] = P12o
+        Dpieces['P12'] = DP12
 
-       P14n = [[0,0,1],
-               [1,1,1],
-               [1,0,0]]
-       P14e = [[1,1,0],
-               [0,1,0],
-               [0,1,1]]
-       P14s = P14n
-       P14o = P14e
-       Dpieces['P14n'] = P14n
-       Dpieces['P14e'] = P14e
-       Dpieces['P14s'] = P14s
-       Dpieces['P14o'] = P14o
+        DP13 = {}
+        P13n = [[0,1,1,1],
+                [1,1,0,0]]
+        P13e = [[1,0],
+                [1,1],
+                [0,1],
+                [0,1]]
+        P13s = [[0,0,1,1],
+                [1,1,1,0]]
+        P13o = [[1,0],
+                [1,0],
+                [1,1],
+                [0,1]]
+        DP13[0] = P13n
+        DP13[1] = P13e
+        DP13[2] = P13s
+        DP13[3] = P13o
+        Dpieces['P13'] = DP13
 
-       P15n = [[1,1,1,1,1]]
-       P15e = [[1],
-               [1],
-               [1],
-               [1],
-               [1]]
-       P15s = P15n
-       P15o = P15e
-       Dpieces['P15n'] = P15n
-       Dpieces['P15e'] = P15e
-       Dpieces['P15s'] = P15s
-       Dpieces['P15o'] = P15o
+        DP14 = {}
+        P14n = [[0,0,1],
+                [1,1,1],
+                [1,0,0]]
+        P14e = [[1,1,0],
+                [0,1,0],
+                [0,1,1]]
+        P14s = P14n
+        P14o = P14e
+        DP14[0] = P14n
+        DP14[1] = P14e
+        DP14[2] = P14s
+        DP14[3] = P14o
+        Dpieces['P14'] = DP14
 
-       P16n = [[0,1,1],
-               [1,1,1]]
-       P16e = [[1,0],
-               [1,1],
-               [1,1]]
-       P16s = [[1,1,1],
-               [1,1,0]]
-       P16o = [[1,1],
-               [1,1],
-               [0,1]]
-       Dpieces['P16n'] = P16n
-       Dpieces['P16e'] = P16e
-       Dpieces['P16s'] = P16s
-       Dpieces['P16o'] = P16o
+        DP15 = {}
+        P15n = [[1,1,1,1,1]]
+        P15e = [[1],
+                [1],
+                [1],
+                [1],
+                [1]]
+        P15s = P15n
+        P15o = P15e
+        DP15[0] = P15n
+        DP15[1] = P15e
+        DP15[2] = P15s
+        DP15[3] = P15o
+        Dpieces['P15'] = DP15
 
-       P17n = [[0,1,1],
-               [1,1,0],
-               [1,0,0]]
-       P17e = [[1,1,0],
-               [0,1,1],
-               [0,0,1]]
-       P17s = [[0,0,1],
-               [0,1,1],
-               [1,1,0]]
-       P17o = [[1,0,0],
-               [1,1,0],
-               [0,1,1]]
-       Dpieces['P17n'] = P17n
-       Dpieces['P17e'] = P17e
-       Dpieces['P17s'] = P17s
-       Dpieces['P17o'] = P17o
+        DP16 = {}
+        P16n = [[0,1,1],
+                [1,1,1]]
+        P16e = [[1,0],
+                [1,1],
+                [1,1]]
+        P16s = [[1,1,1],
+                [1,1,0]]
+        P16o = [[1,1],
+                [1,1],
+                [0,1]]
+        DP16[0] = P16n
+        DP16[1] = P16e
+        DP16[2] = P16s
+        DP16[3] = P16o
+        Dpieces['P16'] = DP16
 
-       P18n = [[1,1],
-               [1,0],
-               [1,1]]
-       P18e = [[1,1,1],
-               [1,0,1]]
-       P18s = [[1,1],
-               [0,1],
-               [1,1]]
-       P18o = [[1,0,1],
-               [1,1,1]]
-       Dpieces['P18n'] = P18n
-       Dpieces['P18e'] = P18e
-       Dpieces['P18s'] = P18s
-       Dpieces['P18o'] = P18o
+        DP17 = {}
+        P17n = [[0,1,1],
+                [1,1,0],
+                [1,0,0]]
+        P17e = [[1,1,0],
+                [0,1,1],
+                [0,0,1]]
+        P17s = [[0,0,1],
+                [0,1,1],
+                [1,1,0]]
+        P17o = [[1,0,0],
+                [1,1,0],
+                [0,1,1]]
+        DP17[0] = P17n
+        DP17[1] = P17e
+        DP17[2] = P17s
+        DP17[3] = P17o
+        Dpieces['P17'] = DP17
 
-       P19n = [[0,1,1],
-               [1,1,0],
-               [0,1,0]]
-       P19e = [[0,1,0],
-               [1,1,1],
-               [0,0,1]]
-       P19s = [[0,1,0],
-               [0,1,1],
-               [1,1,0]]
-       P19o = [[1,0,0],
-               [1,1,1],
-               [0,1,0]]
-       Dpieces['P19n'] = P19n
-       Dpieces['P19e'] = P19e
-       Dpieces['P19s'] = P19s
-       Dpieces['P19o'] = P19o
+        DP18 = {}
+        P18n = [[1,1],
+                [1,0],
+                [1,1]]
+        P18e = [[1,1,1],
+                [1,0,1]]
+        P18s = [[1,1],
+                [0,1],
+                [1,1]]
+        P18o = [[1,0,1],
+                [1,1,1]]
+        DP18[0] = P18n
+        DP18[1] = P18e
+        DP18[2] = P18s
+        DP18[3] = P18o
+        Dpieces['P18'] = DP18
 
-       P20n = [[0,1,0],
-              [1,1,1],
-              [0,1,0]]
-       P20e = P20n
-       P20s = P20n
-       P20o = P20n
-       Dpieces['P20n'] = P20n
-       Dpieces['P20e'] = P20e
-       Dpieces['P20s'] = P20s
-       Dpieces['P20o'] = P20o
+        DP19 = {}
+        P19n = [[0,1,1],
+                [1,1,0],
+                [0,1,0]]
+        P19e = [[0,1,0],
+                [1,1,1],
+                [0,0,1]]
+        P19s = [[0,1,0],
+                [0,1,1],
+                [1,1,0]]
+        P19o = [[1,0,0],
+                [1,1,1],
+                [0,1,0]]
+        DP19[0] = P19n
+        DP19[1] = P19e
+        DP19[2] = P19s
+        DP19[3] = P19o
+        Dpieces['P19'] = DP19
 
-       P21n = [[0,1,0,0],
-               [1,1,1,1]]
-       P21e = [[1,0],
-               [1,1],
-               [1,0],
-               [1,0]]
-       P21s = [[1,1,1,1],
-               [0,0,1,0]]
-       P21o = [[0,1],
-               [0,1],
-               [1,1],
-               [0,1]]
-       Dpieces['P21n'] = P21n
-       Dpieces['P21e'] = P21e
-       Dpieces['P21s'] = P21s
-       Dpieces['P21o'] = P21o
+        DP20 = {}
+        P20n = [[0,1,0],
+                [1,1,1],
+                [0,1,0]]
+        P20e = P20n
+        P20s = P20n
+        P20o = P20n
+        DP20[0] = P20n
+        DP20[1] = P20e
+        DP20[2] = P20s
+        DP20[3] = P20o
+        Dpieces['P20'] = DP20
 
-       return Dpieces
+        DP21 = {}
+        P21n = [[0,1,0,0],
+                [1,1,1,1]]
+        P21e = [[1,0],
+                [1,1],
+                [1,0],
+                [1,0]]
+        P21s = [[1,1,1,1],
+                [0,0,1,0]]
+        P21o = [[0,1],
+                [0,1],
+                [1,1],
+                [0,1]]
+        DP21[0] = P21n
+        DP21[1] = P21e
+        DP21[2] = P21s
+        DP21[3] = P21o
+        Dpieces['P21'] = DP21
+
+        return Dpieces
