@@ -74,6 +74,7 @@ body {
   grid-template-columns: repeat(7, auto);
   justify-content: center;
   align-items: center;
+  border: 4px solid maroon;
 }
 
 .pièce-joueur{
