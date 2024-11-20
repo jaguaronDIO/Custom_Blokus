@@ -1,4 +1,4 @@
-from Pieces import *
+from pieces import *
 D_pieces = creer_pieces()
 
 def creer_plateau_vide()->list[list[int]]:
