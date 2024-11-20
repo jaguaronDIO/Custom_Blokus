@@ -19,27 +19,27 @@
 
 <div class="plateau-et-joueurs">
     <div class="joueur"> <!-- Espace du joueur 1 -->
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/1r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" ></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/2r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/3r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/4r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/5r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/6r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/7r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/8r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/9r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/10r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/11r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/12r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/13r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/14r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/15r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/16r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/17r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/18r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/19r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/20r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/21r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/1r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="1r" ></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/2r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="2r"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/3r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="3r"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/4r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="4r"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/5r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="5r"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/6r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="6r"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/7r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="7r"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/8r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="8r"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/9r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="9r"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/10r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="10r"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/11r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="11r"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/12r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="12r"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/13r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="13r"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/14r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="14r"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/15r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="15r"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/16r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="16r"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/17r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="17r"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/18r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="18r"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/19r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="19r"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/20r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="20r"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/21r.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="21r"></div>
     </div>
 
     <div class="grid-container"> <!-- Plateau -->
@@ -62,75 +62,75 @@
     </div> 
 
     <div class="joueur"> <!-- Espace du joueur 2 -->
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/1g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" ></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/2g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/3g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/4g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/5g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/6g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/7g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/8g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/9g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/10g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/11g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/12g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/13g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/14g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/15g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/16g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/17g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/18g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/19g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/20g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/21g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/1g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="1g" ></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/2g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="2g"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/3g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="3g"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/4g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="4g"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/5g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="5g"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/6g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="6g"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/7g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="7g"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/8g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="8g"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/9g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="9g"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/10g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="10g"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/11g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="11g"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/12g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="12g"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/13g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="13g"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/14g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="14g"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/15g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="15g"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/16g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="16g"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/17g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="17g"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/18g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="18g"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/19g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="19g"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/20g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="20g"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/21g.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="21g"></div>
     </div>
 
     <div class="joueur"> <!-- Espace du joueur 3 -->
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/1y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" ></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/2y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/3y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/4y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/5y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/6y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/7y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/8y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/9y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/10y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/11y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/12y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/13y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/14y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/15y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/16y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/17y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/18y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/19y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/20y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/21y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/1y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="1y" ></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/2y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="2y"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/3y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="3y"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/4y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="4y"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/5y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="5y"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/6y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="6y"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/7y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="7y"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/8y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="8y"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/9y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="9y"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/10y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="10y"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/11y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="11y"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/12y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="12y"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/13y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="13y"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/14y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="14y"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/15y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="15y"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/16y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="16y"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/17y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="17y"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/18y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="18y"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/19y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="19y"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/20y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="20y"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/21y.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="21y"></div>
     </div>
 
     <div class="joueur"> <!-- Espace du joueur 4 -->
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/1b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" ></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/2b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/3b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/4b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/5b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/6b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/7b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/8b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/9b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/10b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/11b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/12b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/13b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/14b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/15b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/16b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/17b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/18b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/19b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/20b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
-        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/21b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/1b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="1b" ></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/2b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="2b"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/3b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="3b"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/4b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="4b"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/5b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="5b"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/6b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="6b"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/7b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="7b"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/8b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="8b"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/9b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="9b"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/10b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="10b"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/11b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="11b"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/12b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="12b"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/13b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="13b"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/14b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="14b"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/15b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="15b"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/16b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="16b"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/17b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="17b"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/18b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="18b"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/19b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="19b"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/20b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="20b"></div>
+        <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/21b.png') }}" class="img-responsive" draggable="true" ondragstart="drag(event)" id="21b"></div>
     </div>
 
 </div>
