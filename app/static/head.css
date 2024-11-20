@@ -1,0 +1,17 @@
+/* Tout ce qui concerne le bandeau du haut de la page */
+
+.head{
+    background-color: rgb(46, 1, 65);
+    grid-template-columns: repeat(3, 1fr);
+    color: white;
+    display: grid;
+  }
+  
+  .head-elements{
+    background-color: rgb(46, 1, 65);
+  }
+
+  .plateau-et-joueurs{
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr
+  }

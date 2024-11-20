@@ -4,18 +4,21 @@
 
 <head>
     <title>Work in progress</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='head.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='main_body.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='pièces_joueurs.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='plateau.css') }}">
     <script src="{{ url_for('static', filename='scripts_main.js') }}"></script>
 </head>
 
 
-
+<!-- Bandeau du haut de page -->
 <div class="head"> <h2 class="head-elements">Pseudo : {{pseudo}}</h2> <h2 class="head-elements">Niveau : {{niveau}}</h2> <h2 class="head-elements">ID de la partie : {{partie_id}}</h2></div>
 
 <h1>BLOKUS GAME</h1>
 
 <div class="plateau-et-joueurs">
-    <div class="joueur">
+    <div class="joueur"> <!-- Espace du joueur 1 -->
         <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/1r.png') }}" class="img-responsive" ></div>
         <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/2r.png') }}" class="img-responsive"></div>
         <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/3r.png') }}" class="img-responsive"></div>
@@ -39,7 +42,7 @@
         <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/21r.png') }}" class="img-responsive"></div>
     </div>
 
-    <div class="grid-container">
+    <div class="grid-container"> <!-- Plateau -->
         {% for lines in tab %}
         {% for e in lines %}
         {% if e == 0 %}
@@ -57,7 +60,7 @@
         {% endfor %}
     </div> 
 
-    <div class="joueur">
+    <div class="joueur"> <!-- Espace du joueur 2 -->
         <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/1g.png') }}" class="img-responsive" ></div>
         <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/2g.png') }}" class="img-responsive"></div>
         <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/3g.png') }}" class="img-responsive"></div>
@@ -81,7 +84,7 @@
         <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/21g.png') }}" class="img-responsive"></div>
     </div>
 
-    <div class="joueur">
+    <div class="joueur"> <!-- Espace du joueur 3 -->
         <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/1y.png') }}" class="img-responsive" ></div>
         <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/2y.png') }}" class="img-responsive"></div>
         <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/3y.png') }}" class="img-responsive"></div>
@@ -105,7 +108,7 @@
         <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/21y.png') }}" class="img-responsive"></div>
     </div>
 
-    <div class="joueur">
+    <div class="joueur"> <!-- Espace du joueur 4 -->
         <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/1b.png') }}" class="img-responsive" ></div>
         <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/2b.png') }}" class="img-responsive"></div>
         <div class="pièce-joueur"><img src="{{ url_for('static', filename='pieces/3b.png') }}" class="img-responsive"></div>

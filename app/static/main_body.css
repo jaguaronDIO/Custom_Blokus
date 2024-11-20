@@ -1,0 +1,11 @@
+/* Tout ce qui concerne la structure de la page en elle même */
+
+h1 {  
+    color: black;
+    text-decoration: overline;
+    text-align: center;
+  }
+  
+  body {
+    background-color: aliceblue;
+  }
