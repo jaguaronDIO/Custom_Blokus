@@ -11,7 +11,8 @@ for i in range(1, 5):
 pseudo = "admin"
 niveau = float("inf")
 partie_id = 1
+id = 0
 
 @app.route('/')
 def main():
-    return render_template("main.html", tab=tab, pseudo=pseudo, niveau=niveau, partie_id=partie_id)
+    return render_template("main.html", tab=tab, pseudo=pseudo, niveau=niveau, partie_id=partie_id, id=id)
