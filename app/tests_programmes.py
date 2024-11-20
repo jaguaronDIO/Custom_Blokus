@@ -1,4 +1,4 @@
-from Plateau import *
+from plateau import *
 
 def test_plateau():
     plateau = creer_plateau_vide()
@@ -21,5 +21,6 @@ def test_plateau():
 
 
 if __name__ == '__main__':
+    print("1) Test de plateau.py")
     test_plateau()
     print("Fin des tests")
