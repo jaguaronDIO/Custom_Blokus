@@ -11,7 +11,3 @@
     background-color: rgb(46, 1, 65);
   }
 
-  .plateau-et-joueurs{
-    display: grid;
-    grid-template-columns: 1fr 2fr 1fr
-  }
