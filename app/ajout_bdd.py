@@ -28,7 +28,7 @@ def creer_partie_bdd(bdd, id_partie:str)->tuple[bool, str]:
             return False, "Cette partie existe déjà"
     # la partie peut être créée   
     try:
-        c.execute("insert into Parties (id_partie, partie_finie, tour_joueur, date) values (?, ?, ?, ?);", (id_partie, 0, 0, date))
+        c.execute("insert into Parties (id_partie, partie_finie, tour_joueur, date) values (?, ?, ?, ?);", (id_partie, 0, 1, date))
         bdd.commit()
         return True, "Partie créée"
     except:
@@ -56,6 +56,11 @@ def ajouter_joueur_partie(bdd, id_joueur:str, id_partie:str, couleur:int)->tuple
 
 def ajout_piece_plateau(bdd, id_partie:str, id_joueur:str, id_piece:str, sens:int, cases:list[tuple[int, int]])->tuple[bool, str]:
     """Ajoute à la table plateau les cases recouverte par la pièce"""
+    if not verifier_existence_partie(bdd, id_partie):
+        return False, "Id partie incorrect"
+    if not verifier_existence_joueur_partie(bdd, id_partie, id_joueur):
+        return False, "Id joueur incorrect"
+    
     L_pieces_indispo = pieces_posees_joueur(bdd, id_partie, id_joueur)
     if id_piece in L_pieces_indispo:
         return False, "Cette pièce a déjà été posée"
@@ -66,7 +71,6 @@ def ajout_piece_plateau(bdd, id_partie:str, id_joueur:str, id_piece:str, sens:in
         c.execute("insert into Pieces (id_partie, id_piece, id_joueur, sens, place) values (?, ?, ?, ?, ?);", (id_partie, id_piece, id_joueur, sens, 1))
     except:
         return False, "Une erreur est survenue"
-    
     # mise à jour des cases du plateau
     for position in cases:
         x, y = position[0], position[1]
@@ -77,7 +81,8 @@ def ajout_piece_plateau(bdd, id_partie:str, id_joueur:str, id_piece:str, sens:in
         
     # mise à jour de l'historique
     c.execute("select max(indice) from Historique where id_partie=(?);", (id_partie,))
-    if c.fetchall() == []:
+    print(c.fetchall())
+    if c.fetchall()[0][0] == None:
         indice = 1
     else:
         indice = int(c.fetchall()[0][0]) + 1

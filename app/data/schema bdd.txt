@@ -1,0 +1,66 @@
+CREATE TABLE IF NOT EXISTS "Joueurs" (
+    "id_joueur" TEXT PRIMARY KEY NOT NULL,
+    "pseudo" TEXT NOT NULL,
+    "niveau" INTEGER
+);
+
+CREATE TABLE IF NOT EXISTS "Historique" (
+    "id_partie" TEXT NOT NULL,
+    "id_piece" INTEGER NOT NULL,
+    "id_joueur" TEXT NOT NULL,
+    "indice" INTEGER NOT NULL,
+    PRIMARY KEY("id_piece", "id_joueur", "id_partie"),
+    CONSTRAINT "nb_piece" CHECK (id_piece BETWEEN 1 AND 21),
+    CONSTRAINT "indice_positif" CHECK (indice >= 0),
+    FOREIGN KEY (id_joueur) REFERENCES Joueurs(id_joueur),
+    FOREIGN KEY (id_partie) REFERENCES Parties(id_partie)
+);
+
+CREATE TABLE IF NOT EXISTS "Joueurs_Partie" (
+    "id_partie" TEXT NOT NULL,
+    "id_joueur" TEXT NOT NULL,
+    "couleur" INTEGER NOT NULL,
+    CONSTRAINT "informations_joueur_pk" PRIMARY KEY("id_partie", "id_joueur"),
+    CONSTRAINT "nb_couleur" CHECK (couleur BETWEEN 1 AND 4),
+    FOREIGN KEY (id_joueur) REFERENCES Joueurs(id_joueur),
+    FOREIGN KEY (id_partie) REFERENCES Parties(id_partie)
+);
+
+CREATE TABLE IF NOT EXISTS "Parties" (
+    "id_partie" TEXT NOT NULL,
+    "partie_finie" INTEGER NOT NULL,
+    "tour_joueur" INTEGER NOT NULL,
+    "date" DATE NOT NULL,
+    CONSTRAINT "parties_pk" PRIMARY KEY("id_partie"),
+    CONSTRAINT "bool_partie" CHECK (partie_finie IN (0,1)),
+    CONSTRAINT "nb_joueur" CHECK (tour_joueur BETWEEN 1 AND 4)
+);
+
+CREATE TABLE IF NOT EXISTS "Pieces" (
+    "id_partie" TEXT NOT NULL,
+    "id_piece" INTEGER NOT NULL,
+    "id_joueur" TEXT NOT NULL,
+    "sens" INTEGER NOT NULL,
+    "place" INTEGER NOT NULL,
+    PRIMARY KEY("id_piece", "id_joueur", "id_partie"),
+    CONSTRAINT "nb_pieces" CHECK (id_piece BETWEEN 1 AND 21),
+    CONSTRAINT "nom_sens" CHECK (sens IN (0,1,2,3)),
+    CONSTRAINT "bool_place" CHECK (place IN (0,1)),
+    FOREIGN KEY (id_joueur) REFERENCES Joueurs(id_joueur),
+    FOREIGN KEY (id_partie) REFERENCES Parties(id_partie)
+);
+
+CREATE TABLE IF NOT EXISTS "Plateau" (
+    "id_partie" TEXT NOT NULL,
+    "x" INTEGER NOT NULL,
+    "y" INTEGER NOT NULL,
+    "id_piece" INTEGER NOT NULL,
+    "id_joueur" TEXT NOT NULL,
+    PRIMARY KEY("id_partie", "x", "y"),
+    CONSTRAINT "lenght_x" CHECK (x BETWEEN 0 AND 19),
+    CONSTRAINT "lenght_y" CHECK (y BETWEEN 0 AND 19),
+    CONSTRAINT "nb_pieces" CHECK (id_piece BETWEEN 1 AND 21),
+    FOREIGN KEY (id_partie) REFERENCES Parties(id_partie),
+    FOREIGN KEY (id_joueur) REFERENCES Joueurs(id_joueur),
+    FOREIGN KEY (id_piece) REFERENCES Pieces(id_piece)
+);

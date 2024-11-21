@@ -2,14 +2,41 @@ def affichage(bdd):
     """
     affichage du contenu de la base de données pour le debuggage
     """
-    L_data = []
+    L_joueurs = []
     c = bdd.cursor() # on crée un curseur
     c.execute("select * from Joueurs;") # on exécute la requête 
 
     for tpl in c.fetchall(): # on parcours les tuples résultat 1 par 1
-        L_data.append((tpl[0], tpl[1], tpl[2])) # on ajoute le tuple à la liste
+        L_joueurs.append((tpl[0], tpl[1], tpl[2])) # on ajoute le tuple à la liste
     
-    return L_data
+    L_parties = []
+    c.execute("select * from Parties;") # on exécute la requête
+    for tpl in c.fetchall(): # on parcours les tuples résultat 1 par 1
+        L_parties.append((tpl[0], tpl[1], tpl[2], tpl[3])) # on ajoute le tuple à la liste
+    
+    L_joueurs_partie = []
+    c.execute("select * from Joueurs_Partie;") # on exécute la requête
+    for tpl in c.fetchall(): # on parcours les tuples résultat 1 par 1
+        L_joueurs_partie.append((tpl[0], tpl[1], tpl[2])) # on ajoute le tuple à la liste
+
+    L_plateau = []
+    c.execute("select * from Plateau;") # on exécute la requête
+    for tpl in c.fetchall(): # on parcours les tuples résultat 1 par 1
+        L_plateau.append((tpl[0], tpl[1], tpl[2], tpl[3], tpl[4])) # on ajoute le tuple à la liste
+    
+    L_pieces = []
+    c.execute("select * from Pieces;") # on exécute la requête
+    for tpl in c.fetchall(): # on parcours les tuples résultat 1 par 1
+        L_pieces.append((tpl[0], tpl[1], tpl[2], tpl[3], tpl[4])) # on ajoute le tuple à la liste
+    
+    L_historique = []
+    c.execute("select * from Historique;") # on exécute la requête
+    for tpl in c.fetchall(): # on parcours les tuples résultat 1 par 1
+        L_historique.append((tpl[0], tpl[1], tpl[2], tpl[3])) # on ajoute le tuple à la liste
+    
+    
+    
+    return "Joueurs : " + str (L_joueurs) + "\n" + "Parties : " + str(L_parties) + "\n" + "Joueurs_Partie : " + str(L_joueurs_partie) + "\n" + "Plateau : " + str(L_plateau) + "\n" + "Pieces : " + str(L_pieces) + "\n" + "Historique : " + str(L_historique)
 
 
 def couleurs_prises_partie(bdd, id_partie:str)->list[int]:
@@ -30,6 +57,17 @@ def verifier_existence_partie(bdd, id_partie:str)->bool:
     for tpl in c.fetchall():
         if tpl[0] == id_partie:
             return True
+    return False
+
+def verifier_existence_joueur_partie(bdd, id_partie:str, id_joueur:str)->bool:
+    """Vérifie si un joueur existe dans partie donnée.
+    Renvoie un booléen"""
+    c = bdd.cursor()
+    c.execute("select id_partie, id_joueur from Joueurs_Partie;")
+    for tpl in c.fetchall():
+        if tpl[0] == id_partie:
+            if tpl[1] == id_joueur:
+                return True
     return False
 
 def pieces_posees_joueur(bdd, id_partie:str, id_joueur:str)->list[str]:

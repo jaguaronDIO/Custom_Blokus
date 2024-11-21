@@ -4,6 +4,7 @@ import sqlite3
 from ajout_bdd import *
 from suppression_bdd import *
 from recuperation_bdd import *
+from tests_programmes import *
 
 app = Flask(__name__)
 
@@ -29,6 +30,8 @@ def close_connection(exception):
 
 @app.route('/test_bdd')
 def test_bdd():
+    test_ajout_bdd(get_db())
+    test_recuperation_bdd(get_db())
     return affichage(get_db())
 
 # ----------------------------------------------------------

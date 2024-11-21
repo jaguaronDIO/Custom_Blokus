@@ -16,7 +16,7 @@ def creer_pieces()->dict[str, dict[int, list[list[int]]]]:
         DP1[1] = P1e
         DP1[2] = P1s
         DP1[3] = P1o
-        Dpieces['P1'] = DP1
+        Dpieces[1] = DP1
 
         DP2 = {}
         P2n = [[1,1]]
@@ -28,7 +28,7 @@ def creer_pieces()->dict[str, dict[int, list[list[int]]]]:
         DP2[1] = P2e
         DP2[2] = P2s
         DP2[3] = P2o
-        Dpieces['P2'] = DP2
+        Dpieces[2] = DP2
 
         DP3 = {}
         P3n = [[1,1],
@@ -43,7 +43,7 @@ def creer_pieces()->dict[str, dict[int, list[list[int]]]]:
         DP3[1] = P3e
         DP3[2] = P3s
         DP3[3] = P3o
-        Dpieces['P3'] = DP3
+        Dpieces[3] = DP3
 
         DP4 = {}
         P4n = [[1, 1, 1]]
@@ -56,7 +56,7 @@ def creer_pieces()->dict[str, dict[int, list[list[int]]]]:
         DP4[1] = P4e
         DP4[2] = P4s
         DP4[3] = P4o
-        Dpieces['P4'] = DP4
+        Dpieces[4] = DP4
 
         DP5 = {}
         P5n = [[1, 1],
@@ -68,7 +68,7 @@ def creer_pieces()->dict[str, dict[int, list[list[int]]]]:
         DP5[1] = P5e
         DP5[2] = P5s
         DP5[3] = P5o
-        Dpieces['P5'] = DP5
+        Dpieces[5] = DP5
 
         DP6 = {}
         P6n = [[0, 1, 0],
@@ -85,7 +85,7 @@ def creer_pieces()->dict[str, dict[int, list[list[int]]]]:
         DP6[1] = P6e
         DP6[2] = P6s
         DP6[3] = P6o
-        Dpieces['P6'] = DP6
+        Dpieces[6] = DP6
 
         DP7 = {}
         P7n = [[1,1,1,1]]
@@ -99,7 +99,7 @@ def creer_pieces()->dict[str, dict[int, list[list[int]]]]:
         DP7[1] = P7e
         DP7[2] = P7s
         DP7[3] = P7o
-        Dpieces['P7'] = DP7
+        Dpieces[7] = DP7
 
         DP8 = {}
         P8n = [[0,0,1],
@@ -116,7 +116,7 @@ def creer_pieces()->dict[str, dict[int, list[list[int]]]]:
         DP8[1] = P8e
         DP8[2] = P8s
         DP8[3] = P8o
-        Dpieces['P8'] = DP8
+        Dpieces[8] = DP8
 
         DP9 = {}
         P9n = [[0,1,1],
@@ -130,7 +130,7 @@ def creer_pieces()->dict[str, dict[int, list[list[int]]]]:
         DP9[1] = P9e
         DP9[2] = P9s
         DP9[3] = P9o
-        Dpieces['P9'] = DP9
+        Dpieces[9] = DP9
 
         D10 = {}
         P10n = [[1,0,0,0],
@@ -149,7 +149,7 @@ def creer_pieces()->dict[str, dict[int, list[list[int]]]]:
         D10[1] = P10e
         D10[2] = P10s
         D10[3] = P10o
-        Dpieces['P10'] = D10
+        Dpieces[10] = D10
 
         DP11 = {}
         P11n = [[0,1,0],
@@ -168,7 +168,7 @@ def creer_pieces()->dict[str, dict[int, list[list[int]]]]:
         DP11[1] = P11e
         DP11[2] = P11s
         DP11[3] = P11o
-        Dpieces['P11'] = DP11
+        Dpieces[11] = DP11
 
         DP12 = {}
         P12n = [[1,0,0],
@@ -187,7 +187,7 @@ def creer_pieces()->dict[str, dict[int, list[list[int]]]]:
         DP12[1] = P12e
         DP12[2] = P12s
         DP12[3] = P12o
-        Dpieces['P12'] = DP12
+        Dpieces[12] = DP12
 
         DP13 = {}
         P13n = [[0,1,1,1],
@@ -206,7 +206,7 @@ def creer_pieces()->dict[str, dict[int, list[list[int]]]]:
         DP13[1] = P13e
         DP13[2] = P13s
         DP13[3] = P13o
-        Dpieces['P13'] = DP13
+        Dpieces[13] = DP13
 
         DP14 = {}
         P14n = [[0,0,1],
@@ -221,7 +221,7 @@ def creer_pieces()->dict[str, dict[int, list[list[int]]]]:
         DP14[1] = P14e
         DP14[2] = P14s
         DP14[3] = P14o
-        Dpieces['P14'] = DP14
+        Dpieces[14] = DP14
 
         DP15 = {}
         P15n = [[1,1,1,1,1]]
@@ -236,7 +236,7 @@ def creer_pieces()->dict[str, dict[int, list[list[int]]]]:
         DP15[1] = P15e
         DP15[2] = P15s
         DP15[3] = P15o
-        Dpieces['P15'] = DP15
+        Dpieces[15] = DP15
 
         DP16 = {}
         P16n = [[0,1,1],
@@ -253,7 +253,7 @@ def creer_pieces()->dict[str, dict[int, list[list[int]]]]:
         DP16[1] = P16e
         DP16[2] = P16s
         DP16[3] = P16o
-        Dpieces['P16'] = DP16
+        Dpieces[16] = DP16
 
         DP17 = {}
         P17n = [[0,1,1],
@@ -272,7 +272,7 @@ def creer_pieces()->dict[str, dict[int, list[list[int]]]]:
         DP17[1] = P17e
         DP17[2] = P17s
         DP17[3] = P17o
-        Dpieces['P17'] = DP17
+        Dpieces[17] = DP17
 
         DP18 = {}
         P18n = [[1,1],
@@ -289,7 +289,7 @@ def creer_pieces()->dict[str, dict[int, list[list[int]]]]:
         DP18[1] = P18e
         DP18[2] = P18s
         DP18[3] = P18o
-        Dpieces['P18'] = DP18
+        Dpieces[18] = DP18
 
         DP19 = {}
         P19n = [[0,1,1],
@@ -308,7 +308,7 @@ def creer_pieces()->dict[str, dict[int, list[list[int]]]]:
         DP19[1] = P19e
         DP19[2] = P19s
         DP19[3] = P19o
-        Dpieces['P19'] = DP19
+        Dpieces[19] = DP19
 
         DP20 = {}
         P20n = [[0,1,0],
@@ -321,7 +321,7 @@ def creer_pieces()->dict[str, dict[int, list[list[int]]]]:
         DP20[1] = P20e
         DP20[2] = P20s
         DP20[3] = P20o
-        Dpieces['P20'] = DP20
+        Dpieces[20] = DP20
 
         DP21 = {}
         P21n = [[0,1,0,0],
@@ -340,6 +340,6 @@ def creer_pieces()->dict[str, dict[int, list[list[int]]]]:
         DP21[1] = P21e
         DP21[2] = P21s
         DP21[3] = P21o
-        Dpieces['P21'] = DP21
+        Dpieces[21] = DP21
 
         return Dpieces
