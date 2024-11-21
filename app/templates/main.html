@@ -34,195 +34,17 @@
     <div class="plateau-et-joueurs">
       <div class="joueur">
         <!-- Espace du joueur 1 -->
+        {% for i in range(1,22) %}
         <div class="pièce-joueur">
           <img
-            src="{{ url_for('static', filename='pieces/rouge/1r.svg') }}"
+            src="{{ url_for('static', filename='pieces/rouge/'+ i|string + 'r.svg') }}"
             class="img-responsive"
             onmouseover="bigImg(this)"
             onmouseout="normalImg(this)"
-            id="1r"
+            id="{{i}}r"
           />
         </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/rouge/2r.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="2r"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/rouge/3r.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="3r"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/rouge/4r.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="4r"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/rouge/5r.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="5r"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/rouge/6r.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="6r"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/rouge/7r.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="7r"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/rouge/8r.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="8r"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/rouge/9r.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="9r"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/rouge/10r.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="10r"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/rouge/11r.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="11r"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/rouge/12r.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="12r"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/rouge/13r.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="13r"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/rouge/14r.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="14r"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/rouge/15r.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="15r"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/rouge/16r.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="16r"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/rouge/17r.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="17r"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/rouge/18r.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="18r"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/rouge/19r.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="19r"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/rouge/20r.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="20r"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/rouge/21r.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="21r"
-          />
-        </div>
+        {%endfor%}
       </div>
 
       <div class="grid-container">
@@ -268,398 +90,47 @@
 
       <div class="joueur">
         <!-- Espace du joueur 2 -->
-        {% for url in urls %}
+        {% for i in range(1,22) %}
         <div class="pièce-joueur">
-          <img src="{{ url_for("static", filename=url) }}" class="img-responsive"
-          onmouseover="bigImg(this)" onmouseout="normalImg(this)" id="{{i}}v" >
+          <img
+            src="{{ url_for('static', filename='pieces/vert/'+ i|string + 'v.svg') }}"
+            class="img-responsive"
+            onmouseover="bigImg(this)"
+            onmouseout="normalImg(this)"
+            id="{{i}}v"
+          />
         </div>
         {%endfor%}
       </div>
 
       <div class="joueur">
         <!-- Espace du joueur 3 -->
+        {% for i in range(1,22)%}
         <div class="pièce-joueur">
           <img
-            src="{{ url_for('static', filename='pieces/jaune/1j.svg') }}"
+            src="{{ url_for('static', filename='pieces/jaune/'+ i|string + 'j.svg') }}"
             class="img-responsive"
             onmouseover="bigImg(this)"
             onmouseout="normalImg(this)"
-            id="1j"
+            id="{{i}}j"
           />
         </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/jaune/2j.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="2j"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/jaune/3j.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="3j"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/jaune/4j.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="4j"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/jaune/5j.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="5j"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/jaune/6j.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="6j"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/jaune/7j.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="7j"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/jaune/8j.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="8j"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/jaune/9j.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="9j"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/jaune/10j.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="10j"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/jaune/11j.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="11j"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/jaune/12j.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="12j"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/jaune/13j.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="13j"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/jaune/14j.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="14j"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/jaune/15j.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="15j"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/jaune/16j.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="16j"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/jaune/17j.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="17j"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/jaune/18j.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="18j"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/jaune/19j.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="19j"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/jaune/20j.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="20j"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/jaune/21j.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="21j"
-          />
-        </div>
+        {% endfor%}
       </div>
 
       <div class="joueur">
         <!-- Espace du joueur 4 -->
+        {% for i in range(1,22) %}
         <div class="pièce-joueur">
           <img
-            src="{{ url_for('static', filename='pieces/bleu/1b.svg') }}"
+            src="{{ url_for('static', filename='pieces/bleu/'+ i|string + 'b.svg') }}"
             class="img-responsive"
             onmouseover="bigImg(this)"
             onmouseout="normalImg(this)"
-            id="1b"
+            id="{{i}}b"
           />
         </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/bleu/2b.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="2b"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/bleu/3b.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="3b"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/bleu/4b.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="4b"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/bleu/5b.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="5b"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/bleu/6b.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="6b"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/bleu/7b.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="7b"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/bleu/8b.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="8b"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/bleu/9b.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="9b"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/bleu/10b.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="10b"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/bleu/11b.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="11b"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/bleu/12b.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="12b"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/bleu/13b.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="13b"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/bleu/14b.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="14b"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/bleu/15b.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="15b"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/bleu/16b.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="16b"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/bleu/17b.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="17b"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/bleu/18b.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="18b"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/bleu/19b.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="19b"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/bleu/20b.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="20b"
-          />
-        </div>
-        <div class="pièce-joueur">
-          <img
-            src="{{ url_for('static', filename='pieces/bleu/21b.svg') }}"
-            class="img-responsive"
-            onmouseover="bigImg(this)"
-            onmouseout="normalImg(this)"
-            id="21b"
-          />
-        </div>
+        {%endfor%}
       </div>
     </div>
   </body>
