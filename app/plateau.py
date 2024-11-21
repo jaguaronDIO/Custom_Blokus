@@ -1,4 +1,5 @@
 from pieces import *
+from ajout_bdd import *
 D_pieces = creer_pieces()
 
 def creer_plateau_vide()->list[list[int]]:
@@ -89,6 +90,7 @@ def placer_piece(plateau:list[list[int]], id_piece:str, x:int, y:int, joueur:int
     if piece is None:
         raise ValueError('Id Pièce inconnue')
 
+    L_cases = []  # liste des cases recouvertes par la pièce (x, y)
     coin_valide = False  # variable vérifiant si la pièce est connectée à un coin d'une pièce de même couleur
     for i in range(len(piece)):
         for j in range(len(piece[i])):
@@ -100,6 +102,7 @@ def placer_piece(plateau:list[list[int]], id_piece:str, x:int, y:int, joueur:int
                     if not coin_valide:  #  si au moins un coin est connecté à la pièce, on ne vérifie pas les autres
                         coin_valide = verifier_regle2(plateau, x+j, y+i, joueur, premier_coup)
                     plateau[y+i][x+j] = 5  # placer la pièce sur le plateau en attente de validation
+                    L_cases.append((x+j, y+i))
                 else:
                     plateau = restaurer_plateau(plateau)
                     return False
@@ -107,6 +110,8 @@ def placer_piece(plateau:list[list[int]], id_piece:str, x:int, y:int, joueur:int
     # si elle est connectée à un coin d'une pièce de même couleur, on valide son placement
     if coin_valide:
         plateau = valider_placement(plateau, joueur)
+        print('Plateau.py : cases où la pièce est à envoyer pour ajout_bdd')
+        print(L_cases)
         return True
     else:
         plateau = restaurer_plateau(plateau)
