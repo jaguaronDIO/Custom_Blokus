@@ -2,7 +2,7 @@ from flask import Flask, g
 import sqlite3
 
 
-DATABASE = 'data/bdd.bdd.db'
+DATABASE = 'data/bdd.db'
 
 
 def get_db(): 
