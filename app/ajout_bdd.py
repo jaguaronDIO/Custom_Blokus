@@ -81,11 +81,11 @@ def ajout_piece_plateau(bdd, id_partie:str, id_joueur:str, id_piece:str, sens:in
         
     # mise à jour de l'historique
     c.execute("select max(indice) from Historique where id_partie=(?);", (id_partie,))
-    print(c.fetchall())
-    if c.fetchall()[0][0] == None:
+    indice = c.fetchall()[0][0]
+    if indice == None:
         indice = 1
     else:
-        indice = int(c.fetchall()[0][0]) + 1
+        indice += 1
     try:
         c.execute("insert into Historique (id_partie, id_piece, id_joueur, indice) values (?, ?, ?, ?);", (id_partie, id_piece, id_joueur, indice))
         bdd.commit()
