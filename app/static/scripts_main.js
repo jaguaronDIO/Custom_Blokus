@@ -1,5 +1,6 @@
 let origin_h;
 let origin_w;
+let is_keep = [boolean, string];
 
 function refresh() {
   // refresh la page
@@ -20,10 +21,7 @@ function allowDrop(ev) {
   ev.preventDefault();
 }
 
-function carre(x) {
-  x.className = "pièce-encadre";
-}
-
-function normal(x) {
-  x.className = "pièce-joueur";
+function keep(x) {
+  x.focus();
+  is_keep = [true, x.id];
 }

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-  <body onresize="refresh()">
+  <body>
     <head>
       <title>Work in progress</title>
       <link
@@ -37,14 +37,13 @@
         {% for i in range(1,22) %}
         <div
           class="pièce-joueur"
-          onclick="keep"
-          onmouseover="carre(this)"
-          onmouseout="normal(this)"
+          onclick="keep(this)"
+          tabindex="-1"
+          id="{{i}}r"
         >
           <img
             src="{{ url_for('static', filename='pieces/rouge/'+ i|string + 'r.svg') }}"
             class="img-responsive"
-            id="{{i}}r"
           />
         </div>
         {%endfor%}
@@ -96,14 +95,13 @@
         {% for i in range(1,22) %}
         <div
           class="pièce-joueur"
-          onclick="keep"
-          onmouseover="carre(this)"
-          onmouseout="normal(this)"
+          onclick="keep(this)"
+          tabindex="-1"
+          id="{{i}}v"
         >
           <img
             src="{{ url_for('static', filename='pieces/vert/'+ i|string + 'v.svg') }}"
             class="img-responsive"
-            id="{{i}}v"
           />
         </div>
         {%endfor%}
@@ -114,14 +112,13 @@
         {% for i in range(1,22)%}
         <div
           class="pièce-joueur"
-          onclick="keep"
-          onmouseover="carre(this)"
-          onmouseout="normal(this)"
+          onclick="keep(this)"
+          tabindex="-1"
+          id="{{i}}j"
         >
           <img
             src="{{ url_for('static', filename='pieces/jaune/'+ i|string + 'j.svg') }}"
             class="img-responsive"
-            id="{{i}}j"
           />
         </div>
         {% endfor%}
@@ -132,14 +129,13 @@
         {% for i in range(1,22) %}
         <div
           class="pièce-joueur"
-          onclick="keep"
-          onmouseover="carre(this)"
-          onmouseout="normal(this)"
+          onclick="keep(this)"
+          tabindex="-1"
+          id="{{i}}b"
         >
           <img
             src="{{ url_for('static', filename='pieces/bleu/'+ i|string + 'b.svg') }}"
             class="img-responsive"
-            id="{{i}}b"
           />
         </div>
         {%endfor%}
