@@ -55,36 +55,36 @@
         {% if tab[i][j] == 0 %}
         <div
           class="grid-item-empty"
-          ondrop="drop(event)"
-          ondragover="allowDrop(event)"
+          onclick="placer(this)"
+          onmouseover="preview(this)"
           id="{{id}}"
         ></div>
         {% elif tab[i][j] == 1 %}
         <div
           class="grid-item-red"
-          ondrop="drop(event)"
-          ondragover="allowDrop(event)"
+          onclick="placer(this)"
+          onmouseover="preview(this)"
           id="{{id}}"
         ></div>
         {% elif tab[i][j] == 2 %}
         <div
           class="grid-item-green"
-          ondrop="drop(event)"
-          ondragover="allowDrop(event)"
+          onclick="placer(this)"
+          onmouseover="preview(this)"
           id="{{id}}"
         ></div>
         {% elif tab[i][j] == 3 %}
         <div
           class="grid-item-yellow"
-          ondrop="drop(event)"
-          ondragover="allowDrop(event)"
+          onclick="placer(this)"
+          onmouseover="preview(this)"
           id="{{id}}"
         ></div>
         {% elif tab[i][j] == 4 %}
         <div
           class="grid-item-blue"
-          ondrop="drop(event)"
-          ondragover="allowDrop(event)"
+          onclick="placer(this)"
+          onmouseover="preview(this)"
           id="{{id}}"
         ></div>
         {% endif %} {% endfor %} {% endfor %}

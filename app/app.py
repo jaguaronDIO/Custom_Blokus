@@ -44,17 +44,14 @@ niveau = float("inf")
 partie_id = 1
 
 
-@app.route("/")
+@app.route("/", methods=["GET", "POST"])
 def main():
-    urls = ["pieces/vert/" + str(i) + "v.svg" for i in range(1, 21)]
-    print(urls)
     return render_template(
         "main.html",
         tab=tab,
         pseudo=pseudo,
         niveau=niveau,
         partie_id=partie_id,
-        urls=urls,
     )
 
 

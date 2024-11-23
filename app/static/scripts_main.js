@@ -1,6 +1,6 @@
 let origin_h;
 let origin_w;
-let is_keep = [boolean, string];
+let is_keep;
 
 function refresh() {
   // refresh la page
@@ -24,4 +24,12 @@ function allowDrop(ev) {
 function keep(x) {
   x.focus();
   is_keep = [true, x.id];
+}
+
+function placer(x) {
+  console.log(is_keep);
+}
+
+function preview(x) {
+  console.log(is_keep);
 }
