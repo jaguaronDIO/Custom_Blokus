@@ -45,8 +45,14 @@ def test_ajout_bdd(bdd):
     print(bon, message)
     bon, message = ajout_piece_plateau(bdd, "1", "1330dsve", 5, 2, [(4, 2), (5, 2), (4, 3), (5, 3)])
     print(bon, message)
+    bon, message = ajout_piece_plateau(bdd, "1", "aaa", 5, 2, [(6, 2), (7, 2), (6, 3), (7, 3)])
+    print(bon, message)
+    bon, message = ajout_piece_plateau(bdd, "1", "aaa", 8, 2, [(9, 9), (9, 8), (9, 7), (9,6)])
+    print(bon, message)
 
 
 def test_recuperation_bdd(bdd):
     plateau = reconstituer_plateau(bdd, "1")
     afficher_plateau_console(plateau)
+    plateau_2 = etat_plateau_jusque(bdd, "1", 2)
+    afficher_plateau_console(plateau_2)

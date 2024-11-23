@@ -95,3 +95,21 @@ def reconstituer_plateau(bdd, id_partie:str)->list[list[int]]:
         x, y, joueur = tpl
         plateau[y][x] = D_couleurs[joueur]
     return plateau
+
+
+def etat_plateau_jusque(bdd, id_partie:str, n:int)->list[list[int]]:
+    """Renvoie l'état du plateau jusqu'à l'indice d'un coup joué"""
+    plateau = [[0 for _ in range(20)] for _ in range(20)]
+    c = bdd.cursor()
+    # récupérer la couleur de chaque joueur
+    c.execute("select id_joueur, couleur from Joueurs_Partie where id_partie=(?);", (id_partie,))
+    D_couleurs = {}
+    for tpl in c.fetchall():
+        D_couleurs[tpl[0]] = tpl[1]
+    # récupérer les cases du plateau où sont les pièces
+    c.execute("select x, y, P.id_joueur from Plateau as P inner join Historique as H on P.id_partie = H.id_partie and P.id_piece = H.id_piece and P.id_joueur = H.id_joueur where P.id_partie=(?) and indice<=(?);", (id_partie,n))
+    for tpl in c.fetchall():
+        x, y, joueur = tpl
+        plateau[y][x] = D_couleurs[joueur]
+    return plateau
+
