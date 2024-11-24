@@ -52,7 +52,7 @@
 
       <div class="grid-container">
         <!-- Plateau -->
-        {% for i in range(20) %} {% for j in range(20) %} {% set id = i*20+j%}
+        {% for i in range(20) %} {% for j in range(20) %} {% set id = (i,j) %}
         {% if tab[i][j] == 0 %}
         <div
           class="grid-item-empty"

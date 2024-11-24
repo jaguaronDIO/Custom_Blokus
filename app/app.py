@@ -39,6 +39,8 @@ tab = creer_plateau_vide()
 for i in range(1, 5):
     tab[i][i] = i
 
+couleurs = {"r": 1, "v": 2, "j": 3, "b": 4}
+
 pseudo = "admin"
 niveau = float("inf")
 partie_id = 1
@@ -59,14 +61,22 @@ def main():
 def update():
 
     piece = request.get_json()
-    print(piece)
+    # print(piece)
     exploit = piece["piece"][0]
-    couleur = exploit[-1]
+    couleur = couleurs[exploit[-1]]
     type_piece = int(exploit[: len(exploit) - 1])
-    case_id = piece["piece"][1]
-    print("couleur = ", couleur)
-    print("type_piece = ", type_piece)
-    print("cas_id=", case_id)
+    case_coord = piece["piece"][1]
+    case_coord = case_coord[1 : len(case_coord) - 1]
+    case_coord = case_coord.split(", ")
+    case_coord = [int(x) for x in case_coord]
+    i, j = case_coord[0], case_coord[1]
+
+    tab[i][j] = couleur
+    print(tab)
+
+    # print("couleur = ", couleur)
+    # print("type_piece = ", type_piece)
+    # print("case_coord = ", i)
 
     return jsonify(result="Success", data=piece)
 
