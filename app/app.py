@@ -72,13 +72,20 @@ def update():
     i, j = case_coord[0], case_coord[1]
 
     tab[i][j] = couleur
-    print(tab)
+    # print(tab)
 
     # print("couleur = ", couleur)
     # print("type_piece = ", type_piece)
     # print("case_coord = ", i)
 
-    return jsonify(result="Success", data=piece)
+    # return jsonify(result="Success", data=piece)
+    return render_template(
+        "main.html",
+        tab=tab,
+        pseudo=pseudo,
+        niveau=niveau,
+        partie_id=partie_id,
+    )
 
 
 if __name__ == "__main__":

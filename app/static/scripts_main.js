@@ -38,7 +38,11 @@ function preview(x) {
     contentType: "application/json;charset=UTF-8",
     data: JSON.stringify({ piece }),
     success: function (response) {
-      console.log(response);
+      document.write(response);
     },
+
+    // success: function (response) {
+    //   console.log(response);
+    // },
   });
 }
