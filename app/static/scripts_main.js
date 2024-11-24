@@ -31,5 +31,14 @@ function placer(x) {
 }
 
 function preview(x) {
-  console.log(is_keep);
+  piece = [is_keep[1], x.id];
+  $.ajax({
+    url: "/update",
+    type: "POST",
+    contentType: "application/json;charset=UTF-8",
+    data: JSON.stringify({ piece }),
+    success: function (response) {
+      console.log(response);
+    },
+  });
 }

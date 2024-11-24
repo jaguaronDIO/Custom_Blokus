@@ -44,7 +44,7 @@ niveau = float("inf")
 partie_id = 1
 
 
-@app.route("/", methods=["GET", "POST"])
+@app.route("/")
 def main():
     return render_template(
         "main.html",
@@ -53,6 +53,22 @@ def main():
         niveau=niveau,
         partie_id=partie_id,
     )
+
+
+@app.route("/update", methods=["POST", "GET"])
+def update():
+
+    piece = request.get_json()
+    print(piece)
+    exploit = piece["piece"][0]
+    couleur = exploit[-1]
+    type_piece = int(exploit[: len(exploit) - 1])
+    case_id = piece["piece"][1]
+    print("couleur = ", couleur)
+    print("type_piece = ", type_piece)
+    print("cas_id=", case_id)
+
+    return jsonify(result="Success", data=piece)
 
 
 if __name__ == "__main__":
