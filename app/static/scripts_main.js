@@ -5,7 +5,6 @@ let orientation = 0;
 let element;
 
 function rotate(x) {
-  preview(element);
   let key = x.key;
   if (key == "r" || key == "R") {
     if (orientation == 3) {
@@ -13,6 +12,7 @@ function rotate(x) {
     } else {
       orientation = orientation + 1;
     }
+    preview(element);
   }
 }
 
@@ -54,17 +54,6 @@ function preview(x) {
       },
     });
   }
-}
-
-function retour_arriere(x) {
-  $.ajax({
-    url: "/retour_arriere",
-    type: "POST",
-    contentType: "application/json;charset=UTF-8",
-    success: function (response) {
-      updateBoard(response.tab);
-    },
-  });
 }
 
 function updateBoard(tab) {

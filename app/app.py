@@ -65,6 +65,8 @@ def main():
 
 @app.route("/update", methods=["POST", "GET"])
 def update():
+    global tab
+    tab = [cell.copy() for cell in tab_avant]
 
     piece = request.get_json()
     exploit = piece["piece"][0]
@@ -84,13 +86,6 @@ def update():
 
     pp.placer_piece(tab, id_piece, y, x, joueur, orientation, True)
 
-    return jsonify(tab=tab)
-
-
-@app.route("/retour_arriere", methods=["POST", "GET"])
-def retour_arriere():
-    global tab
-    tab = [cell.copy() for cell in tab_avant]
     return jsonify(tab=tab)
 
 
