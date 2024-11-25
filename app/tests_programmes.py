@@ -56,3 +56,4 @@ def test_recuperation_bdd(bdd):
     afficher_plateau_console(plateau)
     plateau_2 = etat_plateau_jusque(bdd, "1", 2)
     afficher_plateau_console(plateau_2)
+    print(pieces_restantes_joueur(bdd, "1", "aaa"))
