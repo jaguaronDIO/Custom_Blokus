@@ -5,6 +5,7 @@ let orientation = 0;
 let element;
 
 function rotate(x) {
+  preview(element);
   let key = x.key;
   if (key == "r" || key == "R") {
     if (orientation == 3) {
@@ -30,7 +31,6 @@ function placer(x) {
     contentType: "application/json;charset=UTF-8",
     data: JSON.stringify({ piece }),
     success: function (response) {
-      console.log(response.bool);
       updateBoard(response.tab);
       if (!response.bool) {
         alert("Vous ne pouvez pas placer cette pièce ici.");
