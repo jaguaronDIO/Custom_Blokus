@@ -5,7 +5,7 @@ def annuler_dernier_coup(bdd, id_partie:str)->bool:
     # récupérer la pièce à annuler et le joueur
     ind = indice_dernier_coup(bdd, id_partie)
     if ind == 0:  # aune pièce n'a été posée
-        return False
+        return False, "Aucun coup à annuler"
     c = bdd.cursor()
     c.execute("select id_piece, id_joueur from Historique where id_partie=(?) and indice=(?);", (id_partie, ind))
     tpl = c.fetchone()
@@ -28,6 +28,6 @@ def annuler_dernier_coup(bdd, id_partie:str)->bool:
 
     try:
         bdd.commit()
-        return True
+        return True, "Coup annulé"
     except:
-        return False
+        return False, "Une erreur est survenue"
