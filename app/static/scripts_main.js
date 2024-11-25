@@ -7,20 +7,6 @@ function refresh() {
   window.location.reload(1);
 }
 
-function drag(ev) {
-  ev.dataTransfer.setData("text", ev.target.id);
-}
-
-function drop(ev) {
-  ev.preventDefault();
-  var data = ev.dataTransfer.getData("text");
-  ev.target.appendChild(document.getElementById(data));
-}
-
-function allowDrop(ev) {
-  ev.preventDefault();
-}
-
 function keep(x) {
   x.focus();
   is_keep = [true, x.id];
@@ -43,13 +29,23 @@ function preview(x) {
   });
 }
 
+function retour_arriere(x) {
+  $.ajax({
+    url: "/retour_arriere",
+    type: "POST",
+    contentType: "application/json;charset=UTF-8",
+    success: function (response) {
+      updateBoard(response.tab);
+    },
+  });
+}
+
 function updateBoard(tab) {
   for (let i = 0; i < 20; i++) {
     for (let j = 0; j < 20; j++) {
       let cell = document.getElementById(
         "(".concat(i.toString(), ", ", j.toString(), ")")
       );
-      console.log(cell);
       if (cell) {
         if (tab[i][j] === 0) {
           cell.className = "grid-item-empty";

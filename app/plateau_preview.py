@@ -105,7 +105,6 @@ def placer_piece(
     # si elle est connectée à un coin d'une pièce de même couleur, on valide son placement
     if coin_valide:
         plateau = valider_placement(plateau, joueur)
-        print(L_cases)
         return True
     else:
         plateau = restaurer_plateau(plateau)

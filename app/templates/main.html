@@ -58,6 +58,7 @@
           class="grid-item-empty"
           onclick="placer(this)"
           onmouseover="preview(this)"
+          onmouseout="retour_arriere(this)"
           id="{{id}}"
         ></div>
         {% elif tab[i][j] == 1 %}
@@ -65,6 +66,7 @@
           class="grid-item-red"
           onclick="placer(this)"
           onmouseover="preview(this)"
+          onmouseout="retour_arriere(this)"
           id="{{id}}"
         ></div>
         {% elif tab[i][j] == 2 %}
@@ -72,6 +74,7 @@
           class="grid-item-green"
           onclick="placer(this)"
           onmouseover="preview(this)"
+          onmouseout="retour_arriere(this)"
           id="{{id}}"
         ></div>
         {% elif tab[i][j] == 3 %}
@@ -79,6 +82,7 @@
           class="grid-item-yellow"
           onclick="placer(this)"
           onmouseover="preview(this)"
+          onmouseout="retour_arriere(this)"
           id="{{id}}"
         ></div>
         {% elif tab[i][j] == 4 %}
@@ -86,6 +90,7 @@
           class="grid-item-blue"
           onclick="placer(this)"
           onmouseover="preview(this)"
+          onmouseout="retour_arriere(this)"
           id="{{id}}"
         ></div>
         {% endif %} {% endfor %} {% endfor %}

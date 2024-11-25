@@ -43,6 +43,8 @@ tab[0][19] = 2
 tab[19][0] = 3
 tab[19][19] = 4
 
+tab_avant = [cell.copy() for cell in tab]
+
 couleurs = {"r": 1, "v": 2, "j": 3, "b": 4}
 
 pseudo = "admin"
@@ -82,6 +84,13 @@ def update():
 
     pp.placer_piece(tab, id_piece, y, x, joueur, orientation, True)
 
+    return jsonify(tab=tab)
+
+
+@app.route("/retour_arriere", methods=["POST", "GET"])
+def retour_arriere():
+    global tab
+    tab = [cell.copy() for cell in tab_avant]
     return jsonify(tab=tab)
 
 
