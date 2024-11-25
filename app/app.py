@@ -1,5 +1,7 @@
 from flask import *
-from plateau import *
+
+import plateau as p
+import plateau_preview as pp
 import sqlite3
 from ajout_bdd import *
 from suppression_bdd import *
@@ -35,9 +37,11 @@ def test_bdd():
 
 
 # ----------------------------------------------------------
-tab = creer_plateau_vide()
-for i in range(1, 5):
-    tab[i][i] = i
+tab = p.creer_plateau_vide()
+tab[0][0] = 1
+tab[0][19] = 2
+tab[19][0] = 3
+tab[19][19] = 4
 
 couleurs = {"r": 1, "v": 2, "j": 3, "b": 4}
 
@@ -62,15 +66,21 @@ def update():
 
     piece = request.get_json()
     exploit = piece["piece"][0]
-    couleur = couleurs[exploit[-1]]
-    type_piece = int(exploit[: len(exploit) - 1])
+
+    orientation = 1
+
+    joueur = couleurs[exploit[-1]]
+
+    type_piece = exploit[: len(exploit) - 1]
+    id_piece = "P" + type_piece
+
     case_coord = piece["piece"][1]
     case_coord = case_coord[1 : len(case_coord) - 1]
     case_coord = case_coord.split(", ")
     case_coord = [int(x) for x in case_coord]
-    i, j = case_coord[0], case_coord[1]
+    x, y = case_coord[0], case_coord[1]
 
-    tab[i][j] = couleur
+    pp.placer_piece(tab, id_piece, y, x, joueur, orientation, True)
 
     return jsonify(tab=tab)
 
