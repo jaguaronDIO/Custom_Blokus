@@ -94,5 +94,34 @@ def retour_arriere():
     return jsonify(tab=tab)
 
 
+@app.route("/placer_piece", methods=["POST", "GET"])
+def placer_piece():
+    global tab, tab_avant
+    piece = request.get_json()
+    exploit = piece["piece"][0]
+
+    orientation = 1
+
+    joueur = couleurs[exploit[-1]]
+
+    type_piece = exploit[: len(exploit) - 1]
+    id_piece = "P" + type_piece
+
+    case_coord = piece["piece"][1]
+    case_coord = case_coord[1 : len(case_coord) - 1]
+    case_coord = case_coord.split(", ")
+    case_coord = [int(x) for x in case_coord]
+    x, y = case_coord[0], case_coord[1]
+
+    tab = [cell.copy() for cell in tab_avant]
+
+    is_placed = p.placer_piece(tab, id_piece, y, x, joueur, orientation)
+
+    if is_placed:
+        tab_avant = [cell.copy() for cell in tab]
+
+    return jsonify(tab=tab, bool=is_placed)
+
+
 if __name__ == "__main__":
     app.run(debug=True)

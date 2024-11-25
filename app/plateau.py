@@ -113,6 +113,8 @@ def placer_piece(
     """
     Place une pièce sur le plateau de jeu à partir du point d'ancrage (x,y) correspondant à la case en haut à gauche de la pièce (peut être vide)
     """
+    afficher_plateau_console(plateau)
+    print(id_piece, x, y, joueur, orientation, premier_coup)
     piece = recuperer_piece(id_piece, orientation)  # récupérer la géométrie de la pièce
     if piece is None:
         raise ValueError("Id Pièce inconnue")

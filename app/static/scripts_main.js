@@ -1,6 +1,6 @@
 let origin_h;
 let origin_w;
-let is_keep;
+let is_keep = [false, -1];
 
 function refresh() {
   // refresh la page
@@ -13,20 +13,36 @@ function keep(x) {
 }
 
 function placer(x) {
-  console.log(is_keep);
-}
-
-function preview(x) {
   piece = [is_keep[1], x.id];
   $.ajax({
-    url: "/update",
+    url: "/placer_piece",
     type: "POST",
     contentType: "application/json;charset=UTF-8",
     data: JSON.stringify({ piece }),
     success: function (response) {
+      console.log(response.bool);
       updateBoard(response.tab);
+      if (!response.bool) {
+        alert("Vous ne pouvez pas placer cette pièce ici.");
+      }
+      is_keep = [false, -1];
     },
   });
+}
+
+function preview(x) {
+  if (is_keep[0]) {
+    piece = [is_keep[1], x.id];
+    $.ajax({
+      url: "/update",
+      type: "POST",
+      contentType: "application/json;charset=UTF-8",
+      data: JSON.stringify({ piece }),
+      success: function (response) {
+        updateBoard(response.tab);
+      },
+    });
+  }
 }
 
 function retour_arriere(x) {
