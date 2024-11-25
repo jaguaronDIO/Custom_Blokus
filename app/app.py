@@ -84,9 +84,12 @@ def preview():
     case_coord = [int(x) for x in case_coord]
     x, y = case_coord[0], case_coord[1]
 
-    pp.placer_piece(tab, id_piece, y, x, joueur, orientation, True)
+    is_placed = pp.placer_piece(tab, id_piece, y, x, joueur, orientation, True)
 
-    return jsonify(tab=tab)
+    if not is_placed:
+        tab = [cell.copy() for cell in tab_avant]
+
+    return jsonify(tab=tab, bool=is_placed)
 
 
 @app.route("/placer", methods=["POST", "GET"])

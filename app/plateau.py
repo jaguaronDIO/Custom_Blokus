@@ -121,7 +121,7 @@ def placer_piece(
     for i in range(len(piece)):
         for j in range(len(piece[i])):
             if piece[i][j] == 1:  # une case de la pièce est a placer sur le plateau
-                if x + i >= 20 or y + j >= 20:  # en dehors du plateau
+                if y + i > 19 or x + j > 19:  # en dehors du plateau
                     plateau = restaurer_plateau(plateau)
                     return False
                 if plateau[y + i][x + j] == 0 and verifier_regle1(

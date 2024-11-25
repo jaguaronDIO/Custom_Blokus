@@ -48,7 +48,9 @@ function preview(x) {
       contentType: "application/json;charset=UTF-8",
       data: JSON.stringify({ piece }),
       success: function (response) {
-        updateBoard(response.tab);
+        if (response.bool) {
+          updateBoard(response.tab);
+        }
       },
     });
   }
