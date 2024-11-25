@@ -1,11 +1,21 @@
 let origin_h;
 let origin_w;
 let is_keep = [false, -1];
+let orientation = 0;
+let element;
 
-function refresh() {
-  // refresh la page
-  window.location.reload(1);
+function rotate(x) {
+  let key = x.key;
+  if (key == "r" || key == "R") {
+    if (orientation == 3) {
+      orientation = 0;
+    } else {
+      orientation = orientation + 1;
+    }
+  }
 }
+
+document.addEventListener("keypress", rotate);
 
 function keep(x) {
   x.focus();
@@ -13,7 +23,7 @@ function keep(x) {
 }
 
 function placer(x) {
-  piece = [is_keep[1], x.id];
+  piece = [is_keep[1], x.id, orientation];
   $.ajax({
     url: "/placer_piece",
     type: "POST",
@@ -32,7 +42,8 @@ function placer(x) {
 
 function preview(x) {
   if (is_keep[0]) {
-    piece = [is_keep[1], x.id];
+    element = x;
+    piece = [is_keep[1], x.id, orientation];
     $.ajax({
       url: "/update",
       type: "POST",

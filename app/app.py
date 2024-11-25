@@ -69,7 +69,7 @@ def update():
     piece = request.get_json()
     exploit = piece["piece"][0]
 
-    orientation = 1
+    orientation = piece["piece"][2]
 
     joueur = couleurs[exploit[-1]]
 
@@ -100,7 +100,7 @@ def placer_piece():
     piece = request.get_json()
     exploit = piece["piece"][0]
 
-    orientation = 1
+    orientation = piece["piece"][2]
 
     joueur = couleurs[exploit[-1]]
 
