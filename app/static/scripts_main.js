@@ -1,5 +1,3 @@
-let origin_h;
-let origin_w;
 let is_keep = [false, -1];
 let orientation = 0;
 let element;
@@ -26,7 +24,7 @@ function keep(x) {
 function placer(x) {
   piece = [is_keep[1], x.id, orientation];
   $.ajax({
-    url: "/placer_piece",
+    url: "/placer",
     type: "POST",
     contentType: "application/json;charset=UTF-8",
     data: JSON.stringify({ piece }),
@@ -45,7 +43,7 @@ function preview(x) {
     element = x;
     piece = [is_keep[1], x.id, orientation];
     $.ajax({
-      url: "/update",
+      url: "/preview",
       type: "POST",
       contentType: "application/json;charset=UTF-8",
       data: JSON.stringify({ piece }),

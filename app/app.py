@@ -63,8 +63,8 @@ def main():
     )
 
 
-@app.route("/update", methods=["POST", "GET"])
-def update():
+@app.route("/preview", methods=["POST", "GET"])
+def preview():
     global tab
     tab = [cell.copy() for cell in tab_avant]
 
@@ -89,8 +89,8 @@ def update():
     return jsonify(tab=tab)
 
 
-@app.route("/placer_piece", methods=["POST", "GET"])
-def placer_piece():
+@app.route("/placer", methods=["POST", "GET"])
+def placer():
     global tab, tab_avant
     piece = request.get_json()
     exploit = piece["piece"][0]
