@@ -50,7 +50,7 @@
         {%endfor%}
       </div>
 
-      <div class="grid-container">
+      <div class="grid-container" id="grid">
         <!-- Plateau -->
         {% for i in range(20) %} {% for j in range(20) %} {% set id = (i,j) %}
         {% if tab[i][j] == 0 %}
