@@ -36,6 +36,13 @@ def create_game():
 
 @app.route("/info_game")
 def info_game():
-      game_id = request.args.get('game_id', type=str)
+    game_id = request.args.get('game_id', type=str)
 
-      return render_template("info_game.html", game_id=game_id)
+    return render_template("info_game.html", game_id=game_id)
+
+@app.route("/get_plateau")
+def get_plateau():
+    db = get_db()
+    game_id = request.args.get('game_id', type=str)
+    board=reconstituer_plateau(db, game_id)
+    return board
