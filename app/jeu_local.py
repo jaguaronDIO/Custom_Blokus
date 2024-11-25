@@ -46,3 +46,11 @@ def get_plateau():
     game_id = request.args.get('game_id', type=str)
     board=reconstituer_plateau(db, game_id)
     return board
+
+
+@app.route("/partie")
+def partie():
+    db = get_db()
+    game_id = request.args.get('game_id', type=str)
+    board=reconstituer_plateau(db, game_id)
+    return render_templat("main", game_id=game_id, tab = board) 
