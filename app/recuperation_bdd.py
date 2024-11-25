@@ -133,3 +133,11 @@ def indice_dernier_coup(bdd, id_partie:str)->int:
     if indice == None:
         indice = 0
     return indice
+
+def couleur_joueur(bdd, id_partie:str, id_joueur:str)->int:
+    """Renvoie la couleur d'un joueur dans une partie"""
+    c = bdd.cursor()
+    c.execute("select couleur from Joueurs_Partie where id_partie=(?) and id_joueur=(?);", (id_partie, id_joueur))
+    couleur = c.fetchall()[0][0]
+    couleur = int(couleur)
+    return couleur

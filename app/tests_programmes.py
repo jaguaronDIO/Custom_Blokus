@@ -1,4 +1,6 @@
 from plateau import *
+from modification_bdd import *
+from ajout_bdd import *
 
 def test_plateau():
     plateau = creer_plateau_vide()
@@ -53,7 +55,8 @@ def test_ajout_bdd(bdd):
 
 def test_recuperation_bdd(bdd):
     plateau = reconstituer_plateau(bdd, "1")
-    afficher_plateau_console(plateau)
+    #afficher_plateau_console(plateau)
     plateau_2 = etat_plateau_jusque(bdd, "1", 2)
-    afficher_plateau_console(plateau_2)
-    print(pieces_restantes_joueur(bdd, "1", "aaa"))
+    #afficher_plateau_console(plateau_2)
+    #print(pieces_restantes_joueur(bdd, "1", "aaa"))
+    print(annuler_dernier_coup(bdd, "1"))
