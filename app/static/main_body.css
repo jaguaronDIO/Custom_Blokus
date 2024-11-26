@@ -9,3 +9,8 @@ h1 {
   body {
     background-color: aliceblue;
   }
+
+  .plateau-et-joueurs{
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr
+  }

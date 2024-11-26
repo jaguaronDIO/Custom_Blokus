@@ -1,21 +1,35 @@
 /* Tout ce qui concerne les 4 endroits où sont placés les pièces des joueurs */
 
-.joueur{
-    display: grid;
-    background-color: white;
-    grid-template-columns: repeat(7, auto);
-    justify-content: center;
-    align-items: center;
-    border: 4px solid maroon;
-  }
-  
-  .pièce-joueur{
-    background-color: white;
-    text-align: center;
-    padding: 1px;
-  }
-  
-  .img-responsive{
-    max-width: 100%;
-    max-height: 100%;
-  }
+.joueur {
+  display: grid;
+  background-color: white;
+  grid-template-columns: repeat(7, auto);
+  justify-content: center;
+  align-items: center;
+  border: 4px solid maroon;
+}
+
+.pièce-joueur {
+  background-color: white;
+  text-align: center;
+  padding: 1px;
+  border: 1px transparent solid;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.pièce-joueur:hover,
+.pièce-joueur:focus {
+  background-color: white;
+  text-align: center;
+  padding: 1px;
+  border: 1px solid maroon;
+}
+
+.img-responsive {
+  height: 64px;
+  width: 64px;
+  object-fit: scale-down;
+  max-width: 100%;
+  max-height: 100%;
+}
