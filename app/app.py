@@ -57,6 +57,11 @@ partie_id = 1
 
 @app.route("/")
 def main():
+    """Construit la page de jeu
+
+    Returns:
+        HTML: page de jeu
+    """
     return render_template(
         "main.html",
         tab=tab,
@@ -68,6 +73,12 @@ def main():
 
 @app.route("/preview", methods=["POST", "GET"])
 def preview():
+    """Construit le tableau de preview et dis si il y a la place d'afficher la pièce
+
+    Returns:
+        JSON(tab) : tableau de preview
+        JSON(bool) : True si il y a la place d'afficher la pièce false sinon
+    """
     global tab
     tab = [cell.copy() for cell in tab_avant]
 
@@ -97,6 +108,12 @@ def preview():
 
 @app.route("/placer", methods=["POST", "GET"])
 def placer():
+    """Construit le tableau de placement et dis si les règles sont respectées
+
+    Returns:
+        JSON(tab) : tableau de placement
+        JSON(bool) : True si règles respectées false sinon
+    """
     global tab, tab_avant
     piece = request.get_json()
     exploit = piece["piece"][0]
@@ -126,6 +143,11 @@ def placer():
 
 @app.route("/back", methods=["POST", "GET"])
 def back():
+    """Retourne à l'état du jeu d'avant la preview
+
+    Returns:
+        JSON(tab): tableau d'avant la preview
+    """
     global tab, tab_avant
     tab = [cell.copy() for cell in tab_avant]
 
