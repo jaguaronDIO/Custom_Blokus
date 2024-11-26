@@ -15,7 +15,10 @@ function rotate(x) {
 }
 
 function deselect(x) {
-  if (x.target.className != "img-responsive") {
+  if (
+    x.target.className != "img-responsive" &&
+    x.target.className != "pièce-joueur"
+  ) {
     is_keep = [false, -1];
   }
 }
