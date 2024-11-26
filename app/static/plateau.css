@@ -1,6 +1,6 @@
 /* Tout ce qui concerne le plateau de jeu */
 
-.grid-container {
+.plateau {
   grid-row: 1 / span 2;
   grid-column: 2;
   display: grid;
@@ -9,35 +9,35 @@
   background-color: white;
   border: 1px solid black;
 }
-.grid-item-empty {
+.case_vide {
   background-color: white;
   border: 1px solid black;
   text-align: center;
   aspect-ratio: 1;
 }
 
-.grid-item-red {
+.case_rouge {
   background-color: red;
   border: 1px solid black;
   text-align: center;
   aspect-ratio: 1;
 }
 
-.grid-item-blue {
+.case_bleue {
   background-color: blue;
   border: 1px solid black;
   text-align: center;
   aspect-ratio: 1;
 }
 
-.grid-item-green {
+.case_verte {
   background-color: green;
   border: 1px solid black;
   text-align: center;
   aspect-ratio: 1;
 }
 
-.grid-item-yellow {
+.case_jaune {
   background-color: yellow;
   border: 1px solid black;
   text-align: center;
