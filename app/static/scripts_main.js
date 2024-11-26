@@ -50,10 +50,23 @@ function preview(x) {
       success: function (response) {
         if (response.bool) {
           updateBoard(response.tab);
+        } else {
+          back();
         }
       },
     });
   }
+}
+
+function back() {
+  $.ajax({
+    url: "/back",
+    type: "POST",
+    contentType: "application/json;charset=UTF-8",
+    success: function (response) {
+      updateBoard(response.tab);
+    },
+  });
 }
 
 function updateBoard(tab) {

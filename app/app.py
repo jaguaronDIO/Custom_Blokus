@@ -121,5 +121,13 @@ def placer():
     return jsonify(tab=tab, bool=is_placed)
 
 
+@app.route("/back", methods=["POST", "GET"])
+def back():
+    global tab, tab_avant
+    tab = [cell.copy() for cell in tab_avant]
+
+    return jsonify(tab=tab)
+
+
 if __name__ == "__main__":
     app.run(debug=True)
