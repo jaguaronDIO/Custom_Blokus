@@ -1,5 +1,5 @@
 import time
-from recuperation_bdd import verifier_existence_partie
+from recuperation_bdd import *
 
 def ajout_joueur_bdd(bdd, id_joueur:str, pseudo:str)->tuple[bool, str]:
     """Ajoute ci-possible un joueur à la base de données.
@@ -17,7 +17,7 @@ def ajout_joueur_bdd(bdd, id_joueur:str, pseudo:str)->tuple[bool, str]:
     except:
         return False, "Une erreur est survenue"
 
-def creer_partie_bdd(bdd, id_partie):
+def creer_partie_bdd(bdd, id_partie:str)->tuple[bool, str]:
     """Créer ci-possible une partie à la base de données.
     Renvoie un booléen selon la réussite et un message associé"""
     date = time.strftime('%d-%m-%Y')
@@ -28,13 +28,13 @@ def creer_partie_bdd(bdd, id_partie):
             return False, "Cette partie existe déjà"
     # la partie peut être créée   
     try:
-        c.execute("insert into Parties (id_partie, partie_finie, tour_joueur, date) values (?, ?, ?, ?);", (id_partie, 0, 0, date))
+        c.execute("insert into Parties (id_partie, partie_finie, tour_joueur, date) values (?, ?, ?, ?);", (id_partie, 0, 1, date))
         bdd.commit()
         return True, "Partie créée"
     except:
         return False, "Une erreur est survenue"
 
-def ajouter_joueur_partie(bdd, id_joueur, id_partie, couleur):
+def ajouter_joueur_partie(bdd, id_joueur:str, id_partie:str, couleur:int)->tuple[bool, str]:
     """Associe un joueur à une partie dans la base de données.
     Renvoie un booléen selon la réussite et un message associé"""
     c = bdd.cursor()
@@ -53,3 +53,43 @@ def ajouter_joueur_partie(bdd, id_joueur, id_partie, couleur):
         return True, "Vous avez rejoint la partie"
     except:
         return False, "Une erreur est survenue"
+
+def ajout_piece_plateau(bdd, id_partie:str, id_joueur:str, id_piece:str, sens:int, cases:list[tuple[int, int]])->tuple[bool, str]:
+    """Ajoute à la table plateau les cases recouverte par la pièce"""
+    if not verifier_existence_partie(bdd, id_partie):
+        return False, "Id partie incorrect"
+    if not verifier_existence_joueur_partie(bdd, id_partie, id_joueur):
+        return False, "Id joueur incorrect"
+    
+    L_pieces_indispo = pieces_posees_joueur(bdd, id_partie, id_joueur)
+    if id_piece in L_pieces_indispo:
+        return False, "Cette pièce a déjà été posée"
+    
+    # la pièce peut être posée
+    c = bdd.cursor()
+    try:
+        c.execute("insert into Pieces (id_partie, id_piece, id_joueur, sens, place) values (?, ?, ?, ?, ?);", (id_partie, id_piece, id_joueur, sens, 1))
+    except:
+        return False, "Une erreur est survenue"
+    # mise à jour des cases du plateau
+    for position in cases:
+        x, y = position[0], position[1]
+        try:
+            c.execute("insert into Plateau (id_partie, id_piece, id_joueur, x, y) values (?, ?, ?, ?, ?);", (id_partie, id_piece, id_joueur, x, y))
+        except:
+            return False, "La pièce n'a pas pu être posée"
+        
+    # mise à jour de l'historique
+    c.execute("select max(indice) from Historique where id_partie=(?);", (id_partie,))
+    indice = c.fetchall()[0][0]
+    if indice == None:
+        indice = 1
+    else:
+        indice += 1
+    try:
+        c.execute("insert into Historique (id_partie, id_piece, id_joueur, indice) values (?, ?, ?, ?);", (id_partie, id_piece, id_joueur, indice))
+        bdd.commit()
+    except:
+        return False, "Une erreur est survenue"
+    
+    return True, "La pièce a été posée"

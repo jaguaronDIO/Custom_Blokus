@@ -117,6 +117,7 @@ def placer_piece(
     if piece is None:
         raise ValueError("Id Pièce inconnue")
 
+    L_cases = []  # liste des cases recouvertes par la pièce (x, y)
     coin_valide = False  # variable vérifiant si la pièce est connectée à un coin d'une pièce de même couleur
     for i in range(len(piece)):
         for j in range(len(piece[i])):
@@ -143,6 +144,8 @@ def placer_piece(
     # si elle est connectée à un coin d'une pièce de même couleur, on valide son placement
     if coin_valide:
         plateau = valider_placement(plateau, joueur)
+        print('Plateau.py : cases où la pièce est à envoyer pour ajout_bdd')
+        print(L_cases)
         return True
     else:
         plateau = restaurer_plateau(plateau)
