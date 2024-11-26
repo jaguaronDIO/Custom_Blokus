@@ -14,7 +14,7 @@ function rotate(x) {
   }
 }
 
-function deselect(x) {  
+function deselect(x) {
   if (x.target.className != "img-responsive") {
     is_keep = [false, -1];
   }
@@ -29,19 +29,21 @@ function keep(x) {
 }
 
 function placer(x) {
-  piece = [is_keep[1], x.id, orientation];
-  $.ajax({
-    url: "/placer",
-    type: "POST",
-    contentType: "application/json;charset=UTF-8",
-    data: JSON.stringify({ piece }),
-    success: function (response) {
-      updateBoard(response.tab);
-      if (!response.bool) {
-        alert("Vous ne pouvez pas placer cette pièce ici.");
-      }
-    },
-  });
+  if (is_keep[0]) {
+    piece = [is_keep[1], x.id, orientation];
+    $.ajax({
+      url: "/placer",
+      type: "POST",
+      contentType: "application/json;charset=UTF-8",
+      data: JSON.stringify({ piece }),
+      success: function (response) {
+        updateBoard(response.tab);
+        if (!response.bool) {
+          alert("Vous ne pouvez pas placer cette pièce ici.");
+        }
+      },
+    });
+  }
 }
 
 function preview(x) {
