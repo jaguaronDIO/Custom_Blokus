@@ -1,45 +1,50 @@
 /* Tout ce qui concerne le plateau de jeu */
 
+.place-plateau {
+  height: 70vh;
+  background-color: aliceblue;
+  justify-content: center;
+  align-items: center;
+}
+
 .plateau {
-  grid-row: 1 / span 2;
-  grid-column: 2;
+  height: 70vh;
   display: grid;
-  grid-template-columns: repeat(20, 1fr);
-  grid-template-rows: repeat(20, 1fr);
-  background-color: white;
-  border: 1px solid black;
+  grid-template-columns: repeat(20, 3.5vh);
+  grid-template-rows: repeat(20, 3.5vh);
+  background-color: aliceblue;
 }
 .case_vide {
   background-color: white;
-  border: 1px solid black;
+  border: 0.1vh solid black;
   text-align: center;
-  aspect-ratio: 1;
+  /* aspect-ratio: 1; */
 }
 
 .case_rouge {
   background-color: red;
-  border: 1px solid black;
+  border: 0.1vh solid black;
   text-align: center;
-  aspect-ratio: 1;
+  /* aspect-ratio: 1; */
 }
 
 .case_bleue {
   background-color: blue;
-  border: 1px solid black;
+  border: 0.1vh solid black;
   text-align: center;
-  aspect-ratio: 1;
+  /* aspect-ratio: 1; */
 }
 
 .case_verte {
   background-color: green;
-  border: 1px solid black;
+  border: 0.1vh solid black;
   text-align: center;
-  aspect-ratio: 1;
+  /* aspect-ratio: 1; */
 }
 
 .case_jaune {
   background-color: yellow;
-  border: 1px solid black;
+  border: 0.1vh solid black;
   text-align: center;
-  aspect-ratio: 1;
+  /* aspect-ratio: 1; */
 }

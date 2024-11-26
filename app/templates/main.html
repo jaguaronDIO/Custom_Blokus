@@ -30,15 +30,15 @@
 
     <!-- Bandeau du haut de page -->
     <div class="head">
-      <h2 class="head-elements">Pseudo : {{pseudo}}</h2>
-      <h2 class="head-elements">Niveau : {{niveau}}</h2>
-      <h2 class="head-elements">ID de la partie : {{partie_id}}</h2>
+      <div class="head-elements">Pseudo : {{pseudo}}</div>
+      <div class="head-elements">Niveau : {{niveau}}</div>
+      <div class="head-elements">ID de la partie : {{partie_id}}</div >
     </div>
 
     <h1 onmouseover="back()">BLOKUS GAME</h1>
 
     <div class="plateau-et-joueurs">
-      <div class="joueur" onmouseover="back()">
+      <div class="joueur-actif" onmouseover="back()">
         <!-- Espace du joueur 1 -->
         {% for i in range(1,22) %}
         <div
@@ -53,47 +53,6 @@
           />
         </div>
         {%endfor%}
-      </div>
-
-      <div class="plateau" id="grid">
-        <!-- Plateau -->
-        {% for i in range(20) %} {% for j in range(20) %} {% set id = (i,j) %}
-        {% if tab[i][j] == 0 %}
-        <div
-          class="case_vide"
-          onclick="placer(this)"
-          onmouseover="preview(this)"
-          id="{{id}}"
-        ></div>
-        {% elif tab[i][j] == 1 %}
-        <div
-          class="case_rouge"
-          onclick="placer(this)"
-          onmouseover="preview(this)"
-          id="{{id}}"
-        ></div>
-        {% elif tab[i][j] == 2 %}
-        <div
-          class="case_verte"
-          onclick="placer(this)"
-          onmouseover="preview(this)"
-          id="{{id}}"
-        ></div>
-        {% elif tab[i][j] == 3 %}
-        <div
-          class="case_jaune"
-          onclick="placer(this)"
-          onmouseover="preview(this)"
-          id="{{id}}"
-        ></div>
-        {% elif tab[i][j] == 4 %}
-        <div
-          class="case_bleue"
-          onclick="placer(this)"
-          onmouseover="preview(this)"
-          id="{{id}}"
-        ></div>
-        {% endif %} {% endfor %} {% endfor %}
       </div>
 
       <div class="joueur" onmouseover="back()">
@@ -145,6 +104,47 @@
           />
         </div>
         {%endfor%}
+      </div>
+      <div></div>
+      <div class="plateau" id="grid">
+        <!-- Plateau -->
+        {% for i in range(20) %} {% for j in range(20) %} {% set id = (i,j) %}
+        {% if tab[i][j] == 0 %}
+        <div
+          class="case_vide"
+          onclick="placer(this)"
+          onmouseover="preview(this)"
+          id="{{id}}"
+        ></div>
+        {% elif tab[i][j] == 1 %}
+        <div
+          class="case_rouge"
+          onclick="placer(this)"
+          onmouseover="preview(this)"
+          id="{{id}}"
+        ></div>
+        {% elif tab[i][j] == 2 %}
+        <div
+          class="case_verte"
+          onclick="placer(this)"
+          onmouseover="preview(this)"
+          id="{{id}}"
+        ></div>
+        {% elif tab[i][j] == 3 %}
+        <div
+          class="case_jaune"
+          onclick="placer(this)"
+          onmouseover="preview(this)"
+          id="{{id}}"
+        ></div>
+        {% elif tab[i][j] == 4 %}
+        <div
+          class="case_bleue"
+          onclick="placer(this)"
+          onmouseover="preview(this)"
+          id="{{id}}"
+        ></div>
+        {% endif %} {% endfor %} {% endfor %}
       </div>
     </div>
   </body>
