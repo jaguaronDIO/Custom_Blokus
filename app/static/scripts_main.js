@@ -14,7 +14,14 @@ function rotate(x) {
   }
 }
 
+function deselect(x) {  
+  if (x.target.className != "img-responsive") {
+    is_keep = [false, -1];
+  }
+}
+
 document.addEventListener("keypress", rotate);
+document.addEventListener("click", deselect);
 
 function keep(x) {
   x.focus();
@@ -33,7 +40,6 @@ function placer(x) {
       if (!response.bool) {
         alert("Vous ne pouvez pas placer cette pièce ici.");
       }
-      is_keep = [false, -1];
     },
   });
 }
