@@ -50,8 +50,10 @@ def ajouter_joueur_partie(bdd, id_joueur:str, id_partie:str, couleur:int)->tuple
     try:
         c.execute("insert into Joueurs_Partie (id_joueur, id_partie, couleur) values (?, ?, ?);", (id_joueur, id_partie, couleur))
         bdd.commit()
+
         return True, "Vous avez rejoint la partie"
-    except:
+    except Exception as e:
+        print(e)
         return False, "Une erreur est survenue"
 
 def ajout_piece_plateau(bdd, id_partie:str, id_joueur:str, id_piece:str, sens:int, cases:list[tuple[int, int]])->tuple[bool, str]:
