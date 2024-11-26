@@ -1,13 +1,8 @@
 /* Tout ce qui concerne le plateau de jeu */
 
-.place-plateau {
-  height: 70vh;
-  background-color: aliceblue;
-  justify-content: center;
-  align-items: center;
-}
-
 .plateau {
+  grid-row: 1;
+  grid-column: 3;
   height: 70vh;
   display: grid;
   grid-template-columns: repeat(20, 3.5vh);
