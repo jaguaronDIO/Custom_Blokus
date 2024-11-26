@@ -1,8 +1,9 @@
-let is_keep = [false, -1];
-let orientation = 0;
-let element;
+let is_keep = [false, -1]; // stocke la pièce sélectionnée vaut [false, -1] quand aucune pièce sélectionnée
+let orientation = 0; // stocke l'orientation des pièces
+let element; // stocke la case ou se trouve la souris lors d'une preview
 
 function rotate(x) {
+  // fais tourner une pièce en appuyant sur r ou R
   let key = x.key;
   if (key == "r" || key == "R") {
     if (orientation == 3) {
@@ -14,31 +15,46 @@ function rotate(x) {
   }
 }
 
-document.addEventListener("keypress", rotate);
+function deselect(x) {
+  // déselectionne la pièce selectionnée si on click ailleur que sur une pièce
+  if (
+    x.target.className != "img-responsive" &&
+    x.target.className != "pièce-joueur"
+  ) {
+    is_keep = [false, -1];
+  }
+}
+
+document.addEventListener("keypress", rotate); // lorsqu'une touche est préssée appelle rotate
+document.addEventListener("click", deselect); // lorsqu'on click appelle deselect
 
 function keep(x) {
+  // selectionne une pièce
   x.focus();
   is_keep = [true, x.id];
 }
 
 function placer(x) {
-  piece = [is_keep[1], x.id, orientation];
-  $.ajax({
-    url: "/placer",
-    type: "POST",
-    contentType: "application/json;charset=UTF-8",
-    data: JSON.stringify({ piece }),
-    success: function (response) {
-      updateBoard(response.tab);
-      if (!response.bool) {
-        alert("Vous ne pouvez pas placer cette pièce ici.");
-      }
-      is_keep = [false, -1];
-    },
-  });
+  // place une pièce sélectionnée
+  if (is_keep[0]) {
+    piece = [is_keep[1], x.id, orientation];
+    $.ajax({
+      url: "/placer",
+      type: "POST",
+      contentType: "application/json;charset=UTF-8",
+      data: JSON.stringify({ piece }),
+      success: function (response) {
+        updateBoard(response.tab);
+        if (!response.bool) {
+          alert("Vous ne pouvez pas placer cette pièce ici.");
+        }
+      },
+    });
+  }
 }
 
 function preview(x) {
+  // fais la preview d'un pièce sélectionnée
   if (is_keep[0]) {
     element = x;
     piece = [is_keep[1], x.id, orientation];
@@ -59,6 +75,7 @@ function preview(x) {
 }
 
 function back() {
+  // retourne à l'état d'avant la preview
   $.ajax({
     url: "/back",
     type: "POST",
@@ -70,6 +87,7 @@ function back() {
 }
 
 function updateBoard(tab) {
+  // met à jour le plateau de jeu
   for (let i = 0; i < 20; i++) {
     for (let j = 0; j < 20; j++) {
       let cell = document.getElementById(
@@ -77,15 +95,15 @@ function updateBoard(tab) {
       );
       if (cell) {
         if (tab[i][j] === 0) {
-          cell.className = "grid-item-empty";
+          cell.className = "case_vide";
         } else if (tab[i][j] === 1) {
-          cell.className = "grid-item-red";
+          cell.className = "case_rouge";
         } else if (tab[i][j] === 2) {
-          cell.className = "grid-item-green";
+          cell.className = "case_verte";
         } else if (tab[i][j] === 3) {
-          cell.className = "grid-item-yellow";
+          cell.className = "case_jaune";
         } else if (tab[i][j] === 4) {
-          cell.className = "grid-item-blue";
+          cell.className = "case_bleue";
         }
       }
     }
