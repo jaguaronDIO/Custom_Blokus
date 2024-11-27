@@ -1,11 +1,10 @@
 from flask import *
 
-import plateau as p
-import plateau_preview as pp
+import plateau
 import sqlite3
 from ajout_bdd import *
-from suppression_bdd import *
 from recuperation_bdd import *
+# a supprimer plus tard
 from tests_programmes import *
 
 app = Flask(__name__)
@@ -34,13 +33,14 @@ def close_connection(exception):
 
 @app.route("/test_bdd")
 def test_bdd():
+    """Fonction de test pour la base de données. A SUPPRIMER PLUS TARD"""
     test_ajout_bdd(get_db())
     test_recuperation_bdd(get_db())
     return affichage(get_db())
 
 
 # ----------------------------------------------------------
-tab = p.creer_plateau_vide()
+tab = creer_plateau_vide()
 tab[0][0] = 1
 tab[0][19] = 2
 tab[19][0] = 3
@@ -73,11 +73,11 @@ def main():
 
 @app.route("/preview", methods=["POST", "GET"])
 def preview():
-    """Construit le tableau de preview et dis si il y a la place d'afficher la pièce
+    """Construit le tableau de preview et dit si il y a la place d'afficher la pièce
 
     Returns:
         JSON(tab) : tableau de preview
-        JSON(bool) : True si il y a la place d'afficher la pièce false sinon
+        JSON(bool) : True si il y a la place d'afficher la pièce False sinon
     """
     global tab
     tab = [cell.copy() for cell in tab_avant]
@@ -90,7 +90,7 @@ def preview():
     joueur = couleurs[exploit[-1]]
 
     type_piece = exploit[: len(exploit) - 1]
-    id_piece = "P" + type_piece
+    id_piece = type_piece
 
     case_coord = piece["piece"][1]
     case_coord = case_coord[1 : len(case_coord) - 1]
@@ -98,7 +98,7 @@ def preview():
     case_coord = [int(x) for x in case_coord]
     x, y = case_coord[0], case_coord[1]
 
-    is_placed = pp.placer_piece(tab, id_piece, y, x, joueur, orientation, True)
+    is_placed = placer_piece(tab, id_piece, y, x, joueur, orientation, True, True)
 
     if not is_placed:
         tab = [cell.copy() for cell in tab_avant]
@@ -112,7 +112,7 @@ def placer():
 
     Returns:
         JSON(tab) : tableau de placement
-        JSON(bool) : True si règles respectées false sinon
+        JSON(bool) : True si règles respectées False sinon
     """
     global tab, tab_avant
     piece = request.get_json()
@@ -123,7 +123,7 @@ def placer():
     joueur = couleurs[exploit[-1]]
 
     type_piece = exploit[: len(exploit) - 1]
-    id_piece = "P" + type_piece
+    id_piece = type_piece
 
     case_coord = piece["piece"][1]
     case_coord = case_coord[1 : len(case_coord) - 1]
@@ -133,7 +133,7 @@ def placer():
 
     tab = [cell.copy() for cell in tab_avant]
 
-    is_placed = p.placer_piece(tab, id_piece, y, x, joueur, orientation)
+    is_placed = placer_piece(tab, id_piece, y, x, joueur, orientation)
 
     if is_placed:
         tab_avant = [cell.copy() for cell in tab]
