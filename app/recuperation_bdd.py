@@ -113,3 +113,12 @@ def etat_plateau_jusque(bdd, id_partie:str, n:int)->list[list[int]]:
         plateau[y][x] = D_couleurs[joueur]
     return plateau
 
+def num_tour_partie(bdd, id_partie:str) -> int:
+    '''Renvoie le numero du tour actuel d'une partie'''
+    c = bdd.cursor()
+    c.execute("select max(indice) from Historique where id_partie=(?);", (id_partie,))
+    indice = c.fetchall()[0][0] 
+    if indice == None: #si il n'y a pas de pièces dans l'historique, la partie n'a pas commencé (donc numero de tour nul)
+        return 0 
+    else:
+        return indice

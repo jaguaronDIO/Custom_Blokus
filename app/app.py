@@ -1,5 +1,6 @@
 from flask import *
-
+from  bdd_connect import get_db, init_app
+import uuid
 import plateau as p
 import plateau_preview as pp
 import sqlite3
@@ -10,36 +11,7 @@ from tests_programmes import *
 
 app = Flask(__name__)
 
-# ----------------------------------------------------------
-# Chargement et Fermerture de la base de données
-DATABASE = "data/BDD.db"
 
-
-def get_db():
-    """Cette fonction permet de créer une connexion à la base
-    ou de récupérer la connexion existante"""
-    db = getattr(g, "_database", None)
-    if db is None:
-        db = g._database = sqlite3.connect(DATABASE)
-    return db
-
-
-@app.teardown_appcontext
-def close_connection(exception):
-    """Ferme la connexion proprement"""
-    db = getattr(g, "_database", None)
-    if db is not None:
-        db.close()
-
-
-@app.route("/test_bdd")
-def test_bdd():
-    test_ajout_bdd(get_db())
-    test_recuperation_bdd(get_db())
-    return affichage(get_db())
-
-
-# ----------------------------------------------------------
 tab = p.creer_plateau_vide()
 tab[0][0] = 1
 tab[0][19] = 2
@@ -115,6 +87,7 @@ def placer():
         JSON(bool) : True si règles respectées false sinon
     """
     global tab, tab_avant
+    bdd=get_db()
     piece = request.get_json()
     exploit = piece["piece"][0]
 
@@ -137,7 +110,7 @@ def placer():
 
     if is_placed:
         tab_avant = [cell.copy() for cell in tab]
-
+        ajout_piece_plateau(bdd, )
     return jsonify(tab=tab, bool=is_placed)
 
 
@@ -152,6 +125,59 @@ def back():
     tab = [cell.copy() for cell in tab_avant]
 
     return jsonify(tab=tab)
+
+init_app(app) 
+
+@app.route("/new_game")
+def new_game():
+    return render_template("new_game.html")
+
+@app.route("/create_game", methods=["POST"])
+def create_game():
+    db = get_db()
+
+    game_id = uuid.uuid4().hex
+
+    idJ1 = uuid.uuid4().hex
+    idJ2 = uuid.uuid4().hex
+    idJ3 = uuid.uuid4().hex
+    idJ4 = uuid.uuid4().hex
+
+    couleurj1 =  request.form.get('couleurj1')
+    couleurj2 =  request.form.get('couleurj2')
+    couleurj3 =  request.form.get('couleurj3')
+    couleurj4 =  request.form.get('couleurj4')
+
+    creer_partie_bdd(db, game_id)
+    ajouter_joueur_partie(db, idJ4, game_id, couleurj4)
+    ajouter_joueur_partie(db, idJ1, game_id, couleurj1)
+    ajouter_joueur_partie(db, idJ2, game_id, couleurj2)
+    ajouter_joueur_partie(db, idJ3, game_id, couleurj3)
+
+    print(ajout_pieces_debut_partie(db, game_id, [idJ1, idJ2, idJ3, idJ4]))
+
+    return redirect("/info_game?game_id="+game_id)
+
+@app.route("/info_game")
+def info_game():
+    game_id = request.args.get('game_id', type=str)
+
+    return render_template("info_game.html", game_id=game_id)
+
+@app.route("/get_plateau")
+def get_plateau():
+    db = get_db()
+    game_id = request.args.get('game_id', type=str)
+    board=reconstituer_plateau(db, game_id)
+    return board
+
+
+@app.route("/partie")
+def partie():
+    db = get_db()
+    game_id = request.args.get('game_id', type=str)
+    board=reconstituer_plateau(db, game_id)
+    return render_template("main.html", game_id=game_id, tab = board, partie_id=game_id) 
 
 
 if __name__ == "__main__":
