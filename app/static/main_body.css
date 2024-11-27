@@ -13,7 +13,7 @@ body {
 
 .plateau-et-joueurs {
   display: grid;
-  grid-template-columns: 1fr 1fr 2fr 1fr 1fr 1fr;
+  grid-template-columns: 28vh 36vh 75vh 20vh 28vh 28vh;
   grid-template-rows: auto auto;
   padding: 1vh;
 }

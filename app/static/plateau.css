@@ -3,10 +3,10 @@
 .plateau {
   grid-row: 1;
   grid-column: 3;
-  height: 70vh;
+  height: 75vh;
   display: grid;
-  grid-template-columns: repeat(20, 3.5vh);
-  grid-template-rows: repeat(20, 3.5vh);
+  grid-template-columns: repeat(20, 3.75vh);
+  grid-template-rows: repeat(20, 3.75vh);
   background-color: aliceblue;
 }
 .case_vide {
