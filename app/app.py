@@ -42,8 +42,8 @@ def test_bdd():
 # ----------------------------------------------------------
 tab = p.creer_plateau_vide()
 tab[0][0] = 1
-tab[0][19] = 2
-tab[19][0] = 3
+tab[0][19] = 3
+tab[19][0] = 2
 tab[19][19] = 4
 
 tab_avant = [cell.copy() for cell in tab]

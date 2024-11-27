@@ -21,6 +21,7 @@ function clavier(x) {
       tour_joueur = tour_joueur + 1;
     }
     rotate_board();
+    changement_joueurs();
   }
 }
 
@@ -33,6 +34,30 @@ function rotate_board() {
     plateau.style.rotate = "180deg";
   } else {
     plateau.style.rotate = "270deg";
+  }
+}
+
+function changement_joueurs() {
+  if (tour_joueur == 0) {
+    jv.className = "joueur-suivant";
+    jr.className = "joueur-actif";
+    jj.className = "joueur-attente-1";
+    jb.className = "joueur-attente-2";
+  } else if (tour_joueur == 1) {
+    jb.className = "joueur-suivant";
+    jv.className = "joueur-actif";
+    jr.className = "joueur-attente-1";
+    jj.className = "joueur-attente-2";
+  } else if (tour_joueur == 2) {
+    jj.className = "joueur-suivant";
+    jb.className = "joueur-actif";
+    jv.className = "joueur-attente-1";
+    jr.className = "joueur-attente-2";
+  } else {
+    jr.className = "joueur-suivant";
+    jj.className = "joueur-actif";
+    jb.className = "joueur-attente-1";
+    jv.className = "joueur-attente-2";
   }
 }
 
