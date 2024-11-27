@@ -154,7 +154,7 @@ def create_game():
     ajouter_joueur_partie(db, idJ2, game_id, couleurj2)
     ajouter_joueur_partie(db, idJ3, game_id, couleurj3)
 
-    print(ajout_pieces_debut_partie(db, game_id, [idJ1, idJ2, idJ3, idJ4]))
+    ajout_pieces_debut_partie(db, game_id, [idJ1, idJ2, idJ3, idJ4])
 
     return redirect("/info_game?game_id="+game_id)
 
@@ -179,6 +179,12 @@ def partie():
     board=reconstituer_plateau(db, game_id)
     return render_template("main.html", game_id=game_id, tab = board, partie_id=game_id) 
 
+@app.route("/tour")
+def tour():
+    db = get_db()
+    game_id = request.args.get('game_id', type=str)
+    num=tour_actuel(db, game_id)
+    return jsonify(num)
 
 if __name__ == "__main__":
     app.run(debug=True)

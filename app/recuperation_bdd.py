@@ -122,3 +122,10 @@ def num_tour_partie(bdd, id_partie:str) -> int:
         return 0 
     else:
         return indice
+
+def tour_actuel(bdd, id_partie:str) -> int:
+    '''Renvoie le numero de la couleur du joueur qui doit jouer'''
+    c = bdd.cursor()
+    c.execute("select tour_joueur from Parties where id_partie=(?);", (id_partie,))
+    num = c.fetchall()[0][0] 
+    return num
