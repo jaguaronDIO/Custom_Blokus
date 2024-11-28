@@ -10,37 +10,8 @@
   background-color: aliceblue;
   rotate: 0deg;
 }
-.case_vide {
-  background-color: white;
-  border: 0.1vh solid black;
-  text-align: center;
-  /* aspect-ratio: 1; */
-}
 
-.case_rouge {
-  background-color: red;
+.case {
   border: 0.1vh solid black;
   text-align: center;
-  /* aspect-ratio: 1; */
-}
-
-.case_bleue {
-  background-color: blue;
-  border: 0.1vh solid black;
-  text-align: center;
-  /* aspect-ratio: 1; */
-}
-
-.case_verte {
-  background-color: green;
-  border: 0.1vh solid black;
-  text-align: center;
-  /* aspect-ratio: 1; */
-}
-
-.case_jaune {
-  background-color: yellow;
-  border: 0.1vh solid black;
-  text-align: center;
-  /* aspect-ratio: 1; */
 }
