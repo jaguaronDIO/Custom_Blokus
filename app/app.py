@@ -92,11 +92,11 @@ def preview():
     ]  # prends la partie des données ajax liée à l'orientation
 
     joueur = couleurs[
-        exploit[-1]
+        exploit[0]
     ]  # prends la partie des données ajax liée à l'orientation et la transforme en int
 
     type_piece = exploit[
-        : len(exploit) - 1
+        1 : len(exploit)
     ]  # prends la partie des données ajax liée au type de pièce
     id_piece = int(type_piece)  # la met sous la bonne forme
 
@@ -137,9 +137,9 @@ def placer():
 
     orientation = piece["piece"][2]
 
-    joueur = couleurs[exploit[-1]]
+    joueur = couleurs[exploit[0]]
 
-    type_piece = exploit[: len(exploit) - 1]
+    type_piece = exploit[1 : len(exploit)]
     id_piece = int(type_piece)
 
     case_coord = piece["piece"][1]
