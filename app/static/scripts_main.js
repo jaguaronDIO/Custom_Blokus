@@ -3,6 +3,10 @@ let orientation = 0; // stocke l'orientation des pièces
 let element; // stocke la case ou se trouve la souris lors d'une preview
 let tour_joueur = 0;
 
+function desactive_piece(piece) {
+  piece.style.visibility = "hidden";
+}
+
 function clavier(x) {
   // fais tourner une pièce en appuyant sur r ou R
   let key = x.key;
