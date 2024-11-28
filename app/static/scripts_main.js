@@ -3,6 +3,19 @@ let orientation = 0; // stocke l'orientation des pièces
 let element; // stocke la case ou se trouve la souris lors d'une preview
 let tour_joueur = 0;
 
+document.addEventListener("keypress", clavier); // lorsqu'une touche est préssée appelle clavier
+document.addEventListener("click", deselect); // lorsqu'on click appelle deselect
+document.addEventListener("wheel", rotate);
+
+function rotate() {
+  if (orientation == 3) {
+    orientation = 0;
+  } else {
+    orientation = orientation + 1;
+  }
+  preview(element);
+}
+
 function desactive_piece(piece) {
   piece.style.visibility = "hidden";
 }
@@ -10,14 +23,6 @@ function desactive_piece(piece) {
 function clavier(x) {
   // fais tourner une pièce en appuyant sur r ou R
   let key = x.key;
-  if (key == "r" || key == "R") {
-    if (orientation == 3) {
-      orientation = 0;
-    } else {
-      orientation = orientation + 1;
-    }
-    preview(element);
-  }
   if (key == "n" || key == "N") {
     if (tour_joueur == 3) {
       tour_joueur = 0;
@@ -74,9 +79,6 @@ function deselect(x) {
     is_keep = [false, -1];
   }
 }
-
-document.addEventListener("keypress", clavier); // lorsqu'une touche est préssée appelle rotate
-document.addEventListener("click", deselect); // lorsqu'on click appelle deselect
 
 function keep(x) {
   // selectionne une pièce
