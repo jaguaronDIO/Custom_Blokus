@@ -128,7 +128,9 @@ def tour_actuel(bdd, id_partie:str) -> int:
     c = bdd.cursor()
     c.execute("select tour_joueur from Parties where id_partie=(?);", (id_partie,))
     num = c.fetchall()[0][0] 
-    return numdef pieces_restantes_joueur(bdd, id_partie:str, id_joueur:str)->list[str]:
+    return numdef 
+    
+def pieces_restantes_joueur(bdd, id_partie:str, id_joueur:str)->list[str]:
     """Renvoie les identifiants des pièces restantes pour un joueur dans une partie"""
     c = bdd.cursor()
     L_pieces_restantes = []
