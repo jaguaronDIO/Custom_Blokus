@@ -3,6 +3,7 @@ from flask import *
 import plateau as p
 import sqlite3
 from ajout_bdd import *
+from suppression_bdd import *
 from recuperation_bdd import *
 
 # a supprimer plus tard
@@ -34,14 +35,13 @@ def close_connection(exception):
 
 @app.route("/test_bdd")
 def test_bdd():
-    """Fonction de test pour la base de données. A SUPPRIMER PLUS TARD"""
     test_ajout_bdd(get_db())
     test_recuperation_bdd(get_db())
     return affichage(get_db())
 
 
 # ----------------------------------------------------------
-tab = creer_plateau_vide()
+tab = p.creer_plateau_vide()
 tab[0][0] = 1
 tab[0][19] = 2
 tab[19][0] = 3
