@@ -147,17 +147,17 @@ function updateBoard(tab) {
       );
       if (cell) {
         if (tab[i][j] === 0) {
-          cell.className = "case_vide";
+          cell.style.backgroundColor = "white";
         } else if (tab[i][j] === 1) {
-          cell.className = "case_rouge";
+          cell.style.backgroundColor = "red";
         } else if (tab[i][j] === 2) {
-          cell.className = "case_verte";
+          cell.style.backgroundColor = "green";
         } else if (tab[i][j] === 3) {
-          cell.className = "case_jaune";
+          cell.style.backgroundColor = "yellow";
         } else if (tab[i][j] === 4) {
-          cell.className = "case_bleue";
+          cell.style.backgroundColor = "blue";
         } else if (tab[i][j] === -1) {
-          cell.className = "case_noire";
+          cell.style.backgroundColor = "black";
         }
       }
     }
