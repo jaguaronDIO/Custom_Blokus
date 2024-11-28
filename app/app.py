@@ -1,36 +1,16 @@
 from flask import *
 
 import plateau as p
-import sqlite3
 from ajout_bdd import *
 from recuperation_bdd import *
-
-# a supprimer plus tard
-from tests_programmes import *
+from bdd_connect import *
 
 app = Flask(__name__)
-
+init_bdd(app)
 # ----------------------------------------------------------
 # Chargement et Fermerture de la base de données
-DATABASE = "data/BDD.db"
-
-
-def get_db():
-    """Cette fonction permet de créer une connexion à la base
-    ou de récupérer la connexion existante"""
-    db = getattr(g, "_database", None)
-    if db is None:
-        db = g._database = sqlite3.connect(DATABASE)
-    return db
-
-
-@app.teardown_appcontext
-def close_connection(exception):
-    """Ferme la connexion proprement"""
-    db = getattr(g, "_database", None)
-    if db is not None:
-        db.close()
-
+# a supprimer plus tard
+from tests_programmes import *
 
 @app.route("/test_bdd")
 def test_bdd():
