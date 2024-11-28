@@ -113,3 +113,31 @@ def etat_plateau_jusque(bdd, id_partie:str, n:int)->list[list[int]]:
         plateau[y][x] = D_couleurs[joueur]
     return plateau
 
+def pieces_restantes_joueur(bdd, id_partie:str, id_joueur:str)->list[str]:
+    """Renvoie les identifiants des pièces restantes pour un joueur dans une partie"""
+    c = bdd.cursor()
+    L_pieces_restantes = []
+    L_pieces_posees = pieces_posees_joueur(bdd, id_partie, id_joueur)
+    for i in range(1, 22):
+        if i not in L_pieces_posees:
+            L_pieces_restantes.append(i)
+    return L_pieces_restantes
+
+
+def indice_dernier_coup(bdd, id_partie:str)->int:
+    """Renvoie l'indice de l'historique du dernier coup joué"""
+    # mise à jour de l'historique
+    c = bdd.cursor()
+    c.execute("select max(indice) from Historique where id_partie=(?);", (id_partie,))
+    indice = c.fetchall()[0][0]
+    if indice == None:
+        indice = 0
+    return indice
+
+def couleur_joueur(bdd, id_partie:str, id_joueur:str)->int:
+    """Renvoie la couleur d'un joueur dans une partie"""
+    c = bdd.cursor()
+    c.execute("select couleur from Joueurs_Partie where id_partie=(?) and id_joueur=(?);", (id_partie, id_joueur))
+    couleur = c.fetchall()[0][0]
+    couleur = int(couleur)
+    return couleur

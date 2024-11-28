@@ -1,0 +1,33 @@
+from recuperation_bdd import *
+
+def annuler_dernier_coup(bdd, id_partie:str)->bool:
+    """Annule le dernier coup joué dans une partie"""
+    # récupérer la pièce à annuler et le joueur
+    ind = indice_dernier_coup(bdd, id_partie)
+    if ind == 0:  # aune pièce n'a été posée
+        return False, "Aucun coup à annuler"
+    c = bdd.cursor()
+    c.execute("select id_piece, id_joueur from Historique where id_partie=(?) and indice=(?);", (id_partie, ind))
+    tpl = c.fetchone()
+    id_piece, id_joueur = tpl
+    id_piece = int(id_piece)
+
+    # supprimer la pièce de l'historique
+    c.execute("delete from Historique where id_partie=(?) and indice=(?);", (id_partie, ind))
+
+    # supprimer la pièce du plateau
+    c.execute("delete from Plateau where id_piece=(?) and id_partie=(?) and id_joueur=(?);", (id_piece, id_partie, id_joueur))
+
+    # diminuer le tour du joueur
+    tour_joueur = couleur_joueur(bdd, id_partie, id_joueur)
+    c.execute("update Parties set tour_joueur=(?) where id_partie=(?);", (tour_joueur, id_partie))
+
+    # piece non placée
+    c.execute("update Pieces set place=(?) where id_piece=(?) and id_partie=(?) and id_joueur=(?);", (0, id_piece, id_partie, id_joueur))
+
+
+    try:
+        bdd.commit()
+        return True, "Coup annulé"
+    except:
+        return False, "Une erreur est survenue"
