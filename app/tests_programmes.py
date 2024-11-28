@@ -36,20 +36,23 @@ def test_ajout_bdd(bdd):
     bon, message = ajouter_joueur_partie(bdd, "aaa", "1", 2)
     print(bon, message)
 
+    initialisation_pieces_joueur(bdd, "1", "1330dsve")
+    initialisation_pieces_joueur(bdd, "1", "aaa")
+
     bon, message = ajout_piece_plateau(
-        bdd, "1", "1330dsve", 10, 0, [(0, 0), (0, 1), (1, 1), (2, 1), (3, 1)]
+        bdd, "1", "1330dsve", 10, 0, 0, [(0, 0), (0, 1), (1, 1), (2, 1), (3, 1)]
     )
     print(bon, message)
     bon, message = ajout_piece_plateau(
-        bdd, "1", "1330dsve", 5, 2, [(4, 2), (5, 2), (4, 3), (5, 3)]
+        bdd, "1", "1330dsve", 5, 2, 0, [(4, 2), (5, 2), (4, 3), (5, 3)]
     )
     print(bon, message)
     bon, message = ajout_piece_plateau(
-        bdd, "1", "aaa", 5, 2, [(6, 2), (7, 2), (6, 3), (7, 3)]
+        bdd, "1", "aaa", 5, 2, 0, [(6, 2), (7, 2), (6, 3), (7, 3)]
     )
     print(bon, message)
     bon, message = ajout_piece_plateau(
-        bdd, "1", "aaa", 8, 2, [(9, 9), (9, 8), (9, 7), (9, 6)]
+        bdd, "1", "aaa", 8, 2, 0, [(9, 9), (9, 8), (9, 7), (9, 6)]
     )
     print(bon, message)
 

@@ -56,7 +56,7 @@ def ajouter_joueur_partie(bdd, id_joueur:str, id_partie:str, couleur:int)->tuple
         print(e)
         return False, "Une erreur est survenue"
 
-def ajout_piece_plateau(bdd, id_partie:str, id_joueur:str, id_piece:str, sens:int, cases:list[tuple[int, int]])->tuple[bool, str]:
+def ajout_piece_plateau(bdd, id_partie:str, id_joueur:str, id_piece:str, orientation:int, symetrie:int, cases:list[tuple[int, int]])->tuple[bool, str]:
     """Ajoute à la table plateau les cases recouverte par la pièce"""
     if not verifier_existence_partie(bdd, id_partie):
         return False, "Id partie incorrect"
@@ -70,7 +70,7 @@ def ajout_piece_plateau(bdd, id_partie:str, id_joueur:str, id_piece:str, sens:in
     # la pièce peut être posée
     c = bdd.cursor()
     try:
-        c.execute("insert into Pieces (id_partie, id_piece, id_joueur, sens, place) values (?, ?, ?, ?, ?);", (id_partie, id_piece, id_joueur, sens, 1))
+        c.execute("update Pieces set place=1, orientation=?, symetrie=? where id_piece=(?) and id_partie=(?) and id_joueur=(?);", (orientation, symetrie, id_piece, id_partie, id_joueur))
     except:
         return False, "Une erreur est survenue"
     # mise à jour des cases du plateau
@@ -90,3 +90,17 @@ def ajout_piece_plateau(bdd, id_partie:str, id_joueur:str, id_piece:str, sens:in
         return False, "Une erreur est survenue"
     
     return True, "La pièce a été posée"
+
+def initialisation_pieces_joueur(bdd, id_partie:str, id_joueur:str)->bool:
+    """Initalise les pièces d'un joueur (place=0)"""
+    c = bdd.cursor()
+    for i in range(1, 22):
+        try:
+            c.execute("insert into Pieces (id_partie, id_piece, id_joueur, orientation, symetrie, place) values (?, ?, ?, NULL, NULL, 0);", (id_partie, i, id_joueur))
+        except:
+            return False
+    try:
+        bdd.commit()
+        return True
+    except:
+        return False
