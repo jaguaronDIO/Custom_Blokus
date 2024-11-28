@@ -34,6 +34,9 @@ function clavier(x) {
     rotate_board();
     changement_joueurs();
   }
+  else if (key == "r" || key == "R") {
+    rotate();
+  }
 }
 
 function rotate_board() {

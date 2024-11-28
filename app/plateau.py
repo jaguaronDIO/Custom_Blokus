@@ -154,6 +154,7 @@ def placer_piece(
                         plateau[y + i][
                             x + j
                         ] = 5  # placer la pièce sur le plateau en attente de validation
+                        L_cases.append((x + j, y + i))
                     else:
                         plateau = restaurer_plateau(plateau)
                         return False

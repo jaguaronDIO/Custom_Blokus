@@ -15,7 +15,6 @@ def get_db():
     return db
 
 
-
 def close_connection(exception):
     """Ferme la connexion proprement"""
     db = getattr(g, '_database', None)
