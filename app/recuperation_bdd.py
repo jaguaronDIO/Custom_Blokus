@@ -27,7 +27,7 @@ def affichage(bdd):
     L_pieces = []
     c.execute("select * from Pieces;") # on exécute la requête
     for tpl in c.fetchall(): # on parcours les tuples résultat 1 par 1
-        L_pieces.append((tpl[0], tpl[1], tpl[2], tpl[3], tpl[4])) # on ajoute le tuple à la liste
+        L_pieces.append((tpl[0], tpl[1], tpl[2], tpl[3], tpl[4], tpl[5])) # on ajoute le tuple à la liste
     
     L_historique = []
     c.execute("select * from Historique;") # on exécute la requête

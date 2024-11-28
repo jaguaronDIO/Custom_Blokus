@@ -5,9 +5,10 @@ from recuperation_bdd import *
 from bdd_connect import *
 
 app = Flask(__name__)
-init_bdd(app)
+
 # ----------------------------------------------------------
 # a supprimer plus tard
+
 from tests_programmes import *
 
 @app.route("/test_bdd")
