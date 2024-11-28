@@ -28,14 +28,10 @@ def recuperer_piece(id_piece: int, orientation: int) -> list[list[int]]:
     return D_pieces[id_piece][orientation]
 
 
-def verifier_regle1(
-    plateau: list[list[int]], x: int, y: int, joueur: int, preview=False
-) -> bool:
+def verifier_regle1(plateau: list[list[int]], x: int, y: int, joueur: int) -> bool:
     """
     Vérifie la règle : la pièce ne doit pas toucher une pièce de même couleur par un côté.
     """
-    if preview:  # si on est en mode preview, on ne vérifie pas cette règle
-        return True
 
     L_pos_verif = [
         (x - 1, y),
@@ -61,13 +57,10 @@ def verifier_regle2(
     y: int,
     joueur: int,
     premier_coup=False,
-    preview=False,
 ) -> bool:
     """
     Vérifie la règle : la pièce doit être connectée à un coin d'une pièce de même couleur par un côté (sauf première pièce).
     """
-    if preview:  # si on est en mode preview, on ne vérifie pas cette règle
-        return True
     if premier_coup:  # première pièce doit être placée sur un coin du plateau
         pos = (x, y)
         if (
@@ -131,28 +124,39 @@ def placer_piece(
         raise ValueError("Id Pièce inconnue")
 
     L_cases = []  # liste des cases recouvertes par la pièce (x, y)
-    coin_valide = False  # variable vérifiant si la pièce est connectée à un coin d'une pièce de même couleur
+    if preview:
+        coin_valide = True
+    else:
+        coin_valide = False  # variable vérifiant si la pièce est connectée à un coin d'une pièce de même couleur
     for i in range(len(piece)):
         for j in range(len(piece[i])):
             if piece[i][j] == 1:  # une case de la pièce est a placer sur le plateau
                 if y + i > 19 or x + j > 19:  # en dehors du plateau
                     plateau = restaurer_plateau(plateau)
                     return False
-                if plateau[y + i][x + j] == 0 and verifier_regle1(
-                    plateau, x + j, y + i, joueur, preview
-                ):  # case non occupée et vérifie la regle de ne pas coller une pièce à une autre de sa couleur
-                    if (
-                        not coin_valide
-                    ):  #  si au moins un coin est connecté à la pièce, on ne vérifie pas les autres
-                        coin_valide = verifier_regle2(
-                            plateau, x + j, y + i, joueur, premier_coup, preview
-                        )
-                    plateau[y + i][
-                        x + j
-                    ] = 5  # placer la pièce sur le plateau en attente de validation
+                if preview:
+                    if plateau[y + i][x + j] != 0:
+                        plateau[y + i][x + j] = -1
+                    else:
+                        plateau[y + i][
+                            x + j
+                        ] = 5  # placer la pièce sur le plateau en attente de validation
                 else:
-                    plateau = restaurer_plateau(plateau)
-                    return False
+                    if plateau[y + i][x + j] == 0 and verifier_regle1(
+                        plateau, x + j, y + i, joueur
+                    ):  # case non occupée et vérifie la regle de ne pas coller une pièce à une autre de sa couleur
+                        if (
+                            not coin_valide
+                        ):  #  si au moins un coin est connecté à la pièce, on ne vérifie pas les autres
+                            coin_valide = verifier_regle2(
+                                plateau, x + j, y + i, joueur, premier_coup
+                            )
+                        plateau[y + i][
+                            x + j
+                        ] = 5  # placer la pièce sur le plateau en attente de validation
+                    else:
+                        plateau = restaurer_plateau(plateau)
+                        return False
     # La pièce est placée temporaiement sur le plateau
     # si elle est connectée à un coin d'une pièce de même couleur, on valide son placement
     if coin_valide:

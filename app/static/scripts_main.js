@@ -156,6 +156,8 @@ function updateBoard(tab) {
           cell.className = "case_jaune";
         } else if (tab[i][j] === 4) {
           cell.className = "case_bleue";
+        } else if (tab[i][j] === -1) {
+          cell.className = "case_noire";
         }
       }
     }
