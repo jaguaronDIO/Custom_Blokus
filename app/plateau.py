@@ -1,4 +1,4 @@
-from pieces import *
+from pieces_copy import *
 
 D_pieces = creer_pieces()
 
@@ -18,7 +18,7 @@ def afficher_plateau_console(plateau: list[list[int]]) -> None:
         print(ligne)
 
 
-def recuperer_piece(id_piece: str, orientation: int) -> list[list[int]]:
+def recuperer_piece(id_piece: int, orientation: int) -> list[list[int]]:
     """
     Récupère la géométrie d'une pièce à partir de son identifiant et de son orientation
     """
@@ -28,10 +28,15 @@ def recuperer_piece(id_piece: str, orientation: int) -> list[list[int]]:
     return D_pieces[id_piece][orientation]
 
 
-def verifier_regle1(plateau: list[list[int]], x: int, y: int, joueur: int) -> bool:
+def verifier_regle1(
+    plateau: list[list[int]], x: int, y: int, joueur: int, preview=False
+) -> bool:
     """
     Vérifie la règle : la pièce ne doit pas toucher une pièce de même couleur par un côté.
     """
+    if preview:  # si on est en mode preview, on ne vérifie pas cette règle
+        return True
+
     L_pos_verif = [
         (x - 1, y),
         (x + 1, y),
@@ -51,11 +56,18 @@ def verifier_regle1(plateau: list[list[int]], x: int, y: int, joueur: int) -> bo
 
 
 def verifier_regle2(
-    plateau: list[list[int]], x: int, y: int, joueur: int, premier_coup=False
+    plateau: list[list[int]],
+    x: int,
+    y: int,
+    joueur: int,
+    premier_coup=False,
+    preview=False,
 ) -> bool:
     """
     Vérifie la règle : la pièce doit être connectée à un coin d'une pièce de même couleur par un côté (sauf première pièce).
     """
+    if preview:  # si on est en mode preview, on ne vérifie pas cette règle
+        return True
     if premier_coup:  # première pièce doit être placée sur un coin du plateau
         pos = (x, y)
         if (
@@ -103,12 +115,13 @@ def restaurer_plateau(plateau: list[list[int]]) -> list[list[int]]:
 
 def placer_piece(
     plateau: list[list[int]],
-    id_piece: str,
+    id_piece: int,
     x: int,
     y: int,
     joueur: int,
     orientation: int,
     premier_coup=False,
+    preview=False,
 ) -> bool:
     """
     Place une pièce sur le plateau de jeu à partir du point d'ancrage (x,y) correspondant à la case en haut à gauche de la pièce (peut être vide)
@@ -126,13 +139,13 @@ def placer_piece(
                     plateau = restaurer_plateau(plateau)
                     return False
                 if plateau[y + i][x + j] == 0 and verifier_regle1(
-                    plateau, x + j, y + i, joueur
+                    plateau, x + j, y + i, joueur, preview
                 ):  # case non occupée et vérifie la regle de ne pas coller une pièce à une autre de sa couleur
                     if (
                         not coin_valide
                     ):  #  si au moins un coin est connecté à la pièce, on ne vérifie pas les autres
                         coin_valide = verifier_regle2(
-                            plateau, x + j, y + i, joueur, premier_coup
+                            plateau, x + j, y + i, joueur, premier_coup, preview
                         )
                     plateau[y + i][
                         x + j
@@ -144,7 +157,7 @@ def placer_piece(
     # si elle est connectée à un coin d'une pièce de même couleur, on valide son placement
     if coin_valide:
         plateau = valider_placement(plateau, joueur)
-        print('Plateau.py : cases où la pièce est à envoyer pour ajout_bdd')
+        print("Plateau.py : cases où la pièce est à envoyer pour ajout_bdd")
         print(L_cases)
         return True
     else:

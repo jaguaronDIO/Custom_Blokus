@@ -50,8 +50,10 @@ def ajouter_joueur_partie(bdd, id_joueur:str, id_partie:str, couleur:int)->tuple
     try:
         c.execute("insert into Joueurs_Partie (id_joueur, id_partie, couleur) values (?, ?, ?);", (id_joueur, id_partie, couleur))
         bdd.commit()
+
         return True, "Vous avez rejoint la partie"
-    except:
+    except Exception as e:
+        print(e)
         return False, "Une erreur est survenue"
 
 def ajout_piece_plateau(bdd, id_partie:str, id_joueur:str, id_piece:str, sens:int, cases:list[tuple[int, int]])->tuple[bool, str]:
@@ -80,12 +82,7 @@ def ajout_piece_plateau(bdd, id_partie:str, id_joueur:str, id_piece:str, sens:in
             return False, "La pièce n'a pas pu être posée"
         
     # mise à jour de l'historique
-    c.execute("select max(indice) from Historique where id_partie=(?);", (id_partie,))
-    indice = c.fetchall()[0][0]
-    if indice == None:
-        indice = 1
-    else:
-        indice += 1
+    indice = indice_dernier_coup(bdd, id_partie) + 1
     try:
         c.execute("insert into Historique (id_partie, id_piece, id_joueur, indice) values (?, ?, ?, ?);", (id_partie, id_piece, id_joueur, indice))
         bdd.commit()
