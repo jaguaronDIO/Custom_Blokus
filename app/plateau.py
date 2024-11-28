@@ -94,7 +94,7 @@ def valider_placement(plateau: list[list[int]], joueur: int, noir) -> list[list[
                 if not (noir):
                     plateau[i][j] = joueur  # placement final la pièce
                 else:
-                    plateau[i][j] = -1
+                    plateau[i][j] = -1 # pour la preview quand la pièce passe en noir
     return plateau
 
 
@@ -127,8 +127,8 @@ def placer_piece(
         raise ValueError("Id Pièce inconnue")
 
     L_cases = []  # liste des cases recouvertes par la pièce (x, y)
-    noir = False
-    if preview:
+    noir = False # met la pièce en noir ou non pour la preview uniquement
+    if preview: # si preview on ne tiens pas en compte les règles
         coin_valide = True
     else:
         coin_valide = False  # variable vérifiant si la pièce est connectée à un coin d'une pièce de même couleur

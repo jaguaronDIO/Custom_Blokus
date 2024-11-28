@@ -1,13 +1,14 @@
 let is_keep = [false, -1]; // stocke la pièce sélectionnée vaut [false, -1] quand aucune pièce sélectionnée
 let orientation = 0; // stocke l'orientation des pièces
 let element; // stocke la case ou se trouve la souris lors d'une preview
-let tour_joueur = 0;
+let tour_joueur = 0; // tour du joueur de 0 à 3
 
 document.addEventListener("keypress", clavier); // lorsqu'une touche est préssée appelle clavier
 document.addEventListener("click", deselect); // lorsqu'on click appelle deselect
-document.addEventListener("wheel", rotate);
+document.addEventListener("wheel", rotate); // lorqu'on fait rouler la molette appelle rotate
 
 function rotate() {
+  // fais tourner une pièce en faisant rouler la molette
   if (orientation == 3) {
     orientation = 0;
   } else {
@@ -17,11 +18,12 @@ function rotate() {
 }
 
 function desactive_piece(piece) {
+  // fais disparaitre une pièce et la désactive (le joueur ne pourra plus la jouer)
   piece.style.visibility = "hidden";
 }
 
 function clavier(x) {
-  // fais tourner une pièce en appuyant sur r ou R
+  // s'occupe de tout ce qui touche au clavier
   let key = x.key;
   if (key == "n" || key == "N") {
     if (tour_joueur == 3) {
@@ -35,6 +37,7 @@ function clavier(x) {
 }
 
 function rotate_board() {
+  // fais tourner le plateau
   if (tour_joueur == 0) {
     plateau.style.rotate = "0deg";
   } else if (tour_joueur == 1) {
@@ -47,6 +50,7 @@ function rotate_board() {
 }
 
 function changement_joueurs() {
+  // change de joueur qui peut jouer
   if (tour_joueur == 0) {
     jv.className = "joueur-suivant";
     jr.className = "joueur-actif";
