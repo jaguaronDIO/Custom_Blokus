@@ -3,7 +3,6 @@ from flask import *
 import plateau as p
 import sqlite3
 from ajout_bdd import *
-from suppression_bdd import *
 from recuperation_bdd import *
 
 # a supprimer plus tard
