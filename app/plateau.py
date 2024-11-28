@@ -83,7 +83,7 @@ def verifier_regle2(
     return False  # aucun coin détecté : interdit
 
 
-def valider_placement(plateau: list[list[int]], joueur: int) -> list[list[int]]:
+def valider_placement(plateau: list[list[int]], joueur: int, noir) -> list[list[int]]:
     """
     Valide le placement temporaire d'une pièce sur le plateau (remplace les 5 par le numéro du joueur)
     Aucune vérfication n'est effectuée
@@ -91,7 +91,10 @@ def valider_placement(plateau: list[list[int]], joueur: int) -> list[list[int]]:
     for i in range(20):
         for j in range(20):
             if plateau[i][j] == 5:
-                plateau[i][j] = joueur  # placement final la pièce
+                if not (noir):
+                    plateau[i][j] = joueur  # placement final la pièce
+                else:
+                    plateau[i][j] = -1
     return plateau
 
 
@@ -124,6 +127,7 @@ def placer_piece(
         raise ValueError("Id Pièce inconnue")
 
     L_cases = []  # liste des cases recouvertes par la pièce (x, y)
+    noir = False
     if preview:
         coin_valide = True
     else:
@@ -136,11 +140,11 @@ def placer_piece(
                     return False
                 if preview:
                     if plateau[y + i][x + j] != 0:
-                        plateau[y + i][x + j] = -1
-                    else:
-                        plateau[y + i][
-                            x + j
-                        ] = 5  # placer la pièce sur le plateau en attente de validation
+                        noir = True
+                    plateau[y + i][
+                        x + j
+                    ] = 5  # placer la pièce sur le plateau en attente de validation
+
                 else:
                     if plateau[y + i][x + j] == 0 and verifier_regle1(
                         plateau, x + j, y + i, joueur
@@ -160,7 +164,7 @@ def placer_piece(
     # La pièce est placée temporaiement sur le plateau
     # si elle est connectée à un coin d'une pièce de même couleur, on valide son placement
     if coin_valide:
-        plateau = valider_placement(plateau, joueur)
+        plateau = valider_placement(plateau, joueur, noir)
         print("Plateau.py : cases où la pièce est à envoyer pour ajout_bdd")
         print(L_cases)
         return True
