@@ -1,34 +1,66 @@
 /* Tout ce qui concerne les 4 endroits où sont placés les pièces des joueurs */
 
-.joueur {
+.joueur-actif {
+  grid-row: 2;
+  grid-column: 2 / span 3;
   display: grid;
   background-color: white;
-  grid-template-columns: repeat(7, auto);
-  justify-content: center;
-  align-items: center;
-  border: 4px solid maroon;
+  grid-template-columns: repeat(11, 11.9vh);
+  grid-template-rows: 7.1vh 8vh;
+  /* justify-content: center; */
+  /* align-items: center ; */
+  border: 0.4vh solid maroon;
+}
+
+.joueur-attente-1 {
+  pointer-events: none;
+  grid-column: 5;
+  grid-row: 1;
+  display: grid;
+  background-color: aliceblue;
+  grid-template-rows: repeat(11, 6vh);
+  grid-template-columns: 8vh 8vh;
+}
+
+.joueur-attente-2 {
+  pointer-events: none;
+  grid-column: 6;
+  grid-row: 1;
+  display: grid;
+  background-color: aliceblue;
+  grid-template-rows: repeat(11, 6vh);
+  grid-template-columns: 8vh 8vh;
+}
+
+.joueur-suivant {
+  pointer-events: none;
+  display: grid;
+  background-color: aliceblue;
+  grid-template-columns: 8vh 8vh;
+  grid-template-rows: repeat(11, 6vh);
 }
 
 .pièce-joueur {
-  background-color: white;
+  width: 10vh;
+  height: 7vh;
+  background-color: transparent;
   text-align: center;
-  padding: 1px;
-  border: 1px transparent solid;
-  aspect-ratio: 1;
-  object-fit: contain;
+  border: 0.1vh solid transparent;
+
+  /* object-fit: contain; */
 }
 
 .pièce-joueur:hover,
 .pièce-joueur:focus {
+  width: 10vh;
+  height: 7vh;
   background-color: white;
   text-align: center;
-  padding: 1px;
-  border: 1px solid maroon;
+  border: 0.1vh solid maroon;
 }
 
 .img-responsive {
-  height: 64px;
-  width: 64px;
+  text-align: center;
   object-fit: scale-down;
   max-width: 100%;
   max-height: 100%;
