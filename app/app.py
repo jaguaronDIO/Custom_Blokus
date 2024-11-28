@@ -1,46 +1,25 @@
 from flask import *
-
-import plateau as p
-import sqlite3
+from plateau import *
 from ajout_bdd import *
 from recuperation_bdd import *
+from bdd_connect import *
 
+app = Flask(__name__)
+init_bdd(app)
+# ----------------------------------------------------------
 # a supprimer plus tard
 from tests_programmes import *
 
-app = Flask(__name__)
-
-# ----------------------------------------------------------
-# Chargement et Fermerture de la base de données
-DATABASE = "data/BDD.db"
-
-
-def get_db():
-    """Cette fonction permet de créer une connexion à la base
-    ou de récupérer la connexion existante"""
-    db = getattr(g, "_database", None)
-    if db is None:
-        db = g._database = sqlite3.connect(DATABASE)
-    return db
-
-
-@app.teardown_appcontext
-def close_connection(exception):
-    """Ferme la connexion proprement"""
-    db = getattr(g, "_database", None)
-    if db is not None:
-        db.close()
-
-
 @app.route("/test_bdd")
 def test_bdd():
-    test_ajout_bdd(get_db())
-    test_recuperation_bdd(get_db())
-    return affichage(get_db())
+    bd = get_db()
+    test_ajout_bdd(bd)
+    test_recuperation_bdd(bd)
+    return affichage(bd)
 
 
 # ----------------------------------------------------------
-tab = p.creer_plateau_vide()
+tab = creer_plateau_vide()
 tab[0][0] = 1
 tab[0][19] = 3
 tab[19][0] = 2
@@ -73,11 +52,11 @@ def main():
 
 @app.route("/preview", methods=["POST", "GET"])
 def preview():
-    """Construit le tableau de preview et dis si il y a la place d'afficher la pièce
+    """Construit le tableau de preview et dit si il y a la place d'afficher la pièce
 
     Returns:
         JSON(tab) : tableau de preview
-        JSON(bool) : True si il y a la place d'afficher la pièce false sinon
+        JSON(bool) : True si il y a la place d'afficher la pièce False sinon
     """
     global tab
     tab = [
@@ -98,7 +77,7 @@ def preview():
     type_piece = exploit[
         1 : len(exploit)
     ]  # prends la partie des données ajax liée au type de pièce
-    id_piece = int(type_piece)  # la met sous la bonne forme
+    id_piece = int(type_piece)  # la met sous le bon format
 
     case_coord = piece["piece"][
         1
@@ -110,8 +89,8 @@ def preview():
         case_coord[0],
         case_coord[1],
     )  # suite à quelques opérations on a des coordonnées exploitables
-
-    is_placed = p.placer_piece(tab, id_piece, y, x, joueur, orientation, True, True)
+    symetrie = 0  # A CHANGER -!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!
+    is_placed = placer_piece(tab, id_piece, y, x, joueur, orientation, symetrie, True, True)
 
     if not is_placed:
         tab = [
@@ -125,7 +104,7 @@ def preview():
 
 @app.route("/placer", methods=["POST", "GET"])
 def placer():
-    """Construit le tableau de placement et dis si les règles sont respectées
+    """Construit le tableau de placement et dit si les règles sont respectées
 
     Returns:
         JSON(tab) : tableau de placement
@@ -151,8 +130,8 @@ def placer():
     tab = [cell.copy() for cell in tab_avant]
 
     # avant on fait la même chose que dans preview
-
-    is_placed = p.placer_piece(tab, id_piece, y, x, joueur, orientation)
+    symetrie = 0  # A CHANGER -!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!
+    is_placed = placer_piece(tab, id_piece, y, x, joueur, orientation, symetrie)
 
     if is_placed:
         tab_avant = [
