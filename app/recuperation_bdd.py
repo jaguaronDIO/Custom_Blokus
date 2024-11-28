@@ -128,4 +128,21 @@ def tour_actuel(bdd, id_partie:str) -> int:
     c = bdd.cursor()
     c.execute("select tour_joueur from Parties where id_partie=(?);", (id_partie,))
     num = c.fetchall()[0][0] 
-    return num
+    return numdef pieces_restantes_joueur(bdd, id_partie:str, id_joueur:str)->list[str]:
+    """Renvoie les identifiants des pièces restantes pour un joueur dans une partie"""
+    c = bdd.cursor()
+    L_pieces_restantes = []
+    L_pieces_posees = pieces_posees_joueur(bdd, id_partie, id_joueur)
+    for i in range(1, 22):
+        if i not in L_pieces_posees:
+            L_pieces_restantes.append(i)
+    return L_pieces_restantes
+
+
+def couleur_joueur(bdd, id_partie:str, id_joueur:str)->int:
+    """Renvoie la couleur d'un joueur dans une partie"""
+    c = bdd.cursor()
+    c.execute("select couleur from Joueurs_Partie where id_partie=(?) and id_joueur=(?);", (id_partie, id_joueur))
+    couleur = c.fetchall()[0][0]
+    couleur = int(couleur)
+    return couleur

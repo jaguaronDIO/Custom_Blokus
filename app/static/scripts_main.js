@@ -1,17 +1,76 @@
 let is_keep = [false, -1]; // stocke la pièce sélectionnée vaut [false, -1] quand aucune pièce sélectionnée
 let orientation = 0; // stocke l'orientation des pièces
 let element; // stocke la case ou se trouve la souris lors d'une preview
+let tour_joueur = 0; // tour du joueur de 0 à 3
 
-function rotate(x) {
-  // fais tourner une pièce en appuyant sur r ou R
+document.addEventListener("keypress", clavier); // lorsqu'une touche est préssée appelle clavier
+document.addEventListener("click", deselect); // lorsqu'on click appelle deselect
+document.addEventListener("wheel", rotate); // lorqu'on fait rouler la molette appelle rotate
+
+function rotate() {
+  // fais tourner une pièce en faisant rouler la molette
+  if (orientation == 3) {
+    orientation = 0;
+  } else {
+    orientation = orientation + 1;
+  }
+  preview(element);
+}
+
+function desactive_piece(piece) {
+  // fais disparaitre une pièce et la désactive (le joueur ne pourra plus la jouer)
+  piece.style.visibility = "hidden";
+}
+
+function clavier(x) {
+  // s'occupe de tout ce qui touche au clavier
   let key = x.key;
-  if (key == "r" || key == "R") {
-    if (orientation == 3) {
-      orientation = 0;
+  if (key == "n" || key == "N") {
+    if (tour_joueur == 3) {
+      tour_joueur = 0;
     } else {
-      orientation = orientation + 1;
+      tour_joueur = tour_joueur + 1;
     }
-    preview(element);
+    rotate_board();
+    changement_joueurs();
+  }
+}
+
+function rotate_board() {
+  // fais tourner le plateau
+  if (tour_joueur == 0) {
+    plateau.style.rotate = "0deg";
+  } else if (tour_joueur == 1) {
+    plateau.style.rotate = "90deg";
+  } else if (tour_joueur == 2) {
+    plateau.style.rotate = "180deg";
+  } else {
+    plateau.style.rotate = "270deg";
+  }
+}
+
+function changement_joueurs() {
+  // change de joueur qui peut jouer
+  if (tour_joueur == 0) {
+    jv.className = "joueur-suivant";
+    jr.className = "joueur-actif";
+    jj.className = "joueur-attente-1";
+    jb.className = "joueur-attente-2";
+  } else if (tour_joueur == 1) {
+    jb.className = "joueur-suivant";
+    jv.className = "joueur-actif";
+    jr.className = "joueur-attente-1";
+    jj.className = "joueur-attente-2";
+  } else if (tour_joueur == 2) {
+    jj.className = "joueur-suivant";
+    jb.className = "joueur-actif";
+    jv.className = "joueur-attente-1";
+    jr.className = "joueur-attente-2";
+  } else {
+    jr.className = "joueur-suivant";
+    jj.className = "joueur-actif";
+    jb.className = "joueur-attente-1";
+    jv.className = "joueur-attente-2";
   }
 }
 
@@ -24,9 +83,6 @@ function deselect(x) {
     is_keep = [false, -1];
   }
 }
-
-document.addEventListener("keypress", rotate); // lorsqu'une touche est préssée appelle rotate
-document.addEventListener("click", deselect); // lorsqu'on click appelle deselect
 
 function keep(x) {
   // selectionne une pièce
@@ -95,15 +151,17 @@ function updateBoard(tab) {
       );
       if (cell) {
         if (tab[i][j] === 0) {
-          cell.className = "case_vide";
+          cell.style.backgroundColor = "white";
         } else if (tab[i][j] === 1) {
-          cell.className = "case_rouge";
+          cell.style.backgroundColor = "red";
         } else if (tab[i][j] === 2) {
-          cell.className = "case_verte";
+          cell.style.backgroundColor = "green";
         } else if (tab[i][j] === 3) {
-          cell.className = "case_jaune";
+          cell.style.backgroundColor = "yellow";
         } else if (tab[i][j] === 4) {
-          cell.className = "case_bleue";
+          cell.style.backgroundColor = "blue";
+        } else if (tab[i][j] === -1) {
+          cell.style.backgroundColor = "black";
         }
       }
     }

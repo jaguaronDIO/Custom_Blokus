@@ -1,13 +1,16 @@
 /* Tout ce qui concerne le bandeau du haut de la page */
 
-.head{
-    background-color: rgb(46, 1, 65);
-    grid-template-columns: repeat(3, 1fr);
-    color: white;
-    display: grid;
-  }
-  
-  .head-elements{
-    background-color: rgb(46, 1, 65);
-  }
+.head {
+  height: 8vh;
+  background-color: rgb(46, 1, 65);
+  grid-template-columns: repeat(3, 65vh);
+  color: white;
+  display: grid;
+}
 
+.head-elements {
+  height: 4vh;
+  background-color: rgb(46, 1, 65);
+  font-size: 4vh;
+  font-weight: bold;
+}
