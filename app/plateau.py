@@ -1,7 +1,4 @@
-from pieces_copy import *
-
-D_pieces = creer_pieces()
-
+from pieces import *
 
 def creer_plateau_vide() -> list[list[int]]:
     """
@@ -18,14 +15,14 @@ def afficher_plateau_console(plateau: list[list[int]]) -> None:
         print(ligne)
 
 
-def recuperer_piece(id_piece: int, orientation: int) -> list[list[int]]:
+def recuperer_piece(id_piece: int, orientation: int, symetrie) -> list[list[int]]:
     """
     Récupère la géométrie d'une pièce à partir de son identifiant et de son orientation
     """
-    global D_pieces
-    if not id_piece in D_pieces:
-        return None
-    return D_pieces[id_piece][orientation]
+    piece = transformation_piece(id_piece, orientation, symetrie)
+    if piece is None:
+        raise ValueError("Id Pièce inconnue")
+    return piece
 
 
 def verifier_regle1(plateau: list[list[int]], x: int, y: int, joueur: int) -> bool:
@@ -116,15 +113,14 @@ def placer_piece(
     y: int,
     joueur: int,
     orientation: int,
+    symetrie=0,
     premier_coup=False,
     preview=False,
 ) -> bool:
     """
     Place une pièce sur le plateau de jeu à partir du point d'ancrage (x,y) correspondant à la case en haut à gauche de la pièce (peut être vide)
     """
-    piece = recuperer_piece(id_piece, orientation)  # récupérer la géométrie de la pièce
-    if piece is None:
-        raise ValueError("Id Pièce inconnue")
+    piece = recuperer_piece(id_piece, orientation, symetrie)  # récupérer la géométrie de la pièce
 
     L_cases = []  # liste des cases recouvertes par la pièce (x, y)
     noir = False # met la pièce en noir ou non pour la preview uniquement
@@ -144,7 +140,7 @@ def placer_piece(
                     plateau[y + i][
                         x + j
                     ] = 5  # placer la pièce sur le plateau en attente de validation
-
+                    L_cases.append((x + j, y + i))
                 else:
                     if plateau[y + i][x + j] == 0 and verifier_regle1(
                         plateau, x + j, y + i, joueur
@@ -163,6 +159,7 @@ def placer_piece(
                         return False
     # La pièce est placée temporaiement sur le plateau
     # si elle est connectée à un coin d'une pièce de même couleur, on valide son placement
+    afficher_plateau_console(plateau)
     if coin_valide:
         plateau = valider_placement(plateau, joueur, noir)
         print("Plateau.py : cases où la pièce est à envoyer pour ajout_bdd")
