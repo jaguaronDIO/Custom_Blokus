@@ -1,8 +1,13 @@
 let is_keep = [false, -1]; // stocke la pièce sélectionnée vaut [false, -1] quand aucune pièce sélectionnée
 let orientation = 0; // stocke l'orientation des pièces
 let element; // stocke la case ou se trouve la souris lors d'une preview
+let tour_joueur = 0;
 
-function rotate(x) {
+function desactive_piece(piece) {
+  piece.style.visibility = "hidden";
+}
+
+function clavier(x) {
   // fais tourner une pièce en appuyant sur r ou R
   let key = x.key;
   if (key == "r" || key == "R") {
@@ -12,6 +17,51 @@ function rotate(x) {
       orientation = orientation + 1;
     }
     preview(element);
+  }
+  if (key == "n" || key == "N") {
+    if (tour_joueur == 3) {
+      tour_joueur = 0;
+    } else {
+      tour_joueur = tour_joueur + 1;
+    }
+    rotate_board();
+    changement_joueurs();
+  }
+}
+
+function rotate_board() {
+  if (tour_joueur == 0) {
+    plateau.style.rotate = "0deg";
+  } else if (tour_joueur == 1) {
+    plateau.style.rotate = "90deg";
+  } else if (tour_joueur == 2) {
+    plateau.style.rotate = "180deg";
+  } else {
+    plateau.style.rotate = "270deg";
+  }
+}
+
+function changement_joueurs() {
+  if (tour_joueur == 0) {
+    jv.className = "joueur-suivant";
+    jr.className = "joueur-actif";
+    jj.className = "joueur-attente-1";
+    jb.className = "joueur-attente-2";
+  } else if (tour_joueur == 1) {
+    jb.className = "joueur-suivant";
+    jv.className = "joueur-actif";
+    jr.className = "joueur-attente-1";
+    jj.className = "joueur-attente-2";
+  } else if (tour_joueur == 2) {
+    jj.className = "joueur-suivant";
+    jb.className = "joueur-actif";
+    jv.className = "joueur-attente-1";
+    jr.className = "joueur-attente-2";
+  } else {
+    jr.className = "joueur-suivant";
+    jj.className = "joueur-actif";
+    jb.className = "joueur-attente-1";
+    jv.className = "joueur-attente-2";
   }
 }
 
@@ -25,7 +75,7 @@ function deselect(x) {
   }
 }
 
-document.addEventListener("keypress", rotate); // lorsqu'une touche est préssée appelle rotate
+document.addEventListener("keypress", clavier); // lorsqu'une touche est préssée appelle rotate
 document.addEventListener("click", deselect); // lorsqu'on click appelle deselect
 
 function keep(x) {

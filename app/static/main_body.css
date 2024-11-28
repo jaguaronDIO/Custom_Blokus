@@ -1,16 +1,29 @@
 /* Tout ce qui concerne la structure de la page en elle même */
 
-h1 {  
-    color: black;
-    text-decoration: overline;
-    text-align: center;
-  }
-  
-  body {
-    background-color: aliceblue;
-  }
+h1 {
+  height: 5vh;
+  color: black;
+  text-decoration: overline;
+  text-align: center;
+}
 
-  .plateau-et-joueurs{
-    display: grid;
-    grid-template-columns: 1fr 2fr 1fr
-  }
+body {
+  background-color: aliceblue;
+}
+
+.plateau-et-joueurs {
+  display: grid;
+  grid-template-columns: 28vh 36vh 75vh 20vh 28vh 28vh;
+  grid-template-rows: auto auto;
+  padding: 1vh;
+}
+
+.espace-1 {
+  grid-row: 1;
+  grid-column: 2;
+}
+
+.espace-2 {
+  grid-row: 1;
+  grid-column: 4;
+}
