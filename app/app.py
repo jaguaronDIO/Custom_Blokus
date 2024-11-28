@@ -1,9 +1,10 @@
 from flask import *
 
-import plateau
+import plateau as p
 import sqlite3
 from ajout_bdd import *
 from recuperation_bdd import *
+
 # a supprimer plus tard
 from tests_programmes import *
 
@@ -73,37 +74,54 @@ def main():
 
 @app.route("/preview", methods=["POST", "GET"])
 def preview():
-    """Construit le tableau de preview et dit si il y a la place d'afficher la pièce
+    """Construit le tableau de preview et dis si il y a la place d'afficher la pièce
 
     Returns:
         JSON(tab) : tableau de preview
-        JSON(bool) : True si il y a la place d'afficher la pièce False sinon
+        JSON(bool) : True si il y a la place d'afficher la pièce false sinon
     """
     global tab
-    tab = [cell.copy() for cell in tab_avant]
+    tab = [
+        cell.copy() for cell in tab_avant
+    ]  # passe au tableau d'avant la preview d'avant celle-ci
 
-    piece = request.get_json()
+    piece = request.get_json()  # récupère les données brutes envoyées par ajax
     exploit = piece["piece"][0]
 
-    orientation = piece["piece"][2]
+    orientation = piece["piece"][
+        2
+    ]  # prends la partie des données ajax liée à l'orientation
 
-    joueur = couleurs[exploit[-1]]
+    joueur = couleurs[
+        exploit[-1]
+    ]  # prends la partie des données ajax liée à l'orientation et la transforme en int
 
-    type_piece = exploit[: len(exploit) - 1]
-    id_piece = type_piece
+    type_piece = exploit[
+        : len(exploit) - 1
+    ]  # prends la partie des données ajax liée au type de pièce
+    id_piece = int(type_piece)  # la met sous la bonne forme
 
-    case_coord = piece["piece"][1]
+    case_coord = piece["piece"][
+        1
+    ]  # prends la partie des données ajax liée aux coordonnées de la case sur laquelle on veut faie la preview
     case_coord = case_coord[1 : len(case_coord) - 1]
     case_coord = case_coord.split(", ")
     case_coord = [int(x) for x in case_coord]
-    x, y = case_coord[0], case_coord[1]
+    x, y = (
+        case_coord[0],
+        case_coord[1],
+    )  # suite à quelques opérations on a des coordonnées exploitables
 
-    is_placed = placer_piece(tab, id_piece, y, x, joueur, orientation, True, True)
+    is_placed = p.placer_piece(tab, id_piece, y, x, joueur, orientation, True, True)
 
     if not is_placed:
-        tab = [cell.copy() for cell in tab_avant]
+        tab = [
+            cell.copy() for cell in tab_avant
+        ]  # si pas placée on revient au tableau d'avant (fais disparaitre la pièce)
 
-    return jsonify(tab=tab, bool=is_placed)
+    return jsonify(
+        tab=tab, bool=is_placed
+    )  # renvoie le tableau et si la pièce à été placée sous format json
 
 
 @app.route("/placer", methods=["POST", "GET"])
@@ -112,7 +130,7 @@ def placer():
 
     Returns:
         JSON(tab) : tableau de placement
-        JSON(bool) : True si règles respectées False sinon
+        JSON(bool) : True si règles respectées false sinon
     """
     global tab, tab_avant
     piece = request.get_json()
@@ -123,7 +141,7 @@ def placer():
     joueur = couleurs[exploit[-1]]
 
     type_piece = exploit[: len(exploit) - 1]
-    id_piece = type_piece
+    id_piece = int(type_piece)
 
     case_coord = piece["piece"][1]
     case_coord = case_coord[1 : len(case_coord) - 1]
@@ -133,12 +151,16 @@ def placer():
 
     tab = [cell.copy() for cell in tab_avant]
 
-    is_placed = placer_piece(tab, id_piece, y, x, joueur, orientation)
+    # avant on fait la même chose que dans preview
+
+    is_placed = p.placer_piece(tab, id_piece, y, x, joueur, orientation)
 
     if is_placed:
-        tab_avant = [cell.copy() for cell in tab]
+        tab_avant = [
+            cell.copy() for cell in tab
+        ]  # si la pièce est placée on change tab_avant on ne pourra donc plus retourner en arrière
 
-    return jsonify(tab=tab, bool=is_placed)
+    return jsonify(tab=tab, bool=is_placed)  # pareil que preview
 
 
 @app.route("/back", methods=["POST", "GET"])
