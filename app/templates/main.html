@@ -29,7 +29,7 @@
     </head>
 
     <!-- Bandeau du haut de page -->
-    <div class="head">
+    <div class="head" onmouseover="back()">
       <div class="head-elements">Pseudo : {{pseudo}}</div>
       <div class="head-elements">Niveau : {{niveau}}</div>
       <div class="head-elements">ID de la partie : {{partie_id}}</div>
@@ -103,8 +103,8 @@
         </div>
         {%endfor%}
       </div>
-      <div class="espace-1"></div>
-      <div class="espace-2"></div>
+      <div class="espace-1" onmouseover="back()"></div>
+      <div class="espace-2" onmouseover="back()"></div>
       <div class="plateau" id="plateau">
         <!-- Plateau -->
         {% for i in range(20) %} {% for j in range(20) %} {% set id = (i,j) %}
