@@ -1,11 +1,12 @@
 from flask import *
 
 import plateau as p
-import plateau_preview as pp
 import sqlite3
 from ajout_bdd import *
 from suppression_bdd import *
 from recuperation_bdd import *
+
+# a supprimer plus tard
 from tests_programmes import *
 
 app = Flask(__name__)
@@ -98,7 +99,7 @@ def preview():
     type_piece = exploit[
         : len(exploit) - 1
     ]  # prends la partie des données ajax liée au type de pièce
-    id_piece = "P" + type_piece  # la met sous la bonne forme
+    id_piece = int(type_piece)  # la met sous la bonne forme
 
     case_coord = piece["piece"][
         1
@@ -111,7 +112,7 @@ def preview():
         case_coord[1],
     )  # suite à quelques opérations on a des coordonnées exploitables
 
-    is_placed = pp.placer_piece(tab, id_piece, y, x, joueur, orientation, True)
+    is_placed = p.placer_piece(tab, id_piece, y, x, joueur, orientation, True, True)
 
     if not is_placed:
         tab = [
@@ -140,7 +141,7 @@ def placer():
     joueur = couleurs[exploit[-1]]
 
     type_piece = exploit[: len(exploit) - 1]
-    id_piece = "P" + type_piece
+    id_piece = int(type_piece)
 
     case_coord = piece["piece"][1]
     case_coord = case_coord[1 : len(case_coord) - 1]
