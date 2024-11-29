@@ -2,6 +2,7 @@ let is_keep = [false, -1]; // stocke la pièce sélectionnée vaut [false, -1] q
 let orientation = 0; // stocke l'orientation des pièces
 let element; // stocke la case ou se trouve la souris lors d'une preview
 let tour_joueur = 0; // tour du joueur de 0 à 3
+let symétrie = 0; // état de la symétrie 0 à 2
 
 document.addEventListener("keypress", clavier); // lorsqu'une touche est préssée appelle clavier
 document.addEventListener("click", deselect); // lorsqu'on click appelle deselect
@@ -22,6 +23,15 @@ function desactive_piece(piece) {
   piece.style.visibility = "hidden";
 }
 
+function sym() {
+  if (symétrie == 2) {
+    symétrie = 0;
+  } else {
+    symétrie = symétrie + 1;
+  }
+  preview(element);
+}
+
 function clavier(x) {
   // s'occupe de tout ce qui touche au clavier
   let key = x.key;
@@ -33,9 +43,10 @@ function clavier(x) {
     }
     rotate_board();
     changement_joueurs();
-  }
-  else if (key == "r" || key == "R") {
+  } else if (key == "r" || key == "R") {
     rotate();
+  } else if (key == "s" || key == "S") {
+    sym();
   }
 }
 
@@ -96,7 +107,7 @@ function keep(x) {
 function placer(x) {
   // place une pièce sélectionnée
   if (is_keep[0]) {
-    piece = [is_keep[1], x.id, orientation];
+    piece = [is_keep[1], x.id, orientation, symétrie];
     $.ajax({
       url: "/placer",
       type: "POST",
@@ -116,7 +127,7 @@ function preview(x) {
   // fais la preview d'un pièce sélectionnée
   if (is_keep[0]) {
     element = x;
-    piece = [is_keep[1], x.id, orientation];
+    piece = [is_keep[1], x.id, orientation, symétrie];
     $.ajax({
       url: "/preview",
       type: "POST",
