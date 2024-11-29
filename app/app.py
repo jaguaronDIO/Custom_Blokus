@@ -11,6 +11,7 @@ app = Flask(__name__)
 
 from tests_programmes import *
 
+
 @app.route("/test_bdd")
 def test_bdd():
     bd = get_db()
@@ -90,8 +91,10 @@ def preview():
         case_coord[0],
         case_coord[1],
     )  # suite à quelques opérations on a des coordonnées exploitables
-    symetrie = 0  # A CHANGER -!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!
-    is_placed = placer_piece(tab, id_piece, y, x, joueur, orientation, symetrie, True, True)
+    symetrie = piece["piece"][3]
+    is_placed = placer_piece(
+        tab, id_piece, y, x, joueur, orientation, symetrie, True, True
+    )
 
     if not is_placed:
         tab = [
@@ -131,7 +134,7 @@ def placer():
     tab = [cell.copy() for cell in tab_avant]
 
     # avant on fait la même chose que dans preview
-    symetrie = 0  # A CHANGER -!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!
+    symetrie = piece["piece"][3]
     is_placed = placer_piece(tab, id_piece, y, x, joueur, orientation, symetrie)
 
     if is_placed:
