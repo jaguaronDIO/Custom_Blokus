@@ -71,7 +71,7 @@ def ajout_piece_plateau(bdd, id_partie:str, id_joueur:str, id_piece:str, sens:in
     # la pièce peut être posée
     c = bdd.cursor()
     try:
-        c.execute("insert into Pieces (id_partie, id_piece, id_joueur, sens, place) values (?, ?, ?, ?, ?);", (id_partie, id_piece, id_joueur, sens, 1))
+        c.execute("UPDATE Pieces SET sens = ?, place = ? WHERE id_partie = ? AND id_piece = ? AND id_joueur = ?;", (sens, 1, id_partie, id_piece, id_joueur))
     except Exception as e:
         print(e)
         return False, e
@@ -84,7 +84,7 @@ def ajout_piece_plateau(bdd, id_partie:str, id_joueur:str, id_piece:str, sens:in
             return False, "La pièce n'a pas pu être posée"
         
     # mise à jour de l'historique
-    indice = indice_dernier_coup(bdd, id_partie) + 1
+    indice = num_tour_partie(bdd, id_partie) + 1
     try:
         c.execute("insert into Historique (id_partie, id_piece, id_joueur, indice) values (?, ?, ?, ?);", (id_partie, id_piece, id_joueur, indice))
         bdd.commit()
@@ -104,3 +104,11 @@ def ajout_pieces_debut_partie(bdd, id_partie:str, id_joueur:list[str])->tuple[bo
                 print(e)
                 return False, e
     bdd.commit()
+
+def update_tour(bdd, id_partie):
+    c = bdd.cursor()
+    tour = tour_actuel(bdd, id_partie)
+    c.execute("UPDATE Parties SET tour_joueur = ? WHERE id_partie = ? ;", ((tour%4)+1, id_partie))
+    bdd.commit()
+
+

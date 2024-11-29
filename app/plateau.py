@@ -58,6 +58,7 @@ def verifier_regle2(
     """
     Vérifie la règle : la pièce doit être connectée à un coin d'une pièce de même couleur par un côté (sauf première pièce).
     """
+
     if premier_coup:  # première pièce doit être placée sur un coin du plateau
         pos = (x, y)
         if (
@@ -65,7 +66,6 @@ def verifier_regle2(
         ):  # les 4 coins du plateau
             return True
         return False
-
     L_pos_verif = [
         (x - 1, y - 1),
         (x - 1, y + 1),
@@ -78,6 +78,8 @@ def verifier_regle2(
             if plateau[j][i] == joueur:
                 return True
     return False  # aucun coin détecté : interdit
+
+
 
 
 def valider_placement(plateau: list[list[int]], joueur: int, noir) -> list[list[int]]:
@@ -121,7 +123,6 @@ def placer_piece(
     Place une pièce sur le plateau de jeu à partir du point d'ancrage (x,y) correspondant à la case en haut à gauche de la pièce (peut être vide)
     """
     piece = recuperer_piece(id_piece, orientation, symetrie)  # récupérer la géométrie de la pièce
-
     L_cases = []  # liste des cases recouvertes par la pièce (x, y)
     noir = False # met la pièce en noir ou non pour la preview uniquement
     if preview: # si preview on ne tiens pas en compte les règles
@@ -142,18 +143,11 @@ def placer_piece(
                     ] = 5  # placer la pièce sur le plateau en attente de validation
                     L_cases.append((x + j, y + i))
                 else:
-                    if plateau[y + i][x + j] == 0 and verifier_regle1(
-                        plateau, x + j, y + i, joueur
-                    ):  # case non occupée et vérifie la regle de ne pas coller une pièce à une autre de sa couleur
-                        if (
-                            not coin_valide
-                        ):  #  si au moins un coin est connecté à la pièce, on ne vérifie pas les autres
-                            coin_valide = verifier_regle2(
-                                plateau, x + j, y + i, joueur, premier_coup
-                            )
-                        plateau[y + i][
-                            x + j
-                        ] = 5  # placer la pièce sur le plateau en attente de validation
+                    if plateau[y + i][x + j] == 0 and verifier_regle1(plateau, x + j, y + i, joueur):  # case non occupée et vérifie la regle de ne pas coller une pièce à une autre de sa couleur
+                        if (not coin_valide):  #  si au moins un coin est connecté à la pièce, on ne vérifie pas les autres
+                            coin_valide = verifier_regle2(plateau, x + j, y + i, joueur, premier_coup)
+                            print("e", coin_valide)
+                        plateau[y + i][x + j] = 5  # placer la pièce sur le plateau en attente de validation
                         L_cases.append((x + j, y + i))
                     else:
                         plateau = restaurer_plateau(plateau)

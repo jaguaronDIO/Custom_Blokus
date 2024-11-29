@@ -97,15 +97,16 @@ function placer(x) {
   // place une pièce sélectionnée
   if (is_keep[0]) {
     piece = [is_keep[1], x.id, orientation];
-    const urlParams = new URLSearchParams(window.location.search);
-    const gameId = urlParams.get('game_id'); 
     $.ajax({
-      url: "/placer?game_id="+gameId,
+      url: "/placer?game_id=",
       type: "POST",
       contentType: "application/json;charset=UTF-8",
       data: JSON.stringify({ piece }),
       success: function (response) {
         updateBoard(response.tab);
+        console.log("8");
+        rotate_board();
+        changement_joueurs();
         if (!response.bool) {
           alert("Vous ne pouvez pas placer cette pièce ici.");
         }
@@ -170,5 +171,5 @@ function updateBoard(tab) {
         }
       }
     }
-  }
+  }  
 }

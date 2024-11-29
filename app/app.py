@@ -110,9 +110,13 @@ def placer():
     """
     global tab, tab_avant
     bdd=get_db()
-
+    game_id = session["game_id"]
+    num_player=tour_actuel(bdd, game_id)
+    player_id=id_joueur_from_couleur(bdd, game_id, num_player)
     piece = request.get_json()
     exploit = piece["piece"][0]
+    session["num_tour"] = num_tour_partie(bdd, game_id)
+
 
     orientation = piece["piece"][2]
 
@@ -120,24 +124,28 @@ def placer():
 
     type_piece = exploit[1 : len(exploit)]
     id_piece = int(type_piece)
-
+    #a commenter
     case_coord = piece["piece"][1]
     case_coord = case_coord[1 : len(case_coord) - 1]
     case_coord = case_coord.split(", ")
     case_coord = [int(x) for x in case_coord]
     x, y = case_coord[0], case_coord[1]
     session['board'] = [cell.copy() for cell in session['board_avant']]
-
+    if session["num_tour"] <4 : 
+        premier_tour = True
+    else:
+        premier_tour = False
     # avant on fait la même chose que dans preview
     symetrie = 0  # A CHANGER -!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!
-    is_placed, pieces = placer_piece(session['board'], id_piece, y, x, joueur, orientation, symetrie)
-    print(is_placed)
+    is_placed, pieces = placer_piece(session['board'], id_piece, y, x, joueur, orientation, symetrie, premier_tour)
+
     if is_placed:
         session['board_avant'] = [
             cell.copy() for cell in session['board']
-        ]  # si la pièce est placée on change tab_avant on ne pourra donc plus retourner en arrière
+        ]  # si la pièce est placée on change session['board_avant'] on ne pourra donc plus retourner en arrière
         r=ajout_piece_plateau(bdd, game_id, player_id, id_piece, orientation, pieces)
-        print(r, game_id)
+        print(r)
+        update_tour(bdd, game_id)
     return jsonify(tab=session['board'], bool=is_placed)  # pareil que preview
 
 
@@ -201,6 +209,7 @@ def launch_game(game_id):
     session["j2"] = id_joueur[1]
     session["j3"] = id_joueur[2]
     session["j4"] = id_joueur[3]
+    session["num_tour"] = tour_actuel(bdd, game_id)
     return redirect("/partie")
 
 @app.route("/get_plateau")
