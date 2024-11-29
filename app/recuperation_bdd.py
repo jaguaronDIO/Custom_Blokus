@@ -148,3 +148,10 @@ def couleur_joueur(bdd, id_partie:str, id_joueur:str)->int:
     couleur = c.fetchall()[0][0]
     couleur = int(couleur)
     return couleur
+
+def joueur_partie(bdd, id_partie:str)->int:
+    """Renvoie les joueurs d'une partie"""
+    c = bdd.cursor()
+    c.execute("select id_joueur from Joueurs_Partie where id_partie=(?);", (id_partie,))
+    id_joueurs = c.fetchall()
+    return [i[0] for i in id_joueurs] #on traite les ID pour les renvoyer dans une liste 

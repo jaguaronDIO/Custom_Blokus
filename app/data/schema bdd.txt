@@ -44,7 +44,7 @@ CREATE TABLE IF NOT EXISTS "Pieces" (
     "place" INTEGER NOT NULL,
     PRIMARY KEY("id_piece", "id_joueur", "id_partie"),
     CONSTRAINT "nb_pieces" CHECK (id_piece BETWEEN 1 AND 21),
-    CONSTRAINT "nom_sens" CHECK (sens IN (0,1,2,3)),
+    CONSTRAINT "nom_sens" CHECK (sens IN (-1,0,1,2,3)),
     CONSTRAINT "bool_place" CHECK (place IN (0,1)),
     FOREIGN KEY (id_joueur) REFERENCES Joueurs(id_joueur),
     FOREIGN KEY (id_partie) REFERENCES Parties(id_partie)

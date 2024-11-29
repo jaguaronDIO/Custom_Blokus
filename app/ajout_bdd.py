@@ -73,6 +73,7 @@ def ajout_piece_plateau(bdd, id_partie:str, id_joueur:str, id_piece:str, sens:in
     try:
         c.execute("insert into Pieces (id_partie, id_piece, id_joueur, sens, place) values (?, ?, ?, ?, ?);", (id_partie, id_piece, id_joueur, sens, 1))
     except Exception as e:
+        print(e)
         return False, e
     # mise à jour des cases du plateau
     for position in cases:
@@ -100,5 +101,6 @@ def ajout_pieces_debut_partie(bdd, id_partie:str, id_joueur:list[str])->tuple[bo
                 c.execute("insert into Pieces (id_partie, id_piece, id_joueur, sens, place) values (?, ?, ?, ?, ?);", (id_partie, e, id, -1, 0))
 
             except Exception as e:
+                print(e)
                 return False, e
     bdd.commit()

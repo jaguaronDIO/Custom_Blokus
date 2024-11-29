@@ -163,9 +163,7 @@ def placer_piece(
     afficher_plateau_console(plateau)
     if coin_valide:
         plateau = valider_placement(plateau, joueur, noir)
-        print("Plateau.py : cases où la pièce est à envoyer pour ajout_bdd")
-        print(L_cases)
-        return True
+        return True, L_cases
     else:
         plateau = restaurer_plateau(plateau)
-        return False
+        return False, []
