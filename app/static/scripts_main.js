@@ -41,7 +41,6 @@ function clavier(x) {
 
 function rotate_board() {
   // fais tourner le plateau
-  console.log(8);
   if (tour_joueur == 0) {
     plateau.style.rotate = "0deg";
   } else if (tour_joueur == 1) {
@@ -77,7 +76,31 @@ function changement_joueurs() {
     jv.className = "joueur-attente-2";
   }
 }
-
+function load(){
+  $.ajax({
+    url: "/tour",
+    type: "GET",
+    contentType: "application/json;charset=UTF-8",
+    success: function (response) {
+      tour_joueur = response
+      changement_joueurs();
+    },
+  });
+  $.ajax({
+    url: "/get_piece",
+    type: "GET",
+    contentType: "application/json;charset=UTF-8",
+    success: function (response) {
+      pj1 = response[0];
+      pj2 = response[1];
+      pj3 = response[2];
+      pj4 = response[3];
+      updatePieces(pj1, pj2, pj3, pj4);
+    },
+  });
+  back();
+  
+}
 function deselect(x) {
   // déselectionne la pièce selectionnée si on click ailleur que sur une pièce
   if (

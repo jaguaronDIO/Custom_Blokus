@@ -238,9 +238,22 @@ def partie():
 @app.route("/tour")
 def tour():
     db = get_db()
-    game_id = request.args.get('game_id', type=str)
-    num=tour_actuel(db, game_id)
+    num=tour_actuel(db, session["game_id"])
     return jsonify(num)
+
+@app.route("/get_piece")
+def get_piece():
+    bdd = get_db()
+    game_id = session["game_id"]
+    id_rouge = id_joueur_from_couleur(bdd, game_id, 1)
+    id_vert = id_joueur_from_couleur(bdd, game_id, 2)
+    id_jaune = id_joueur_from_couleur(bdd, game_id, 3)
+    id_bleu = id_joueur_from_couleur(bdd, game_id, 4)
+    pj1 = pieces_restantes_joueur(bdd, game_id, id_rouge)
+    pj2 = pieces_restantes_joueur(bdd, game_id, id_vert)
+    pj3 = pieces_restantes_joueur(bdd, game_id, id_jaune)
+    pj4 = pieces_restantes_joueur(bdd, game_id, id_bleu)
+    return jsonify(pj1, pj2, pj3, pj4)
 
 if __name__ == "__main__":
     app.run(debug=True, use_reloader=True)
