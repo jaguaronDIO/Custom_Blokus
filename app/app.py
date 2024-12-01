@@ -148,12 +148,12 @@ def placer():
 
     id_rouge = id_joueur_from_couleur(bdd, game_id, 1)
     id_vert = id_joueur_from_couleur(bdd, game_id, 2)
-    id_bleu = id_joueur_from_couleur(bdd, game_id, 3)
-    id_jaune = id_joueur_from_couleur(bdd, game_id, 4)
+    id_jaune = id_joueur_from_couleur(bdd, game_id, 3)
+    id_bleu = id_joueur_from_couleur(bdd, game_id, 4)
     pj1 = pieces_restantes_joueur(bdd, game_id, id_rouge)
     pj2 = pieces_restantes_joueur(bdd, game_id, id_vert)
-    pj3 = pieces_restantes_joueur(bdd, game_id, id_bleu)
-    pj4 = pieces_restantes_joueur(bdd, game_id, id_jaune)
+    pj3 = pieces_restantes_joueur(bdd, game_id, id_jaune)
+    pj4 = pieces_restantes_joueur(bdd, game_id, id_bleu)
 
     return jsonify(tab=session['board'], pj1=pj1, pj2=pj2, pj3=pj3, pj4=pj4, bool=is_placed)  # pareil que preview
 

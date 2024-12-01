@@ -1,5 +1,4 @@
 from pieces import *
-
 def creer_plateau_vide() -> list[list[int]]:
     """
     Crée un plateau de jeu vide de 20x20 cases

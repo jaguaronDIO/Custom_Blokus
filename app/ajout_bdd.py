@@ -53,7 +53,6 @@ def ajouter_joueur_partie(bdd, id_joueur:str, id_partie:str, couleur:int)->tuple
 
         return True, "Vous avez rejoint la partie"
     except Exception as e:
-        print(e)
         return False, "Une erreur est survenue"
 
 
@@ -73,7 +72,6 @@ def ajout_piece_plateau(bdd, id_partie:str, id_joueur:str, id_piece:str, sens:in
     try:
         c.execute("UPDATE Pieces SET sens = ?, place = ? WHERE id_partie = ? AND id_piece = ? AND id_joueur = ?;", (sens, 1, id_partie, id_piece, id_joueur))
     except Exception as e:
-        print(e)
         return False, e
     # mise à jour des cases du plateau
     for position in cases:
@@ -101,7 +99,6 @@ def ajout_pieces_debut_partie(bdd, id_partie:str, id_joueur:list[str])->tuple[bo
                 c.execute("insert into Pieces (id_partie, id_piece, id_joueur, sens, place) values (?, ?, ?, ?, ?);", (id_partie, e, id, -1, 0))
 
             except Exception as e:
-                print(e)
                 return False, e
     bdd.commit()
 
