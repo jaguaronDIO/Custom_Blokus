@@ -146,7 +146,6 @@ def placer_piece(
                     if plateau[y + i][x + j] == 0 and verifier_regle1(plateau, x + j, y + i, joueur):  # case non occupée et vérifie la regle de ne pas coller une pièce à une autre de sa couleur
                         if (not coin_valide):  #  si au moins un coin est connecté à la pièce, on ne vérifie pas les autres
                             coin_valide = verifier_regle2(plateau, x + j, y + i, joueur, premier_coup)
-                            print("e", coin_valide)
                         plateau[y + i][x + j] = 5  # placer la pièce sur le plateau en attente de validation
                         L_cases.append((x + j, y + i))
                     else:

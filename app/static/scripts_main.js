@@ -98,15 +98,13 @@ function placer(x) {
   if (is_keep[0]) {
     piece = [is_keep[1], x.id, orientation];
     $.ajax({
-      url: "/placer?game_id=",
+      url: "/placer",
       type: "POST",
       contentType: "application/json;charset=UTF-8",
       data: JSON.stringify({ piece }),
       success: function (response) {
         updateBoard(response.tab);
-        console.log("8");
-        rotate_board();
-        changement_joueurs();
+        updatePieces(response.pj1, response.pj2, response.pj3, response.pj4)
         if (!response.bool) {
           alert("Vous ne pouvez pas placer cette pièce ici.");
         }
@@ -172,4 +170,40 @@ function updateBoard(tab) {
       }
     }
   }  
+}
+
+function updatePieces(pj1, pj2, pj3, pj4) {
+  var pieceUsedJ1 = Array.from({ length: 21 }, (_, i) => i + 1);
+  var pieceUsedJ2 = Array.from({ length: 21 }, (_, i) => i + 1);
+  var pieceUsedJ3 = Array.from({ length: 21 }, (_, i) => i + 1);
+  var pieceUsedJ4 = Array.from({ length: 21 }, (_, i) => i + 1);
+  pieceUsedJ1 = pieceUsedJ1.filter(num => !pj1.includes(num));
+  pieceUsedJ1.forEach(
+    (element) =>  {p = document.getElementById("r"+element);
+    if (p){
+      p.remove()
+    }
+  });
+  pieceUsedJ2 = pieceUsedJ2.filter(num => !pj2.includes(num));
+  pieceUsedJ2.forEach(
+    (element) =>  {p = document.getElementById("v"+element);
+    if (p){
+      p.remove()
+    }
+  });
+  pieceUsedJ3 = pieceUsedJ3.filter(num => !pj3.includes(num));
+  pieceUsedJ3.forEach(
+    (element) =>  {p = document.getElementById("b"+element);
+    if (p){
+      p.remove()
+    }
+  });
+  pieceUsedJ4 = pieceUsedJ4.filter(num => !pj4.includes(num));
+  pieceUsedJ4.forEach(
+    (element) =>  {p = document.getElementById("j"+element);
+    if (p){
+      p.remove()
+    }
+  });
+
 }

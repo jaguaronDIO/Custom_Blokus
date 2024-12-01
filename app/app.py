@@ -144,9 +144,18 @@ def placer():
             cell.copy() for cell in session['board']
         ]  # si la pièce est placée on change session['board_avant'] on ne pourra donc plus retourner en arrière
         r=ajout_piece_plateau(bdd, game_id, player_id, id_piece, orientation, pieces)
-        print(r)
         update_tour(bdd, game_id)
-    return jsonify(tab=session['board'], bool=is_placed)  # pareil que preview
+
+    id_rouge = id_joueur_from_couleur(bdd, game_id, 1)
+    id_vert = id_joueur_from_couleur(bdd, game_id, 2)
+    id_bleu = id_joueur_from_couleur(bdd, game_id, 3)
+    id_jaune = id_joueur_from_couleur(bdd, game_id, 4)
+    pj1 = pieces_restantes_joueur(bdd, game_id, id_rouge)
+    pj2 = pieces_restantes_joueur(bdd, game_id, id_vert)
+    pj3 = pieces_restantes_joueur(bdd, game_id, id_bleu)
+    pj4 = pieces_restantes_joueur(bdd, game_id, id_jaune)
+
+    return jsonify(tab=session['board'], pj1=pj1, pj2=pj2, pj3=pj3, pj4=pj4, bool=is_placed)  # pareil que preview
 
 
 @app.route("/back", methods=["POST", "GET"])
@@ -158,7 +167,6 @@ def back():
     """
     global tab, tab_avant
     session['board'] = [cell.copy() for cell in session['board_avant']]
-
     return jsonify(tab=session['board'])
 
 
@@ -183,10 +191,10 @@ def create_game():
     couleurj4 =  request.form.get('couleurj4')
 
     creer_partie_bdd(db, game_id)
-    ajouter_joueur_partie(db, idJ4, game_id, couleurj4)
     ajouter_joueur_partie(db, idJ1, game_id, couleurj1)
     ajouter_joueur_partie(db, idJ2, game_id, couleurj2)
     ajouter_joueur_partie(db, idJ3, game_id, couleurj3)
+    ajouter_joueur_partie(db, idJ4, game_id, couleurj4)
 
     ajout_pieces_debut_partie(db, game_id, [idJ1, idJ2, idJ3, idJ4])
 
@@ -225,7 +233,6 @@ def partie():
     game_id = session['game_id']
     board = session['board']
     session['board_avant'] = [cell.copy() for cell in board]
-    print(board)
     return render_template("main.html", game_id=game_id, tab = board) 
 
 @app.route("/tour")
