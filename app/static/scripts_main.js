@@ -84,6 +84,7 @@ function load(){
     success: function (response) {
       tour_joueur = response
       changement_joueurs();
+      rotate_board();
     },
   });
   $.ajax({
