@@ -41,11 +41,11 @@ function clavier(x) {
 
 function rotate_board() {
   // fais tourner le plateau
-  if (tour_joueur == 0) {
+  if (tour_joueur == 1) {
     plateau.style.rotate = "0deg";
-  } else if (tour_joueur == 1) {
-    plateau.style.rotate = "90deg";
   } else if (tour_joueur == 2) {
+    plateau.style.rotate = "90deg";
+  } else if (tour_joueur == 3) {
     plateau.style.rotate = "180deg";
   } else {
     plateau.style.rotate = "270deg";
@@ -54,17 +54,17 @@ function rotate_board() {
 
 function changement_joueurs() {
   // change de joueur qui peut jouer
-  if (tour_joueur == 0) {
+  if (tour_joueur == 1) {
     jv.className = "joueur-suivant";
     jr.className = "joueur-actif";
     jj.className = "joueur-attente-1";
     jb.className = "joueur-attente-2";
-  } else if (tour_joueur == 1) {
+  } else if (tour_joueur == 2) {
     jb.className = "joueur-suivant";
     jv.className = "joueur-actif";
     jr.className = "joueur-attente-1";
     jj.className = "joueur-attente-2";
-  } else if (tour_joueur == 2) {
+  } else if (tour_joueur == 3) {
     jj.className = "joueur-suivant";
     jb.className = "joueur-actif";
     jv.className = "joueur-attente-1";
