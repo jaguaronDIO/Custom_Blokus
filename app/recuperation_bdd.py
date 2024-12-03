@@ -163,3 +163,11 @@ def joueur_partie(bdd, id_partie:str)->list[str]:
     c.execute("select id_joueur from Joueurs_Partie where id_partie=(?);", (id_partie,))
     id_joueurs = c.fetchall()
     return [i[0] for i in id_joueurs] #on traite les ID pour les renvoyer dans une liste 
+
+
+def list_parties(bdd)-> list[str]:
+    '''Renvoie tous les IDs de chaque partie'''
+    c = bdd.cursor()
+    c.execute("SELECT id_partie FROM Parties")
+    game_id = c.fetchall()
+    return [i[0] for i in game_id]

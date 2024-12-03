@@ -34,17 +34,11 @@ partie_id = 1
 
 @app.route("/")
 def main():
-    """Construit la page de jeu
+    bdd=get_db()
+    game_ids = list_parties(bdd)
 
-    Returns:
-        HTML: page de jeu
-    """
     return render_template(
-        "main.html",
-        tab=session['board'],
-        pseudo=pseudo,
-        niveau=niveau,
-        partie_id=partie_id,
+        "parties.html", data=game_ids
     )
 
 
