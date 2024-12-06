@@ -17,19 +17,7 @@ app = Flask(__name__)
 
 app.secret_key = 'mdpsecretdefou'
 
-'''tab = p.creer_plateau_vide()
-tab[0][0] = 1
-tab[0][19] = 3
-tab[19][0] = 2
-tab[19][19] = 4'''
-
-#tab_avant = [cell.copy() for cell in tab]
-
 couleurs = {"r": 1, "v": 2, "j": 3, "b": 4}
-
-pseudo = "admin"
-niveau = float("inf")
-partie_id = 1
 
 
 @app.route("/")
@@ -50,7 +38,6 @@ def preview():
         JSON(tab) : tableau de preview
         JSON(bool) : True si il y a la place d'afficher la pièce False sinon
     """
-    global tab
     session['board'] = [
         cell.copy() for cell in session['board_avant']
     ]  # passe au tableau d'avant la preview d'avant celle-ci
@@ -102,7 +89,6 @@ def placer():
         JSON(tab) : tableau de placement
         JSON(bool) : True si règles respectées false sinon
     """
-    global tab, tab_avant
     bdd=get_db()
     game_id = session["game_id"]
     num_player=tour_actuel(bdd, game_id)
@@ -159,7 +145,6 @@ def back():
     Returns:
         JSON(tab): tableau d'avant la preview
     """
-    global tab, tab_avant
     session['board'] = [cell.copy() for cell in session['board_avant']]
     return jsonify(tab=session['board'])
 

@@ -149,7 +149,7 @@ def placer_piece(
                         L_cases.append((x + j, y + i))
                     else:
                         plateau = restaurer_plateau(plateau)
-                        return False
+                        return False, []
     # La pièce est placée temporaiement sur le plateau
     # si elle est connectée à un coin d'une pièce de même couleur, on valide son placement
     afficher_plateau_console(plateau)
