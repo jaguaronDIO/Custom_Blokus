@@ -71,23 +71,24 @@ function changement_joueurs() {
     jj.className = "joueur-attente-1";
     jb.className = "joueur-attente-2";
   } else if (tour_joueur == 2) {
-    jb.className = "joueur-suivant";
-    jv.className = "joueur-actif";
-    jr.className = "joueur-attente-1";
-    jj.className = "joueur-attente-2";
-  } else if (tour_joueur == 3) {
     jj.className = "joueur-suivant";
-    jb.className = "joueur-actif";
-    jv.className = "joueur-attente-1";
+    jv.className = "joueur-actif";
+    jb.className = "joueur-attente-1";
     jr.className = "joueur-attente-2";
+  } else if (tour_joueur ==3) {
+    jb.className = "joueur-suivant";
+    jj.className = "joueur-actif";
+    jr.className = "joueur-attente-1";
+    jv.className = "joueur-attente-2";
   } else {
     jr.className = "joueur-suivant";
-    jj.className = "joueur-actif";
-    jb.className = "joueur-attente-1";
-    jv.className = "joueur-attente-2";
+    jb.className = "joueur-actif";
+    jv.className = "joueur-attente-1";
+    jj.className = "joueur-attente-2";
   }
 }
 function load(){
+  //recupere l'etat de la partie et met a jour la page 
   $.ajax({
     url: "/tour",
     type: "GET",
@@ -139,8 +140,8 @@ function placer(x) {
       contentType: "application/json;charset=UTF-8",
       data: JSON.stringify({ piece }),
       success: function (response) {
-        if (tour_joueur == 3) {
-          tour_joueur = 0;
+        if (tour_joueur == 4) {
+          tour_joueur = 1;
         } else {
           tour_joueur = tour_joueur + 1;
         }
@@ -237,14 +238,14 @@ function updatePieces(pj1, pj2, pj3, pj4) {
   });
   pieceUsedJ3 = pieceUsedJ3.filter(num => !pj3.includes(num));
   pieceUsedJ3.forEach(
-    (element) =>  {p = document.getElementById("b"+element);
+    (element) =>  {p = document.getElementById("j"+element);
     if (p){
       p.remove()
     }
   });
   pieceUsedJ4 = pieceUsedJ4.filter(num => !pj4.includes(num));
   pieceUsedJ4.forEach(
-    (element) =>  {p = document.getElementById("j"+element);
+    (element) =>  {p = document.getElementById("b"+element);
     if (p){
       p.remove()
     }

@@ -126,7 +126,7 @@ def placer():
         premier_tour = False
     # avant on fait la même chose que dans preview
     symetrie = piece["piece"][3]
-    is_placed = placer_piece(session['board'], id_piece, y, x, joueur, orientation, symetrie)
+    is_placed, pieces = placer_piece(session['board'], id_piece, y, x, joueur, orientation, symetrie, premier_tour)
 
     if is_placed:
         session['board_avant'] = [
@@ -134,8 +134,8 @@ def placer():
         ]  # si la pièce est placée on change session['board_avant'] on ne pourra donc plus retourner en arrière
         #on ajoute la pièce dans la bdd et on change de tour
         
-        r=ajout_piece_plateau(bdd, game_id, player_id, id_piece, orientation, pieces)
-        tour = tour_actuel(bdd, id_partie)
+        r=ajout_piece_plateau(bdd, game_id, player_id, id_piece, orientation, symetrie, pieces)
+        tour = tour_actuel(bdd, game_id)
         update_tour(bdd, game_id, (tour%4)+1)
 
     #on recupere les pieces restantes de chaque joueu
