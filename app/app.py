@@ -1,5 +1,8 @@
 from flask import *
-from plateau import *
+from  bdd_connect import *
+import uuid
+import plateau as p
+import sqlite3
 from ajout_bdd import *
 from recuperation_bdd import *
 from bdd_connect import *
@@ -19,36 +22,18 @@ def test_bdd():
     test_recuperation_bdd(bd)
     return affichage(bd)
 
-
-# ----------------------------------------------------------
-tab = creer_plateau_vide()
-tab[0][0] = 1
-tab[0][19] = 3
-tab[19][0] = 2
-tab[19][19] = 4
-
-tab_avant = [cell.copy() for cell in tab]
+app.secret_key = 'mdpsecretdefou'
 
 couleurs = {"r": 1, "v": 2, "j": 3, "b": 4}
-
-pseudo = "admin"
-niveau = float("inf")
-partie_id = 1
 
 
 @app.route("/")
 def main():
-    """Construit la page de jeu
+    bdd=get_db()
+    game_ids = list_parties(bdd)
 
-    Returns:
-        HTML: page de jeu
-    """
     return render_template(
-        "main.html",
-        tab=tab,
-        pseudo=pseudo,
-        niveau=niveau,
-        partie_id=partie_id,
+        "parties.html", data=game_ids
     )
 
 
@@ -60,9 +45,8 @@ def preview():
         JSON(tab) : tableau de preview
         JSON(bool) : True si il y a la place d'afficher la pièce False sinon
     """
-    global tab
-    tab = [
-        cell.copy() for cell in tab_avant
+    session['board'] = [
+        cell.copy() for cell in session['board_avant']
     ]  # passe au tableau d'avant la preview d'avant celle-ci
 
     piece = request.get_json()  # récupère les données brutes envoyées par ajax
@@ -93,16 +77,16 @@ def preview():
     )  # suite à quelques opérations on a des coordonnées exploitables
     symetrie = piece["piece"][3]
     is_placed = placer_piece(
-        tab, id_piece, y, x, joueur, orientation, symetrie, True, True
+        session['board'], id_piece, y, x, joueur, orientation, symetrie, True, True
     )
 
     if not is_placed:
-        tab = [
-            cell.copy() for cell in tab_avant
+        session['board'] = [
+            cell.copy() for cell in session['board_avant']
         ]  # si pas placée on revient au tableau d'avant (fais disparaitre la pièce)
 
     return jsonify(
-        tab=tab, bool=is_placed
+        tab=session['board'], bool=is_placed
     )  # renvoie le tableau et si la pièce à été placée sous format json
 
 
@@ -114,9 +98,14 @@ def placer():
         JSON(tab) : tableau de placement
         JSON(bool) : True si règles respectées false sinon
     """
-    global tab, tab_avant
+    bdd=get_db()
+    game_id = session["game_id"]
+    num_player=tour_actuel(bdd, game_id)
+    player_id=id_joueur_from_couleur(bdd, game_id, num_player)
     piece = request.get_json()
     exploit = piece["piece"][0]
+    session["num_tour"] = num_tour_partie(bdd, game_id)
+
 
     orientation = piece["piece"][2]
 
@@ -124,25 +113,38 @@ def placer():
 
     type_piece = exploit[1 : len(exploit)]
     id_piece = int(type_piece)
-
+    #a commenter
     case_coord = piece["piece"][1]
     case_coord = case_coord[1 : len(case_coord) - 1]
     case_coord = case_coord.split(", ")
     case_coord = [int(x) for x in case_coord]
     x, y = case_coord[0], case_coord[1]
-
-    tab = [cell.copy() for cell in tab_avant]
-
+    session['board'] = [cell.copy() for cell in session['board_avant']]
+    if session["num_tour"] <4 : 
+        premier_tour = True
+    else:
+        premier_tour = False
     # avant on fait la même chose que dans preview
     symetrie = piece["piece"][3]
-    is_placed = placer_piece(tab, id_piece, y, x, joueur, orientation, symetrie)
+    is_placed = placer_piece(session['board'], id_piece, y, x, joueur, orientation, symetrie)
 
     if is_placed:
-        tab_avant = [
-            cell.copy() for cell in tab
-        ]  # si la pièce est placée on change tab_avant on ne pourra donc plus retourner en arrière
+        session['board_avant'] = [
+            cell.copy() for cell in session['board']
+        ]  # si la pièce est placée on change session['board_avant'] on ne pourra donc plus retourner en arrière
+        r=ajout_piece_plateau(bdd, game_id, player_id, id_piece, orientation, pieces)
+        update_tour(bdd, game_id)
 
-    return jsonify(tab=tab, bool=is_placed)  # pareil que preview
+    id_rouge = id_joueur_from_couleur(bdd, game_id, 1)
+    id_vert = id_joueur_from_couleur(bdd, game_id, 2)
+    id_jaune = id_joueur_from_couleur(bdd, game_id, 3)
+    id_bleu = id_joueur_from_couleur(bdd, game_id, 4)
+    pj1 = pieces_restantes_joueur(bdd, game_id, id_rouge)
+    pj2 = pieces_restantes_joueur(bdd, game_id, id_vert)
+    pj3 = pieces_restantes_joueur(bdd, game_id, id_jaune)
+    pj4 = pieces_restantes_joueur(bdd, game_id, id_bleu)
+
+    return jsonify(tab=session['board'], pj1=pj1, pj2=pj2, pj3=pj3, pj4=pj4, bool=is_placed)  # pareil que preview
 
 
 @app.route("/back", methods=["POST", "GET"])
@@ -152,11 +154,94 @@ def back():
     Returns:
         JSON(tab): tableau d'avant la preview
     """
-    global tab, tab_avant
-    tab = [cell.copy() for cell in tab_avant]
+    session['board'] = [cell.copy() for cell in session['board_avant']]
+    return jsonify(tab=session['board'])
 
-    return jsonify(tab=tab)
 
+@app.route("/new_game")
+def new_game():
+    return render_template("new_game.html")
+
+@app.route("/create_game", methods=["POST"])
+def create_game():
+    db = get_db()
+
+    game_id = uuid.uuid4().hex
+
+    idJ1 = uuid.uuid4().hex
+    idJ2 = uuid.uuid4().hex
+    idJ3 = uuid.uuid4().hex
+    idJ4 = uuid.uuid4().hex
+
+    couleurj1 =  request.form.get('couleurj1')
+    couleurj2 =  request.form.get('couleurj2')
+    couleurj3 =  request.form.get('couleurj3')
+    couleurj4 =  request.form.get('couleurj4')
+
+    creer_partie_bdd(db, game_id)
+    ajouter_joueur_partie(db, idJ1, game_id, couleurj1)
+    ajouter_joueur_partie(db, idJ2, game_id, couleurj2)
+    ajouter_joueur_partie(db, idJ3, game_id, couleurj3)
+    ajouter_joueur_partie(db, idJ4, game_id, couleurj4)
+
+    ajout_pieces_debut_partie(db, game_id, [idJ1, idJ2, idJ3, idJ4])
+
+    return redirect("/info_game?game_id="+game_id)
+
+@app.route("/info_game")
+def info_game():
+    game_id = request.args.get('game_id', type=str)
+    return render_template("info_game.html", game_id=game_id)
+
+
+@app.route("/launch_game/<string:game_id>")
+def launch_game(game_id):
+    bdd = get_db()
+    session['game_id'] = game_id
+    board=reconstituer_plateau(bdd, game_id)    
+    session['board'] = board
+    id_joueur=joueur_partie(bdd, game_id)
+    session["j1"] = id_joueur[0]
+    session["j2"] = id_joueur[1]
+    session["j3"] = id_joueur[2]
+    session["j4"] = id_joueur[3]
+    session["num_tour"] = tour_actuel(bdd, game_id)
+    return redirect("/partie")
+
+@app.route("/get_plateau")
+def get_plateau():
+    bdd = get_db()
+    game_id = request.args.get('game_id', type=str)
+    board=reconstituer_plateau(bdd, game_id)
+    return board
+
+
+@app.route("/partie")
+def partie():
+    game_id = session['game_id']
+    board = session['board']
+    session['board_avant'] = [cell.copy() for cell in board]
+    return render_template("main.html", game_id=game_id, tab = board) 
+
+@app.route("/tour")
+def tour():
+    db = get_db()
+    num=tour_actuel(db, session["game_id"])
+    return jsonify(num)
+
+@app.route("/get_piece")
+def get_piece():
+    bdd = get_db()
+    game_id = session["game_id"]
+    id_rouge = id_joueur_from_couleur(bdd, game_id, 1)
+    id_vert = id_joueur_from_couleur(bdd, game_id, 2)
+    id_jaune = id_joueur_from_couleur(bdd, game_id, 3)
+    id_bleu = id_joueur_from_couleur(bdd, game_id, 4)
+    pj1 = pieces_restantes_joueur(bdd, game_id, id_rouge)
+    pj2 = pieces_restantes_joueur(bdd, game_id, id_vert)
+    pj3 = pieces_restantes_joueur(bdd, game_id, id_jaune)
+    pj4 = pieces_restantes_joueur(bdd, game_id, id_bleu)
+    return jsonify(pj1, pj2, pj3, pj4)
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True, use_reloader=True)

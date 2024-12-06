@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-  <body onload="back()">
+  <body onload="load()">
     <head>
       <title>Work in progress</title>
       <link
@@ -29,11 +29,11 @@
     </head>
 
     <!-- Bandeau du haut de page -->
-    <div class="head" onmouseover="back()">
+    <header class="head" onmouseover="back()">
       <div class="head-elements">Pseudo : {{pseudo}}</div>
       <div class="head-elements">Niveau : {{niveau}}</div>
-      <div class="head-elements">ID de la partie : {{partie_id}}</div>
-    </div>
+      <div class="head-elements">ID de la partie : {{game_id}}</div>
+    </header>
 
     <div class="plateau-et-joueurs">
       <div class="joueur-actif" onmouseover="back()" id="jr">

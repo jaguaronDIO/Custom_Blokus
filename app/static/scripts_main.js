@@ -52,11 +52,11 @@ function clavier(x) {
 
 function rotate_board() {
   // fais tourner le plateau
-  if (tour_joueur == 0) {
+  if (tour_joueur == 1) {
     plateau.style.rotate = "0deg";
-  } else if (tour_joueur == 1) {
-    plateau.style.rotate = "90deg";
   } else if (tour_joueur == 2) {
+    plateau.style.rotate = "90deg";
+  } else if (tour_joueur == 3) {
     plateau.style.rotate = "180deg";
   } else {
     plateau.style.rotate = "270deg";
@@ -65,17 +65,17 @@ function rotate_board() {
 
 function changement_joueurs() {
   // change de joueur qui peut jouer
-  if (tour_joueur == 0) {
+  if (tour_joueur == 1) {
     jv.className = "joueur-suivant";
     jr.className = "joueur-actif";
     jj.className = "joueur-attente-1";
     jb.className = "joueur-attente-2";
-  } else if (tour_joueur == 1) {
+  } else if (tour_joueur == 2) {
     jb.className = "joueur-suivant";
     jv.className = "joueur-actif";
     jr.className = "joueur-attente-1";
     jj.className = "joueur-attente-2";
-  } else if (tour_joueur == 2) {
+  } else if (tour_joueur == 3) {
     jj.className = "joueur-suivant";
     jb.className = "joueur-actif";
     jv.className = "joueur-attente-1";
@@ -87,7 +87,32 @@ function changement_joueurs() {
     jv.className = "joueur-attente-2";
   }
 }
-
+function load(){
+  $.ajax({
+    url: "/tour",
+    type: "GET",
+    contentType: "application/json;charset=UTF-8",
+    success: function (response) {
+      tour_joueur = response
+      changement_joueurs();
+      rotate_board();
+    },
+  });
+  $.ajax({
+    url: "/get_piece",
+    type: "GET",
+    contentType: "application/json;charset=UTF-8",
+    success: function (response) {
+      pj1 = response[0];
+      pj2 = response[1];
+      pj3 = response[2];
+      pj4 = response[3];
+      updatePieces(pj1, pj2, pj3, pj4);
+    },
+  });
+  back();
+  
+}
 function deselect(x) {
   // déselectionne la pièce selectionnée si on click ailleur que sur une pièce
   if (
@@ -114,7 +139,16 @@ function placer(x) {
       contentType: "application/json;charset=UTF-8",
       data: JSON.stringify({ piece }),
       success: function (response) {
+        if (tour_joueur == 3) {
+          tour_joueur = 0;
+        } else {
+          tour_joueur = tour_joueur + 1;
+        }
+        rotate_board();
+        changement_joueurs();
         updateBoard(response.tab);
+        updatePieces(response.pj1, response.pj2, response.pj3, response.pj4);
+        
         if (!response.bool) {
           alert("Vous ne pouvez pas placer cette pièce ici.");
         }
@@ -179,5 +213,41 @@ function updateBoard(tab) {
         }
       }
     }
-  }
+  }  
+}
+
+function updatePieces(pj1, pj2, pj3, pj4) {
+  var pieceUsedJ1 = Array.from({ length: 21 }, (_, i) => i + 1);
+  var pieceUsedJ2 = Array.from({ length: 21 }, (_, i) => i + 1);
+  var pieceUsedJ3 = Array.from({ length: 21 }, (_, i) => i + 1);
+  var pieceUsedJ4 = Array.from({ length: 21 }, (_, i) => i + 1);
+  pieceUsedJ1 = pieceUsedJ1.filter(num => !pj1.includes(num));
+  pieceUsedJ1.forEach(
+    (element) =>  {p = document.getElementById("r"+element);
+    if (p){
+      p.remove()
+    }
+  });
+  pieceUsedJ2 = pieceUsedJ2.filter(num => !pj2.includes(num));
+  pieceUsedJ2.forEach(
+    (element) =>  {p = document.getElementById("v"+element);
+    if (p){
+      p.remove()
+    }
+  });
+  pieceUsedJ3 = pieceUsedJ3.filter(num => !pj3.includes(num));
+  pieceUsedJ3.forEach(
+    (element) =>  {p = document.getElementById("b"+element);
+    if (p){
+      p.remove()
+    }
+  });
+  pieceUsedJ4 = pieceUsedJ4.filter(num => !pj4.includes(num));
+  pieceUsedJ4.forEach(
+    (element) =>  {p = document.getElementById("j"+element);
+    if (p){
+      p.remove()
+    }
+  });
+
 }

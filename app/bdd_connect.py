@@ -1,8 +1,10 @@
 from flask import g
 import sqlite3
+import os
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))  
+DATABASE = os.path.join(BASE_DIR, 'data', 'bdd.db')  #definition relative du chemin de la bdd
 
-DATABASE = 'data/bdd.db'
 
 # ----------------------------------------------------------
 # Chargement et Fermerture de la base de données
