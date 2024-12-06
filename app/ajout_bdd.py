@@ -104,8 +104,4 @@ def initialisation_pieces_joueur(bdd, id_partie:str, id_joueur:str)->bool:
     except:
         return False
         
-def update_tour(bdd, id_partie):
-    c = bdd.cursor()
-    tour = tour_actuel(bdd, id_partie)
-    c.execute("UPDATE Parties SET tour_joueur = ? WHERE id_partie = ? ;", ((tour%4)+1, id_partie))
-    bdd.commit()
+

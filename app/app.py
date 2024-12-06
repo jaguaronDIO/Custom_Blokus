@@ -132,9 +132,13 @@ def placer():
         session['board_avant'] = [
             cell.copy() for cell in session['board']
         ]  # si la pièce est placée on change session['board_avant'] on ne pourra donc plus retourner en arrière
+        #on ajoute la pièce dans la bdd et on change de tour
+        
         r=ajout_piece_plateau(bdd, game_id, player_id, id_piece, orientation, pieces)
-        update_tour(bdd, game_id)
+        tour = tour_actuel(bdd, id_partie)
+        update_tour(bdd, game_id, (tour%4)+1)
 
+    #on recupere les pieces restantes de chaque joueu
     id_rouge = id_joueur_from_couleur(bdd, game_id, 1)
     id_vert = id_joueur_from_couleur(bdd, game_id, 2)
     id_jaune = id_joueur_from_couleur(bdd, game_id, 3)
@@ -160,10 +164,12 @@ def back():
 
 @app.route("/new_game")
 def new_game():
+    '''cette route permet a l'utilisateur de cree une nouvelle partie'''
     return render_template("new_game.html")
 
 @app.route("/create_game", methods=["POST"])
 def create_game():
+    '''On initialise une nouvelle partie et on l'inscrit dans la bdd'''
     db = get_db()
 
     game_id = uuid.uuid4().hex
@@ -184,18 +190,25 @@ def create_game():
     ajouter_joueur_partie(db, idJ3, game_id, couleurj3)
     ajouter_joueur_partie(db, idJ4, game_id, couleurj4)
 
-    ajout_pieces_debut_partie(db, game_id, [idJ1, idJ2, idJ3, idJ4])
+    initialisation_pieces_joueur(db, game_id, idJ1)
+    initialisation_pieces_joueur(db, game_id, idJ2)
+    initialisation_pieces_joueur(db, game_id, idJ3)
+    initialisation_pieces_joueur(db, game_id, idJ4)
+
 
     return redirect("/info_game?game_id="+game_id)
 
 @app.route("/info_game")
 def info_game():
+    '''Cette route permet de recuperer les infos d'une partie'''
     game_id = request.args.get('game_id', type=str)
     return render_template("info_game.html", game_id=game_id)
 
 
 @app.route("/launch_game/<string:game_id>")
 def launch_game(game_id):
+    '''Cette route permet de lancer une partie pour la premiere fois ou de relancer une partie deja en cours'''
+
     bdd = get_db()
     session['game_id'] = game_id
     board=reconstituer_plateau(bdd, game_id)    
@@ -208,16 +221,17 @@ def launch_game(game_id):
     session["num_tour"] = tour_actuel(bdd, game_id)
     return redirect("/partie")
 
-@app.route("/get_plateau")
-def get_plateau():
+@app.route("/get_plateau/<string:game_id>")
+def get_plateau(launch_game):
+    '''cette route permet de recuperer le plateau d'une partie'''
     bdd = get_db()
-    game_id = request.args.get('game_id', type=str)
     board=reconstituer_plateau(bdd, game_id)
     return board
 
 
 @app.route("/partie")
 def partie():
+    '''Cette route permet de jouer a une partie'''
     game_id = session['game_id']
     board = session['board']
     session['board_avant'] = [cell.copy() for cell in board]
@@ -225,12 +239,14 @@ def partie():
 
 @app.route("/tour")
 def tour():
+    '''cette route permet de recuperer le numero du tour de la partie en cours'''
     db = get_db()
     num=tour_actuel(db, session["game_id"])
     return jsonify(num)
 
 @app.route("/get_piece")
 def get_piece():
+    '''cette route permet de recuperer les pices restantes de chaque joueurs de la partie en cours'''
     bdd = get_db()
     game_id = session["game_id"]
     id_rouge = id_joueur_from_couleur(bdd, game_id, 1)

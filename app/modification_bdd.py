@@ -31,3 +31,9 @@ def annuler_dernier_coup(bdd, id_partie:str)->bool:
         return True, "Coup annulé"
     except:
         return False, "Une erreur est survenue"
+
+
+def update_tour(bdd, id_partie, nouveau_tour):
+    c = bdd.cursor()
+    c.execute("UPDATE Parties SET tour_joueur = ? WHERE id_partie = ? ;", (nouveau_tour, id_partie))
+    bdd.commit()
