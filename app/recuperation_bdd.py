@@ -150,14 +150,14 @@ def tour_actuel(bdd, id_partie:str) -> int:
 
 
 def id_joueur_from_couleur(bdd, id_partie:str, couleur:int)->set:
-    """Renvoie la couleur d'un joueur dans une partie"""
+    """Renvoie l'ID d'un joueur dans une partie en fonction de sa couleur"""
     c = bdd.cursor()
     c.execute("select id_joueur from Joueurs_Partie where id_partie=(?) and couleur=(?);", (id_partie, couleur))
     id_joueur = c.fetchall()[0][0]
     return id_joueur
 
 
-def joueur_partie(bdd, id_partie:str)->list[str]:
+def joueurs_partie(bdd, id_partie:str)->list[str]:
     """Renvoie les joueurs d'une partie"""
     c = bdd.cursor()
     c.execute("select id_joueur from Joueurs_Partie where id_partie=(?);", (id_partie,))

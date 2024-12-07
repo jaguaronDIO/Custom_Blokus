@@ -213,7 +213,7 @@ def launch_game(game_id):
     session["game_id"] = game_id
     board = reconstituer_plateau(bdd, game_id)
     session["board"] = board
-    id_joueur = joueur_partie(bdd, game_id)
+    id_joueur = joueurs_partie(bdd, game_id)
     session["j1"] = id_joueur[0]
     session["j2"] = id_joueur[1]
     session["j3"] = id_joueur[2]
@@ -265,3 +265,7 @@ def get_piece():
 
 if __name__ == "__main__":
     app.run(debug=True, use_reloader=True)
+
+@app.teardown_appcontext
+def fermeture(exception):
+    close_connection(exception)

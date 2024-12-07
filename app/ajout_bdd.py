@@ -52,7 +52,7 @@ def ajouter_joueur_partie(bdd, id_joueur:str, id_partie:str, couleur:int)->tuple
         bdd.commit()
 
         return True, "Vous avez rejoint la partie"
-    except Exception as e:
+    except:
         return False, "Une erreur est survenue"
 
 def ajout_piece_plateau(bdd, id_partie:str, id_joueur:str, id_piece:str, orientation:int, symetrie:int, cases:list[tuple[int, int]])->tuple[bool, str]:
