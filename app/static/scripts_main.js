@@ -2,10 +2,10 @@ let is_keep = [false, -1]; // stocke la pièce sélectionnée vaut [false, -1] q
 let orientation = 0; // stocke l'orientation des pièces
 let element; // stocke la case ou se trouve la souris lors d'une preview
 let tour_joueur = 0; // tour du joueur de 0 à 3
-let symétrie = 0; // état de la symétrie 0 à 2
+let symétrie = 0; // état de la symétrie 0 à 1
 
-document.addEventListener("keypress", clavier); // lorsqu'une touche est préssée appelle clavier
-document.addEventListener("click", deselect); // lorsqu'on click appelle deselect
+document.addEventListener("keypress", clavier); // lorsqu'une touche est pressée appelle clavier
+document.addEventListener("click", deselect); // lorsqu'on clique appelle deselect
 document.addEventListener("wheel", rotate); // lorqu'on fait rouler la molette appelle rotate
 
 function rotate() {
@@ -24,7 +24,7 @@ function desactive_piece(piece) {
 }
 
 function sym() {
-  if (symétrie == 2) {
+  if (symétrie == 1) {
     symétrie = 0;
   } else {
     symétrie = symétrie + 1;
@@ -33,7 +33,7 @@ function sym() {
 }
 
 function clavier(x) {
-  // s'occupe de tout ce qui touche au clavier
+  // s'occupe de ce qu'il se passe lorsqu'une touche est pressée
   let key = x.key;
   if (key == "n" || key == "N") {
     if (tour_joueur == 3) {

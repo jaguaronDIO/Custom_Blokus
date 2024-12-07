@@ -106,15 +106,14 @@ def transformation_piece(id_piece:int, rotation:int, symetrie:int) -> list[list[
     piece = Dpieces[id_piece][:]
     # pièce orientée vers le nord (par défault)
     if rotation == 1:  # est
-       piece = numpy.rot90(piece)
+       piece = numpy.rot90(piece, k=-1)
     elif rotation == 2:  # sud
        piece = numpy.rot90(piece, k=2)
     elif rotation == 3:  # ouest
-       piece = numpy.rot90(piece, k=-1)
+       piece = numpy.rot90(piece, k=1)
 
-    if symetrie == 1:  # symétrie axiale horizontale
-       piece = numpy.flipud(piece)
-    elif symetrie == 2:  # symétrie axiale verticale
+    # symétrie axiale verticale
+    if symetrie == 1:
        piece = numpy.fliplr(piece)
 
     return piece

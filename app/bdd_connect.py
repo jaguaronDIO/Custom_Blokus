@@ -24,7 +24,3 @@ def close_connection(exception):
     db = getattr(g, "_database", None)
     if db is not None:
         db.close()
-
-
-def init_bdd(app):
-    app.teardown_appcontext(close_connection)
