@@ -81,7 +81,7 @@ def ajout_piece_plateau(bdd, id_partie:str, id_joueur:str, id_piece:str, orienta
             return False, "La pièce n'a pas pu être posée"
         
     # mise à jour de l'historique
-    indice = num_tour_partie(bdd, id_partie) + 1
+    indice = tour_actuel(bdd, id_partie) + 1
     try:
         c.execute("insert into Historique (id_partie, id_piece, id_joueur, indice) values (?, ?, ?, ?);", (id_partie, id_piece, id_joueur, indice))
         bdd.commit()
@@ -97,11 +97,9 @@ def initialisation_pieces_joueur(bdd, id_partie:str, id_joueur:str)->bool:
         try:
             c.execute("insert into Pieces (id_partie, id_piece, id_joueur, orientation, symetrie, place) values (?, ?, ?, NULL, NULL, 0);", (id_partie, i, id_joueur))
         except:
-            return False
+            return False, "Les pièces ont déjà été initialisées"
     try:
         bdd.commit()
-        return True
+        return True, "Les pièces ont été initialisées"
     except:
-        return False
-        
-
+        return False, "Une erreur est survenue"
