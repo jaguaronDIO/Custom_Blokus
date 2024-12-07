@@ -152,7 +152,6 @@ def placer_piece(
                         return False, []
     # La pièce est placée temporaiement sur le plateau
     # si elle est connectée à un coin d'une pièce de même couleur, on valide son placement
-    afficher_plateau_console(plateau)
     if coin_valide:
         plateau = valider_placement(plateau, joueur, noir)
         return True, L_cases
