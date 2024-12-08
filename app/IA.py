@@ -19,10 +19,81 @@ def territoire(joueur: int, plateau: list[list[int]]) -> int:
     return points
 
 
+def placable(
+    plateau: list[list[int]],
+    id_piece: int,
+    x: int,
+    y: int,
+    joueur: int,
+    orientation: int,
+    symetrie=0,
+    premier_coup=False,
+):
+
+    coin_valide = False
+    piece = recuperer_piece(
+        id_piece, orientation, symetrie
+    )  # récupérer la géométrie de la pièce
+    L_cases = []  # liste des cases recouvertes par la pièce (x, y)
+    for i in range(len(piece)):
+        for j in range(len(piece[i])):
+            if piece[i][j] == 1:  # une case de la pièce est a placer sur le plateau
+                if y + i > 19 or x + j > 19:  # en dehors du plateau
+                    plateau = restaurer_plateau(plateau)
+                    return False
+                if plateau[y + i][x + j] == 0 and verifier_regle1(
+                    plateau, x + j, y + i, joueur
+                ):  # case non occupée et vérifie la regle de ne pas coller une pièce à une autre de sa couleur
+                    if (
+                        not coin_valide
+                    ):  #  si au moins un coin est connecté à la pièce, on ne vérifie pas les autres
+                        coin_valide = verifier_regle2(
+                            plateau, x + j, y + i, joueur, premier_coup
+                        )
+                    plateau[y + i][
+                        x + j
+                    ] = 5  # placer la pièce sur le plateau en attente de validation
+                    L_cases.append((x + j, y + i))
+                else:
+                    plateau = restaurer_plateau(plateau)
+                    return False
+
+    plateau = restaurer_plateau(plateau)
+    if coin_valide:
+        return True
+    else:
+        return False
+
+
+def possibiltes_placement(
+    joueur: int, id_piece: int, plateau: list[list[int]], premier_coup: bool
+):
+    endroits_placables = []
+    for x in range(20):
+        for y in range(20):
+            if plateau[x][y] == 0:
+                for orientation in range(4):
+                    for symetrie in range(2):
+                        oui = placable(
+                            plateau,
+                            id_piece,
+                            x,
+                            y,
+                            joueur,
+                            orientation,
+                            symetrie,
+                            premier_coup,
+                        )
+                        if oui:
+                            endroits_placables.append((x, y, orientation, symetrie))
+    return endroits_placables
+
+
 if __name__ == "__main__":
     """tests"""
     plateau = creer_plateau_vide()
-    for j in range(20):
-        plateau[9][j] = randint(0, 4)
+    placer_piece(plateau, 14, 0, 0, 1, 1, 0, True)
     afficher_plateau_console(plateau)
-    print(territoire(1, plateau))
+    print(possibiltes_placement(1, 21, plateau, False))
+    placer_piece(plateau, 21, 3, 3, 1, 3, 1, False)
+    afficher_plateau_console(plateau)
