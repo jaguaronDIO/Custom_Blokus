@@ -168,6 +168,6 @@ def joueurs_partie(bdd, id_partie:str)->list[str]:
 def liste_parties(bdd)-> list[str]:
     '''Renvoie tous les IDs de chaque partie'''
     c = bdd.cursor()
-    c.execute("SELECT id_partie FROM Parties")
+    c.execute("SELECT id_partie FROM Parties ORDER BY date ASC; ")
     game_id = c.fetchall()
     return [i[0] for i in game_id]
