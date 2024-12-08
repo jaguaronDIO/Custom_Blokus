@@ -140,18 +140,20 @@ function placer(x) {
       contentType: "application/json;charset=UTF-8",
       data: JSON.stringify({ piece }),
       success: function (response) {
-        if (tour_joueur == 4) {
-          tour_joueur = 1;
-        } else {
-          tour_joueur = tour_joueur + 1;
-        }
-        rotate_board();
-        changement_joueurs();
         updateBoard(response.tab);
-        updatePieces(response.pj1, response.pj2, response.pj3, response.pj4);
-        
         if (!response.bool) {
           alert("Vous ne pouvez pas placer cette pièce ici.");
+        }
+        else{
+          if (tour_joueur == 4) {
+            tour_joueur = 1;
+          } else {
+            tour_joueur = tour_joueur + 1;
+          }
+          rotate_board();
+          changement_joueurs();
+          updatePieces(response.pj1, response.pj2, response.pj3, response.pj4);
+          
         }
       },
     });
