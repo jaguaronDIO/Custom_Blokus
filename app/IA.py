@@ -82,7 +82,8 @@ def eval_poss_placements(
     for e in endroits_placables:
         if e[0] not in lst_coord:
             lst_coord.append(e[0])
-    return len(lst_coord)
+    score = -len(lst_coord)
+    return score
 
 
 def eval_grosseur_piece(id_piece):
