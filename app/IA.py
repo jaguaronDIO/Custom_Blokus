@@ -94,6 +94,15 @@ def eval_grosseur_piece(id_piece):
     return score
 
 
+def placement_centre(x, y):
+    score = 0
+    if (9 <= x <= 10) and (9 <= y <= 10):
+        score = 2
+    elif (7 <= x <= 12) and (7 <= y <= 12):
+        score = 1
+    return score
+
+
 if __name__ == "__main__":
     """tests"""
     # plateau = creer_plateau_vide()
