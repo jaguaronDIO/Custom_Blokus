@@ -20,7 +20,7 @@ def ajout_joueur_bdd(bdd, id_joueur:str, pseudo:str)->tuple[bool, str]:
 def creer_partie_bdd(bdd, id_partie:str)->tuple[bool, str]:
     """Créer ci-possible une partie à la base de données.
     Renvoie un booléen selon la réussite et un message associé"""
-    date = time.strftime('%d-%m-%Y')
+    date = time.strftime("%Y-%m-%d %H:%M:%S")
     c = bdd.cursor()
     c.execute("select id_partie from Parties;")
     for tpl in c.fetchall():
@@ -81,7 +81,7 @@ def ajout_piece_plateau(bdd, id_partie:str, id_joueur:str, id_piece:str, orienta
             return False, "La pièce n'a pas pu être posée"
         
     # mise à jour de l'historique
-    indice = tour_actuel(bdd, id_partie) + 1
+    indice = indice_dernier_coup(bdd, id_partie) + 1
     try:
         c.execute("insert into Historique (id_partie, id_piece, id_joueur, indice) values (?, ?, ?, ?);", (id_partie, id_piece, id_joueur, indice))
         bdd.commit()
