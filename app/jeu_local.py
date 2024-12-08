@@ -4,7 +4,6 @@ import uuid
 from plateau import *
 from ajout_bdd import *
 from recuperation_bdd import *
-from bdd_connect import *
 from modification_bdd import *
 
 couleurs = {"r": 1, "v": 2, "j": 3, "b": 4}

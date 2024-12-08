@@ -1,7 +1,4 @@
 from flask import *
-from bdd_connect import *
-from plateau import *
-from ajout_bdd import *
 from recuperation_bdd import *
 from bdd_connect import *
 
