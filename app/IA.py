@@ -85,8 +85,19 @@ def possibiltes_placement(
                             premier_coup,
                         )
                         if oui:
-                            endroits_placables.append((x, y, orientation, symetrie))
+                            endroits_placables.append(((x, y), orientation, symetrie))
     return endroits_placables
+
+
+def eval_poss_placements(
+    joueur: int, id_piece: int, plateau: list[list[int]], premier_coup: bool
+):
+    endroits_placables = possibiltes_placement(joueur, id_piece, plateau, premier_coup)
+    lst_coord = []
+    for e in endroits_placables:
+        if e[0] not in lst_coord:
+            lst_coord.append(e[0])
+    return len(lst_coord)
 
 
 if __name__ == "__main__":
@@ -95,5 +106,4 @@ if __name__ == "__main__":
     placer_piece(plateau, 14, 0, 0, 1, 1, 0, True)
     afficher_plateau_console(plateau)
     print(possibiltes_placement(1, 21, plateau, False))
-    placer_piece(plateau, 21, 3, 3, 1, 3, 1, False)
-    afficher_plateau_console(plateau)
+    print(eval_poss_placements(1, 21, plateau, False))
