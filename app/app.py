@@ -141,7 +141,7 @@ def suivant():
 
 @app.route("/defilement_historique", methods=["POST", "GET"])
 def defilement_historique():
-    """cette route permet de récupérer le plateau à l'état suivant"""
+    """cette route permet de récupérer le plateau à l'indice de la barre de défilement"""
     return defilement_historique_index()
 
 

@@ -30,6 +30,7 @@ success: function (response) {
 
 
 function defilement_historique(value) {
+    // renvoie le plateau a l'état de la barre de défilement
     $.ajax({
         url: "/defilement_historique",
         type: "POST",

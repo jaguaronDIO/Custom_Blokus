@@ -7,15 +7,16 @@ from bdd_connect import *
 
 
 def chargement_hist_initial(id_partie):
+    """Prépare la page de l'historique"""
     bdd = get_db()
     plateau = reconstituer_plateau(bdd, id_partie)
-    afficher_plateau_console(plateau)
     session["indice"] = indice_dernier_coup(bdd, id_partie)
     indice_max = indice_dernier_coup(bdd, id_partie)
     return render_template("historique.html", id_partie=id_partie, plateau=plateau, indice_max=indice_max)
 
 
 def historique_precedent():
+    """Renvoie le plateau à l'état précédent"""
     bdd = get_db()
     id_partie = session["game_id"]
     indice = session["indice"]
@@ -31,6 +32,7 @@ def historique_precedent():
 
 
 def historique_suivant():
+    """Renvoie le plateau à l'état suivant"""
     bdd = get_db()
     id_partie = session["game_id"]
     indice = session["indice"]
@@ -46,6 +48,7 @@ def historique_suivant():
         tab=session["board"], reussite = reussite)
 
 def defilement_historique_index():
+    """Renvoie le plateau à l'indice de la barre de défilement"""
     indice = request.get_json()
     indice = int(indice["value"])
     bdd = get_db()
