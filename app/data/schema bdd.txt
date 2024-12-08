@@ -1,7 +1,9 @@
 CREATE TABLE IF NOT EXISTS "Joueurs" (
     "id_joueur" TEXT PRIMARY KEY NOT NULL,
     "pseudo" TEXT NOT NULL,
-    "niveau" INTEGER
+    "niveau" INTEGER,
+    "bot" INTEGER NOT NULL,
+    CONSTRAINT "bool_bot" CHECK (bot IN (0,1))
 );
 
 CREATE TABLE IF NOT EXISTS "Historique" (
@@ -31,8 +33,12 @@ CREATE TABLE IF NOT EXISTS "Parties" (
     "partie_finie" INTEGER NOT NULL,
     "tour_joueur" INTEGER NOT NULL,
     "date" DATE NOT NULL,
+    "difficulte" INTEGER NOT NULL DEFAULT 0,
+    "online" INTEGER NOT NULL DEFAULT 0,
     CONSTRAINT "parties_pk" PRIMARY KEY("id_partie"),
     CONSTRAINT "bool_partie" CHECK (partie_finie IN (0,1)),
+    CONSTRAINT "type_difficulte" CHECK (difficulte IN (0,1,2,3)),
+    CONSTRAINT "bool_online" CHECK (online IN (0,1)),
     CONSTRAINT "nb_joueur" CHECK (tour_joueur BETWEEN 1 AND 4)
 );
 

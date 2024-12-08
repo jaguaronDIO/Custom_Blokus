@@ -1,7 +1,7 @@
 import time
 from recuperation_bdd import *
 
-def ajout_joueur_bdd(bdd, id_joueur:str, pseudo:str)->tuple[bool, str]:
+def ajout_joueur_bdd(bdd, id_joueur:str, pseudo:str, bot=0)->tuple[bool, str]:
     """Ajoute ci-possible un joueur à la base de données.
     Renvoie un booléen selon la réussite et un message associé"""
     c = bdd.cursor()
@@ -11,13 +11,13 @@ def ajout_joueur_bdd(bdd, id_joueur:str, pseudo:str)->tuple[bool, str]:
             return False, "Pseudo indisponible"
     # le pseudo est disponible    
     try:
-        c.execute("insert into Joueurs (id_joueur, pseudo, niveau) values (?, ?, ?);", (id_joueur, pseudo, 0))
+        c.execute("insert into Joueurs (id_joueur, pseudo, niveau, bot) values (?, ?, ?, ?);", (id_joueur, pseudo, 0, bot))
         bdd.commit()
         return True, "Inscription réussie"
     except:
         return False, "Une erreur est survenue"
 
-def creer_partie_bdd(bdd, id_partie:str)->tuple[bool, str]:
+def creer_partie_bdd(bdd, id_partie:str, difficulte=0, online=0)->tuple[bool, str]:
     """Créer ci-possible une partie à la base de données.
     Renvoie un booléen selon la réussite et un message associé"""
     date = time.strftime('%d-%m-%Y')
@@ -28,7 +28,7 @@ def creer_partie_bdd(bdd, id_partie:str)->tuple[bool, str]:
             return False, "Cette partie existe déjà"
     # la partie peut être créée   
     try:
-        c.execute("insert into Parties (id_partie, partie_finie, tour_joueur, date) values (?, ?, ?, ?);", (id_partie, 0, 1, date))
+        c.execute("insert into Parties (id_partie, partie_finie, tour_joueur, date, difficulte, online) values (?, ?, ?, ?, ?, ?);", (id_partie, 0, 1, date, difficulte, online))
         bdd.commit()
         return True, "Partie créée"
     except:

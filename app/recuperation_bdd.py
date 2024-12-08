@@ -7,12 +7,12 @@ def affichage(bdd):
     c.execute("select * from Joueurs;") # on exécute la requête 
 
     for tpl in c.fetchall(): # on parcours les tuples résultat 1 par 1
-        L_joueurs.append((tpl[0], tpl[1], tpl[2])) # on ajoute le tuple à la liste
+        L_joueurs.append((tpl[0], tpl[1], tpl[2], tpl[3])) # on ajoute le tuple à la liste
     
     L_parties = []
     c.execute("select * from Parties;") # on exécute la requête
     for tpl in c.fetchall(): # on parcours les tuples résultat 1 par 1
-        L_parties.append((tpl[0], tpl[1], tpl[2], tpl[3])) # on ajoute le tuple à la liste
+        L_parties.append((tpl[0], tpl[1], tpl[2], tpl[3], tpl[4], tpl[5])) # on ajoute le tuple à la liste
     
     L_joueurs_partie = []
     c.execute("select * from Joueurs_Partie;") # on exécute la requête
