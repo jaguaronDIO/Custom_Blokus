@@ -85,10 +85,20 @@ def eval_poss_placements(
     return len(lst_coord)
 
 
+def eval_grosseur_piece(id_piece):
+    piece = recuperer_piece(id_piece, 0, 0)
+    score = 0
+    for e in piece:
+        for i in e:
+            score += i
+    return score
+
+
 if __name__ == "__main__":
     """tests"""
-    plateau = creer_plateau_vide()
-    placer_piece(plateau, 14, 0, 0, 1, 1, 0, True)
-    afficher_plateau_console(plateau)
-    print(possibiltes_placement(1, 21, plateau, False))
-    print(eval_poss_placements(1, 21, plateau, False))
+    # plateau = creer_plateau_vide()
+    # placer_piece(plateau, 14, 0, 0, 1, 1, 0, True)
+    # afficher_plateau_console(plateau)
+    # print(possibiltes_placement(1, 21, plateau, False))
+    # print(eval_poss_placements(1, 21, plateau, False))
+    print(eval_grosseur_piece(4))
