@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+  <body onload="load()">
+    <head>
+      <title>Historique</title>
+      <link
+        rel="icon"
+        type="image/png"
+        href="{{ url_for('static', filename='blokus.png') }}"
+      />
+      <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='historique.css') }}"
+      />
+      <script src="{{ url_for('static', filename='jquery.js') }}"></script>
+      <script src="{{ url_for('static', filename='scripts_historique.js') }}"></script>
+    </head>
+
+    <!-- Bandeau du haut de page -->
+    <header class="head">
+      <div class="head-elements">ID de la partie : {{id_partie}}</div>
+    </header>
+      <div class="plateau" id="plateau">
+        <!-- Plateau -->
+        {% for i in range(20) %} {% for j in range(20) %} {% set id = (i,j) %}
+        {% if plateau[i][j] == 0 %}
+        <div
+          class="case"
+          style="background-color: white"
+          id="{{id}}"
+        ></div>
+        {% elif plateau[i][j] == 1 %}
+        <div
+          class="case"
+          style="background-color: red"
+          id="{{id}}"
+        ></div>
+        {% elif plateau[i][j] == 2 %}
+        <div
+          class="case"
+          style="background-color: green"
+          id="{{id}}"
+        ></div>
+        {% elif plateau[i][j] == 3 %}
+        <div
+          class="case"
+          style="background-color: yellow"
+          id="{{id}}"
+        ></div>
+        {% elif plateau[i][j] == 4 %}
+        <div
+          class="case"
+          style="background-color: blue"
+          id="{{id}}"
+        ></div>
+        {% endif %} {% endfor %} {% endfor %}
+      </div>
+        <div class="buttons">
+          <button onclick="precedent()">Précédent</button>
+          <button onclick="suivant()">Suivant</button>
+        </div>
+        <div class="slider">
+          <label for="slider">Historique des coups</label>
+          <input
+            type="range"
+            id="slider"
+            min="0"
+            max="{{indice_max}}"
+            value="{{indice_max}}"
+            step="1"
+            oninput="defilement_historique(this.value)"
+          />
+    </div>
+  </body>
+</html>

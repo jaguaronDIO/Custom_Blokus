@@ -1,0 +1,62 @@
+from flask import *
+from bdd_connect import *
+from plateau import *
+from ajout_bdd import *
+from recuperation_bdd import *
+from bdd_connect import *
+
+
+def chargement_hist_initial(id_partie):
+    bdd = get_db()
+    plateau = reconstituer_plateau(bdd, id_partie)
+    afficher_plateau_console(plateau)
+    session["indice"] = indice_dernier_coup(bdd, id_partie)
+    indice_max = indice_dernier_coup(bdd, id_partie)
+    return render_template("historique.html", id_partie=id_partie, plateau=plateau, indice_max=indice_max)
+
+
+def historique_precedent():
+    bdd = get_db()
+    id_partie = session["game_id"]
+    indice = session["indice"]
+    indice -= 1
+    reussite = False
+    if indice > 0:
+        plateau = etat_plateau_jusque(bdd, id_partie, indice)
+        session["board"] = plateau
+        session["indice"] = indice
+        reussite = True
+    return jsonify(
+        tab=session["board"], reussite = reussite)
+
+
+def historique_suivant():
+    bdd = get_db()
+    id_partie = session["game_id"]
+    indice = session["indice"]
+    reussite = False
+    indice_max = indice_dernier_coup(bdd, id_partie)
+    indice += 1
+    if indice <= indice_max:
+        plateau = etat_plateau_jusque(bdd, id_partie, indice)
+        session["board"] = plateau
+        session["indice"] = indice
+        reussite = True
+    return jsonify(
+        tab=session["board"], reussite = reussite)
+
+def defilement_historique_index():
+    indice = request.get_json()
+    indice = int(indice["value"])
+    bdd = get_db()
+    id_partie = session["game_id"]
+    reussite = False
+    indice_max = indice_dernier_coup(bdd, id_partie)
+    
+    if indice <= indice_max and indice >= 0:
+        plateau = etat_plateau_jusque(bdd, id_partie, indice)
+        session["board"] = plateau
+        session["indice"] = indice
+        reussite = True
+    return jsonify(
+        tab=session["board"], reussite = reussite)
