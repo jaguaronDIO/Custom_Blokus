@@ -9,7 +9,13 @@ def chargement_hist_initial(id_partie):
     plateau = reconstituer_plateau(bdd, id_partie)
     session["indice"] = indice_dernier_coup(bdd, id_partie)
     indice_max = indice_dernier_coup(bdd, id_partie)
-    return render_template("historique.html", id_partie=id_partie, plateau=plateau, indice_max=indice_max)
+    L_joueurs_couleur = []
+    L_j = joueurs_partie(bdd, id_partie)
+    L_c = [couleur_joueur(bdd, id_partie, i) for i in L_j]
+    L_p = [pseudo_joueur(bdd, i) for i in L_j]
+    for i in range(len(L_j)):
+        L_joueurs_couleur.append((L_p[i], L_c[i]))
+    return render_template("historique.html", id_partie=id_partie, plateau=plateau, indice_max=indice_max, L_joueurs_couleur=L_joueurs_couleur)
 
 
 def historique_precedent():

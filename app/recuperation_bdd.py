@@ -171,3 +171,13 @@ def liste_parties(bdd)-> list[str]:
     c.execute("SELECT id_partie FROM Parties")
     game_id = c.fetchall()
     return [i[0] for i in game_id]
+
+def pseudo_joueur(bdd, id_joueur):
+    '''Renvoie le pseudo du joueur'''
+    c = bdd.cursor()
+    c.execute("SELECT pseudo FROM Joueurs WHERE id_joueur = (?)", (id_joueur,))
+    try:
+        pseudo = c.fetchall()[0][0]
+    except:
+        pseudo = "Joueur inconnu"
+    return pseudo

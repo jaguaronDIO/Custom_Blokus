@@ -13,8 +13,6 @@ from tests_programmes import *
 @app.route("/test_bdd")
 def test_bdd():
     bd = get_db()
-    test_ajout_bdd(bd)
-    test_recuperation_bdd(bd)
     return affichage(bd)
 
 

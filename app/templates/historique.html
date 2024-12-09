@@ -43,7 +43,9 @@
         <div class="infos">
           <div class="joueur">
             <h3>Liste des joueurs :</h3>
-            <p id="joueur"></p>
+            {% for nom_joueur, couleur in L_joueurs_couleur %}
+            <p class=nom_j_{{couleur}}>{{nom_joueur}}</p>
+            {% endfor %}
           </div>
         </div>
       </div>
