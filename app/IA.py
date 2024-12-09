@@ -51,7 +51,7 @@ def placable(
 
 
 def possibiltes_placement(
-    joueur: int, id_piece: int, plateau: list[list[int]], premier_coup: bool
+    joueur: int, id_piece: int, plateau: list[list[int]], premier_coup = False
 ):
     endroits_placables = []
     for x in range(20):
@@ -75,9 +75,8 @@ def possibiltes_placement(
 
 
 def eval_poss_placements(
-    joueur: int, id_piece: int, plateau: list[list[int]], premier_coup: bool
+    endroits_placables :list[tuple[tuple, int, int]]
 ):
-    endroits_placables = possibiltes_placement(joueur, id_piece, plateau, premier_coup)
     lst_coord = []
     for e in endroits_placables:
         if e[0] not in lst_coord:
@@ -95,7 +94,7 @@ def eval_grosseur_piece(id_piece):
     return score
 
 
-def placement_centre(x, y):
+def eval_placement_centre(x, y):
     score = 0
     if (9 <= x <= 10) and (9 <= y <= 10):
         score = 2
@@ -103,12 +102,25 @@ def placement_centre(x, y):
         score = 1
     return score
 
+def eval_ensemble_coups_possibles(plateau, L_pieces_restantes, joueur):
+    ensemble_coups_tot = {}
+    score = 0
+    for id_piece in L_pieces_restantes:
+        endroits_placables = possibiltes_placement(joueur, id_piece, plateau)
+        ensemble_coups_tot[id_piece] = endroits_placables.copy() # pour pouvoir jouer les coups après
+        score -= eval_poss_placements(endroits_placables) # pour pouvoir évaluer si il y a beaucoup de possibilités après un coup
+    return score, ensemble_coups_tot
+    
+
 
 if __name__ == "__main__":
     """tests"""
-    # plateau = creer_plateau_vide()
-    # placer_piece(plateau, 14, 0, 0, 1, 1, 0, True)
-    # afficher_plateau_console(plateau)
+    plateau = creer_plateau_vide()
+    id_piece = 18
+    placer_piece(plateau, id_piece, 0, 0, 1, 1, 0, True)
+    afficher_plateau_console(plateau)
     # print(possibiltes_placement(1, 21, plateau, False))
     # print(eval_poss_placements(1, 21, plateau, False))
-    print(eval_grosseur_piece(4))
+    L_pieces_restantes = [i for i in range(1, 22)]
+    L_pieces_restantes.remove(id_piece)
+    print(eval_ensemble_coups_possibles(plateau, L_pieces_restantes, 1))
