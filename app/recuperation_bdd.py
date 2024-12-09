@@ -181,3 +181,14 @@ def pseudo_joueur(bdd, id_joueur):
     except:
         pseudo = "Joueur inconnu"
     return pseudo
+
+
+def recuperer_mdp(bdd, id_joueur):
+    '''Renvoie le mot de passe du joueur'''
+    c = bdd.cursor()
+    c.execute("SELECT mot_de_passe FROM Connexion WHERE id_joueur = (?)", (id_joueur,))
+    try:
+        mdp = c.fetchall()[0][0]
+    except:
+        return False
+    return mdp
