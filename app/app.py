@@ -207,7 +207,7 @@ def join_page(data):
     print(data)
     bdd = get_db()
     board = reconstituer_plateau(bdd, session["game_id"])
-    
+    session["board_avant"] = [cell.copy() for cell in board]
     pj1, pj2, pj3, pj4 = get_piece_local()
     data={
         "tab":board,
