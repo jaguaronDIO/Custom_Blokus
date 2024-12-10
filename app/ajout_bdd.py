@@ -20,7 +20,7 @@ def ajout_joueur_bdd(bdd, id_joueur:str, pseudo:str)->tuple[bool, str]:
 def creer_partie_bdd(bdd, id_partie:str)->tuple[bool, str]:
     """Créer ci-possible une partie à la base de données.
     Renvoie un booléen selon la réussite et un message associé"""
-    date = time.strftime('%d-%m-%Y')
+    date = time.strftime("%Y-%m-%d %H:%M:%S")
     c = bdd.cursor()
     c.execute("select id_partie from Parties;")
     for tpl in c.fetchall():
@@ -52,8 +52,7 @@ def ajouter_joueur_partie(bdd, id_joueur:str, id_partie:str, couleur:int)->tuple
         bdd.commit()
 
         return True, "Vous avez rejoint la partie"
-    except Exception as e:
-        print(e)
+    except:
         return False, "Une erreur est survenue"
 
 def ajout_piece_plateau(bdd, id_partie:str, id_joueur:str, id_piece:str, orientation:int, symetrie:int, cases:list[tuple[int, int]])->tuple[bool, str]:
@@ -98,9 +97,9 @@ def initialisation_pieces_joueur(bdd, id_partie:str, id_joueur:str)->bool:
         try:
             c.execute("insert into Pieces (id_partie, id_piece, id_joueur, orientation, symetrie, place) values (?, ?, ?, NULL, NULL, 0);", (id_partie, i, id_joueur))
         except:
-            return False
+            return False, "Les pièces ont déjà été initialisées"
     try:
         bdd.commit()
-        return True
+        return True, "Les pièces ont été initialisées"
     except:
-        return False
+        return False, "Une erreur est survenue"

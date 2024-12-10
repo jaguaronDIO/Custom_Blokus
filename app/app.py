@@ -1,8 +1,11 @@
 from flask import *
+from bdd_connect import *
+import uuid
 from plateau import *
 from ajout_bdd import *
 from recuperation_bdd import *
 from bdd_connect import *
+from jeu_local import *
 
 app = Flask(__name__)
 
@@ -21,35 +24,15 @@ def test_bdd():
 
 
 # ----------------------------------------------------------
-tab = creer_plateau_vide()
-tab[0][0] = 1
-tab[0][19] = 3
-tab[19][0] = 2
-tab[19][19] = 4
 
-tab_avant = [cell.copy() for cell in tab]
-
-couleurs = {"r": 1, "v": 2, "j": 3, "b": 4}
-
-pseudo = "admin"
-niveau = float("inf")
-partie_id = 1
+app.secret_key = "mdpsecretdefou"
 
 
 @app.route("/")
 def main():
-    """Construit la page de jeu
-
-    Returns:
-        HTML: page de jeu
-    """
-    return render_template(
-        "main.html",
-        tab=tab,
-        pseudo=pseudo,
-        niveau=niveau,
-        partie_id=partie_id,
-    )
+    bdd = get_db()
+    game_ids = liste_parties(bdd)
+    return render_template("parties.html", data=game_ids)
 
 
 @app.route("/preview", methods=["POST", "GET"])
@@ -60,51 +43,7 @@ def preview():
         JSON(tab) : tableau de preview
         JSON(bool) : True si il y a la place d'afficher la pièce False sinon
     """
-    global tab
-    tab = [
-        cell.copy() for cell in tab_avant
-    ]  # passe au tableau d'avant la preview d'avant celle-ci
-
-    piece = request.get_json()  # récupère les données brutes envoyées par ajax
-    exploit = piece["piece"][0]
-
-    orientation = piece["piece"][
-        2
-    ]  # prends la partie des données ajax liée à l'orientation
-
-    joueur = couleurs[
-        exploit[0]
-    ]  # prends la partie des données ajax liée à l'orientation et la transforme en int
-
-    type_piece = exploit[
-        1 : len(exploit)
-    ]  # prends la partie des données ajax liée au type de pièce
-    id_piece = int(type_piece)  # la met sous le bon format
-
-    case_coord = piece["piece"][
-        1
-    ]  # prends la partie des données ajax liée aux coordonnées de la case sur laquelle on veut faie la preview
-    case_coord = case_coord[1 : len(case_coord) - 1]
-    case_coord = case_coord.split(", ")
-    case_coord = [int(x) for x in case_coord]
-    x, y = (
-        case_coord[0],
-        case_coord[1],
-    )  # suite à quelques opérations on a des coordonnées exploitables
-    symetrie = piece["piece"][3]
-    is_placed = placer_piece(
-        tab, id_piece, y, x, joueur, orientation, symetrie, True, True
-    )
-
-    if not is_placed:
-        tab = [
-            cell.copy() for cell in tab_avant
-        ]  # si pas placée on revient au tableau d'avant (fais disparaitre la pièce)
-
-    return jsonify(
-        tab=tab, bool=is_placed
-    )  # renvoie le tableau et si la pièce à été placée sous format json
-
+    return preview_local()
 
 @app.route("/placer", methods=["POST", "GET"])
 def placer():
@@ -114,35 +53,7 @@ def placer():
         JSON(tab) : tableau de placement
         JSON(bool) : True si règles respectées false sinon
     """
-    global tab, tab_avant
-    piece = request.get_json()
-    exploit = piece["piece"][0]
-
-    orientation = piece["piece"][2]
-
-    joueur = couleurs[exploit[0]]
-
-    type_piece = exploit[1 : len(exploit)]
-    id_piece = int(type_piece)
-
-    case_coord = piece["piece"][1]
-    case_coord = case_coord[1 : len(case_coord) - 1]
-    case_coord = case_coord.split(", ")
-    case_coord = [int(x) for x in case_coord]
-    x, y = case_coord[0], case_coord[1]
-
-    tab = [cell.copy() for cell in tab_avant]
-
-    # avant on fait la même chose que dans preview
-    symetrie = piece["piece"][3]
-    is_placed = placer_piece(tab, id_piece, y, x, joueur, orientation, symetrie)
-
-    if is_placed:
-        tab_avant = [
-            cell.copy() for cell in tab
-        ]  # si la pièce est placée on change tab_avant on ne pourra donc plus retourner en arrière
-
-    return jsonify(tab=tab, bool=is_placed)  # pareil que preview
+    return placer_local()
 
 
 @app.route("/back", methods=["POST", "GET"])
@@ -152,11 +63,72 @@ def back():
     Returns:
         JSON(tab): tableau d'avant la preview
     """
-    global tab, tab_avant
-    tab = [cell.copy() for cell in tab_avant]
+    session["board"] = [cell.copy() for cell in session["board_avant"]]
+    return jsonify(tab=session["board"])
 
-    return jsonify(tab=tab)
+
+@app.route("/new_game")
+def new_game():
+    """cette route permet a l'utilisateur de creer une nouvelle partie"""
+    return render_template("new_game.html")
+
+
+@app.route("/create_game", methods=["POST"])
+def create_game():
+    """On initialise une nouvelle partie et on l'inscrit dans la bdd"""
+    game_id = create_game_local()
+    return redirect("/info_game?game_id=" + game_id)
+
+
+@app.route("/info_game")
+def info_game():
+    """Cette route permet de recuperer les infos d'une partie"""
+    game_id = request.args.get("game_id", type=str)
+    return render_template("info_game.html", game_id=game_id)
+
+
+@app.route("/launch_game/<string:game_id>")
+def launch_game(game_id):
+    """Cette route permet de lancer une partie pour la premiere fois ou de relancer une partie deja en cours"""
+    launch_game_local(game_id)
+    return redirect("/partie")
+
+
+@app.route("/get_plateau/<string:game_id>")
+def get_plateau(game_id):
+    """cette route permet de recuperer le plateau d'une partie"""
+    bdd = get_db()
+    board = reconstituer_plateau(bdd, game_id)
+    return board
+
+
+@app.route("/partie")
+def partie():
+    """Cette route permet de jouer à une partie"""
+    game_id = session["game_id"]
+    board = session["board"]
+    session["board_avant"] = [cell.copy() for cell in board]
+    return render_template("main.html", game_id=game_id, tab=board)
+
+
+@app.route("/tour")
+def tour():
+    """cette route permet de recuperer le numero du tour de la partie en cours"""
+    db = get_db()
+    num = tour_actuel(db, session["game_id"])
+    return jsonify(num)
+
+
+@app.route("/get_piece")
+def get_piece():
+    """cette route permet de recuperer les pièces restantes de chaque joueurs de la partie en cours"""
+    pj1, pj2, pj3, pj4 = get_piece_local()
+    return jsonify(pj1, pj2, pj3, pj4)
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True, host='0.0.0.0', use_reloader=True)
+
+@app.teardown_appcontext
+def fermeture(exception):
+    close_connection(exception)

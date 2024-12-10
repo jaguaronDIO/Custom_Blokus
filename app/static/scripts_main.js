@@ -2,10 +2,10 @@ let is_keep = [false, -1]; // stocke la pièce sélectionnée vaut [false, -1] q
 let orientation = 0; // stocke l'orientation des pièces
 let element; // stocke la case ou se trouve la souris lors d'une preview
 let tour_joueur = 0; // tour du joueur de 0 à 3
-let symétrie = 0; // état de la symétrie 0 à 2
+let symétrie = 0; // état de la symétrie 0 à 1
 
-document.addEventListener("keypress", clavier); // lorsqu'une touche est préssée appelle clavier
-document.addEventListener("click", deselect); // lorsqu'on click appelle deselect
+document.addEventListener("keypress", clavier); // lorsqu'une touche est pressée appelle clavier
+document.addEventListener("click", deselect); // lorsqu'on clique appelle deselect
 document.addEventListener("wheel", rotate); // lorqu'on fait rouler la molette appelle rotate
 
 function rotate() {
@@ -24,7 +24,7 @@ function desactive_piece(piece) {
 }
 
 function sym() {
-  if (symétrie == 2) {
+  if (symétrie == 1) {
     symétrie = 0;
   } else {
     symétrie = symétrie + 1;
@@ -33,7 +33,7 @@ function sym() {
 }
 
 function clavier(x) {
-  // s'occupe de tout ce qui touche au clavier
+  // s'occupe de ce qu'il se passe lorsqu'une touche est pressée
   let key = x.key;
   if (key == "n" || key == "N") {
     if (tour_joueur == 3) {
@@ -52,11 +52,11 @@ function clavier(x) {
 
 function rotate_board() {
   // fais tourner le plateau
-  if (tour_joueur == 0) {
+  if (tour_joueur == 1) {
     plateau.style.rotate = "0deg";
-  } else if (tour_joueur == 1) {
-    plateau.style.rotate = "90deg";
   } else if (tour_joueur == 2) {
+    plateau.style.rotate = "90deg";
+  } else if (tour_joueur == 3) {
     plateau.style.rotate = "180deg";
   } else {
     plateau.style.rotate = "270deg";
@@ -65,29 +65,55 @@ function rotate_board() {
 
 function changement_joueurs() {
   // change de joueur qui peut jouer
-  if (tour_joueur == 0) {
+  if (tour_joueur == 1) {
     jv.className = "joueur-suivant";
     jr.className = "joueur-actif";
     jj.className = "joueur-attente-1";
     jb.className = "joueur-attente-2";
-  } else if (tour_joueur == 1) {
-    jb.className = "joueur-suivant";
-    jv.className = "joueur-actif";
-    jr.className = "joueur-attente-1";
-    jj.className = "joueur-attente-2";
   } else if (tour_joueur == 2) {
     jj.className = "joueur-suivant";
-    jb.className = "joueur-actif";
-    jv.className = "joueur-attente-1";
+    jv.className = "joueur-actif";
+    jb.className = "joueur-attente-1";
     jr.className = "joueur-attente-2";
+  } else if (tour_joueur ==3) {
+    jb.className = "joueur-suivant";
+    jj.className = "joueur-actif";
+    jr.className = "joueur-attente-1";
+    jv.className = "joueur-attente-2";
   } else {
     jr.className = "joueur-suivant";
-    jj.className = "joueur-actif";
-    jb.className = "joueur-attente-1";
-    jv.className = "joueur-attente-2";
+    jb.className = "joueur-actif";
+    jv.className = "joueur-attente-1";
+    jj.className = "joueur-attente-2";
   }
 }
-
+function load(){
+  //recupere l'etat de la partie et met a jour la page 
+  $.ajax({
+    url: "/tour",
+    type: "GET",
+    contentType: "application/json;charset=UTF-8",
+    success: function (response) {
+      tour_joueur = response
+      changement_joueurs();
+      rotate_board();
+    },
+  });
+  $.ajax({
+    url: "/get_piece",
+    type: "GET",
+    contentType: "application/json;charset=UTF-8",
+    success: function (response) {
+      pj1 = response[0];
+      pj2 = response[1];
+      pj3 = response[2];
+      pj4 = response[3];
+      updatePieces(pj1, pj2, pj3, pj4);
+    },
+  });
+  back();
+  
+}
 function deselect(x) {
   // déselectionne la pièce selectionnée si on click ailleur que sur une pièce
   if (
@@ -117,6 +143,17 @@ function placer(x) {
         updateBoard(response.tab);
         if (!response.bool) {
           alert("Vous ne pouvez pas placer cette pièce ici.");
+        }
+        else{
+          if (tour_joueur == 4) {
+            tour_joueur = 1;
+          } else {
+            tour_joueur = tour_joueur + 1;
+          }
+          rotate_board();
+          changement_joueurs();
+          updatePieces(response.pj1, response.pj2, response.pj3, response.pj4);
+          
         }
       },
     });
@@ -179,5 +216,41 @@ function updateBoard(tab) {
         }
       }
     }
-  }
+  }  
+}
+
+function updatePieces(pj1, pj2, pj3, pj4) {
+  var pieceUsedJ1 = Array.from({ length: 21 }, (_, i) => i + 1);
+  var pieceUsedJ2 = Array.from({ length: 21 }, (_, i) => i + 1);
+  var pieceUsedJ3 = Array.from({ length: 21 }, (_, i) => i + 1);
+  var pieceUsedJ4 = Array.from({ length: 21 }, (_, i) => i + 1);
+  pieceUsedJ1 = pieceUsedJ1.filter(num => !pj1.includes(num));
+  pieceUsedJ1.forEach(
+    (element) =>  {p = document.getElementById("r"+element);
+    if (p){
+      p.remove()
+    }
+  });
+  pieceUsedJ2 = pieceUsedJ2.filter(num => !pj2.includes(num));
+  pieceUsedJ2.forEach(
+    (element) =>  {p = document.getElementById("v"+element);
+    if (p){
+      p.remove()
+    }
+  });
+  pieceUsedJ3 = pieceUsedJ3.filter(num => !pj3.includes(num));
+  pieceUsedJ3.forEach(
+    (element) =>  {p = document.getElementById("j"+element);
+    if (p){
+      p.remove()
+    }
+  });
+  pieceUsedJ4 = pieceUsedJ4.filter(num => !pj4.includes(num));
+  pieceUsedJ4.forEach(
+    (element) =>  {p = document.getElementById("b"+element);
+    if (p){
+      p.remove()
+    }
+  });
+
 }

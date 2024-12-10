@@ -123,7 +123,6 @@ def pieces_restantes_joueur(bdd, id_partie:str, id_joueur:str)->list[str]:
             L_pieces_restantes.append(i)
     return L_pieces_restantes
 
-
 def indice_dernier_coup(bdd, id_partie:str)->int:
     """Renvoie l'indice de l'historique du dernier coup joué"""
     # mise à jour de l'historique
@@ -141,3 +140,34 @@ def couleur_joueur(bdd, id_partie:str, id_joueur:str)->int:
     couleur = c.fetchall()[0][0]
     couleur = int(couleur)
     return couleur
+
+def tour_actuel(bdd, id_partie:str) -> int:
+    '''Renvoie le numero de la couleur du joueur qui doit jouer'''
+    c = bdd.cursor()
+    c.execute("select tour_joueur from Parties where id_partie=(?);", (id_partie,))
+    num = c.fetchall()[0][0] 
+    return num
+
+
+def id_joueur_from_couleur(bdd, id_partie:str, couleur:int)->set:
+    """Renvoie l'ID d'un joueur dans une partie en fonction de sa couleur"""
+    c = bdd.cursor()
+    c.execute("select id_joueur from Joueurs_Partie where id_partie=(?) and couleur=(?);", (id_partie, couleur))
+    id_joueur = c.fetchall()[0][0]
+    return id_joueur
+
+
+def joueurs_partie(bdd, id_partie:str)->list[str]:
+    """Renvoie les joueurs d'une partie"""
+    c = bdd.cursor()
+    c.execute("select id_joueur from Joueurs_Partie where id_partie=(?);", (id_partie,))
+    id_joueurs = c.fetchall()
+    return [i[0] for i in id_joueurs] #on traite les ID pour les renvoyer dans une liste 
+
+
+def liste_parties(bdd)-> list[str]:
+    '''Renvoie tous les IDs de chaque partie'''
+    c = bdd.cursor()
+    c.execute("SELECT id_partie FROM Parties ORDER BY date ASC; ")
+    game_id = c.fetchall()
+    return [i[0] for i in game_id]

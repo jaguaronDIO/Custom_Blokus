@@ -9,6 +9,8 @@ h1 {
 
 body {
   background-color: aliceblue;
+  margin: 0;
+  padding: 0;
 }
 
 .plateau-et-joueurs {
