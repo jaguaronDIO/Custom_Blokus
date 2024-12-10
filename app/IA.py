@@ -8,13 +8,12 @@ def valider_placement_IA(
     plateau: list[list[int]], joueur: int, profondeur
 ) -> list[list[int]]:
     """
-    Valide le placement temporaire d'une pièce sur le plateau (remplace les 5 par le numéro du joueur)
-    Aucune vérfication n'est effectuée
+    Valide le placement temporaire à la profondeur donnée (remplace les -2 par le bon chiffre)
     """
     for i in range(20):
         for j in range(20):
             if plateau[i][j] == -2:
-                plateau[i][j] = joueur + 4 * profondeur  # placement final la pièce
+                plateau[i][j] = joueur + 4 * profondeur  # 
     return plateau
 
 
@@ -31,11 +30,10 @@ def restaurer_plateau_IA(plateau: list[list[int]], profondeur: int) -> list[list
     return plateau
 
 
-def verifier_regle1_IA(plateau: list[list[int]], x: int, y: int, joueur: int) -> bool:
+def verifier_regle1_IA(plateau: list[list[int]], x: int, y: int, joueur: int, profondeur) -> bool:
     """
     Vérifie la règle : la pièce ne doit pas toucher une pièce de même couleur par un côté.
     """
-
     L_pos_verif = [
         (x - 1, y),
         (x + 1, y),
@@ -48,7 +46,7 @@ def verifier_regle1_IA(plateau: list[list[int]], x: int, y: int, joueur: int) ->
             i >= 0 and i < 20 and j >= 0 and j < 20
         ):  # vérifier que la position est dans le plateau
             if (
-                plateau[j][i] == joueur or plateau[j][i] % 4 == joueur
+                plateau[j][i] == joueur or plateau[j][i] == joueur + 4*(profondeur-1)
             ):  # la pièce est collée à une pièce de même couleur : interdit
                 return False
     return True
@@ -59,12 +57,12 @@ def verifier_regle2_IA(
     x: int,
     y: int,
     joueur: int,
+    profondeur,
     premier_coup=False,
 ) -> bool:
     """
     Vérifie la règle : la pièce doit être connectée à un coin d'une pièce de même couleur par un côté (sauf première pièce).
     """
-
     if premier_coup:  # première pièce doit être placée sur un coin du plateau
         pos = (x, y)
         if (
@@ -81,7 +79,7 @@ def verifier_regle2_IA(
     for pos in L_pos_verif:
         i, j = pos
         if i >= 0 and i < 20 and j >= 0 and j < 20:
-            if plateau[j][i] == joueur or plateau[j][i] % 4 == joueur:
+            if plateau[j][i] == joueur or plateau[j][i] == joueur + 4*(profondeur-1):
                 return True
     return False  # aucun coin détecté : interdit
 
@@ -99,10 +97,10 @@ def placable(
     placer=False,
 ):
     """si placer = false vérifie si une pièce est plaçable sinon la pose temporairement avec la notation suivante :
-    joueur rouge(1) = 5
-    joueur vert(2) = 6
-    joueur jaune(3) = 7
-    joueur bleu(4) = 8"""
+    joueur rouge(1) = 1 modulo 4
+    joueur vert(2) = 2 modulo 4
+    joueur jaune(3) = 3 modulo 4
+    joueur bleu(4) = 4 modulo 4"""
 
     coin_valide = False
     piece = recuperer_piece(
@@ -116,13 +114,13 @@ def placable(
                     plateau = restaurer_plateau_IA(plateau, profondeur)
                     return False
                 if plateau[y + i][x + j] == 0 and verifier_regle1_IA(
-                    plateau, x + j, y + i, joueur
+                    plateau, x + j, y + i, joueur, profondeur
                 ):  # case non occupée et vérifie la regle de ne pas coller une pièce à une autre de sa couleur
                     if (
                         not coin_valide
                     ):  #  si au moins un coin est connecté à la pièce, on ne vérifie pas les autres
                         coin_valide = verifier_regle2_IA(
-                            plateau, x + j, y + i, joueur, premier_coup
+                            plateau, x + j, y + i, joueur, profondeur, premier_coup
                         )
                     plateau[y + i][
                         x + j
@@ -213,22 +211,23 @@ if __name__ == "__main__":
     """tests"""
     plateau = creer_plateau_vide()
     id_piece = 2
-    placable(plateau, id_piece, 0, 0, 1, 1, 1, 0, True, True)
+    joueur = 1
+    placable(plateau, id_piece, 0, 0, joueur, 1, 1, 0, True, True)
     afficher_plateau_console(plateau)
     # print(possibiltes_placement(1, 21, plateau, False))
     # print(eval_poss_placements(1, 21, plateau, False))
     L_pieces_restantes = [i for i in range(1, 22)]
     L_pieces_restantes.remove(id_piece)
-    print(eval_ensemble_coups_possibles(plateau, L_pieces_restantes, 1, 2))
+    print(eval_ensemble_coups_possibles(plateau, L_pieces_restantes, joueur, 2))
     
-    placable(plateau, 1, 1, 2, 1, 0, 2, 0, False, True)
-    afficher_plateau_console(plateau)
-    L_pieces_restantes.remove(1)
-    print(eval_ensemble_coups_possibles(plateau, L_pieces_restantes, 1, 3))
+    # placable(plateau, 1, 1, 2, 4, 0, 2, 0, False, True)
+    # afficher_plateau_console(plateau)
+    # L_pieces_restantes.remove(1)
+    # print(eval_ensemble_coups_possibles(plateau, L_pieces_restantes, 4, 3))
     
-    restaurer_plateau_IA(plateau, 2)
-    print("\n")
-    afficher_plateau_console(plateau)
-    restaurer_plateau_IA(plateau, 1)
-    print("\n")
-    afficher_plateau_console(plateau)
+    # restaurer_plateau_IA(plateau, 2)
+    # print("\n")
+    # afficher_plateau_console(plateau)
+    # restaurer_plateau_IA(plateau, 1)
+    # print("\n")
+    # afficher_plateau_console(plateau)
