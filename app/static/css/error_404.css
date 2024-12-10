@@ -1,0 +1,13 @@
+div{
+    margin-top: 10%;
+    height: 100%;
+    display: flex;
+  justify-content: center;
+    align-items: center;
+}
+body {
+    background: linear-gradient(to right, #c1c1c1, #c9f5a7); /* Dégradé de couleurs */
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
