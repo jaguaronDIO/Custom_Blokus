@@ -1,11 +1,6 @@
 from flask import *
-from bdd_connect import *
-import uuid
-from plateau import *
-from ajout_bdd import *
-from recuperation_bdd import *
-from bdd_connect import *
 from jeu_local import *
+from historique import *
 
 app = Flask(__name__)
 
@@ -18,8 +13,6 @@ from tests_programmes import *
 @app.route("/test_bdd")
 def test_bdd():
     bd = get_db()
-    test_ajout_bdd(bd)
-    test_recuperation_bdd(bd)
     return affichage(bd)
 
 
@@ -124,6 +117,30 @@ def get_piece():
     """cette route permet de recuperer les pièces restantes de chaque joueurs de la partie en cours"""
     pj1, pj2, pj3, pj4 = get_piece_local()
     return jsonify(pj1, pj2, pj3, pj4)
+
+
+@app.route("/historique")
+def historique():
+    """cette route permet de lancer l'interface de l'historique d'une partie"""
+    """id_partie = "27d876cc7b2b48b787ff66203995e6c1"  #  a changer -!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!
+    session["game_id"] = id_partie"""
+    id_partie = session["game_id"]
+    return chargement_hist_initial(id_partie)
+
+@app.route("/precedent", methods=["POST", "GET"])
+def precedent():
+    """cette route permet de récupérer le plateau à l'état précédent"""
+    return historique_precedent()
+
+@app.route("/suivant", methods=["POST", "GET"])
+def suivant():
+    """cette route permet de récupérer le plateau à l'état suivant"""
+    return historique_suivant()
+
+@app.route("/defilement_historique", methods=["POST", "GET"])
+def defilement_historique():
+    """cette route permet de récupérer le plateau à l'indice de la barre de défilement"""
+    return defilement_historique_index()
 
 
 if __name__ == "__main__":
