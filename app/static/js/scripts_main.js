@@ -18,11 +18,6 @@ function rotate() {
   preview(element);
 }
 
-function desactive_piece(piece) {
-  // fais disparaitre une pièce et la désactive (le joueur ne pourra plus la jouer)
-  piece.style.visibility = "hidden";
-}
-
 function sym() {
   if (symétrie == 1) {
     symétrie = 0;

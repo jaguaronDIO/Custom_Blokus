@@ -3,6 +3,8 @@ let orientation = 0; // stocke l'orientation des pièces
 let element; // stocke la case ou se trouve la souris lors d'une preview
 let tour_joueur = 0; // tour du joueur de 0 à 3
 let symétrie = 0; // état de la symétrie 0 à 1
+const socket = io();
+
 
 document.addEventListener("keypress", clavier); // lorsqu'une touche est pressée appelle clavier
 document.addEventListener("click", deselect); // lorsqu'on clique appelle deselect
@@ -16,38 +18,6 @@ function rotate() {
     orientation = orientation + 1;
   }
   preview(element);
-}
-
-function desactive_piece(piece) {
-  // fais disparaitre une pièce et la désactive (le joueur ne pourra plus la jouer)
-  piece.style.visibility = "hidden";
-}
-
-function sym() {
-  if (symétrie == 1) {
-    symétrie = 0;
-  } else {
-    symétrie = symétrie + 1;
-  }
-  preview(element);
-}
-
-function clavier(x) {
-  // s'occupe de ce qu'il se passe lorsqu'une touche est pressée
-  let key = x.key;
-  if (key == "n" || key == "N") {
-    if (tour_joueur == 3) {
-      tour_joueur = 0;
-    } else {
-      tour_joueur = tour_joueur + 1;
-    }
-    rotate_board();
-    changement_joueurs();
-  } else if (key == "r" || key == "R") {
-    rotate();
-  } else if (key == "s" || key == "S") {
-    sym();
-  }
 }
 
 function rotate_board() {
@@ -87,16 +57,49 @@ function changement_joueurs() {
     jj.className = "joueur-attente-2";
   }
 }
+
+
+function sym() {
+  if (symétrie == 1) {
+    symétrie = 0;
+  } else {
+    symétrie = symétrie + 1;
+  }
+  preview(element);
+}
+
+function clavier(x) {
+  // s'occupe de ce qu'il se passe lorsqu'une touche est pressée
+  let key = x.key;
+  if (key == "n" || key == "N") {
+    if (tour_joueur == 3) {
+      tour_joueur = 0;
+    } else {
+      tour_joueur = tour_joueur + 1;
+    }
+    rotate_board();
+    changement_joueurs();
+  } else if (key == "r" || key == "R") {
+    rotate();
+  } else if (key == "s" || key == "S") {
+    sym();
+  }
+}
+
+
+
 function load(){
   //recupere l'etat de la partie et met a jour la page 
   $.ajax({
-    url: "/tour",
+    url: "/get_online_player",
     type: "GET",
     contentType: "application/json;charset=UTF-8",
     success: function (response) {
       tour_joueur = response
+      console.log(response);
       changement_joueurs();
       rotate_board();
+
     },
   });
   $.ajax({
@@ -150,9 +153,10 @@ function placer(x) {
           } else {
             tour_joueur = tour_joueur + 1;
           }
-          rotate_board();
-          changement_joueurs();
+
           updatePieces(response.pj1, response.pj2, response.pj3, response.pj4);
+          socket.emit('place', "TEST");
+
           
         }
       },
@@ -254,3 +258,16 @@ function updatePieces(pj1, pj2, pj3, pj4) {
   });
 
 }
+
+
+
+
+
+
+
+// Écouter les mises à jour des utilisateurs
+socket.on('change_tour', (data) => {
+    updatePieces(data["pieces"]["pj1"], data["pieces"]["pj2"], data["pieces"]["pj3"], data["pieces"]["pj4"]);
+    updateBoard(data["tab"])
+
+});

@@ -176,6 +176,53 @@ def handle_disconnect():
     user_sessions.pop(sid, None)
 
 
+@app.route("/launch_online_game")
+def launch_online_game():
+    bdd = get_db()
+    game_ids = liste_parties(bdd)
+    return render_template("launch_online_game.html", game_ids=game_ids)
+
+@app.route("/get_online_player")
+def get_online_player():
+    return jsonify(session["joueur_online"])
+
+
+@app.route("/partie_online", methods=["POST", "GET"])
+def partie_online():
+    """Cette route permet de jouer à une partie"""
+    game_id = request.form.get("game_id")
+    session["game_id"] = game_id
+    session["joueur_online"] = request.form.get("num_joueur")
+    print(session["joueur_online"])
+    bdd = get_db()
+    board = reconstituer_plateau(bdd, game_id)
+    session["board"] = board
+    session["board_avant"] = [cell.copy() for cell in board]
+
+    return render_template("online.html", game_id=game_id, tab=board)
+
+
+@socketio.on('place')
+def join_page(data):
+    print(data)
+    bdd = get_db()
+    board = reconstituer_plateau(bdd, session["game_id"])
+    
+    pj1, pj2, pj3, pj4 = get_piece_local()
+    data={
+        "tab":board,
+        "pieces":{
+            "pj1":pj1,
+            "pj2":pj2,
+            "pj3":pj3,
+            "pj4":pj4,
+    }}
+    socketio.emit('change_tour', data)
+
+
+
+
+
 @app.route("/historique")
 def historique():
     """cette route permet de lancer l'interface de l'historique d'une partie"""
