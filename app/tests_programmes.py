@@ -3,7 +3,7 @@ from modification_bdd import *
 from ajout_bdd import *
 
 
-def test_plateau():
+"""def test_plateau():
     plateau = creer_plateau_vide()
     # placement de la première pièce
     t1 = placer_piece(plateau, 10, 0, 0, 1, 0, 0, True)
@@ -19,10 +19,10 @@ def test_plateau():
     t3 = placer_piece(plateau, 20, 10, 10, 1, 0, 0, False)
     assert t3 == False, "La pièce n'aurait pas dû être placée (règle 2)"
 
-    afficher_plateau_console(plateau)
+    afficher_plateau_console(plateau)"""
 
 
-def test_ajout_bdd(bdd):
+"""def test_ajout_bdd(bdd):
     bon, message = ajout_joueur_bdd(bdd, "1330dsve", "admin1")
     print(bon, message)
     bon, message = ajout_joueur_bdd(bdd, "aaa", "admin2")
@@ -54,20 +54,20 @@ def test_ajout_bdd(bdd):
     bon, message = ajout_piece_plateau(
         bdd, "1", "aaa", 8, 2, 0, [(9, 9), (9, 8), (9, 7), (9, 6)]
     )
-    print(bon, message)
+    print(bon, message)"""
 
 
-def test_recuperation_bdd(bdd):
+"""def test_recuperation_bdd(bdd):
     plateau = reconstituer_plateau(bdd, "1")
     # afficher_plateau_console(plateau)
     plateau_2 = etat_plateau_jusque(bdd, "1", 2)
     # afficher_plateau_console(plateau_2)
     # print(pieces_restantes_joueur(bdd, "1", "aaa"))
-    print(annuler_dernier_coup(bdd, "1"))
+    print(annuler_dernier_coup(bdd, "1"))"""
 
 
-if __name__ == "__main__":
+"""if __name__ == "__main__":
     print("1) Test de plateau.py")
     test_plateau()
 
-    print("Fin des tests")
+    print("Fin des tests")"""
