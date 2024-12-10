@@ -6,9 +6,14 @@ from ajout_bdd import *
 from recuperation_bdd import *
 from bdd_connect import *
 from jeu_local import *
+from flask_socketio import SocketIO, join_room, leave_room
+
+
+
 
 app = Flask(__name__)
-
+app.config['SECRET_KEY'] = 'secret!'
+socketio = SocketIO(app)
 # ----------------------------------------------------------
 # a supprimer plus tard
 
@@ -124,6 +129,60 @@ def get_piece():
     """cette route permet de recuperer les pièces restantes de chaque joueurs de la partie en cours"""
     pj1, pj2, pj3, pj4 = get_piece_local()
     return jsonify(pj1, pj2, pj3, pj4)
+
+
+
+
+
+
+
+
+users_in_page = {}
+
+
+@app.route("/test")
+def test():
+    return str(users_in_page)
+
+
+@app.route("/waiting")
+def waiting():
+    return render_template("waiting.html")
+
+# Associe les IDs de socket à leurs utilisateurs
+user_sessions = {}
+
+@socketio.on('join_page')
+def join_page(data):
+    username = data.get('username')
+    page = data.get('page')
+    sid = request.sid  # Session ID unique pour chaque socket
+
+    if page not in users_in_page:
+        users_in_page[page] = {}
+
+    users_in_page[page][sid] = username
+    user_sessions[sid] = page
+
+    join_room(page)
+    socketio.emit('update_users', list(users_in_page[page].values()), room=page)
+
+@socketio.on('disconnect')
+def handle_disconnect():
+    sid = request.sid  # Session ID de la connexion déconnectée
+    page = user_sessions.get(sid)
+
+    if page and sid in users_in_page.get(page, {}):
+        username = users_in_page[page].pop(sid, None)
+        if username:
+            print(f'{username} a quitté la page {page}')
+
+        socketio.emit('update_users', list(users_in_page[page].values()), room=page)
+
+    # Nettoyer la session de l'utilisateur
+    user_sessions.pop(sid, None)
+
+
 
 
 if __name__ == "__main__":
