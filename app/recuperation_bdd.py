@@ -7,12 +7,12 @@ def affichage(bdd):
     c.execute("select * from Joueurs;") # on exécute la requête 
 
     for tpl in c.fetchall(): # on parcours les tuples résultat 1 par 1
-        L_joueurs.append((tpl[0], tpl[1], tpl[2])) # on ajoute le tuple à la liste
+        L_joueurs.append((tpl[0], tpl[1], tpl[2], tpl[3])) # on ajoute le tuple à la liste
     
     L_parties = []
     c.execute("select * from Parties;") # on exécute la requête
     for tpl in c.fetchall(): # on parcours les tuples résultat 1 par 1
-        L_parties.append((tpl[0], tpl[1], tpl[2], tpl[3])) # on ajoute le tuple à la liste
+        L_parties.append((tpl[0], tpl[1], tpl[2], tpl[3], tpl[4], tpl[5])) # on ajoute le tuple à la liste
     
     L_joueurs_partie = []
     c.execute("select * from Joueurs_Partie;") # on exécute la requête
@@ -171,3 +171,24 @@ def liste_parties(bdd)-> list[str]:
     c.execute("SELECT id_partie FROM Parties ORDER BY date ASC; ")
     game_id = c.fetchall()
     return [i[0] for i in game_id]
+
+def pseudo_joueur(bdd, id_joueur):
+    '''Renvoie le pseudo du joueur'''
+    c = bdd.cursor()
+    c.execute("SELECT pseudo FROM Joueurs WHERE id_joueur = (?)", (id_joueur,))
+    try:
+        pseudo = c.fetchall()[0][0]
+    except:
+        pseudo = "Joueur inconnu"
+    return pseudo
+
+
+def recuperer_mdp(bdd, id_joueur):
+    '''Renvoie le mot de passe du joueur'''
+    c = bdd.cursor()
+    c.execute("SELECT mot_de_passe FROM Connexion WHERE id_joueur = (?)", (id_joueur,))
+    try:
+        mdp = c.fetchall()[0][0]
+    except:
+        return False
+    return mdp
