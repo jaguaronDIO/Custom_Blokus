@@ -5,7 +5,7 @@ let tour_joueur = 0; // tour du joueur de 0 à 3
 let symétrie = 0; // état de la symétrie 0 à 1
 const socket = io();
 
-
+document.addEventListener("keypress", clavier); // lorsqu'une touche est pressée appelle clavier
 document.addEventListener("click", deselect); // lorsqu'on clique appelle deselect
 document.addEventListener("wheel", rotate); // lorqu'on fait rouler la molette appelle rotate
 
@@ -67,6 +67,23 @@ function sym() {
   preview(element);
 }
 
+function clavier(x) {
+  // s'occupe de ce qu'il se passe lorsqu'une touche est pressée
+  let key = x.key;
+  if (key == "n" || key == "N") {
+    if (tour_joueur == 3) {
+      tour_joueur = 0;
+    } else {
+      tour_joueur = tour_joueur + 1;
+    }
+    rotate_board();
+    changement_joueurs();
+  } else if (key == "r" || key == "R") {
+    rotate();
+  } else if (key == "s" || key == "S") {
+    sym();
+  }
+}
 
 function load(){
   //recupere l'etat de la partie et met a jour la page 
@@ -283,6 +300,11 @@ function updatePieces(pj1, pj2, pj3, pj4) {
 
 
 socket.on('change_tour', (data) => {
+  const goutteAudio = new Audio('static/goutte.mp3');
+
+      goutteAudio.currentTime = 0; 
+      goutteAudio.play(); // Jouer le son
+  
     updatePieces(data["pieces"]["pj1"], data["pieces"]["pj2"], data["pieces"]["pj3"], data["pieces"]["pj4"]);
     updateBoard(data["tab"])
     $.ajax({ //maj du tableau pour les joueurs
@@ -293,7 +315,7 @@ socket.on('change_tour', (data) => {
       url: "/tour",
       type: "GET",
       contentType: "application/json;charset=UTF-8",
-      success: function (response) {
+      success: function (response) { //activation et desactivation des pieces
         if (response!==num_joueur){
             document.getElementsByClassName("joueur-actif")[0].style.display = "none";
             document.getElementsByClassName("joueur-actif-disabled")[0].style.display = "grid";
