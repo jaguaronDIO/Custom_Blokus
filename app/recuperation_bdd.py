@@ -166,14 +166,14 @@ def joueurs_partie(bdd, id_partie:str)->list[str]:
 
 
 def liste_parties(bdd)-> list[str]:
-    '''Renvoie tous les IDs de chaque partie'''
+    """Renvoie tous les IDs de chaque partie"""
     c = bdd.cursor()
     c.execute("SELECT id_partie FROM Parties ORDER BY date DESC; ")
     game_id = c.fetchall()
     return [i[0] for i in game_id]
 
 def pseudo_joueur(bdd, id_joueur):
-    '''Renvoie le pseudo du joueur'''
+    """Renvoie le pseudo du joueur"""
     c = bdd.cursor()
     c.execute("SELECT pseudo FROM Joueurs WHERE id_joueur = (?)", (id_joueur,))
     try:
@@ -184,7 +184,7 @@ def pseudo_joueur(bdd, id_joueur):
 
 
 def recuperer_mdp(bdd, id_joueur):
-    '''Renvoie le mot de passe du joueur'''
+    """Renvoie le mot de passe du joueur"""
     c = bdd.cursor()
     c.execute("SELECT mot_de_passe FROM Connexion WHERE id_joueur = (?)", (id_joueur,))
     try:

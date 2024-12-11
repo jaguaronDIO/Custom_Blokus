@@ -25,13 +25,13 @@ def historique_precedent():
     indice = session["indice"]
     indice -= 1
     reussite = False
-    if indice > 0:
+    if indice >= 0:
         plateau = etat_plateau_jusque(bdd, id_partie, indice)
         session["board"] = plateau
         session["indice"] = indice
         reussite = True
     return jsonify(
-        tab=session["board"], reussite = reussite)
+        tab=session["board"], reussite = reussite, indice=indice)
 
 
 def historique_suivant():
@@ -48,7 +48,7 @@ def historique_suivant():
         session["indice"] = indice
         reussite = True
     return jsonify(
-        tab=session["board"], reussite = reussite)
+        tab=session["board"], reussite = reussite, indice=indice)
 
 def defilement_historique_index():
     """Renvoie le plateau à l'indice de la barre de défilement"""
@@ -65,4 +65,4 @@ def defilement_historique_index():
         session["indice"] = indice
         reussite = True
     return jsonify(
-        tab=session["board"], reussite = reussite)
+        tab=session["board"], reussite = reussite, indice=indice)

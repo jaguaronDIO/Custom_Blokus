@@ -7,6 +7,12 @@ let symétrie = 0; // état de la symétrie 0 à 1
 document.addEventListener("keypress", clavier); // lorsqu'une touche est pressée appelle clavier
 document.addEventListener("click", deselect); // lorsqu'on clique appelle deselect
 document.addEventListener("wheel", rotate); // lorqu'on fait rouler la molette appelle rotate
+// lorsuq'on clique avec le bouton du milieu appelle sym
+document.addEventListener("auxclick", function(event) {
+  if (event.button === 1) {
+    sym();
+  }
+});
 
 function rotate() {
   // fais tourner une pièce en faisant rouler la molette
@@ -46,15 +52,15 @@ function clavier(x) {
 }
 
 function rotate_board() {
-  // fais tourner le plateau
+  // fais tourner le plateau et plateau_css
   if (tour_joueur == 1) {
-    plateau.style.rotate = "0deg";
+    plateau_css.style.transform = "rotate(0deg)";
   } else if (tour_joueur == 2) {
-    plateau.style.rotate = "90deg";
+    plateau_css.style.transform = "rotate(90deg)";
   } else if (tour_joueur == 3) {
-    plateau.style.rotate = "180deg";
+    plateau_css.style.transform = "rotate(180deg)";
   } else {
-    plateau.style.rotate = "270deg";
+    plateau_css.style.transform = "rotate(270deg)";
   }
 }
 
@@ -110,7 +116,7 @@ function load(){
   
 }
 function deselect(x) {
-  // déselectionne la pièce selectionnée si on click ailleur que sur une pièce
+  // déselectionne la pièce selectionnée si on click ailleurs que sur une pièce
   if (
     x.target.className != "img-responsive" &&
     x.target.className != "pièce-joueur"
@@ -120,7 +126,17 @@ function deselect(x) {
 }
 
 function keep(x) {
-  // selectionne une pièce
+  // selectionne une pièce et prend sa géométrie par défaut en fonction de la rotation du plateau
+  if (tour_joueur == 1) {
+    orientation = 0;
+  } else if (tour_joueur == 2) {
+    orientation = 3;
+  } else if (tour_joueur == 3) {
+    orientation = 2;
+  } else {
+    orientation = 1;
+  }
+  symétrie = 0;
   x.focus();
   is_keep = [true, x.id];
 }
@@ -203,7 +219,7 @@ function updateBoard(tab) {
         } else if (tab[i][j] === 2) {
           cell.style.backgroundColor = "green";
         } else if (tab[i][j] === 3) {
-          cell.style.backgroundColor = "yellow";
+          cell.style.backgroundColor = "rgb(218, 218, 79)";
         } else if (tab[i][j] === 4) {
           cell.style.backgroundColor = "blue";
         } else if (tab[i][j] === -1) {

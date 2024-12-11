@@ -17,7 +17,7 @@ body {
 
   /* Conteneur principal */
 .conteneur {
-    gap: 0px; /* Espace entre le plateau et l'historique */
+    gap: 0px; /* Espace supplémentaire entre le plateau et l'historique */
     display: flex;
   
   }
@@ -111,7 +111,7 @@ button:hover {
               inset 2px 2px 5px rgba(255, 255, 255, 0.5), /* Ombre interne pour l'effet de profondeur */
               inset -2px -2px 5px rgba(0, 0, 0, 0.1); /* Ombre interne pour l'effet de profondeur */
   padding: 20px;
-  margin: 20px auto; /* Centrer horizontalement avec des marges égales en haut et en bas */
+  margin: 20px auto; /* auto = marges égales en haut et en bas */
 
 }
 
@@ -120,13 +120,11 @@ button:hover {
     grid-template-columns: repeat(20, 3.75vh);
     grid-template-rows: repeat(20, 3.75vh);
     gap: 1px;
-    margin: 0; /* Supprimer les marges pour uniformiser les bords */
+    margin: 0;
     max-width: 80vh;
     background-color: #f0f0f0;
 }
   
-  .case {
-    border: 0.1vh solid black;
-  }
-  
- 
+.case {
+  border: 0.1vh solid black;
+}

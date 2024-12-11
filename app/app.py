@@ -1,16 +1,21 @@
 from flask import *
 from jeu_local import *
 from flask_socketio import SocketIO, join_room, leave_room
-
-
-
 from historique import *
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'secret!'
+app.secret_key = "mdpsecretdefou"
 socketio = SocketIO(app)
+
+
 # ----------------------------------------------------------
-# a supprimer plus tard
+# Données globales
+users_in_page = {}
+user_sessions = {}
+
+# ----------------------------------------------------------
+# Zone de test (à supprimer)
 
 from tests_programmes import *
 
@@ -21,10 +26,11 @@ def test_bdd():
     return affichage(bd)
 
 
+@app.route("/test")
+def test():
+    return str(users_in_page)
 # ----------------------------------------------------------
-
-app.secret_key = "mdpsecretdefou"
-
+# Fonctions principales
 
 @app.route("/")
 def main():
@@ -124,7 +130,8 @@ def get_piece():
     return jsonify(pj1, pj2, pj3, pj4)
 
 
-
+# ----------------------------------------------------------
+# Partie online
 @app.route("/maj_tab")
 def maj_tab():
     bdd = get_db()
@@ -134,21 +141,12 @@ def maj_tab():
     print(session["board"], session["joueur_online"])
     return jsonify(True)
 
-users_in_page = {}
-
-
-@app.route("/test")
-def test():
-    return str(users_in_page)
-
 
 @app.route("/waiting")
 def waiting():
     return render_template("waiting.html")
 
 # Associe les IDs de socket à leurs utilisateurs
-user_sessions = {}
-
 @socketio.on('join_page')
 def join_page(data):
     username = data.get('username')
@@ -222,16 +220,11 @@ def place(data):
             "pj4":pj4,
     }}
     socketio.emit('change_tour', data)
-
-
-
-
-
+# ----------------------------------------------------------
+# Partie historique
 @app.route("/historique")
 def historique():
     """cette route permet de lancer l'interface de l'historique d'une partie"""
-    """id_partie = "27d876cc7b2b48b787ff66203995e6c1"  #  a changer -!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!
-    session["game_id"] = id_partie"""
     id_partie = session["game_id"]
     return chargement_hist_initial(id_partie)
 
@@ -249,6 +242,7 @@ def suivant():
 def defilement_historique():
     """cette route permet de récupérer le plateau à l'indice de la barre de défilement"""
     return defilement_historique_index()
+# ----------------------------------------------------------
 
 
 @app.errorhandler(404) 
