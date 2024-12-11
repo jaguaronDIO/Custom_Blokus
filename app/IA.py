@@ -246,19 +246,27 @@ def choix_coup(plateau, joueur, profondeur, premier_coup):
     )[1]
     meill_coup = None
     val_meill_coup = -float("inf")
+    
     for id_piece, coups_piece in coup_poss.items():
         val_piece = eval_piece_situation(
             joueur, id_piece, plateau, profondeur, premier_coup
         )[0]
+        L_pieces_restantes.remove(id_piece)
+        
         for coup in coups_piece:
             val_coup_act = val_piece
             (x, y), orientation, symetrie = coup
+            plateau_copy = [lignes.copy() for lignes in plateau]
+            placer_piece(plateau_copy, id_piece, x, y, joueur, orientation, symetrie, premier_coup)
             val_coup_act += eval_coup(
-                joueur, plateau, x, y, profondeur, L_pieces_restantes
+                joueur, plateau_copy, x, y, profondeur + 1, L_pieces_restantes
             )
+            
             if val_coup_act > val_meill_coup:
                 val_meill_coup = val_coup_act
                 meill_coup = (id_piece, coup)
+                
+        L_pieces_restantes.append(id_piece)
     return meill_coup
 
 
