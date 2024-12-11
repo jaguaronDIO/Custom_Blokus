@@ -145,7 +145,7 @@ def tour_actuel(bdd, id_partie:str) -> int:
     '''Renvoie le numero de la couleur du joueur qui doit jouer'''
     c = bdd.cursor()
     c.execute("select tour_joueur from Parties where id_partie=(?);", (id_partie,))
-    num = c.fetchall()[0][0] 
+    num = c.fetchall()[0][0]
     return num
 
 
@@ -168,7 +168,7 @@ def joueurs_partie(bdd, id_partie:str)->list[str]:
 def liste_parties(bdd)-> list[str]:
     '''Renvoie tous les IDs de chaque partie'''
     c = bdd.cursor()
-    c.execute("SELECT id_partie FROM Parties ORDER BY date ASC; ")
+    c.execute("SELECT id_partie FROM Parties ORDER BY date DESC; ")
     game_id = c.fetchall()
     return [i[0] for i in game_id]
 

@@ -125,10 +125,14 @@ def get_piece():
 
 
 
-
-
-
-
+@app.route("/maj_tab")
+def maj_tab():
+    bdd = get_db()
+    board = reconstituer_plateau(bdd, session["game_id"])
+    session["board"] = board
+    session["board_avant"] = [cell.copy() for cell in board]
+    print(session["board"], session["joueur_online"])
+    return jsonify(True)
 
 users_in_page = {}
 
@@ -184,6 +188,7 @@ def launch_online_game():
 
 @app.route("/get_online_player")
 def get_online_player():
+    print(type(session["joueur_online"]))
     return jsonify(session["joueur_online"])
 
 
@@ -192,8 +197,7 @@ def partie_online():
     """Cette route permet de jouer à une partie"""
     game_id = request.form.get("game_id")
     session["game_id"] = game_id
-    session["joueur_online"] = request.form.get("num_joueur")
-    print(session["joueur_online"])
+    session["joueur_online"] = int(request.form.get("num_joueur"))
     bdd = get_db()
     board = reconstituer_plateau(bdd, game_id)
     session["board"] = board
@@ -203,10 +207,10 @@ def partie_online():
 
 
 @socketio.on('place')
-def join_page(data):
-    print(data)
+def place(data):
     bdd = get_db()
     board = reconstituer_plateau(bdd, session["game_id"])
+    session["board"] = board
     session["board_avant"] = [cell.copy() for cell in board]
     pj1, pj2, pj3, pj4 = get_piece_local()
     data={
