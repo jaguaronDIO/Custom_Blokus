@@ -6,7 +6,11 @@
       <link
         rel="icon"
         type="image/png"
-        href="{{ url_for('static', filename='blokus.png') }}"
+        href="{{ url_for('static', filename='images/blokus.png') }}"
+      />
+      <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/body_head.css') }}"
       />
       <link
         rel="stylesheet"
@@ -135,8 +139,8 @@
         {%endfor%}
       </div>
       <div class = "parametres">
-        <button class="btn" onclick="Annuler_dernier_coup()">Annuler_dernier_coup</button>
-        <button class="btn" onclick="Quitter()">Quitter</button>
+        <button class="bouton_annuler_dc" onclick="annuler_dernier_coup()">Annuler_dernier_coup</button>
+        <button class="bouton_rotation" id="bouton_rotation" onclick="mode_animation()"></button>
     </div>
   </body>
 </html>

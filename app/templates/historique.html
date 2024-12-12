@@ -6,7 +6,11 @@
       <link
         rel="icon"
         type="image/png"
-        href="{{ url_for('static', filename='blokus.png') }}"
+        href="{{ url_for('static', filename='images/blokus.png') }}"
+      />
+      <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/body_head.css') }}"
       />
       <link
         rel="stylesheet"
@@ -16,8 +20,9 @@
       <script src="{{ url_for('static', filename='js/scripts_historique.js') }}"></script>
     </head>
     <!-- Bandeau du haut de page -->
-    <header class="header">
-      <div">ID de la partie : {{id_partie}}</div>
+    <header class="head">
+      <div class="head-elements">Connecté : {{pseudo}}</div>
+      <div class="head-elements">ID de la partie : {{id_partie}}</div>
     </header>
     <div class="conteneur">
     <!-- Rectangle des actions -->

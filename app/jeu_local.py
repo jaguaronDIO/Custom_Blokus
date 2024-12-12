@@ -160,3 +160,26 @@ def placer_local():
     return jsonify(
         tab=session["board"], pj1=pj1, pj2=pj2, pj3=pj3, pj4=pj4, bool=is_placed
     )
+
+def annuler_dernier_coup_local():
+    """Renvoie le plateau à l'état précédent"""
+    bdd = get_db()
+    id_partie = session["game_id"]
+    reussite = False
+    reussite, message = annuler_dernier_coup(bdd, id_partie)
+    plateau = reconstituer_plateau(bdd, id_partie)
+    session["board"] = plateau
+    session["board_avant"] = [cell.copy() for cell in plateau]
+
+    id_rouge = id_joueur_from_couleur(bdd, id_partie, 1)
+    id_vert = id_joueur_from_couleur(bdd, id_partie, 2)
+    id_jaune = id_joueur_from_couleur(bdd, id_partie, 3)
+    id_bleu = id_joueur_from_couleur(bdd, id_partie, 4)
+    pj1 = pieces_restantes_joueur(bdd, id_partie, id_rouge)
+    pj2 = pieces_restantes_joueur(bdd, id_partie, id_vert)
+    pj3 = pieces_restantes_joueur(bdd, id_partie, id_jaune)
+    pj4 = pieces_restantes_joueur(bdd, id_partie, id_bleu)
+    print(pj1, pj2, pj3, pj4)
+
+    return jsonify(
+        tab=session["board"], reussite = reussite, message=message, pj1=pj1, pj2=pj2, pj3=pj3, pj4=pj4)

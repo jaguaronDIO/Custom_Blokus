@@ -3,6 +3,8 @@ let orientation = 0; // stocke l'orientation des pièces
 let element; // stocke la case ou se trouve la souris lors d'une preview
 let tour_joueur = 0; // tour du joueur de 0 à 3
 let symétrie = 0; // état de la symétrie 0 à 1
+let bool_animation = true; // état de l'animation de rotation du plateau
+
 
 document.addEventListener("keypress", clavier); // lorsqu'une touche est pressée appelle clavier
 document.addEventListener("click", deselect); // lorsqu'on clique appelle deselect
@@ -48,11 +50,16 @@ function clavier(x) {
     rotate();
   } else if (key == "s" || key == "S") {
     sym();
+  } else if (key == "b" || key == "B") {
+    alert('Blokus');
   }
 }
 
 function rotate_board() {
   // fais tourner le plateau et plateau_css
+  if (bool_animation === false) {
+    return;
+  }
   if (tour_joueur == 1) {
     plateau_css.style.transform = "rotate(0deg)";
   } else if (tour_joueur == 2) {
@@ -61,6 +68,17 @@ function rotate_board() {
     plateau_css.style.transform = "rotate(180deg)";
   } else {
     plateau_css.style.transform = "rotate(270deg)";
+  }
+}
+
+function mode_animation() {
+  // change l'état de l'animation
+  if (bool_animation) {
+    bool_animation = false;
+    bouton_rotation.style.backgroundColor = "#d13434";
+  } else {
+    bool_animation = true;
+    bouton_rotation.style.backgroundColor = "#4CAF50";
   }
 }
 
@@ -235,33 +253,82 @@ function updatePieces(pj1, pj2, pj3, pj4) {
   var pieceUsedJ2 = Array.from({ length: 21 }, (_, i) => i + 1);
   var pieceUsedJ3 = Array.from({ length: 21 }, (_, i) => i + 1);
   var pieceUsedJ4 = Array.from({ length: 21 }, (_, i) => i + 1);
+
   pieceUsedJ1 = pieceUsedJ1.filter(num => !pj1.includes(num));
-  pieceUsedJ1.forEach(
-    (element) =>  {p = document.getElementById("r"+element);
-    if (p){
-      p.remove()
-    }
-  });
-  pieceUsedJ2 = pieceUsedJ2.filter(num => !pj2.includes(num));
-  pieceUsedJ2.forEach(
-    (element) =>  {p = document.getElementById("v"+element);
-    if (p){
-      p.remove()
-    }
-  });
-  pieceUsedJ3 = pieceUsedJ3.filter(num => !pj3.includes(num));
-  pieceUsedJ3.forEach(
-    (element) =>  {p = document.getElementById("j"+element);
-    if (p){
-      p.remove()
-    }
-  });
-  pieceUsedJ4 = pieceUsedJ4.filter(num => !pj4.includes(num));
-  pieceUsedJ4.forEach(
-    (element) =>  {p = document.getElementById("b"+element);
-    if (p){
-      p.remove()
+  pieceUsedJ1.forEach(element => {
+    var p = document.getElementById("r" + element);
+    if (p) {
+      p.classList.add("hidden");
     }
   });
 
+  pieceUsedJ2 = pieceUsedJ2.filter(num => !pj2.includes(num));
+  pieceUsedJ2.forEach(element => {
+    var p = document.getElementById("v" + element);
+    if (p) {
+      p.classList.add("hidden");
+    }
+  });
+
+  pieceUsedJ3 = pieceUsedJ3.filter(num => !pj3.includes(num));
+  pieceUsedJ3.forEach(element => {
+    var p = document.getElementById("j" + element);
+    if (p) {
+      p.classList.add("hidden");
+    }
+  });
+
+  pieceUsedJ4 = pieceUsedJ4.filter(num => !pj4.includes(num));
+  pieceUsedJ4.forEach(element => {
+    var p = document.getElementById("b" + element);
+    if (p) {
+      p.classList.add("hidden");
+    }
+  });
+}
+
+function restorePieces(pj1, pj2, pj3, pj4) {
+  pj1.forEach(element => {
+    var p = document.getElementById("r" + element);
+    if (p) {
+      p.classList.remove("hidden");
+    }
+  });
+
+  pj2.forEach(element => {
+    var p = document.getElementById("v" + element);
+    if (p) {
+      p.classList.remove("hidden");
+    }
+  });
+
+  pj3.forEach(element => {
+    var p = document.getElementById("j" + element);
+    if (p) {
+      p.classList.remove("hidden");
+    }
+  });
+
+  pj4.forEach(element => {
+    var p = document.getElementById("b" + element);
+    if (p) {
+      p.classList.remove("hidden");
+    }
+  });
+}
+
+function annuler_dernier_coup() {
+  // annule le dernier coup
+  $.ajax({
+    url: "/annuler_dernier_coup",
+    type: "POST",
+    contentType: "application/json;charset=UTF-8",
+    success: function (response) {
+      updateBoard(response.tab);
+      alert(response.message);
+      restorePieces(response.pj1, response.pj2, response.pj3, response.pj4);
+    },
+  }).done(function() {
+    load();
+  });
 }

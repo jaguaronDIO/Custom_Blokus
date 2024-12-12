@@ -1,26 +1,3 @@
-/* Styles généraux */
-body {
-  background: linear-gradient(to right, #c1c1c1, #c9f5a7); /* Dégradé de couleurs */
-  font-family: Arial, sans-serif;
-  margin: 0;
-  padding: 0;
-}
-
-/* Styles pour le header */
-.head {
-  background-color: #333;
-  color: white;
-  padding: 10px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.head-elements {
-  font-size: 20px;
-  font-weight: bold;
-}
-
 /* Conteneur principal */
 .espace-joueurs {
   display: grid;
@@ -138,8 +115,55 @@ body {
   border: 0.2vh solid black;
 }
 
+.hidden {  /*Pour les pièces désactivées*/
+  display: none;
+  pointer-events: none;
+  visibility: hidden;
+}
+
 /* Styles pour les boutons des paramètres*/
 .parametres {
   grid-column: 3 / span 5;
   grid-row: 2;
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  background-color: rgba(255, 255, 255, 0.8);
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+
+.bouton_rotation {
+  background-color: #4CAF50; /* Couleur de fond en fonction de état de rotation */
+  border: none;
+  cursor: pointer;
+  border-radius: 12px;
+  padding: 10px 24px;
+  background-image: url('../images/rotate.png');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain; 
+}
+
+.bouton_annuler_dc {
+  background-color: #f44336;
+  border: none;
+  color: white;
+  font-size: 16px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  cursor: pointer;
+  border-radius: 12px;
+}
+
+.bouton_annuler_dc:hover {
+  background-color: white;
+  color: black;
 }

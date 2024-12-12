@@ -220,6 +220,12 @@ def place(data):
             "pj4":pj4,
     }}
     socketio.emit('change_tour', data)
+
+@app.route("/annuler_dernier_coup", methods=["POST", "GET"])
+def annuler_dernier_coup():
+    """cette route permet d'annuler le dernier coup joué"""
+    return annuler_dernier_coup_local()
+
 # ----------------------------------------------------------
 # Partie historique
 @app.route("/historique")
@@ -242,6 +248,7 @@ def suivant():
 def defilement_historique():
     """cette route permet de récupérer le plateau à l'indice de la barre de défilement"""
     return defilement_historique_index()
+
 # ----------------------------------------------------------
 
 
