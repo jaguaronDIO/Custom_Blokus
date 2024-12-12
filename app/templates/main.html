@@ -23,9 +23,14 @@
     <!-- Bandeau du haut de page -->
     <header class="head" onmouseover="back()">
       <div class="head-elements">Connecté : {{pseudo}}</div>
+      <div class="nav-bar">
+        <button onclick="window.location.href='/'">Accueil</button>
+        <button onclick="window.location.href='/parties'">Parties</button>
+        <button onclick="window.location.href='/historique'">Historique</button>
+        <button onclick="window.location.href='/quitter'">Quitter</button>
+      </div>
       <div class="head-elements">ID de la partie : {{game_id}}</div>
     </header>
-
     <div class="espace-joueurs">
       <div class="joueur-actif" onmouseover="back()" id="jr">
         <!-- Espace du joueur 1 -->

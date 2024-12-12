@@ -325,8 +325,10 @@ function annuler_dernier_coup() {
     contentType: "application/json;charset=UTF-8",
     success: function (response) {
       updateBoard(response.tab);
-      alert(response.message);
       restorePieces(response.pj1, response.pj2, response.pj3, response.pj4);
+      if (response.reussite == false) {
+        alert(response.message);
+      }
     },
   }).done(function() {
     load();
