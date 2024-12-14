@@ -1,0 +1,34 @@
+/* Style pour le tableau */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 18px;
+    text-align: left;
+}
+
+/* Style pour les en-têtes de colonne */
+table th, table td {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+}
+
+/* Style pour les lignes impaires */
+table tr:nth-child(even) {
+    background-color: #f3f3f3;
+}
+
+/* Style pour les lignes paires */
+table tr:nth-child(odd) {
+    background-color: #f3f3f386;
+}
+
+/* Style pour les en-têtes */
+table th {
+    background-color: #009879;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    border-bottom: 3px solid #ddd;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}

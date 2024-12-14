@@ -2,6 +2,7 @@ from flask import *
 from jeu_local import *
 from flask_socketio import SocketIO, join_room, leave_room
 from historique import *
+from gestion import *
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'secret!'
@@ -227,7 +228,11 @@ def place(data):
 @app.route("/historique")
 def historique():
     """cette route permet de lancer l'interface de l'historique d'une partie"""
-    id_partie = session["id_partie"]
+    try:
+        id_partie = session["id_partie"]
+    except:
+        return redirect("/affichage_parties")
+
     return chargement_hist_initial(id_partie)
 
 @app.route("/precedent", methods=["POST", "GET"])
@@ -256,10 +261,8 @@ def deconnexion():
 @app.route("/affichage_parties")
 def affichage_parties():
     """cette route permet d'afficher les parties d'un joueur"""
-    bdd = get_db()
-    id_joueur = session["id_joueur"]
-    ids_parties = liste_parties_j(bdd, id_joueur, 0)
-    return render_template("affichage_parties.html", ids_parties=ids_parties, pseudo=session["pseudo"])
+    L_infos_parties = traiter_donnees_liste_parties()
+    return render_template("affichage_parties.html", L_infos_parties=L_infos_parties , pseudo=session["pseudo"])
 # ----------------------------------------------------------
 
 @app.errorhandler(404) 

@@ -29,8 +29,27 @@
       <div class="head-elements">Mode de jeu : Hors ligne</div>
     </header>
     <body>
-        {% for id in ids_parties %}
-        <a href=/launch_game/{{id}}>{{id}}</a> <br>
-        {% endfor %}
+        <table>
+            <thead>
+            <tr>
+                <th>ID de la partie</th>
+                <th>Difficulté</th>
+                <th>Etat partie</th>
+                <th>Date de création</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for info_partie in L_infos_parties %}
+            <tr>
+                <td>{{info_partie[0]}}</td>
+                <td>{{info_partie[1]}}</td>
+                <td>{{info_partie[2]}}</td>
+                <td>{{info_partie[3]}}</td>
+                <td><a href=/launch_game/{{info_partie[0]}}>Lancer</a></td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
     </body>
 </html>

@@ -168,10 +168,9 @@ def joueurs_partie(bdd, id_partie:str)->list[str]:
 def liste_parties_j(bdd, id_joueur, online)-> list[str]:
     """Renvoie tous les IDs de chaque partie locale/online où un joueur est présent"""
     c = bdd.cursor()
-    c.execute("SELECT P.id_partie FROM Parties AS P INNER JOIN Joueurs_Partie AS J ON J.id_partie = P.id_partie WHERE id_joueur=(?) AND online=(?) ORDER BY date DESC; ", (id_joueur, online))
-    game_id = c.fetchall()
-    print(game_id, id_joueur, online)
-    return [i[0] for i in game_id]
+    c.execute("SELECT P.id_partie, P.difficulte, P.partie_finie, P.date FROM Parties AS P INNER JOIN Joueurs_Partie AS J ON J.id_partie = P.id_partie WHERE id_joueur=(?) AND online=(?) ORDER BY date DESC; ", (id_joueur, online))
+    infos = c.fetchall()
+    return infos
 
 def pseudo_joueur(bdd, id_joueur):
     """Renvoie le pseudo du joueur"""
