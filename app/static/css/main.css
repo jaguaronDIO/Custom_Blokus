@@ -121,6 +121,14 @@
   visibility: hidden;
 }
 
+#piece-preview {  /*Pour la pièce sélectionnée avant sa mise en place sur le plateau*/
+  position: absolute;
+  pointer-events: none;
+  z-index: 1000;
+  width: 100px;
+  height: 100px;
+}
+
 /* Styles pour les boutons des paramètres*/
 .parametres {
   grid-column: 3 / span 5;
@@ -137,7 +145,6 @@
   border-radius: 12px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
-
 
 .bouton_rotation {
   background-color: #4CAF50; /* Couleur de fond en fonction de état de rotation */

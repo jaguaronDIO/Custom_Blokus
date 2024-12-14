@@ -19,7 +19,6 @@ user_sessions = {}
 
 from tests_programmes import *
 
-
 @app.route("/test_bdd")
 def test_bdd():
     bd = get_db()
@@ -30,13 +29,18 @@ def test_bdd():
 def test():
     return str(users_in_page)
 # ----------------------------------------------------------
-# Fonctions principales
+# Fonctions principales (jeu local)
 
 @app.route("/")
 def main():
     bdd = get_db()
-    game_ids = liste_parties(bdd)
-    return render_template("parties.html", data=game_ids)
+    ajout_joueur_bdd(bdd, "test", "JSuisUnTest", bot=0)
+    ajout_joueur_bdd(bdd, "test-2", "JSuisUnTest-2", bot=0)
+    ajout_joueur_bdd(bdd, "test-3", "JSuisUnTest-3", bot=0)
+    ajout_joueur_bdd(bdd, "test-4", "JSuisUnTest-4", bot=0)
+    session["id_joueur"] = "test"
+    session["pseudo"] = "JSuisUnTest"
+    return "Mettre ici la page de connexion/inscription"
 
 
 @app.route("/preview", methods=["POST", "GET"])
@@ -91,35 +95,27 @@ def info_game():
     return render_template("info_game.html", game_id=game_id)
 
 
-@app.route("/launch_game/<string:game_id>")
-def launch_game(game_id):
+@app.route("/launch_game/<string:id_partie>")
+def launch_game(id_partie):
     """Cette route permet de lancer une partie pour la premiere fois ou de relancer une partie deja en cours"""
-    launch_game_local(game_id)
+    session["id_partie"] = id_partie
+    launch_game_local(id_partie)
     return redirect("/partie")
-
-
-@app.route("/get_plateau/<string:game_id>")
-def get_plateau(game_id):
-    """cette route permet de recuperer le plateau d'une partie"""
-    bdd = get_db()
-    board = reconstituer_plateau(bdd, game_id)
-    return board
-
 
 @app.route("/partie")
 def partie():
     """Cette route permet de jouer à une partie"""
-    game_id = session["game_id"]
+    game_id = session["id_partie"]
     board = session["board"]
     session["board_avant"] = [cell.copy() for cell in board]
-    return render_template("main.html", game_id=game_id, tab=board)
+    return render_template("main.html", game_id=game_id, tab=board, pseudo=session["pseudo"])
 
 
 @app.route("/tour")
 def tour():
     """cette route permet de recuperer le numero du tour de la partie en cours"""
     db = get_db()
-    num = tour_actuel(db, session["game_id"])
+    num = tour_actuel(db, session["id_partie"])
     return jsonify(num)
 
 
@@ -129,13 +125,17 @@ def get_piece():
     pj1, pj2, pj3, pj4 = get_piece_local()
     return jsonify(pj1, pj2, pj3, pj4)
 
+@app.route("/annuler_dernier_coup", methods=["POST", "GET"])
+def annuler_dernier_coup():
+    """cette route permet d'annuler le dernier coup joué"""
+    return annuler_dernier_coup_local()
 
 # ----------------------------------------------------------
 # Partie online
 @app.route("/maj_tab")
 def maj_tab():
     bdd = get_db()
-    board = reconstituer_plateau(bdd, session["game_id"])
+    board = reconstituer_plateau(bdd, session["id_partie"])
     session["board"] = board
     session["board_avant"] = [cell.copy() for cell in board]
     print(session["board"], session["joueur_online"])
@@ -181,7 +181,8 @@ def handle_disconnect():
 @app.route("/launch_online_game")
 def launch_online_game():
     bdd = get_db()
-    game_ids = liste_parties(bdd)
+    id_joueur = session["id_joueur"]
+    game_ids = liste_parties_j(bdd, id_joueur, 1)
     return render_template("launch_online_game.html", game_ids=game_ids)
 
 @app.route("/get_online_player")
@@ -194,7 +195,7 @@ def get_online_player():
 def partie_online():
     """Cette route permet de jouer à une partie"""
     game_id = request.form.get("game_id")
-    session["game_id"] = game_id
+    session["id_partie"] = game_id
     session["joueur_online"] = int(request.form.get("num_joueur"))
     bdd = get_db()
     board = reconstituer_plateau(bdd, game_id)
@@ -207,7 +208,7 @@ def partie_online():
 @socketio.on('place')
 def place(data):
     bdd = get_db()
-    board = reconstituer_plateau(bdd, session["game_id"])
+    board = reconstituer_plateau(bdd, session["id_partie"])
     session["board"] = board
     session["board_avant"] = [cell.copy() for cell in board]
     pj1, pj2, pj3, pj4 = get_piece_local()
@@ -221,17 +222,12 @@ def place(data):
     }}
     socketio.emit('change_tour', data)
 
-@app.route("/annuler_dernier_coup", methods=["POST", "GET"])
-def annuler_dernier_coup():
-    """cette route permet d'annuler le dernier coup joué"""
-    return annuler_dernier_coup_local()
-
 # ----------------------------------------------------------
 # Partie historique
 @app.route("/historique")
 def historique():
     """cette route permet de lancer l'interface de l'historique d'une partie"""
-    id_partie = session["game_id"]
+    id_partie = session["id_partie"]
     return chargement_hist_initial(id_partie)
 
 @app.route("/precedent", methods=["POST", "GET"])
@@ -250,7 +246,21 @@ def defilement_historique():
     return defilement_historique_index()
 
 # ----------------------------------------------------------
+# Partie gestion
+@app.route("/deconnexion")
+def deconnexion():
+    """cette route permet de déconnecter un utilisateur"""
+    session.clear()
+    return redirect("/")
 
+@app.route("/affichage_parties")
+def affichage_parties():
+    """cette route permet d'afficher les parties d'un joueur"""
+    bdd = get_db()
+    id_joueur = session["id_joueur"]
+    ids_parties = liste_parties_j(bdd, id_joueur, 0)
+    return render_template("affichage_parties.html", ids_parties=ids_parties, pseudo=session["pseudo"])
+# ----------------------------------------------------------
 
 @app.errorhandler(404) 
 def not_found(e): 

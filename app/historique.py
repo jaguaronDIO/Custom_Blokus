@@ -6,6 +6,7 @@ from bdd_connect import *
 def chargement_hist_initial(id_partie):
     """Prépare la page de l'historique"""
     bdd = get_db()
+    pseudo = session["pseudo"]
     plateau = reconstituer_plateau(bdd, id_partie)
     session["indice"] = indice_dernier_coup(bdd, id_partie)
     indice_max = indice_dernier_coup(bdd, id_partie)
@@ -15,13 +16,13 @@ def chargement_hist_initial(id_partie):
     L_p = [pseudo_joueur(bdd, i) for i in L_j]
     for i in range(len(L_j)):
         L_joueurs_couleur.append((L_p[i], L_c[i]))
-    return render_template("historique.html", id_partie=id_partie, plateau=plateau, indice_max=indice_max, L_joueurs_couleur=L_joueurs_couleur)
+    return render_template("historique.html", id_partie=id_partie, plateau=plateau, indice_max=indice_max, L_joueurs_couleur=L_joueurs_couleur, pseudo=pseudo)
 
 
 def historique_precedent():
     """Renvoie le plateau à l'état précédent"""
     bdd = get_db()
-    id_partie = session["game_id"]
+    id_partie = session["id_partie"]
     indice = session["indice"]
     indice -= 1
     reussite = False
@@ -37,7 +38,7 @@ def historique_precedent():
 def historique_suivant():
     """Renvoie le plateau à l'état suivant"""
     bdd = get_db()
-    id_partie = session["game_id"]
+    id_partie = session["id_partie"]
     indice = session["indice"]
     reussite = False
     indice_max = indice_dernier_coup(bdd, id_partie)
@@ -55,7 +56,7 @@ def defilement_historique_index():
     indice = request.get_json()
     indice = int(indice["value"])
     bdd = get_db()
-    id_partie = session["game_id"]
+    id_partie = session["id_partie"]
     reussite = False
     indice_max = indice_dernier_coup(bdd, id_partie)
     

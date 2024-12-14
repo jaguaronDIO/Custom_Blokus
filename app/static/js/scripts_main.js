@@ -4,7 +4,7 @@ let element; // stocke la case ou se trouve la souris lors d'une preview
 let tour_joueur = 0; // tour du joueur de 0 à 3
 let symétrie = 0; // état de la symétrie 0 à 1
 let bool_animation = true; // état de l'animation de rotation du plateau
-
+let etat_preview = true; // état de la preview
 
 document.addEventListener("keypress", clavier); // lorsqu'une touche est pressée appelle clavier
 document.addEventListener("click", deselect); // lorsqu'on clique appelle deselect
@@ -15,6 +15,7 @@ document.addEventListener("auxclick", function(event) {
     sym();
   }
 });
+document.addEventListener("mousemove", updatePiecePreview); // lorsqu'on bouge la souris appelle updatePiecePreview
 
 function rotate() {
   // fais tourner une pièce en faisant rouler la molette
@@ -192,6 +193,7 @@ function placer(x) {
 function preview(x) {
   // fais la preview d'un pièce sélectionnée
   if (is_keep[0]) {
+    etat_preview = false;
     element = x;
     piece = [is_keep[1], x.id, orientation, symétrie];
     $.ajax({
@@ -212,6 +214,7 @@ function preview(x) {
 
 function back() {
   // retourne à l'état d'avant la preview
+  etat_preview = true;
   $.ajax({
     url: "/back",
     type: "POST",
@@ -335,4 +338,22 @@ function annuler_dernier_coup() {
   }).done(function() {
     load();
   });
+}
+
+function updatePiecePreview(event) {
+  // affiche la pièce sélectionnée en preview
+  const piecePreview = document.getElementById("piece-preview");
+  if (is_keep[0] && etat_preview) {
+    const pieceId = is_keep[1];
+    const pieceElement = document.getElementById(pieceId);
+    if (pieceElement) {
+      const imgSrc = pieceElement.querySelector("img").src;
+      piecePreview.src = imgSrc;
+      piecePreview.style.left = (event.pageX - 30) + "px";  // position de l'image par rapport à la souris
+      piecePreview.style.top = (event.pageY - 30) + "px";
+      piecePreview.classList.remove("hidden");
+    }
+  } else {
+    piecePreview.classList.add("hidden");
+  }
 }

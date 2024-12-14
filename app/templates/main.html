@@ -25,7 +25,7 @@
       <div class="head-elements">Connecté : {{pseudo}}</div>
       <div class="nav-bar">
         <button onclick="window.location.href='/'">Accueil</button>
-        <button onclick="window.location.href='/parties'">Parties</button>
+        <button onclick="window.location.href='/affichage_parties'">Parties</button>
         <button onclick="window.location.href='/historique'">Historique</button>
         <button onclick="window.location.href='/deconnexion'">Déconnexion</button>
       </div>
@@ -147,5 +147,6 @@
         <button class="bouton_annuler_dc" onclick="annuler_dernier_coup()">Annuler dernier coup</button>
         <button class="bouton_rotation" id="bouton_rotation" onclick="mode_animation()"></button>
     </div>
+    <img id="piece-preview" class="hidden" />
   </body>
 </html>
