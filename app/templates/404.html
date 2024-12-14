@@ -5,10 +5,26 @@
         rel="stylesheet"
         href="{{ url_for('static', filename='css/error_404.css') }}"
       />
+      <title>Page introuvable</title>
     </head>
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/body_head.css') }}"
+      />
     <body>
-        <div>
-            <img src="{{ url_for('static', filename='images/error_404.svg') }}">
+        <!-- Bandeau du haut de page -->
+    <header class="head" onmouseover="back()">
+        <div class="head-elements">/</div>
+        <div class="nav-bar">
+          <button onclick="window.location.href='/'">Accueil</button>
+          <button onclick="window.location.href='/parties'">Parties</button>
+          <button onclick="window.location.href='/historique'">Historique</button>
+          <button onclick="window.location.href='/deconnexion'">Déconnexion</button>
+        </div>
+        <div class="head-elements">\</div>
+      </header>
+        <div class="img_error">
+            <img src="{{ url_for('static', filename='images/error_404.png') }}">
         </div>
     </body>
 </html>

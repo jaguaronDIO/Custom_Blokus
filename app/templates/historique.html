@@ -22,6 +22,12 @@
     <!-- Bandeau du haut de page -->
     <header class="head">
       <div class="head-elements">Connecté : {{pseudo}}</div>
+      <div class="nav-bar">
+        <button onclick="window.location.href='/'">Accueil</button>
+        <button onclick="window.location.href='/parties'">Parties</button>
+        <button onclick="window.location.href='/historique'">Historique</button>
+        <button onclick="window.location.href='/deconnexion'">Déconnexion</button>
+      </div>
       <div class="head-elements">ID de la partie : {{id_partie}}</div>
     </header>
     <div class="conteneur">

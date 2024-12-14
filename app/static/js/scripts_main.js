@@ -249,6 +249,7 @@ function updateBoard(tab) {
 }
 
 function updatePieces(pj1, pj2, pj3, pj4) {
+  // met à jour les pièces des joueurs en masquant celles déjà utilisées
   var pieceUsedJ1 = Array.from({ length: 21 }, (_, i) => i + 1);
   var pieceUsedJ2 = Array.from({ length: 21 }, (_, i) => i + 1);
   var pieceUsedJ3 = Array.from({ length: 21 }, (_, i) => i + 1);
@@ -288,6 +289,7 @@ function updatePieces(pj1, pj2, pj3, pj4) {
 }
 
 function restorePieces(pj1, pj2, pj3, pj4) {
+  // remet les pièces des joueurs non utilisées
   pj1.forEach(element => {
     var p = document.getElementById("r" + element);
     if (p) {
