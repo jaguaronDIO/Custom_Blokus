@@ -235,6 +235,12 @@ def historique():
 
     return chargement_hist_initial(id_partie)
 
+@app.route("/historique_lien/<string:id_partie>")
+def historique_lien(id_partie):
+    """Cette route permet de lancer l'historique d'une partie"""
+    session["id_partie"] = id_partie
+    return redirect("/historique")
+
 @app.route("/precedent", methods=["POST", "GET"])
 def precedent():
     """cette route permet de récupérer le plateau à l'état précédent"""
@@ -263,6 +269,13 @@ def affichage_parties():
     """cette route permet d'afficher les parties d'un joueur"""
     L_infos_parties = traiter_donnees_liste_parties()
     return render_template("affichage_parties.html", L_infos_parties=L_infos_parties , pseudo=session["pseudo"])
+
+@app.route("/supprimer_partie/<string:id_partie>")
+def supprimer_partie(id_partie):
+    """Cette route permet de supprimer une partie"""
+    bdd = get_db()
+    supprimer_partie_bdd(bdd, id_partie)
+    return redirect("/affichage_parties")
 # ----------------------------------------------------------
 
 @app.errorhandler(404) 

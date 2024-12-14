@@ -46,7 +46,11 @@
                 <td>{{info_partie[1]}}</td>
                 <td>{{info_partie[2]}}</td>
                 <td>{{info_partie[3]}}</td>
-                <td><a href=/launch_game/{{info_partie[0]}}>Lancer</a></td>
+                <td>
+                    <a href="/launch_game/{{info_partie[0]}}" class="lancer-lien">Lancer</a>
+                    <a href="/historique_lien/{{info_partie[0]}}" class="historique-lien">Historique</a>
+                    <a href="/supprimer_partie/{{info_partie[0]}}" class="supprimer-lien" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette partie ?');">Supprimer</a>
+                </td>
             </tr>
             {% endfor %}
             </tbody>
