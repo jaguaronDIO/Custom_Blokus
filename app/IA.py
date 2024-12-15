@@ -2,8 +2,80 @@ from plateau import *
 from pieces import *
 from jeu_local import *
 from random import *
+from numpy import *
 
 dic_poss_placement = {}
+
+
+def creer_plateau_vide_IA() -> ndarray:
+    """
+    Crée un plateau de jeu vide de 20x20 cases
+    """
+    return zeros((20, 20))
+
+
+def valider_placement_IA(plateau: ndarray, joueur: int):
+    """
+    Valide le placement temporaire d'une pièce sur le plateau (remplace les 5 par le numéro du joueur)
+    Aucune vérfication n'est effectuée
+    """
+    plateau[plateau == 5] = joueur
+
+
+def restaurer_plateau_IA(plateau: ndarray):
+    """
+    Enlève le placement temporaire de la pièce (remplacement des 5 par des 0)
+    """
+    plateau[plateau == 5] = 0
+
+
+def placer_piece_IA(
+    plateau: list[list[int]],
+    id_piece: int,
+    x: int,
+    y: int,
+    joueur: int,
+    orientation: int,
+    symetrie=0,
+    premier_coup=False,
+) -> bool:
+    """
+    Place une pièce sur le plateau de jeu à partir du point d'ancrage (x,y) correspondant à la case en haut à gauche de la pièce (peut être vide)
+    """
+    piece = recuperer_piece(
+        id_piece, orientation, symetrie
+    )  # récupérer la géométrie de la pièce
+    coin_valide = False  # variable vérifiant si la pièce est connectée à un coin d'une pièce de même couleur
+    for i in range(len(piece)):
+        for j in range(len(piece[i])):
+            if piece[i][j] == 1:  # une case de la pièce est a placer sur le plateau
+                if y + i > 19 or x + j > 19:  # en dehors du plateau
+                    restaurer_plateau_IA(plateau)
+                    return False
+                else:
+                    if plateau[y + i, x + j] == 0 and verifier_regle1(
+                        plateau, x + j, y + i, joueur
+                    ):  # case non occupée et vérifie la regle de ne pas coller une pièce à une autre de sa couleur
+                        if (
+                            not coin_valide
+                        ):  #  si au moins un coin est connecté à la pièce, on ne vérifie pas les autres
+                            coin_valide = verifier_regle2(
+                                plateau, x + j, y + i, joueur, premier_coup
+                            )
+                        plateau[y + i, x + j] = (
+                            5  # placer la pièce sur le plateau en attente de validation
+                        )
+                    else:
+                        restaurer_plateau_IA(plateau)
+                        return False
+    # La pièce est placée temporaiement sur le plateau
+    # si elle est connectée à un coin d'une pièce de même couleur, on valide son placement
+    if coin_valide:
+        valider_placement_IA(plateau, joueur)
+        return True
+    else:
+        restaurer_plateau_IA(plateau)
+        return False
 
 
 def placable(
@@ -19,17 +91,25 @@ def placable(
     """
     Place une pièce sur le plateau de jeu à partir du point d'ancrage (x,y) correspondant à la case en haut à gauche de la pièce (peut être vide)
     """
-    piece = recuperer_piece(id_piece, orientation, symetrie)  # récupérer la géométrie de la pièce
-    
+    piece = recuperer_piece(
+        id_piece, orientation, symetrie
+    )  # récupérer la géométrie de la pièce
+
     coin_valide = False  # variable vérifiant si la pièce est connectée à un coin d'une pièce de même couleur
     for i in range(len(piece)):
         for j in range(len(piece[i])):
             if piece[i][j] == 1:  # une case de la pièce est a placer sur le plateau
                 if y + i > 19 or x + j > 19:  # en dehors du plateau
                     return False
-                if plateau[y + i][x + j] == 0 and verifier_regle1(plateau, x + j, y + i, joueur):  # case non occupée et vérifie la regle de ne pas coller une pièce à une autre de sa couleur
-                    if (not coin_valide):  #  si au moins un coin est connecté à la pièce, on ne vérifie pas les autres
-                        coin_valide = verifier_regle2(plateau, x + j, y + i, joueur, premier_coup)
+                if plateau[y + i, x + j] == 0 and verifier_regle1(
+                    plateau, x + j, y + i, joueur
+                ):  # case non occupée et vérifie la regle de ne pas coller une pièce à une autre de sa couleur
+                    if (
+                        not coin_valide
+                    ):  #  si au moins un coin est connecté à la pièce, on ne vérifie pas les autres
+                        coin_valide = verifier_regle2(
+                            plateau, x + j, y + i, joueur, premier_coup
+                        )
                 else:
                     return False
     # La pièce est placée temporaiement sur le plateau
@@ -50,7 +130,7 @@ def possibiltes_placement(
     endroits_placables = []
     for x in range(20):
         for y in range(20):
-            if plateau[x][y] == 0:
+            if plateau[x, y] == 0:
                 for orientation in range(4):
                     for symetrie in range(2):
                         oui = placable(
@@ -137,47 +217,47 @@ def choix_coup(plateau, joueur, profondeur, premier_coup):
     )[1]
     meill_coup = None
     val_meill_coup = -float("inf")
-    
+
     for id_piece, coups_piece in coup_poss.items():
         val_piece = eval_piece_situation(
             joueur, id_piece, plateau, profondeur, premier_coup
         )[0]
         L_pieces_restantes.remove(id_piece)
-        
+
         for coup in coups_piece:
             val_coup_act = val_piece
             (x, y), orientation, symetrie = coup
-            plateau_copy = [lignes.copy() for lignes in plateau]
-            placer_piece(plateau_copy, id_piece, x, y, joueur, orientation, symetrie, premier_coup)
+            plateau_copy = plateau.copy()
+            placer_piece_IA(
+                plateau_copy,
+                id_piece,
+                x,
+                y,
+                joueur,
+                orientation,
+                symetrie,
+                premier_coup,
+            )
             val_coup_act += eval_coup(
                 joueur, plateau_copy, x, y, profondeur + 1, L_pieces_restantes
             )
-            
+
             if val_coup_act > val_meill_coup:
                 val_meill_coup = val_coup_act
                 meill_coup = (id_piece, coup)
-                
+
         L_pieces_restantes.append(id_piece)
     return meill_coup
 
 
 if __name__ == "__main__":
     """tests"""
-    plateau = creer_plateau_vide()
+    plateau = creer_plateau_vide_IA()
     id_piece = 21
     joueur = 1
     print(placable(plateau, id_piece, 0, 0, joueur, 1, 0, True))
-    placer_piece(
-    plateau,
-    id_piece,
-    0,
-    0,
-    joueur,
-    1,
-    0,
-    True
-)
-    afficher_plateau_console(plateau)
+    placer_piece_IA(plateau, id_piece, 0, 0, joueur, 1, 0, True)
+    print(plateau)
     # print(possibiltes_placement(1, 21, plateau, False))
     # print(eval_poss_placements(1, 21, plateau, False))
     L_pieces_restantes = [i for i in range(1, 22)]
