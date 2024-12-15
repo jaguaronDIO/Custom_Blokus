@@ -197,9 +197,8 @@ def eval_placement_centre(x, y):
     return score
 
 
-def eval_ensemble_coups_possibles(plateau, L_pieces_restantes, joueur, profondeur):
+def ensemble_coups_possibles(plateau, L_pieces_restantes, joueur, profondeur):
     ensemble_coups_tot = {}
-    score = 0
     for id_piece in L_pieces_restantes:
         endroits_placables = possibiltes_placement(
             joueur, id_piece, plateau, profondeur
@@ -207,10 +206,7 @@ def eval_ensemble_coups_possibles(plateau, L_pieces_restantes, joueur, profondeu
         ensemble_coups_tot[id_piece] = (
             endroits_placables.copy()
         )  # pour pouvoir jouer les coups après
-        score -= eval_poss_placements(
-            endroits_placables
-        )  # pour pouvoir évaluer si il y a beaucoup de possibilités après un coup
-    return score, ensemble_coups_tot
+    return ensemble_coups_tot
 
 
 def eval_piece_situation(joueur, id_piece, plateau, profondeur, premier_coup):
@@ -222,18 +218,17 @@ def eval_piece_situation(joueur, id_piece, plateau, profondeur, premier_coup):
     return score, endroits_placables
 
 
-def eval_coup(joueur, plateau, x, y, profondeur, L_pieces_restantes):
+def eval_coup(joueur, plateau, x, y):
     score = eval_placement_centre(x, y)
-    score += eval_ensemble_coups_possibles(
-        plateau, L_pieces_restantes, joueur, profondeur
-    )[0]
+    score += count_nonzero(plateau == -joueur)
+    score += count_nonzero(plateau == -5)
     return score
 
 
-def choix_coup(plateau, joueur, profondeur, premier_coup):
-    coup_poss = eval_ensemble_coups_possibles(
+def choix_coup(plateau, joueur, profondeur, premier_coup, L_pieces_restantes):
+    coup_poss = ensemble_coups_possibles(
         plateau, L_pieces_restantes, joueur, profondeur
-    )[1]
+    )
     meill_coup = None
     val_meill_coup = -float("inf")
 
@@ -256,9 +251,7 @@ def choix_coup(plateau, joueur, profondeur, premier_coup):
                 orientation,
                 symetrie,
             )
-            val_coup_act += eval_coup(
-                joueur, plateau_copy, x, y, profondeur + 1, L_pieces_restantes
-            )
+            val_coup_act += eval_coup(joueur, plateau_copy, x, y)
 
             if val_coup_act > val_meill_coup:
                 val_meill_coup = val_coup_act
@@ -280,7 +273,7 @@ if __name__ == "__main__":
     # print(eval_poss_placements(1, 21, plateau, False))
     L_pieces_restantes = [i for i in range(1, 22)]
     L_pieces_restantes.remove(id_piece)
-    print(choix_coup(plateau, joueur, 1, False))
+    print(choix_coup(plateau, joueur, 1, False, L_pieces_restantes))
 
     # placable(plateau, 1, 1, 2, 4, 0, 2, 0, False, True)
     # afficher_plateau_console(plateau)
