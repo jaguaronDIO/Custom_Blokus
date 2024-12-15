@@ -132,15 +132,10 @@ def placable(
 
 
 def possibiltes_placement(
-    joueur: int, id_piece: int, plateau: list[list[int]], profondeur, premier_coup=False
+    joueur: int, id_piece: int, plateau: list[list[int]], premier_coup=False
 ):
-    if (
-        f"{joueur}, {id_piece}, {plateau}, {profondeur}, {premier_coup}"
-        in dic_poss_placement
-    ):
-        return dic_poss_placement[
-            f"{joueur}, {id_piece}, {plateau}, {profondeur}, {premier_coup}"
-        ]
+    if f"{joueur}, {id_piece}, {plateau}, {premier_coup}" in dic_poss_placement:
+        return dic_poss_placement[f"{joueur}, {id_piece}, {plateau}, {premier_coup}"]
     endroits_placables = []
     endroits_a_tester_joueur = where(plateau == -joueur)
     endroits_a_tester_tous = where(plateau == -5)
@@ -149,13 +144,14 @@ def possibiltes_placement(
         for i in range(len(e[0])):
             x = e[0][i]
             y = e[1][i]
+            # print(y, x, joueur)
             for orientation in range(4):
                 for symetrie in range(2):
                     oui = placable(
                         plateau,
                         id_piece,
-                        x,
                         y,
+                        x,
                         joueur,
                         orientation,
                         symetrie,
@@ -164,9 +160,9 @@ def possibiltes_placement(
                     if oui:
                         endroits_placables.append(((x, y), orientation, symetrie))
 
-    dic_poss_placement[
-        f"{joueur}, {id_piece}, {plateau}, {profondeur}, {premier_coup}"
-    ] = endroits_placables
+    dic_poss_placement[f"{joueur}, {id_piece}, {plateau}, {premier_coup}"] = (
+        endroits_placables
+    )
     return endroits_placables
 
 
@@ -197,22 +193,18 @@ def eval_placement_centre(x, y):
     return score
 
 
-def ensemble_coups_possibles(plateau, L_pieces_restantes, joueur, profondeur):
+def ensemble_coups_possibles(plateau, L_pieces_restantes, joueur):
     ensemble_coups_tot = {}
     for id_piece in L_pieces_restantes:
-        endroits_placables = possibiltes_placement(
-            joueur, id_piece, plateau, profondeur
-        )
+        endroits_placables = possibiltes_placement(joueur, id_piece, plateau)
         ensemble_coups_tot[id_piece] = (
             endroits_placables.copy()
         )  # pour pouvoir jouer les coups après
     return ensemble_coups_tot
 
 
-def eval_piece_situation(joueur, id_piece, plateau, profondeur, premier_coup):
-    endroits_placables = possibiltes_placement(
-        joueur, id_piece, plateau, profondeur, premier_coup
-    )
+def eval_piece_situation(joueur, id_piece, plateau, premier_coup):
+    endroits_placables = possibiltes_placement(joueur, id_piece, plateau, premier_coup)
     score = eval_poss_placements(endroits_placables)
     score += eval_grosseur_piece(id_piece)
     return score, endroits_placables
@@ -220,22 +212,22 @@ def eval_piece_situation(joueur, id_piece, plateau, profondeur, premier_coup):
 
 def eval_coup(joueur, plateau, x, y):
     score = eval_placement_centre(x, y)
-    score += count_nonzero(plateau == -joueur)
-    score += count_nonzero(plateau == -5)
+    # score += count_nonzero(plateau == -joueur)
+    # score += count_nonzero(plateau == -5)
     return score
 
 
-def choix_coup(plateau, joueur, profondeur, premier_coup, L_pieces_restantes):
-    coup_poss = ensemble_coups_possibles(
-        plateau, L_pieces_restantes, joueur, profondeur
-    )
+def choix_coup(
+    plateau, joueur, profondeur, premier_coup, L_pieces_restantes, profondeur_max
+):
+    if profondeur == profondeur_max:
+        return (), 0
+    coup_poss = ensemble_coups_possibles(plateau, L_pieces_restantes, joueur)
     meill_coup = None
     val_meill_coup = -float("inf")
 
     for id_piece, coups_piece in coup_poss.items():
-        val_piece = eval_piece_situation(
-            joueur, id_piece, plateau, profondeur, premier_coup
-        )[0]
+        val_piece = eval_piece_situation(joueur, id_piece, plateau, premier_coup)[0]
         L_pieces_restantes.remove(id_piece)
 
         for coup in coups_piece:
@@ -245,20 +237,28 @@ def choix_coup(plateau, joueur, profondeur, premier_coup, L_pieces_restantes):
             placer_piece_IA(
                 plateau_copy,
                 id_piece,
-                x,
                 y,
+                x,
                 joueur,
                 orientation,
                 symetrie,
             )
             val_coup_act += eval_coup(joueur, plateau_copy, x, y)
+            if joueur == 4:
+                val_coup_act -= choix_coup(
+                    plateau_copy, 1, profondeur+1, premier_coup, L_pieces_restantes, profondeur_max
+                )[1] # NOTE A MOI-MEME FAIRE ATTENTION AU PREMIER COUP
+            else:
+                val_coup_act -= choix_coup(
+                    plateau_copy, joueur + 1, profondeur+1, premier_coup, L_pieces_restantes, profondeur_max
+                )[1]
 
             if val_coup_act > val_meill_coup:
                 val_meill_coup = val_coup_act
                 meill_coup = (id_piece, coup)
 
         L_pieces_restantes.append(id_piece)
-    return meill_coup
+    return meill_coup, val_meill_coup
 
 
 if __name__ == "__main__":
@@ -268,12 +268,18 @@ if __name__ == "__main__":
     joueur = 1
     print(placable(plateau, id_piece, 0, 0, joueur, 1, 0, True))
     placer_piece_IA(plateau, id_piece, 0, 0, joueur, 1, 0)
+    placer_piece_IA(plateau, 1, 0, 19, 2, 0, 0)
+    placer_piece_IA(plateau, 1, 19, 0, 3, 0, 0)
+    placer_piece_IA(plateau, 1, 19, 19, 4, 0, 0)
     print(plateau)
     # print(possibiltes_placement(1, 21, plateau, False))
     # print(eval_poss_placements(1, 21, plateau, False))
+    print(placable(plateau, id_piece, 18,1, 3, 1, 0 ))
     L_pieces_restantes = [i for i in range(1, 22)]
     L_pieces_restantes.remove(id_piece)
-    print(choix_coup(plateau, joueur, 1, False, L_pieces_restantes))
+    L_pieces_restantes.remove(1)
+    profondeur_max = 4
+    print(choix_coup(plateau, joueur, 1, False, L_pieces_restantes, profondeur_max))
 
     # placable(plateau, 1, 1, 2, 4, 0, 2, 0, False, True)
     # afficher_plateau_console(plateau)
