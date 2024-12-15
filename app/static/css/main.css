@@ -168,9 +168,59 @@
   display: inline-block;
   cursor: pointer;
   border-radius: 12px;
+  transition: background-color 0.3s ease;
 }
 
 .bouton_annuler_dc:hover {
-  background-color: white;
+  background-color: rgb(94, 0, 0);
   color: black;
+}
+
+.bouton_fin {
+  background-color: #166cb3;
+  border: none;
+  color: white;
+  font-size: 16px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  cursor: pointer;
+  border-radius: 12px;
+  transition: background-color 0.3s ease;
+}
+
+.bouton_fin:hover {
+  background-color: #141be5;
+}
+
+/* Styles pour l'affichage du tour du joueur actuel */
+.joueur_actuel {
+  text-align: center;
+  font-size: 24px; /* Taille de police plus grande */
+  font-weight: bold; /* Texte en gras */
+  margin-top: 20px; /* Espace au-dessus */
+  padding: 10px; /* Espacement intérieur */
+  border: 2px solid #000; /* Bordure noire */
+  border-radius: 12px; /* Coins arrondis */
+  background-color: #f0f0f0; /* Couleur de fond */
+}
+
+.joueur_actuel_nom {
+  font-size: 28px; /* Taille de police encore plus grande pour le nom */
+}
+
+.rouge {
+  color: red;
+}
+
+.vert {
+  color: green;
+}
+
+.jaune {
+  color: #00000098;
+}
+
+.bleu {
+  color: blue;
 }

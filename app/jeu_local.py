@@ -185,3 +185,11 @@ def annuler_dernier_coup_local():
 
     return jsonify(
         tab=session["board"], reussite = reussite, message=message, pj1=pj1, pj2=pj2, pj3=pj3, pj4=pj4)
+
+def pseudo_tour_actuel_local(bdd, id_partie):
+    """Renvoie le pseudo du joueur dont c'est le tour et sa couleur"""
+    num = tour_actuel(bdd, id_partie)
+    id_joueur = id_joueur_from_couleur(bdd, id_partie, num)
+    pseudo = pseudo_joueur(bdd, id_joueur)
+    D_couleur = {1: "rouge", 2: "vert", 3: "jaune", 4: "bleu"}
+    return pseudo, D_couleur[num]

@@ -4,7 +4,8 @@ let element; // stocke la case ou se trouve la souris lors d'une preview
 let tour_joueur = 0; // tour du joueur de 0 à 3
 let symétrie = 0; // état de la symétrie 0 à 1
 let bool_animation = true; // état de l'animation de rotation du plateau
-let etat_preview = true; // état de la preview
+let etat_preview = true; // état de la preview des images des pièces
+let joueurs_fin = []; // stocke les joueurs ayant fini de jouer
 
 document.addEventListener("keypress", clavier); // lorsqu'une touche est pressée appelle clavier
 document.addEventListener("click", deselect); // lorsqu'on clique appelle deselect
@@ -39,25 +40,15 @@ function sym() {
 function clavier(x) {
   // s'occupe de ce qu'il se passe lorsqu'une touche est pressée
   let key = x.key;
-  if (key == "n" || key == "N") {
-    if (tour_joueur == 3) {
-      tour_joueur = 0;
-    } else {
-      tour_joueur = tour_joueur + 1;
-    }
-    rotate_board();
-    changement_joueurs();
-  } else if (key == "r" || key == "R") {
+  if (key == "r" || key == "R") {
     rotate();
   } else if (key == "s" || key == "S") {
     sym();
-  } else if (key == "b" || key == "B") {
-    alert('Blokus');
   }
 }
 
-function rotate_board() {
-  // fais tourner le plateau et plateau_css
+function rotate_board_initial() {
+  // fais tourner le plateau et plateau_css au chargement
   if (bool_animation === false) {
     return;
   }
@@ -70,6 +61,16 @@ function rotate_board() {
   } else {
     plateau_css.style.transform = "rotate(270deg)";
   }
+}
+
+function rotate_board() {
+  // fais tourner le plateau et plateau_css
+  if (bool_animation === false) {
+    return;
+  }
+  let RotationPlateau = parseInt(plateau_css.style.transform.replace('rotate(', '').replace('deg)', '')) || 0;
+  let NouvelleRotation = RotationPlateau + 90;
+  plateau_css.style.transform = `rotate(${NouvelleRotation}deg)`;
 }
 
 function mode_animation() {
@@ -106,6 +107,18 @@ function changement_joueurs() {
     jv.className = "joueur-attente-1";
     jj.className = "joueur-attente-2";
   }
+  if (joueurs_fin.includes(tour_joueur)) {
+    if (tour_joueur == 4) {
+      tour_joueur = 1;
+    } else {
+      tour_joueur = tour_joueur + 1;
+    }
+    changement_joueurs();
+    rotate_board();
+  }
+  else {
+  MaJTourJoueurPseudo();
+  }
 }
 function load(){
   //recupere l'etat de la partie et met a jour la page 
@@ -116,7 +129,7 @@ function load(){
     success: function (response) {
       tour_joueur = response
       changement_joueurs();
-      rotate_board();
+      rotate_board_initial();
     },
   });
   $.ajax({
@@ -138,7 +151,8 @@ function deselect(x) {
   // déselectionne la pièce selectionnée si on click ailleurs que sur une pièce
   if (
     x.target.className != "img-responsive" &&
-    x.target.className != "pièce-joueur"
+    x.target.className != "pièce-joueur" &&
+    x.button != 1
   ) {
     is_keep = [false, -1];
   }
@@ -191,7 +205,7 @@ function placer(x) {
 }
 
 function preview(x) {
-  // fais la preview d'un pièce sélectionnée
+  // fait la preview d'un pièce sélectionnée
   if (is_keep[0]) {
     etat_preview = false;
     element = x;
@@ -221,6 +235,22 @@ function back() {
     contentType: "application/json;charset=UTF-8",
     success: function (response) {
       updateBoard(response.tab);
+    },
+  });
+}
+
+function MaJTourJoueurPseudo() {
+  // met à jour le pseudo du joueur actuel
+  $.ajax({
+    url: "/pseudo_tour_actuel",
+    type: "POST",
+    contentType: "application/json;charset=UTF-8",
+    success: function (response) {
+      const pseudo = response[0];
+      const couleur = response[1];
+      const joueur_actuel_nom = document.getElementById("joueur_actuel_nom");
+      joueur_actuel_nom.textContent = pseudo;
+      joueur_actuel_nom.className = couleur;
     },
   });
 }
@@ -349,11 +379,51 @@ function updatePiecePreview(event) {
     if (pieceElement) {
       const imgSrc = pieceElement.querySelector("img").src;
       piecePreview.src = imgSrc;
-      piecePreview.style.left = (event.pageX - 30) + "px";  // position de l'image par rapport à la souris
-      piecePreview.style.top = (event.pageY - 30) + "px";
+      // récupère l'orientation du plateau
+      let RotationPlateau = parseInt(plateau_css.style.transform.replace('rotate(', '').replace('deg)', '')) || 0;
+      RotationPlateau = RotationPlateau % 360;
+
+      // applique la rotation et la symétrie à l'image
+      let transformString = `rotate(${(orientation + 2) * 90 - RotationPlateau}deg)`;
+      if (symétrie === 1) {
+      transformString += " scaleY(-1)";
+      }
+
+      piecePreview.style.transform = transformString;
+      
+      // position de l'image par rapport à la souris, dépend de l'orientation du plateau
+      if (RotationPlateau == 0) {
+        piecePreview.style.left = (event.pageX - 0) + "px";
+        piecePreview.style.top = (event.pageY - 30) + "px";
+        
+      }
+      else if (RotationPlateau == 90) {
+        piecePreview.style.left = (event.pageX - 80) + "px";
+        piecePreview.style.top = (event.pageY - 30) + "px";
+      }
+      else if (RotationPlateau == 180) {
+        piecePreview.style.left = (event.pageX - 90) + "px";
+        piecePreview.style.top = (event.pageY - 50) + "px";
+      }
+      else {
+        piecePreview.style.left = (event.pageX - 10) + "px";
+        piecePreview.style.top = (event.pageY - 70) + "px";
+      }
       piecePreview.classList.remove("hidden");
     }
   } else {
     piecePreview.classList.add("hidden");
   }
+}
+
+function finir_tour() {
+  // Passe au joueur suivant et saute les prochains tours
+  joueurs_fin.push(tour_joueur);
+  if (tour_joueur == 4) {
+    tour_joueur = 1;
+  } else {
+    tour_joueur = tour_joueur + 1;
+  }
+  rotate_board();
+  changement_joueurs();
 }

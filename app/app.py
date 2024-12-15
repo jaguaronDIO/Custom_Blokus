@@ -16,20 +16,6 @@ users_in_page = {}
 user_sessions = {}
 
 # ----------------------------------------------------------
-# Zone de test (à supprimer)
-
-from tests_programmes import *
-
-@app.route("/test_bdd")
-def test_bdd():
-    bd = get_db()
-    return affichage(bd)
-
-
-@app.route("/test")
-def test():
-    return str(users_in_page)
-# ----------------------------------------------------------
 # Fonctions principales (jeu local)
 
 @app.route("/")
@@ -130,6 +116,14 @@ def get_piece():
 def annuler_dernier_coup():
     """cette route permet d'annuler le dernier coup joué"""
     return annuler_dernier_coup_local()
+
+@app.route("/pseudo_tour_actuel", methods=["POST", "GET"])
+def pseudo_tour_actuel():
+    """cette route permet de renvoyer le pseudo du joueur dont c'est le tour et sa couleur"""
+    bdd = get_db()
+    id_partie = session["id_partie"]
+    pseudo, couleur = pseudo_tour_actuel_local(bdd, id_partie)
+    return jsonify([pseudo, couleur])
 
 # ----------------------------------------------------------
 # Partie online
