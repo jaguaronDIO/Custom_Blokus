@@ -6,6 +6,7 @@ from numpy import *
 
 dic_poss_placement = {}
 
+
 def creer_plateau_vide_IA() -> ndarray:
     """
     Crée un plateau de jeu vide de 20x20 cases
@@ -17,25 +18,43 @@ def creer_plateau_vide_IA() -> ndarray:
     plateau[19, 19] = -5
     return plateau
 
+
 def prochains_emplacements_joueur(joueur, plateau):
     emplacements = where(plateau == -joueur)
     for i in range(len(emplacements[0])):
         x = emplacements[0][i]
         y = emplacements[1][i]
-        if not(verifier_regle2(plateau, y, x, joueur)) or not(verifier_regle1(plateau, y, x, joueur)):
+        if not (verifier_regle2(plateau, y, x, joueur)) or not (
+            verifier_regle1(plateau, y, x, joueur)
+        ):
             plateau[x, y] = 0
+
 
 def prochains_emplacements_tous(plateau):
     emplacements = where(plateau == -5)
     for i in range(len(emplacements[0])):
         x = emplacements[0][i]
         y = emplacements[1][i]
-        if (x, y) != (0, 19) and (x, y) != (19, 19) and (x, y) != (19, 0) and (x, y) != (0, 0):
-            if not(verifier_regle2(plateau, y, x, 1)) or not(verifier_regle1(plateau, y, x, 1)):
-                if not(verifier_regle2(plateau, y, x, 2)) or not(verifier_regle1(plateau, y, x, 2)):
-                    if not(verifier_regle2(plateau, y, x, 3)) or not(verifier_regle1(plateau, y, x, 3)):
-                        if not(verifier_regle2(plateau, y, x, 4)) or not(verifier_regle1(plateau, y, x, 4)):
+        if (
+            (x, y) != (0, 19)
+            and (x, y) != (19, 19)
+            and (x, y) != (19, 0)
+            and (x, y) != (0, 0)
+        ):
+            if not (verifier_regle2(plateau, y, x, 1)) or not (
+                verifier_regle1(plateau, y, x, 1)
+            ):
+                if not (verifier_regle2(plateau, y, x, 2)) or not (
+                    verifier_regle1(plateau, y, x, 2)
+                ):
+                    if not (verifier_regle2(plateau, y, x, 3)) or not (
+                        verifier_regle1(plateau, y, x, 3)
+                    ):
+                        if not (verifier_regle2(plateau, y, x, 4)) or not (
+                            verifier_regle1(plateau, y, x, 4)
+                        ):
                             plateau[x, y] = 0
+
 
 def placer_piece_IA(
     plateau: list[list[int]],
@@ -55,9 +74,7 @@ def placer_piece_IA(
     for i in range(len(piece)):
         for j in range(len(piece[i])):
             if piece[i][j] == 1:  # une case de la pièce est a placer sur le plateau
-                plateau[y + i, x + j] = (
-                    joueur  # placer la pièce 
-                )
+                plateau[y + i, x + j] = joueur  # placer la pièce
                 L_pos_verif = [
                     (y + i - 1, x + j - 1),
                     (y + i - 1, x + j + 1),
@@ -125,23 +142,28 @@ def possibiltes_placement(
             f"{joueur}, {id_piece}, {plateau}, {profondeur}, {premier_coup}"
         ]
     endroits_placables = []
-    for x in range(20):
-        for y in range(20):
-            if plateau[x, y] == 0:
-                for orientation in range(4):
-                    for symetrie in range(2):
-                        oui = placable(
-                            plateau,
-                            id_piece,
-                            x,
-                            y,
-                            joueur,
-                            orientation,
-                            symetrie,
-                            premier_coup,
-                        )
-                        if oui:
-                            endroits_placables.append(((x, y), orientation, symetrie))
+    endroits_a_tester_joueur = where(plateau == -joueur)
+    endroits_a_tester_tous = where(plateau == -5)
+    endroits_a_tester = (endroits_a_tester_joueur, endroits_a_tester_tous)
+    for e in endroits_a_tester:
+        for i in range(len(e[0])):
+            x = e[0][i]
+            y = e[1][i]
+            for orientation in range(4):
+                for symetrie in range(2):
+                    oui = placable(
+                        plateau,
+                        id_piece,
+                        x,
+                        y,
+                        joueur,
+                        orientation,
+                        symetrie,
+                        premier_coup,
+                    )
+                    if oui:
+                        endroits_placables.append(((x, y), orientation, symetrie))
+
     dic_poss_placement[
         f"{joueur}, {id_piece}, {plateau}, {profondeur}, {premier_coup}"
     ] = endroits_placables
@@ -258,7 +280,7 @@ if __name__ == "__main__":
     # print(eval_poss_placements(1, 21, plateau, False))
     L_pieces_restantes = [i for i in range(1, 22)]
     L_pieces_restantes.remove(id_piece)
-    # print(choix_coup(plateau, joueur, 1, False))
+    print(choix_coup(plateau, joueur, 1, False))
 
     # placable(plateau, 1, 1, 2, 4, 0, 2, 0, False, True)
     # afficher_plateau_console(plateau)
