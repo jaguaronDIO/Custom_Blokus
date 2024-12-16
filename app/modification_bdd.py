@@ -38,3 +38,18 @@ def update_tour(bdd, id_partie, nouveau_tour):
     c = bdd.cursor()
     c.execute("UPDATE Parties SET tour_joueur = ? WHERE id_partie = ? ;", (nouveau_tour, id_partie))
     bdd.commit()
+
+
+def supprimer_partie_bdd(bdd, id_partie):
+    """Supprime une partie de la base de données"""
+    c = bdd.cursor()
+    try:
+        c.execute("DELETE FROM Parties WHERE id_partie = ? ;", (id_partie,))
+        c.execute("DELETE FROM Joueurs_Partie WHERE id_partie = ? ;", (id_partie,))
+        c.execute("DELETE FROM Plateau WHERE id_partie = ? ;", (id_partie,))
+        c.execute("DELETE FROM Pieces WHERE id_partie = ? ;", (id_partie,))
+        c.execute("DELETE FROM Historique WHERE id_partie = ? ;", (id_partie,))
+        bdd.commit()
+        return True
+    except:
+        return False

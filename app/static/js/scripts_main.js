@@ -3,10 +3,20 @@ let orientation = 0; // stocke l'orientation des pièces
 let element; // stocke la case ou se trouve la souris lors d'une preview
 let tour_joueur = 0; // tour du joueur de 0 à 3
 let symétrie = 0; // état de la symétrie 0 à 1
+let bool_animation = true; // état de l'animation de rotation du plateau
+let etat_preview = true; // état de la preview des images des pièces
+let joueurs_fin = []; // stocke les joueurs ayant fini de jouer
 
 document.addEventListener("keypress", clavier); // lorsqu'une touche est pressée appelle clavier
 document.addEventListener("click", deselect); // lorsqu'on clique appelle deselect
 document.addEventListener("wheel", rotate); // lorqu'on fait rouler la molette appelle rotate
+// lorsuq'on clique avec le bouton du milieu appelle sym
+document.addEventListener("auxclick", function(event) {
+  if (event.button === 1) {
+    sym();
+  }
+});
+document.addEventListener("mousemove", updatePiecePreview); // lorsqu'on bouge la souris appelle updatePiecePreview
 
 function rotate() {
   // fais tourner une pièce en faisant rouler la molette
@@ -30,31 +40,47 @@ function sym() {
 function clavier(x) {
   // s'occupe de ce qu'il se passe lorsqu'une touche est pressée
   let key = x.key;
-  if (key == "n" || key == "N") {
-    if (tour_joueur == 3) {
-      tour_joueur = 0;
-    } else {
-      tour_joueur = tour_joueur + 1;
-    }
-    rotate_board();
-    changement_joueurs();
-  } else if (key == "r" || key == "R") {
+  if (key == "r" || key == "R") {
     rotate();
   } else if (key == "s" || key == "S") {
     sym();
   }
 }
 
-function rotate_board() {
-  // fais tourner le plateau
+function rotate_board_initial() {
+  // fais tourner le plateau et plateau_css au chargement
+  if (bool_animation === false) {
+    return;
+  }
   if (tour_joueur == 1) {
-    plateau.style.rotate = "0deg";
+    plateau_css.style.transform = "rotate(0deg)";
   } else if (tour_joueur == 2) {
-    plateau.style.rotate = "90deg";
+    plateau_css.style.transform = "rotate(90deg)";
   } else if (tour_joueur == 3) {
-    plateau.style.rotate = "180deg";
+    plateau_css.style.transform = "rotate(180deg)";
   } else {
-    plateau.style.rotate = "270deg";
+    plateau_css.style.transform = "rotate(270deg)";
+  }
+}
+
+function rotate_board() {
+  // fais tourner le plateau et plateau_css
+  if (bool_animation === false) {
+    return;
+  }
+  let RotationPlateau = parseInt(plateau_css.style.transform.replace('rotate(', '').replace('deg)', '')) || 0;
+  let NouvelleRotation = RotationPlateau + 90;
+  plateau_css.style.transform = `rotate(${NouvelleRotation}deg)`;
+}
+
+function mode_animation() {
+  // change l'état de l'animation
+  if (bool_animation) {
+    bool_animation = false;
+    bouton_rotation.style.backgroundColor = "#d13434";
+  } else {
+    bool_animation = true;
+    bouton_rotation.style.backgroundColor = "#4CAF50";
   }
 }
 
@@ -81,6 +107,18 @@ function changement_joueurs() {
     jv.className = "joueur-attente-1";
     jj.className = "joueur-attente-2";
   }
+  if (joueurs_fin.includes(tour_joueur)) {
+    if (tour_joueur == 4) {
+      tour_joueur = 1;
+    } else {
+      tour_joueur = tour_joueur + 1;
+    }
+    changement_joueurs();
+    rotate_board();
+  }
+  else {
+  MaJTourJoueurPseudo();
+  }
 }
 function load(){
   //recupere l'etat de la partie et met a jour la page 
@@ -91,7 +129,7 @@ function load(){
     success: function (response) {
       tour_joueur = response
       changement_joueurs();
-      rotate_board();
+      rotate_board_initial();
     },
   });
   $.ajax({
@@ -110,17 +148,28 @@ function load(){
   
 }
 function deselect(x) {
-  // déselectionne la pièce selectionnée si on click ailleur que sur une pièce
+  // déselectionne la pièce selectionnée si on click ailleurs que sur une pièce
   if (
     x.target.className != "img-responsive" &&
-    x.target.className != "pièce-joueur"
+    x.target.className != "pièce-joueur" &&
+    x.button != 1
   ) {
     is_keep = [false, -1];
   }
 }
 
 function keep(x) {
-  // selectionne une pièce
+  // selectionne une pièce et prend sa géométrie par défaut en fonction de la rotation du plateau
+  if (tour_joueur == 1) {
+    orientation = 0;
+  } else if (tour_joueur == 2) {
+    orientation = 3;
+  } else if (tour_joueur == 3) {
+    orientation = 2;
+  } else {
+    orientation = 1;
+  }
+  symétrie = 0;
   x.focus();
   is_keep = [true, x.id];
 }
@@ -156,8 +205,9 @@ function placer(x) {
 }
 
 function preview(x) {
-  // fais la preview d'un pièce sélectionnée
+  // fait la preview d'un pièce sélectionnée
   if (is_keep[0]) {
+    etat_preview = false;
     element = x;
     piece = [is_keep[1], x.id, orientation, symétrie];
     $.ajax({
@@ -178,12 +228,29 @@ function preview(x) {
 
 function back() {
   // retourne à l'état d'avant la preview
+  etat_preview = true;
   $.ajax({
     url: "/back",
     type: "POST",
     contentType: "application/json;charset=UTF-8",
     success: function (response) {
       updateBoard(response.tab);
+    },
+  });
+}
+
+function MaJTourJoueurPseudo() {
+  // met à jour le pseudo du joueur actuel
+  $.ajax({
+    url: "/pseudo_tour_actuel",
+    type: "POST",
+    contentType: "application/json;charset=UTF-8",
+    success: function (response) {
+      const pseudo = response[0];
+      const couleur = response[1];
+      const joueur_actuel_nom = document.getElementById("joueur_actuel_nom");
+      joueur_actuel_nom.textContent = pseudo;
+      joueur_actuel_nom.className = couleur;
     },
   });
 }
@@ -203,7 +270,7 @@ function updateBoard(tab) {
         } else if (tab[i][j] === 2) {
           cell.style.backgroundColor = "green";
         } else if (tab[i][j] === 3) {
-          cell.style.backgroundColor = "yellow";
+          cell.style.backgroundColor = "rgb(218, 218, 79)";
         } else if (tab[i][j] === 4) {
           cell.style.backgroundColor = "blue";
         } else if (tab[i][j] === -1) {
@@ -215,37 +282,148 @@ function updateBoard(tab) {
 }
 
 function updatePieces(pj1, pj2, pj3, pj4) {
+  // met à jour les pièces des joueurs en masquant celles déjà utilisées
   var pieceUsedJ1 = Array.from({ length: 21 }, (_, i) => i + 1);
   var pieceUsedJ2 = Array.from({ length: 21 }, (_, i) => i + 1);
   var pieceUsedJ3 = Array.from({ length: 21 }, (_, i) => i + 1);
   var pieceUsedJ4 = Array.from({ length: 21 }, (_, i) => i + 1);
+
   pieceUsedJ1 = pieceUsedJ1.filter(num => !pj1.includes(num));
-  pieceUsedJ1.forEach(
-    (element) =>  {p = document.getElementById("r"+element);
-    if (p){
-      p.remove()
-    }
-  });
-  pieceUsedJ2 = pieceUsedJ2.filter(num => !pj2.includes(num));
-  pieceUsedJ2.forEach(
-    (element) =>  {p = document.getElementById("v"+element);
-    if (p){
-      p.remove()
-    }
-  });
-  pieceUsedJ3 = pieceUsedJ3.filter(num => !pj3.includes(num));
-  pieceUsedJ3.forEach(
-    (element) =>  {p = document.getElementById("j"+element);
-    if (p){
-      p.remove()
-    }
-  });
-  pieceUsedJ4 = pieceUsedJ4.filter(num => !pj4.includes(num));
-  pieceUsedJ4.forEach(
-    (element) =>  {p = document.getElementById("b"+element);
-    if (p){
-      p.remove()
+  pieceUsedJ1.forEach(element => {
+    var p = document.getElementById("r" + element);
+    if (p) {
+      p.classList.add("hidden");
     }
   });
 
+  pieceUsedJ2 = pieceUsedJ2.filter(num => !pj2.includes(num));
+  pieceUsedJ2.forEach(element => {
+    var p = document.getElementById("v" + element);
+    if (p) {
+      p.classList.add("hidden");
+    }
+  });
+
+  pieceUsedJ3 = pieceUsedJ3.filter(num => !pj3.includes(num));
+  pieceUsedJ3.forEach(element => {
+    var p = document.getElementById("j" + element);
+    if (p) {
+      p.classList.add("hidden");
+    }
+  });
+
+  pieceUsedJ4 = pieceUsedJ4.filter(num => !pj4.includes(num));
+  pieceUsedJ4.forEach(element => {
+    var p = document.getElementById("b" + element);
+    if (p) {
+      p.classList.add("hidden");
+    }
+  });
+}
+
+function restorePieces(pj1, pj2, pj3, pj4) {
+  // remet les pièces des joueurs non utilisées
+  pj1.forEach(element => {
+    var p = document.getElementById("r" + element);
+    if (p) {
+      p.classList.remove("hidden");
+    }
+  });
+
+  pj2.forEach(element => {
+    var p = document.getElementById("v" + element);
+    if (p) {
+      p.classList.remove("hidden");
+    }
+  });
+
+  pj3.forEach(element => {
+    var p = document.getElementById("j" + element);
+    if (p) {
+      p.classList.remove("hidden");
+    }
+  });
+
+  pj4.forEach(element => {
+    var p = document.getElementById("b" + element);
+    if (p) {
+      p.classList.remove("hidden");
+    }
+  });
+}
+
+function annuler_dernier_coup() {
+  // annule le dernier coup
+  $.ajax({
+    url: "/annuler_dernier_coup",
+    type: "POST",
+    contentType: "application/json;charset=UTF-8",
+    success: function (response) {
+      updateBoard(response.tab);
+      restorePieces(response.pj1, response.pj2, response.pj3, response.pj4);
+      if (response.reussite == false) {
+        alert(response.message);
+      }
+    },
+  }).done(function() {
+    load();
+  });
+}
+
+function updatePiecePreview(event) {
+  // affiche la pièce sélectionnée en preview
+  const piecePreview = document.getElementById("piece-preview");
+  if (is_keep[0] && etat_preview) {
+    const pieceId = is_keep[1];
+    const pieceElement = document.getElementById(pieceId);
+    if (pieceElement) {
+      const imgSrc = pieceElement.querySelector("img").src;
+      piecePreview.src = imgSrc;
+      // récupère l'orientation du plateau
+      let RotationPlateau = parseInt(plateau_css.style.transform.replace('rotate(', '').replace('deg)', '')) || 0;
+      RotationPlateau = RotationPlateau % 360;
+
+      // applique la rotation et la symétrie à l'image
+      let transformString = `rotate(${(orientation + 2) * 90 - RotationPlateau}deg)`;
+      if (symétrie === 1) {
+      transformString += " scaleY(-1)";
+      }
+
+      piecePreview.style.transform = transformString;
+      
+      // position de l'image par rapport à la souris, dépend de l'orientation du plateau
+      if (RotationPlateau == 0) {
+        piecePreview.style.left = (event.pageX - 0) + "px";
+        piecePreview.style.top = (event.pageY - 30) + "px";
+        
+      }
+      else if (RotationPlateau == 90) {
+        piecePreview.style.left = (event.pageX - 80) + "px";
+        piecePreview.style.top = (event.pageY - 30) + "px";
+      }
+      else if (RotationPlateau == 180) {
+        piecePreview.style.left = (event.pageX - 90) + "px";
+        piecePreview.style.top = (event.pageY - 50) + "px";
+      }
+      else {
+        piecePreview.style.left = (event.pageX - 10) + "px";
+        piecePreview.style.top = (event.pageY - 70) + "px";
+      }
+      piecePreview.classList.remove("hidden");
+    }
+  } else {
+    piecePreview.classList.add("hidden");
+  }
+}
+
+function finir_tour() {
+  // Passe au joueur suivant et saute les prochains tours
+  joueurs_fin.push(tour_joueur);
+  if (tour_joueur == 4) {
+    tour_joueur = 1;
+  } else {
+    tour_joueur = tour_joueur + 1;
+  }
+  rotate_board();
+  changement_joueurs();
 }

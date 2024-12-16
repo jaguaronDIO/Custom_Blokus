@@ -1,44 +1,3 @@
-def affichage(bdd):
-    """
-    affichage du contenu de la base de données pour le debuggage
-    """
-    L_joueurs = []
-    c = bdd.cursor() # on crée un curseur
-    c.execute("select * from Joueurs;") # on exécute la requête 
-
-    for tpl in c.fetchall(): # on parcours les tuples résultat 1 par 1
-        L_joueurs.append((tpl[0], tpl[1], tpl[2], tpl[3])) # on ajoute le tuple à la liste
-    
-    L_parties = []
-    c.execute("select * from Parties;") # on exécute la requête
-    for tpl in c.fetchall(): # on parcours les tuples résultat 1 par 1
-        L_parties.append((tpl[0], tpl[1], tpl[2], tpl[3], tpl[4], tpl[5])) # on ajoute le tuple à la liste
-    
-    L_joueurs_partie = []
-    c.execute("select * from Joueurs_Partie;") # on exécute la requête
-    for tpl in c.fetchall(): # on parcours les tuples résultat 1 par 1
-        L_joueurs_partie.append((tpl[0], tpl[1], tpl[2])) # on ajoute le tuple à la liste
-
-    L_plateau = []
-    c.execute("select * from Plateau;") # on exécute la requête
-    for tpl in c.fetchall(): # on parcours les tuples résultat 1 par 1
-        L_plateau.append((tpl[0], tpl[1], tpl[2], tpl[3], tpl[4])) # on ajoute le tuple à la liste
-    
-    L_pieces = []
-    c.execute("select * from Pieces;") # on exécute la requête
-    for tpl in c.fetchall(): # on parcours les tuples résultat 1 par 1
-        L_pieces.append((tpl[0], tpl[1], tpl[2], tpl[3], tpl[4], tpl[5])) # on ajoute le tuple à la liste
-    
-    L_historique = []
-    c.execute("select * from Historique;") # on exécute la requête
-    for tpl in c.fetchall(): # on parcours les tuples résultat 1 par 1
-        L_historique.append((tpl[0], tpl[1], tpl[2], tpl[3])) # on ajoute le tuple à la liste
-    
-    
-    
-    return "Joueurs : " + str (L_joueurs) + "\n" + "Parties : " + str(L_parties) + "\n" + "Joueurs_Partie : " + str(L_joueurs_partie) + "\n" + "Plateau : " + str(L_plateau) + "\n" + "Pieces : " + str(L_pieces) + "\n" + "Historique : " + str(L_historique)
-
-
 def couleurs_prises_partie(bdd, id_partie:str)->list[int]:
     """Renvoie une liste des couleurs prises par les joueurs dans la partie.
     1 = rouge; 2 = vert; 3 = jaune; 4 = bleu"""
@@ -165,15 +124,15 @@ def joueurs_partie(bdd, id_partie:str)->list[str]:
     return [i[0] for i in id_joueurs] #on traite les ID pour les renvoyer dans une liste 
 
 
-def liste_parties(bdd)-> list[str]:
-    '''Renvoie tous les IDs de chaque partie'''
+def liste_parties_j(bdd, id_joueur, online)-> list[str]:
+    """Renvoie tous les IDs de chaque partie locale/online où un joueur est présent"""
     c = bdd.cursor()
-    c.execute("SELECT id_partie FROM Parties ORDER BY date DESC; ")
-    game_id = c.fetchall()
-    return [i[0] for i in game_id]
+    c.execute("SELECT P.id_partie, P.difficulte, P.partie_finie, P.date FROM Parties AS P INNER JOIN Joueurs_Partie AS J ON J.id_partie = P.id_partie WHERE id_joueur=(?) AND online=(?) ORDER BY date DESC; ", (id_joueur, online))
+    infos = c.fetchall()
+    return infos
 
 def pseudo_joueur(bdd, id_joueur):
-    '''Renvoie le pseudo du joueur'''
+    """Renvoie le pseudo du joueur"""
     c = bdd.cursor()
     c.execute("SELECT pseudo FROM Joueurs WHERE id_joueur = (?)", (id_joueur,))
     try:
@@ -184,7 +143,7 @@ def pseudo_joueur(bdd, id_joueur):
 
 
 def recuperer_mdp(bdd, id_joueur):
-    '''Renvoie le mot de passe du joueur'''
+    """Renvoie le mot de passe du joueur"""
     c = bdd.cursor()
     c.execute("SELECT mot_de_passe FROM Connexion WHERE id_joueur = (?)", (id_joueur,))
     try:

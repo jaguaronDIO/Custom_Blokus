@@ -300,7 +300,7 @@ function updatePieces(pj1, pj2, pj3, pj4) {
 
 
 socket.on('change_tour', (data) => {
-  const goutteAudio = new Audio('static/goutte.mp3');
+  const goutteAudio = new Audio('static/sons/goutte.mp3');
 
       goutteAudio.currentTime = 0; 
       goutteAudio.play(); // Jouer le son
