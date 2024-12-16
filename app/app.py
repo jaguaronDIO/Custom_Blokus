@@ -61,43 +61,6 @@ def back():
     session["board"] = [cell.copy() for cell in session["board_avant"]]
     return jsonify(tab=session["board"])
 
-
-@app.route("/new_game")
-def new_game():
-    """cette route permet a l'utilisateur de creer une nouvelle partie"""
-    return render_template("new_game.html")
-
-
-@app.route("/create_game", methods=["POST"])
-def create_game():
-    """On initialise une nouvelle partie et on l'inscrit dans la bdd"""
-    game_id = create_game_local()
-    return redirect("/info_game?game_id=" + game_id)
-
-
-@app.route("/info_game")
-def info_game():
-    """Cette route permet de recuperer les infos d'une partie"""
-    game_id = request.args.get("game_id", type=str)
-    return render_template("info_game.html", game_id=game_id)
-
-
-@app.route("/launch_game/<string:id_partie>")
-def launch_game(id_partie):
-    """Cette route permet de lancer une partie pour la premiere fois ou de relancer une partie deja en cours"""
-    session["id_partie"] = id_partie
-    launch_game_local(id_partie)
-    return redirect("/partie")
-
-@app.route("/partie")
-def partie():
-    """Cette route permet de jouer à une partie"""
-    game_id = session["id_partie"]
-    board = session["board"]
-    session["board_avant"] = [cell.copy() for cell in board]
-    return render_template("main.html", game_id=game_id, tab=board, pseudo=session["pseudo"])
-
-
 @app.route("/tour")
 def tour():
     """cette route permet de recuperer le numero du tour de la partie en cours"""
@@ -270,6 +233,34 @@ def supprimer_partie(id_partie):
     bdd = get_db()
     supprimer_partie_bdd(bdd, id_partie)
     return redirect("/affichage_parties")
+
+@app.route("/launch_game/<string:id_partie>")
+def launch_game(id_partie):
+    """Cette route permet de lancer une partie pour la premiere fois ou de relancer une partie deja en cours"""
+    session["id_partie"] = id_partie
+    launch_game_local(id_partie)
+    board = session["board"]
+    session["board_avant"] = [cell.copy() for cell in board]
+    return render_template("main.html", game_id=id_partie, tab=board, pseudo=session["pseudo"])    
+
+@app.route("/nouvelle_partie")
+def nouvelle_partie():
+    """cette route permet à l'utilisateur de créer une nouvelle partie"""
+    return render_template("nouvelle_partie.html")
+
+
+@app.route("/create_game", methods=["POST"])
+def create_game():
+    """On initialise une nouvelle partie et on l'inscrit dans la bdd"""
+    game_id = create_game_local()
+    return redirect("/info_game?game_id=" + game_id)
+
+
+@app.route("/info_game")
+def info_game():
+    """Cette route permet de recuperer les infos d'une partie"""
+    game_id = request.args.get("game_id", type=str)
+    return render_template("info_game.html", game_id=game_id)
 # ----------------------------------------------------------
 
 @app.errorhandler(404) 

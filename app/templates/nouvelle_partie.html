@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <head>
+      <title>Blokus - Nouvelle partie</title>
+      <link
+        rel="icon"
+        type="image/png"
+        href="{{ url_for('static', filename='images/blokus.png') }}"
+      />
+      <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/body_head.css') }}"
+      />
+      <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/nouvelle_partie.css') }}"
+      />
+    </head>
+    <!-- Bandeau du haut de page -->
+    <header class="head">
+      <div class="head-elements">Connecté : {{pseudo}}</div>
+      <div class="nav-bar">
+        <button onclick="window.location.href='/'">Accueil</button>
+        <button onclick="window.location.href='/affichage_parties'">Parties</button>
+        <button onclick="window.location.href='/historique'">Historique</button>
+        <button onclick="window.location.href='/deconnexion'">Déconnexion</button>
+      </div>
+      <div class="head-elements">Mode de jeu : Hors ligne</div>
+    </header>
+    <body>
+        
+    </body>
+</html>

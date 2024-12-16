@@ -384,10 +384,15 @@ function updatePiecePreview(event) {
       RotationPlateau = RotationPlateau % 360;
 
       // applique la rotation et la symétrie à l'image
-      let transformString = `rotate(${(orientation + 2) * 90 - RotationPlateau}deg)`;
-      if (symétrie === 1) {
-      transformString += " scaleY(-1)";
+      let transformString = '';
+      if (symétrie === 1 && (RotationPlateau === 0 || RotationPlateau === 180)) {
+        transformString += " scaleX(-1)";
       }
+      if (symétrie === 1 && (RotationPlateau === 90 || RotationPlateau === 270)) {
+        transformString += " scaleY(-1)";
+      }
+      transformString += `rotate(${(orientation) * 90 + RotationPlateau}deg)`;
+      
 
       piecePreview.style.transform = transformString;
       
