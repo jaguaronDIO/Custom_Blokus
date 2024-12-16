@@ -172,7 +172,7 @@ def eval_poss_placements(endroits_placables: list[tuple[tuple, int, int]]):
     for e in endroits_placables:
         if e[0] not in lst_coord:
             lst_coord.append(e[0])
-    score = -len(lst_coord)
+    score = len(lst_coord)
     return score
 
 
@@ -186,11 +186,11 @@ def eval_grosseur_piece(id_piece):
 
 
 def eval_placement_centre(x, y):
-    score = 0
+    score = 1
     if (9 <= x <= 10) and (9 <= y <= 10):
-        score = 2
+        score = 3
     elif (7 <= x <= 12) and (7 <= y <= 12):
-        score = 1
+        score = 2
     return score
 
 
@@ -204,39 +204,58 @@ def ensemble_coups_possibles(plateau, L_pieces_restantes, joueur):
     return ensemble_coups_tot
 
 
-def eval_piece_situation(joueur, id_piece, plateau, premier_coup):
-    endroits_placables = possibiltes_placement(joueur, id_piece, plateau, premier_coup)
+def eval_piece_situation(joueur, id_piece, plateau):
+    endroits_placables = possibiltes_placement(joueur, id_piece, plateau, False)
     score = eval_poss_placements(endroits_placables)
-    score += eval_grosseur_piece(id_piece)
-    return score, endroits_placables
-
-
-def eval_coup(joueur, plateau, x, y):
-    score = eval_placement_centre(x, y)
-    score += count_nonzero(plateau == -joueur)
-    score += count_nonzero(plateau == -5)
+    score -= eval_grosseur_piece(id_piece)
     return score
 
+
+def eval_situation(plateau, L_pieces_restantes, joueur):
+    if L_pieces_restantes[joueur] == []:
+        return float("inf")
+    score = 0
+    for id_piece in L_pieces_restantes[joueur]:
+        score += eval_piece_situation(joueur, id_piece, plateau)[0]
+    cases_prises = where(plateau == joueur)
+    for i in range(len(cases_prises[0])):
+        x = cases_prises[0][i]
+        y = cases_prises[1][i]
+        score += eval_placement_centre(x, y)
+    return score
+
+
 @cached
-def choix_coup(
-    plateau, joueur, profondeur, premier_coup, L_pieces_restantes, profondeur_max
+def min_max(
+    plateau,
+    joueur,
+    profondeur,
+    premier_coup,
+    L_pieces_restantes,
+    profondeur_max,
+    joueur_actuel,
 ):
     """problèmes avec le premier coup s'en charger plus tard
     trop long pour l'instant à optimiser avec alpha beta"""
     if profondeur == profondeur_max:
-        return (), 0
+        return eval_situation(plateau, L_pieces_restantes, joueur)
+
     coup_poss = ensemble_coups_possibles(
-        plateau, L_pieces_restantes[joueur - 1], joueur
+        plateau, L_pieces_restantes[joueur_actuel - 1], joueur_actuel
     )
+
     meill_coup = None
-    val_meill_coup = -float("inf")
+    if joueur_actuel == joueur:
+        val_meill_coup = -float("inf")
+    else:
+        val_meill_coup = float("inf")
 
     for id_piece, coups_piece in coup_poss.items():
-        val_piece = eval_piece_situation(joueur, id_piece, plateau, premier_coup)[0]
-        L_pieces_restantes[joueur - 1].remove(id_piece)
+
+        L_pieces_restantes[joueur_actuel - 1].remove(id_piece)
 
         for coup in coups_piece:
-            val_coup_act = val_piece
+
             (x, y), orientation, symetrie = coup
             plateau_copy = plateau.copy()
             placer_piece_IA(
@@ -244,37 +263,40 @@ def choix_coup(
                 id_piece,
                 y,
                 x,
-                joueur,
+                joueur_actuel,
                 orientation,
                 symetrie,
             )
-            val_coup_act += eval_coup(joueur, plateau_copy, x, y)
-            if joueur == 4:
-                val_coup_act -= choix_coup(
-                    plateau_copy,
+
+            if joueur_actuel == 4:
+                val_coup_actuel = min_max(
+                    plateau,
+                    joueur,
+                    profondeur + 1,
+                    premier_coup,
+                    L_pieces_restantes,
+                    profondeur_max,
                     1,
-                    profondeur + 1,
-                    premier_coup,
-                    L_pieces_restantes,
-                    profondeur_max,
-                )[
-                    1
-                ]  # NOTE A MOI-MEME FAIRE ATTENTION AU PREMIER COUP
+                )
             else:
-                val_coup_act -= choix_coup(
-                    plateau_copy,
-                    joueur + 1,
+                val_coup_actuel = min_max(
+                    plateau,
+                    joueur,
                     profondeur + 1,
                     premier_coup,
                     L_pieces_restantes,
                     profondeur_max,
-                )[1]
+                    joueur_actuel + 1,
+                )
 
-            if val_coup_act > val_meill_coup:
-                val_meill_coup = val_coup_act
-                meill_coup = (id_piece, coup)
+            if joueur_actuel == joueur:
+                if val_meill_coup < val_coup_actuel:
+                    val_meill_coup = val_coup_actuel
+            else:
+                if val_meill_coup > val_coup_actuel:
+                    val_meill_coup = val_coup_actuel
 
-        L_pieces_restantes[joueur - 1].append(id_piece)
+        L_pieces_restantes[joueur_actuel - 1].append(id_piece)
     return meill_coup, val_meill_coup
 
 
