@@ -3,6 +3,7 @@ from pieces import *
 from jeu_local import *
 from random import *
 from numpy import *
+from memoization import *
 
 dic_poss_placement = {}
 
@@ -212,23 +213,27 @@ def eval_piece_situation(joueur, id_piece, plateau, premier_coup):
 
 def eval_coup(joueur, plateau, x, y):
     score = eval_placement_centre(x, y)
-    # score += count_nonzero(plateau == -joueur)
-    # score += count_nonzero(plateau == -5)
+    score += count_nonzero(plateau == -joueur)
+    score += count_nonzero(plateau == -5)
     return score
 
-
+@cached
 def choix_coup(
     plateau, joueur, profondeur, premier_coup, L_pieces_restantes, profondeur_max
 ):
+    """problèmes avec le premier coup s'en charger plus tard
+    trop long pour l'instant à optimiser avec alpha beta"""
     if profondeur == profondeur_max:
         return (), 0
-    coup_poss = ensemble_coups_possibles(plateau, L_pieces_restantes, joueur)
+    coup_poss = ensemble_coups_possibles(
+        plateau, L_pieces_restantes[joueur - 1], joueur
+    )
     meill_coup = None
     val_meill_coup = -float("inf")
 
     for id_piece, coups_piece in coup_poss.items():
         val_piece = eval_piece_situation(joueur, id_piece, plateau, premier_coup)[0]
-        L_pieces_restantes.remove(id_piece)
+        L_pieces_restantes[joueur - 1].remove(id_piece)
 
         for coup in coups_piece:
             val_coup_act = val_piece
@@ -246,18 +251,30 @@ def choix_coup(
             val_coup_act += eval_coup(joueur, plateau_copy, x, y)
             if joueur == 4:
                 val_coup_act -= choix_coup(
-                    plateau_copy, 1, profondeur+1, premier_coup, L_pieces_restantes, profondeur_max
-                )[1] # NOTE A MOI-MEME FAIRE ATTENTION AU PREMIER COUP
+                    plateau_copy,
+                    1,
+                    profondeur + 1,
+                    premier_coup,
+                    L_pieces_restantes,
+                    profondeur_max,
+                )[
+                    1
+                ]  # NOTE A MOI-MEME FAIRE ATTENTION AU PREMIER COUP
             else:
                 val_coup_act -= choix_coup(
-                    plateau_copy, joueur + 1, profondeur+1, premier_coup, L_pieces_restantes, profondeur_max
+                    plateau_copy,
+                    joueur + 1,
+                    profondeur + 1,
+                    premier_coup,
+                    L_pieces_restantes,
+                    profondeur_max,
                 )[1]
 
             if val_coup_act > val_meill_coup:
                 val_meill_coup = val_coup_act
                 meill_coup = (id_piece, coup)
 
-        L_pieces_restantes.append(id_piece)
+        L_pieces_restantes[joueur - 1].append(id_piece)
     return meill_coup, val_meill_coup
 
 
@@ -274,10 +291,12 @@ if __name__ == "__main__":
     print(plateau)
     # print(possibiltes_placement(1, 21, plateau, False))
     # print(eval_poss_placements(1, 21, plateau, False))
-    print(placable(plateau, id_piece, 18,1, 3, 1, 0 ))
-    L_pieces_restantes = [i for i in range(1, 22)]
-    L_pieces_restantes.remove(id_piece)
-    L_pieces_restantes.remove(1)
+    print(placable(plateau, id_piece, 18, 1, 3, 1, 0))
+    L_pieces_restantes = [[i for i in range(1, 22)] for p in range(4)]
+    L_pieces_restantes[0].remove(id_piece)
+    L_pieces_restantes[1].remove(1)
+    L_pieces_restantes[2].remove(1)
+    L_pieces_restantes[3].remove(1)
     profondeur_max = 4
     print(choix_coup(plateau, joueur, 1, False, L_pieces_restantes, profondeur_max))
 
