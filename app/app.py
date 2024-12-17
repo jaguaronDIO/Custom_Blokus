@@ -88,6 +88,12 @@ def pseudo_tour_actuel():
     pseudo, couleur = pseudo_tour_actuel_local(bdd, id_partie)
     return jsonify([pseudo, couleur])
 
+@app.route("/sauter_tour", methods=["POST", "GET"])
+def sauter_tour():
+    """cette route permet de passer au tour suivant"""
+    sauter_tour_local()
+    return jsonify(True)
+
 # ----------------------------------------------------------
 # Partie online
 @app.route("/maj_tab")
@@ -245,7 +251,7 @@ def lancer_partie(id_partie):
 
 @app.route("/nouvelle_partie")
 def nouvelle_partie():
-    """cette route permet à l'utilisateur de créer une nouvelle partie"""
+    """cette route permet à l'utilisateur d'afficher la page pour créer une nouvelle partie"""
     return render_template("nouvelle_partie.html")
 
 

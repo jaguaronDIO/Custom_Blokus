@@ -12,7 +12,6 @@
 }
 
 /* Styles pour les ensembles de pièces des joueurs */
-
 .joueur-actif {
   grid-column: 1;
   grid-row: 1 / span 2;
@@ -74,8 +73,8 @@
 .pièce-joueur:not(.disabled):hover .img-responsive,
 .pièce-joueur:not(.disabled):focus .img-responsive {
   border: 0.5vh solid rgb(0, 0, 0);
-  transform: scale(1.8); /* Agrandit l'image*/
-  transition: transform 0.2s; /* Avec une transition*/
+  transform: scale(1.8);
+  transition: transform 0.2s;
 }
 .img-responsive {
   text-align: center;
@@ -115,7 +114,7 @@
   border: 0.2vh solid black;
 }
 
-.hidden {  /*Pour les pièces désactivées*/
+.hidden {
   display: none;
   pointer-events: none;
   visibility: hidden;
@@ -124,7 +123,7 @@
 #piece-preview {  /*Pour la pièce sélectionnée avant sa mise en place sur le plateau*/
   position: absolute;
   pointer-events: none;
-  z-index: 1000;
+  z-index: 10;
   width: 100px;
   height: 100px;
 }
@@ -196,17 +195,17 @@
 /* Styles pour l'affichage du tour du joueur actuel */
 .joueur_actuel {
   text-align: center;
-  font-size: 24px; /* Taille de police plus grande */
-  font-weight: bold; /* Texte en gras */
-  margin-top: 20px; /* Espace au-dessus */
-  padding: 10px; /* Espacement intérieur */
-  border: 2px solid #000; /* Bordure noire */
-  border-radius: 12px; /* Coins arrondis */
-  background-color: #f0f0f0; /* Couleur de fond */
+  font-size: 24px;
+  font-weight: bold;
+  margin-top: 20px;
+  padding: 10px;
+  border: 2px solid #000;
+  border-radius: 12px;
+  background-color: #f0f0f0;
 }
 
 .joueur_actuel_nom {
-  font-size: 28px; /* Taille de police encore plus grande pour le nom */
+  font-size: 28px;
 }
 
 .rouge {

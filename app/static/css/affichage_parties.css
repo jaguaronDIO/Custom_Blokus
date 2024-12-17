@@ -9,7 +9,7 @@
     color: white;
     border: none;
     border-radius: 5px;
-    /* Effet de scintilleme,t*/
+    /* Effet de scintillement*/
     transition: background-color 0.3s;
     position: relative;
     overflow: hidden;
