@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <head>
+      <title>Blokus - Prêt</title>
+      <link
+        rel="icon"
+        type="image/png"
+        href="{{ url_for('static', filename='images/blokus.png') }}"
+      />
+      <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/body_head.css') }}"
+      />
+      <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/info_partie.css') }}"
+      />
+    </head>
+    <!-- Bandeau du haut de page -->
+    <header class="head">
+      <div class="head-elements">Connecté : {{pseudo}}</div>
+      <div class="nav-bar">
+        <button onclick="window.location.href='/'">Accueil</button>
+        <button onclick="window.location.href='/affichage_parties'">Parties</button>
+        <button onclick="window.location.href='/historique'">Historique</button>
+        <button onclick="window.location.href='/deconnexion'">Déconnexion</button>
+      </div>
+      <div class="head-elements">Mode de jeu : Hors ligne</div>
+    </header>
+    <body>
+        <div class="game-info">
+            <h1>À vos marques, prêts, feu, bloquez !</h1>
+            <h2> Résumé : partie {{id_partie[0:5]}}, difficulté : {{difficulte}}</h2>
+            <div class="joueurs">
+              <div class="joueur rouge">
+                <p>{{rouge_pseudo}}</p>
+              </div>
+              <div class="joueur vert">
+                <p>{{vert_pseudo}}</p>
+              </div>
+              <div class="joueur jaune">
+                <p>{{jaune_pseudo}}</p>
+              </div>
+              <div class="joueur bleu">
+                <p>{{bleu_pseudo}}</p>
+              </div>
+            </div>
+            <button onclick="window.location.href='/lancer_partie/{{id_partie}}'">Lancer la partie</button>
+          </div>
+    </body>
+</html>

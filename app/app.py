@@ -234,11 +234,11 @@ def supprimer_partie(id_partie):
     supprimer_partie_bdd(bdd, id_partie)
     return redirect("/affichage_parties")
 
-@app.route("/launch_game/<string:id_partie>")
-def launch_game(id_partie):
+@app.route("/lancer_partie/<string:id_partie>")
+def lancer_partie(id_partie):
     """Cette route permet de lancer une partie pour la premiere fois ou de relancer une partie deja en cours"""
     session["id_partie"] = id_partie
-    launch_game_local(id_partie)
+    lancer_partie_local(id_partie)
     board = session["board"]
     session["board_avant"] = [cell.copy() for cell in board]
     return render_template("main.html", game_id=id_partie, tab=board, pseudo=session["pseudo"])    
@@ -249,18 +249,36 @@ def nouvelle_partie():
     return render_template("nouvelle_partie.html")
 
 
-@app.route("/create_game", methods=["POST"])
-def create_game():
+@app.route("/creer_partie", methods=["POST"])
+def creer_partie():
     """On initialise une nouvelle partie et on l'inscrit dans la bdd"""
-    game_id = create_game_local()
-    return redirect("/info_game?game_id=" + game_id)
+    # Récupérer les données du formulaire
+    rouge_ia = request.form.get('rouge_ia')
+    rouge_pseudo = request.form.get('rouge_pseudo')
+    vert_ia = request.form.get('vert_ia')
+    vert_pseudo = request.form.get('vert_pseudo')
+    jaune_ia = request.form.get('jaune_ia')
+    jaune_pseudo = request.form.get('jaune_pseudo')
+    bleu_ia = request.form.get('bleu_ia')
+    bleu_pseudo = request.form.get('bleu_pseudo')
+    difficulte = request.form.get('difficulte')
 
+    id_partie, rouge_pseudo, vert_pseudo, jaune_pseudo, bleu_pseudo, difficulte = creer_partie_local(rouge_ia, rouge_pseudo, vert_ia, vert_pseudo, jaune_ia, jaune_pseudo, bleu_ia, bleu_pseudo, difficulte)
+    difficulte = str(difficulte)
+    return redirect("/info_partie?id_partie=" + id_partie + "&rouge_pseudo=" + rouge_pseudo + "&vert_pseudo=" + vert_pseudo + "&jaune_pseudo=" + jaune_pseudo + "&bleu_pseudo=" + bleu_pseudo + "&difficulte=" + difficulte)
 
-@app.route("/info_game")
-def info_game():
+@app.route("/info_partie")
+def info_partie():
     """Cette route permet de recuperer les infos d'une partie"""
-    game_id = request.args.get("game_id", type=str)
-    return render_template("info_game.html", game_id=game_id)
+    id_partie = request.args.get("id_partie", type=str)
+    rouge_pseudo = request.args.get("rouge_pseudo", type=str)
+    vert_pseudo = request.args.get("vert_pseudo", type=str)
+    jaune_pseudo = request.args.get("jaune_pseudo", type=str)
+    bleu_pseudo = request.args.get("bleu_pseudo", type=str)
+    difficulte = request.args.get("difficulte", type=str)
+    Dd = {"0": "Facile", "1": "Moyen", "2": "Difficile", "3": "Expert"}
+    difficulte = Dd[difficulte]
+    return render_template("info_partie.html", id_partie=id_partie, rouge_pseudo=rouge_pseudo, vert_pseudo=vert_pseudo, jaune_pseudo=jaune_pseudo, bleu_pseudo=bleu_pseudo, difficulte=difficulte)
 # ----------------------------------------------------------
 
 @app.errorhandler(404) 

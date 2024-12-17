@@ -21,7 +21,7 @@ def get_piece_local():
     pj4 = pieces_restantes_joueur(bdd, game_id, id_bleu)
     return pj1, pj2, pj3, pj4
 
-def launch_game_local(id_partie):
+def lancer_partie_local(id_partie):
     bdd = get_db()
     session["id_partie"] = id_partie
     board = reconstituer_plateau(bdd, id_partie)
@@ -34,10 +34,46 @@ def launch_game_local(id_partie):
     session["num_tour"] = tour_actuel(bdd, id_partie)
 
 
-def create_game_local():
+def creer_partie_local(rouge_ia, rouge_pseudo, vert_ia, vert_pseudo, jaune_ia, jaune_pseudo, bleu_ia, bleu_pseudo, difficulte):
     db = get_db()
 
-    game_id = uuid.uuid4().hex
+    # création de l'id de la partie
+    id_partie = uuid.uuid4().hex
+
+    # déterminnation si ia ou joueurs invités
+    if rouge_ia == "on":
+        rouge_ia = True
+        rouge_pseudo = "Rougeotte"
+    else:
+        rouge_ia = False
+    if vert_ia == "on":
+        vert_ia = True
+        vert_pseudo = "Vertex"
+    else:
+        vert_ia = False
+    if jaune_ia == "on":
+        jaune_ia = True
+        jaune_pseudo = "Jaunette"
+    else:
+        jaune_ia = False
+    if bleu_ia == "on":
+        bleu_ia = True
+        bleu_pseudo = "Bleuette"
+    else:
+        bleu_ia = False
+
+    # détermination de la difficulté
+    if difficulte == "1":
+        difficulte = 1
+    elif difficulte == "2":
+        difficulte = 2
+    elif difficulte == "3":
+        difficulte = 3
+    else:
+        difficulte = 0
+    
+    # Modification des pseudos des joueurs
+
 
     # Id du joueur connecté
     idJ1 = session["id_joueur"]
@@ -46,23 +82,18 @@ def create_game_local():
     idJ3 = session["id_joueur"]+"-3"
     idJ4 = session["id_joueur"]+"-4"
 
-    couleurj1 = request.form.get("couleurj1")
-    couleurj2 = request.form.get("couleurj2")
-    couleurj3 = request.form.get("couleurj3")
-    couleurj4 = request.form.get("couleurj4")
+    creer_partie_bdd(db, id_partie, difficulte, 0)
+    ajouter_joueur_partie(db, idJ1, id_partie, 1)
+    ajouter_joueur_partie(db, idJ2, id_partie, 2)
+    ajouter_joueur_partie(db, idJ3, id_partie, 3)
+    ajouter_joueur_partie(db, idJ4, id_partie, 4)
 
-    creer_partie_bdd(db, game_id)
-    ajouter_joueur_partie(db, idJ1, game_id, couleurj1)
-    ajouter_joueur_partie(db, idJ2, game_id, couleurj2)
-    ajouter_joueur_partie(db, idJ3, game_id, couleurj3)
-    ajouter_joueur_partie(db, idJ4, game_id, couleurj4)
+    initialisation_pieces_joueur(db, id_partie, idJ1)
+    initialisation_pieces_joueur(db, id_partie, idJ2)
+    initialisation_pieces_joueur(db, id_partie, idJ3)
+    initialisation_pieces_joueur(db, id_partie, idJ4)
 
-    initialisation_pieces_joueur(db, game_id, idJ1)
-    initialisation_pieces_joueur(db, game_id, idJ2)
-    initialisation_pieces_joueur(db, game_id, idJ3)
-    initialisation_pieces_joueur(db, game_id, idJ4)
-
-    return game_id
+    return id_partie, rouge_pseudo, vert_pseudo, jaune_pseudo, bleu_pseudo, difficulte
 
 def preview_local():
     session["board"] = [
