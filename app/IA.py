@@ -206,8 +206,11 @@ def ensemble_coups_possibles(plateau, L_pieces_restantes, joueur):
 
 def eval_piece_situation(joueur, id_piece, plateau):
     endroits_placables = possibiltes_placement(joueur, id_piece, plateau, False)
+    # print("piece", id_piece)
     score = eval_poss_placements(endroits_placables)
-    score -= eval_grosseur_piece(id_piece)
+    # print("endroits plac",  score)
+    score -= 2 * eval_grosseur_piece(id_piece)
+    # print("grosse_piece",  score)
     return score
 
 
@@ -215,8 +218,8 @@ def eval_situation(plateau, L_pieces_restantes, joueur):
     if L_pieces_restantes[joueur] == []:
         return float("inf")
     score = 0
-    for id_piece in L_pieces_restantes[joueur]:
-        score += eval_piece_situation(joueur, id_piece, plateau)[0]
+    for id_piece in L_pieces_restantes[joueur - 1]:
+        score += eval_piece_situation(joueur, id_piece, plateau)
     cases_prises = where(plateau == joueur)
     for i in range(len(cases_prises[0])):
         x = cases_prises[0][i]
@@ -238,7 +241,7 @@ def min_max(
     """problèmes avec le premier coup s'en charger plus tard
     trop long pour l'instant à optimiser avec alpha beta"""
     if profondeur == profondeur_max:
-        return eval_situation(plateau, L_pieces_restantes, joueur)
+        return (), eval_situation(plateau, L_pieces_restantes, joueur)
 
     coup_poss = ensemble_coups_possibles(
         plateau, L_pieces_restantes[joueur_actuel - 1], joueur_actuel
@@ -277,7 +280,7 @@ def min_max(
                     L_pieces_restantes,
                     profondeur_max,
                     1,
-                )
+                )[1]
             else:
                 val_coup_actuel = min_max(
                     plateau,
@@ -287,14 +290,16 @@ def min_max(
                     L_pieces_restantes,
                     profondeur_max,
                     joueur_actuel + 1,
-                )
+                )[1]
 
             if joueur_actuel == joueur:
                 if val_meill_coup < val_coup_actuel:
                     val_meill_coup = val_coup_actuel
+                    meill_coup = (id_piece, coup)
             else:
                 if val_meill_coup > val_coup_actuel:
                     val_meill_coup = val_coup_actuel
+                    meill_coup = (id_piece, coup)
 
         L_pieces_restantes[joueur_actuel - 1].append(id_piece)
     return meill_coup, val_meill_coup
@@ -305,7 +310,9 @@ if __name__ == "__main__":
     plateau = creer_plateau_vide_IA()
     id_piece = 21
     joueur = 1
-    print(placable(plateau, id_piece, 0, 0, joueur, 1, 0, True))
+    L_pieces_restantes = [[i for i in range(1, 22)] for p in range(4)]
+    # print(placable(plateau, id_piece, 0, 0, joueur, 1, 0, True))
+    # print(eval_situation(plateau, L_pieces_restantes, joueur))
     placer_piece_IA(plateau, id_piece, 0, 0, joueur, 1, 0)
     placer_piece_IA(plateau, 1, 0, 19, 2, 0, 0)
     placer_piece_IA(plateau, 1, 19, 0, 3, 0, 0)
@@ -313,14 +320,27 @@ if __name__ == "__main__":
     print(plateau)
     # print(possibiltes_placement(1, 21, plateau, False))
     # print(eval_poss_placements(1, 21, plateau, False))
-    print(placable(plateau, id_piece, 18, 1, 3, 1, 0))
-    L_pieces_restantes = [[i for i in range(1, 22)] for p in range(4)]
+    # print(placable(plateau, id_piece, 18, 1, 3, 1, 0))
     L_pieces_restantes[0].remove(id_piece)
     L_pieces_restantes[1].remove(1)
     L_pieces_restantes[2].remove(1)
     L_pieces_restantes[3].remove(1)
+
     profondeur_max = 4
-    print(choix_coup(plateau, joueur, 1, False, L_pieces_restantes, profondeur_max))
+    print(
+        min_max(plateau, joueur, 1, False, L_pieces_restantes, profondeur_max, joueur)
+    )
+
+    # print(eval_situation(plateau, L_pieces_restantes, joueur))
+    # id_piece = 20
+
+    # placer_piece_IA(plateau, id_piece, 4, 1, joueur, 0, 0)
+    # L_pieces_restantes[0].remove(id_piece)
+
+    # placer_piece_IA(plateau, 15, 18, 1, 2, 1, 0)
+    # L_pieces_restantes[1].remove(id_piece)
+
+    # print(eval_situation(plateau, L_pieces_restantes, joueur))
 
     # placable(plateau, 1, 1, 2, 4, 0, 2, 0, False, True)
     # afficher_plateau_console(plateau)
