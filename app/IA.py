@@ -241,7 +241,8 @@ def min_max(
     """problèmes avec le premier coup s'en charger plus tard
     trop long pour l'instant à optimiser avec alpha beta"""
     if profondeur == profondeur_max:
-        return (), eval_situation(plateau, L_pieces_restantes, joueur)
+        e = eval_situation(plateau, L_pieces_restantes, joueur)
+        return (), e
 
     coup_poss = ensemble_coups_possibles(
         plateau, L_pieces_restantes[joueur_actuel - 1], joueur_actuel
@@ -273,7 +274,7 @@ def min_max(
 
             if joueur_actuel == 4:
                 val_coup_actuel = min_max(
-                    plateau,
+                    plateau_copy,
                     joueur,
                     profondeur + 1,
                     premier_coup,
@@ -283,7 +284,7 @@ def min_max(
                 )[1]
             else:
                 val_coup_actuel = min_max(
-                    plateau,
+                    plateau_copy,
                     joueur,
                     profondeur + 1,
                     premier_coup,
