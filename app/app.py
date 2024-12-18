@@ -5,6 +5,7 @@ from flask_socketio import SocketIO, join_room, leave_room
 
 
 from historique import *
+import hashlib as hs
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'secret!'
@@ -123,6 +124,40 @@ def get_piece():
     pj1, pj2, pj3, pj4 = get_piece_local()
     return jsonify(pj1, pj2, pj3, pj4)
 
+@app.route('/inscription', methods=['POST','GET'])
+def signin():
+    bdd=get_db()
+    if request.method == 'GET':
+        return render_template("signin.html")
+    else:
+        pseudo=request.form["Pseudo"]
+        id = request.form["Email"]
+        mdp = request.form["Mot de passe"]
+        couleur_favorite=["Couleur favorite"]
+        m=hs.new("sha256")
+        m.update(b"mdp")
+        mdp=m.hexdigest()
+        id_compte=uuid.uuid4().hex
+        ajout_joueur_bdd(bdd,id_compte,pseudo)
+        ajout_connexion_bdd(bdd,id_compte,mdp,couleur_favorite,pseudo)
+        return redirect("/new_game")
+
+@app.route('/connexion', methods=('POST','GET'))
+def register():
+    bdd=get_db()
+    if request.method == 'POST':
+        pseudo1=request.form["Pseudo"]
+        mdp=request.form["Mot de passe"]
+        m=hs.new("sha256")
+        m.update(b"mdp")
+        mdp=m.hexdigest()
+        vmdp,id_compte,couleur_favorite=recuperation_information_login(bdd,pseudo1)
+        if mdp==vmdp:
+            ajout_connexion_bdd(bdd,id_compte,mdp,couleur_favorite,pseudo1)
+            return redirect("/new_game")
+    else:
+        return render_template("register.html")
+    
 
 
 @app.route("/maj_tab")
