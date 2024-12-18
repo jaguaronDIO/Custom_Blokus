@@ -171,3 +171,8 @@ def liste_parties(bdd)-> list[str]:
     c.execute("SELECT id_partie FROM Parties ORDER BY date ASC; ")
     game_id = c.fetchall()
     return [i[0] for i in game_id]
+
+def recuperation_information_login(bdd,pseudo1):
+    c=bdd.cursor()
+    c.execute('select mot_de_passe,id_joueur,couleur_favorite from Connexion where pseudo=(?);',(pseudo1,))
+    return c 
