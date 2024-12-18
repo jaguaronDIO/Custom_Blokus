@@ -145,7 +145,6 @@ def possibiltes_placement(
         for i in range(len(e[0])):
             x = e[0][i]
             y = e[1][i]
-            # print(y, x, joueur)
             for orientation in range(4):
                 for symetrie in range(2):
                     oui = placable(
@@ -206,11 +205,8 @@ def ensemble_coups_possibles(plateau, L_pieces_restantes, joueur):
 
 def eval_piece_situation(joueur, id_piece, plateau):
     endroits_placables = possibiltes_placement(joueur, id_piece, plateau, False)
-    # print("piece", id_piece)
     score = eval_poss_placements(endroits_placables)
-    # print("endroits plac",  score)
     score -= 2 * eval_grosseur_piece(id_piece)
-    # print("grosse_piece",  score)
     return score
 
 
@@ -237,11 +233,24 @@ def min_max(
     L_pieces_restantes,
     profondeur_max,
     joueur_actuel,
+    alpha=-float("inf"),
+    beta=float("inf"),
 ):
     """problèmes avec le premier coup s'en charger plus tard
     trop long pour l'instant à optimiser avec alpha beta"""
     if profondeur == profondeur_max:
         e = eval_situation(plateau, L_pieces_restantes, joueur)
+        # if joueur_actuel == 1:
+        #     if joueur == 4:
+        #         alpha = max(e, alpha)
+        #     else:
+        #         beta = min(e, beta)
+        # else:
+        #     if joueur_actuel - 1 == joueur:
+        #         alpha = max(e, alpha)
+        #     else:
+        #         beta = min(e, beta)
+
         return (), e
 
     coup_poss = ensemble_coups_possibles(
@@ -255,10 +264,15 @@ def min_max(
         val_meill_coup = float("inf")
 
     for id_piece, coups_piece in coup_poss.items():
+        if alpha >= beta:
+            break
 
         L_pieces_restantes[joueur_actuel - 1].remove(id_piece)
 
         for coup in coups_piece:
+
+            if alpha >= beta:
+                break
 
             (x, y), orientation, symetrie = coup
             plateau_copy = plateau.copy()
@@ -281,6 +295,8 @@ def min_max(
                     L_pieces_restantes,
                     profondeur_max,
                     1,
+                    alpha,
+                    beta,
                 )[1]
             else:
                 val_coup_actuel = min_max(
@@ -291,13 +307,19 @@ def min_max(
                     L_pieces_restantes,
                     profondeur_max,
                     joueur_actuel + 1,
+                    alpha,
+                    beta,
                 )[1]
 
             if joueur_actuel == joueur:
+                if val_coup_actuel > alpha:
+                    alpha = val_coup_actuel
                 if val_meill_coup < val_coup_actuel:
                     val_meill_coup = val_coup_actuel
                     meill_coup = (id_piece, coup)
             else:
+                if val_coup_actuel < beta:
+                    beta = val_coup_actuel
                 if val_meill_coup > val_coup_actuel:
                     val_meill_coup = val_coup_actuel
                     meill_coup = (id_piece, coup)
