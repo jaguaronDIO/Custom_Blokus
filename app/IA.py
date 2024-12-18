@@ -131,12 +131,10 @@ def placable(
     # si elle est connectée à un coin d'une pièce de même couleur, on valide son placement
     return coin_valide
 
-
+@cached
 def possibiltes_placement(
     joueur: int, id_piece: int, plateau: list[list[int]], premier_coup=False
 ):
-    if f"{joueur}, {id_piece}, {plateau}, {premier_coup}" in dic_poss_placement:
-        return dic_poss_placement[f"{joueur}, {id_piece}, {plateau}, {premier_coup}"]
     endroits_placables = []
     endroits_a_tester_joueur = where(plateau == -joueur)
     endroits_a_tester_tous = where(plateau == -5)
@@ -160,9 +158,7 @@ def possibiltes_placement(
                     if oui:
                         endroits_placables.append(((x, y), orientation, symetrie))
 
-    dic_poss_placement[f"{joueur}, {id_piece}, {plateau}, {premier_coup}"] = (
-        endroits_placables
-    )
+
     return endroits_placables
 
 
@@ -240,16 +236,6 @@ def min_max(
     trop long pour l'instant à optimiser avec alpha beta"""
     if profondeur == profondeur_max:
         e = eval_situation(plateau, L_pieces_restantes, joueur)
-        # if joueur_actuel == 1:
-        #     if joueur == 4:
-        #         alpha = max(e, alpha)
-        #     else:
-        #         beta = min(e, beta)
-        # else:
-        #     if joueur_actuel - 1 == joueur:
-        #         alpha = max(e, alpha)
-        #     else:
-        #         beta = min(e, beta)
 
         return (), e
 
