@@ -48,6 +48,23 @@
         </div>
         {%endfor%}
       </div>
+      {% if online -%}
+      <div class="joueur-actif-disabled" id="jd">
+        <!-- Espace du joueur 1 -->
+        {% for i in range(1,22) %}
+        <div
+          class="pièce-joueur disabled"
+          tabindex="-1"
+          id="d{{i}}"
+        >
+          <img
+            src="{{ url_for('static', filename='pieces/gris/'+ i|string + 'g.svg') }}"
+            class="img-responsive"
+          />
+        </div>
+        {%endfor%}
+      </div>
+      {%- endif %}
       <div class="plateau_css" id="plateau_css" onmouseleave="back()">
         <div class="plateau" id="plateau">
           <!-- Plateau -->

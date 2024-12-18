@@ -29,6 +29,37 @@
       <div class="head-elements">Mode de jeu : Hors ligne</div>
     </header>
     <body>
-        
+      <form action="/create_game" method="POST">
+        <select name="couleurj1">
+            <option value="1" selected>Rouge</option>
+            <option value="2">Vert</option>
+            <option value="3">Jaune</option>
+            <option value="4">Bleu</option>
+        </select>
+        <select name="couleurj2">
+            <option value="1">Rouge</option>
+            <option value="2" selected>Vert</option>
+            <option value="3">Jaune</option>
+            <option value="4">Bleu</option>
+        </select>
+        <select name="couleurj3">
+            <option value="1">Rouge</option>
+            <option value="2">Vert</option>
+            <option value="3" selected>Jaune</option>
+            <option value="4">Bleu</option>
+        </select>
+        <select name="couleurj4">
+            <option value="1">Rouge</option>
+            <option value="2">Vert</option>
+            <option value="3">Jaune</option>
+            <option value="4" selected>Bleu</option>
+        </select>
+        <select name="mode">
+          <option value="online">Online</option>
+          <option value="local" selected>Local</option>
+      </select>
+        <input type="submit">
+    </form>
+
     </body>
 </html>

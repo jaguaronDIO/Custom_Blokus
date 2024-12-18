@@ -35,15 +35,15 @@ def launch_game_online(game_id):
     session["num_tour"] = tour_actuel(bdd, game_id)
 
 
+
 def create_game_online():
     db = get_db()
 
     game_id = uuid.uuid4().hex
 
-    idJ1 = uuid.uuid4().hex
-    idJ2 = uuid.uuid4().hex
-    idJ3 = uuid.uuid4().hex
-    idJ4 = uuid.uuid4().hex
+    # Id du joueur connecté
+    idJ1 = session["id_joueur"]
+
 
     couleurj1 = request.form.get("couleurj1")
     couleurj2 = request.form.get("couleurj2")
@@ -52,16 +52,13 @@ def create_game_online():
 
     creer_partie_bdd(db, game_id)
     ajouter_joueur_partie(db, idJ1, game_id, couleurj1)
-    ajouter_joueur_partie(db, idJ2, game_id, couleurj2)
-    ajouter_joueur_partie(db, idJ3, game_id, couleurj3)
-    ajouter_joueur_partie(db, idJ4, game_id, couleurj4)
+
 
     initialisation_pieces_joueur(db, game_id, idJ1)
-    initialisation_pieces_joueur(db, game_id, idJ2)
-    initialisation_pieces_joueur(db, game_id, idJ3)
-    initialisation_pieces_joueur(db, game_id, idJ4)
+
 
     return game_id
+
 
 def preview_online():
     session["board"] = [

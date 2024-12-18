@@ -1,5 +1,7 @@
 from flask import *
 from jeu_local import *
+from jeu_online import *
+
 from flask_socketio import SocketIO, join_room, leave_room
 from historique import *
 from gestion import *
@@ -160,7 +162,7 @@ def partie_online():
     session["board"] = board
     session["board_avant"] = [cell.copy() for cell in board]
 
-    return render_template("online.html", game_id=game_id, tab=board)
+    return render_template("main.html", game_id=game_id, tab=board, online=True)
 
 
 @socketio.on('place')
@@ -252,15 +254,15 @@ def nouvelle_partie():
 @app.route("/create_game", methods=["POST"])
 def create_game():
     """On initialise une nouvelle partie et on l'inscrit dans la bdd"""
-    game_id = create_game_local()
-    return redirect("/info_game?game_id=" + game_id)
+    if request.form.get("mode") == "local":
+        game_id = create_game_local()
+        return redirect("/launch_game/"+game_id)
+    else:
+        game_id = create_game_online()
+        return redirect("/waiting")
 
 
-@app.route("/info_game")
-def info_game():
-    """Cette route permet de recuperer les infos d'une partie"""
-    game_id = request.args.get("game_id", type=str)
-    return render_template("info_game.html", game_id=game_id)
+
 # ----------------------------------------------------------
 
 @app.errorhandler(404) 
