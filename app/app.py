@@ -1,37 +1,34 @@
 from flask import *
 from jeu_local import *
 from flask_socketio import SocketIO, join_room, leave_room
-
-
-
 from historique import *
 import hashlib as hs
+from gestion import *
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'secret!'
-socketio = SocketIO(app)
-# ----------------------------------------------------------
-# a supprimer plus tard
-
-from tests_programmes import *
-
-
-@app.route("/test_bdd")
-def test_bdd():
-    bd = get_db()
-    return affichage(bd)
-
-
-# ----------------------------------------------------------
-
 app.secret_key = "mdpsecretdefou"
+socketio = SocketIO(app)
 
+
+# ----------------------------------------------------------
+# Données globales
+users_in_page = {}
+user_sessions = {}
+
+# ----------------------------------------------------------
+# Fonctions principales (jeu local)
 
 @app.route("/")
 def main():
     bdd = get_db()
-    game_ids = liste_parties(bdd)
-    return render_template("parties.html", data=game_ids)
+    ajout_joueur_bdd(bdd, "test", "JSuisUnTest", bot=0)
+    ajout_joueur_bdd(bdd, "test-2", "JSuisUnTest-2", bot=0)
+    ajout_joueur_bdd(bdd, "test-3", "JSuisUnTest-3", bot=0)
+    ajout_joueur_bdd(bdd, "test-4", "JSuisUnTest-4", bot=0)
+    session["id_joueur"] = "test"
+    session["pseudo"] = "JSuisUnTest"
+    return "Mettre ici la page de connexion/inscription"
 
 
 @app.route("/preview", methods=["POST", "GET"])
@@ -65,56 +62,11 @@ def back():
     session["board"] = [cell.copy() for cell in session["board_avant"]]
     return jsonify(tab=session["board"])
 
-
-@app.route("/new_game")
-def new_game():
-    """cette route permet a l'utilisateur de creer une nouvelle partie"""
-    return render_template("new_game.html")
-
-
-@app.route("/create_game", methods=["POST"])
-def create_game():
-    """On initialise une nouvelle partie et on l'inscrit dans la bdd"""
-    game_id = create_game_local()
-    return redirect("/info_game?game_id=" + game_id)
-
-
-@app.route("/info_game")
-def info_game():
-    """Cette route permet de recuperer les infos d'une partie"""
-    game_id = request.args.get("game_id", type=str)
-    return render_template("info_game.html", game_id=game_id)
-
-
-@app.route("/launch_game/<string:game_id>")
-def launch_game(game_id):
-    """Cette route permet de lancer une partie pour la premiere fois ou de relancer une partie deja en cours"""
-    launch_game_local(game_id)
-    return redirect("/partie")
-
-
-@app.route("/get_plateau/<string:game_id>")
-def get_plateau(game_id):
-    """cette route permet de recuperer le plateau d'une partie"""
-    bdd = get_db()
-    board = reconstituer_plateau(bdd, game_id)
-    return board
-
-
-@app.route("/partie")
-def partie():
-    """Cette route permet de jouer à une partie"""
-    game_id = session["game_id"]
-    board = session["board"]
-    session["board_avant"] = [cell.copy() for cell in board]
-    return render_template("main.html", game_id=game_id, tab=board)
-
-
 @app.route("/tour")
 def tour():
     """cette route permet de recuperer le numero du tour de la partie en cours"""
     db = get_db()
-    num = tour_actuel(db, session["game_id"])
+    num = tour_actuel(db, session["id_partie"])
     return jsonify(num)
 
 
@@ -158,23 +110,35 @@ def register():
     else:
         return render_template("register.html")
     
+@app.route("/annuler_dernier_coup", methods=["POST", "GET"])
+def annuler_dernier_coup():
+    """cette route permet d'annuler le dernier coup joué"""
+    return annuler_dernier_coup_local()
 
+@app.route("/pseudo_tour_actuel", methods=["POST", "GET"])
+def pseudo_tour_actuel():
+    """cette route permet de renvoyer le pseudo du joueur dont c'est le tour et sa couleur"""
+    bdd = get_db()
+    id_partie = session["id_partie"]
+    pseudo, couleur = pseudo_tour_actuel_local(bdd, id_partie)
+    return jsonify([pseudo, couleur])
 
+@app.route("/sauter_tour", methods=["POST", "GET"])
+def sauter_tour():
+    """cette route permet de passer au tour suivant"""
+    sauter_tour_local()
+    return jsonify(True)
+
+# ----------------------------------------------------------
+# Partie online
 @app.route("/maj_tab")
 def maj_tab():
     bdd = get_db()
-    board = reconstituer_plateau(bdd, session["game_id"])
+    board = reconstituer_plateau(bdd, session["id_partie"])
     session["board"] = board
     session["board_avant"] = [cell.copy() for cell in board]
     print(session["board"], session["joueur_online"])
     return jsonify(True)
-
-users_in_page = {}
-
-
-@app.route("/test")
-def test():
-    return str(users_in_page)
 
 
 @app.route("/waiting")
@@ -182,8 +146,6 @@ def waiting():
     return render_template("waiting.html")
 
 # Associe les IDs de socket à leurs utilisateurs
-user_sessions = {}
-
 @socketio.on('join_page')
 def join_page(data):
     username = data.get('username')
@@ -218,7 +180,8 @@ def handle_disconnect():
 @app.route("/launch_online_game")
 def launch_online_game():
     bdd = get_db()
-    game_ids = liste_parties(bdd)
+    id_joueur = session["id_joueur"]
+    game_ids = liste_parties_j(bdd, id_joueur, 1)
     return render_template("launch_online_game.html", game_ids=game_ids)
 
 @app.route("/get_online_player")
@@ -231,7 +194,7 @@ def get_online_player():
 def partie_online():
     """Cette route permet de jouer à une partie"""
     game_id = request.form.get("game_id")
-    session["game_id"] = game_id
+    session["id_partie"] = game_id
     session["joueur_online"] = int(request.form.get("num_joueur"))
     bdd = get_db()
     board = reconstituer_plateau(bdd, game_id)
@@ -244,7 +207,7 @@ def partie_online():
 @socketio.on('place')
 def place(data):
     bdd = get_db()
-    board = reconstituer_plateau(bdd, session["game_id"])
+    board = reconstituer_plateau(bdd, session["id_partie"])
     session["board"] = board
     session["board_avant"] = [cell.copy() for cell in board]
     pj1, pj2, pj3, pj4 = get_piece_local()
@@ -258,17 +221,23 @@ def place(data):
     }}
     socketio.emit('change_tour', data)
 
-
-
-
-
+# ----------------------------------------------------------
+# Partie historique
 @app.route("/historique")
 def historique():
     """cette route permet de lancer l'interface de l'historique d'une partie"""
-    """id_partie = "27d876cc7b2b48b787ff66203995e6c1"  #  a changer -!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!-!
-    session["game_id"] = id_partie"""
-    id_partie = session["game_id"]
+    try:
+        id_partie = session["id_partie"]
+    except:
+        return redirect("/affichage_parties")
+
     return chargement_hist_initial(id_partie)
+
+@app.route("/historique_lien/<string:id_partie>")
+def historique_lien(id_partie):
+    """Cette route permet de lancer l'historique d'une partie"""
+    session["id_partie"] = id_partie
+    return redirect("/historique")
 
 @app.route("/precedent", methods=["POST", "GET"])
 def precedent():
@@ -285,6 +254,73 @@ def defilement_historique():
     """cette route permet de récupérer le plateau à l'indice de la barre de défilement"""
     return defilement_historique_index()
 
+# ----------------------------------------------------------
+# Partie gestion
+@app.route("/deconnexion")
+def deconnexion():
+    """cette route permet de déconnecter un utilisateur"""
+    session.clear()
+    return redirect("/")
+
+@app.route("/affichage_parties")
+def affichage_parties():
+    """cette route permet d'afficher les parties d'un joueur"""
+    L_infos_parties = traiter_donnees_liste_parties()
+    return render_template("affichage_parties.html", L_infos_parties=L_infos_parties , pseudo=session["pseudo"])
+
+@app.route("/supprimer_partie/<string:id_partie>")
+def supprimer_partie(id_partie):
+    """Cette route permet de supprimer une partie"""
+    bdd = get_db()
+    supprimer_partie_bdd(bdd, id_partie)
+    return redirect("/affichage_parties")
+
+@app.route("/lancer_partie/<string:id_partie>")
+def lancer_partie(id_partie):
+    """Cette route permet de lancer une partie pour la premiere fois ou de relancer une partie deja en cours"""
+    session["id_partie"] = id_partie
+    lancer_partie_local(id_partie)
+    board = session["board"]
+    session["board_avant"] = [cell.copy() for cell in board]
+    return render_template("main.html", game_id=id_partie, tab=board, pseudo=session["pseudo"])    
+
+@app.route("/nouvelle_partie")
+def nouvelle_partie():
+    """cette route permet à l'utilisateur d'afficher la page pour créer une nouvelle partie"""
+    return render_template("nouvelle_partie.html")
+
+
+@app.route("/creer_partie", methods=["POST"])
+def creer_partie():
+    """On initialise une nouvelle partie et on l'inscrit dans la bdd"""
+    # Récupérer les données du formulaire
+    rouge_ia = request.form.get('rouge_ia')
+    rouge_pseudo = request.form.get('rouge_pseudo')
+    vert_ia = request.form.get('vert_ia')
+    vert_pseudo = request.form.get('vert_pseudo')
+    jaune_ia = request.form.get('jaune_ia')
+    jaune_pseudo = request.form.get('jaune_pseudo')
+    bleu_ia = request.form.get('bleu_ia')
+    bleu_pseudo = request.form.get('bleu_pseudo')
+    difficulte = request.form.get('difficulte')
+
+    id_partie, rouge_pseudo, vert_pseudo, jaune_pseudo, bleu_pseudo, difficulte = creer_partie_local(rouge_ia, rouge_pseudo, vert_ia, vert_pseudo, jaune_ia, jaune_pseudo, bleu_ia, bleu_pseudo, difficulte)
+    difficulte = str(difficulte)
+    return redirect("/info_partie?id_partie=" + id_partie + "&rouge_pseudo=" + rouge_pseudo + "&vert_pseudo=" + vert_pseudo + "&jaune_pseudo=" + jaune_pseudo + "&bleu_pseudo=" + bleu_pseudo + "&difficulte=" + difficulte)
+
+@app.route("/info_partie")
+def info_partie():
+    """Cette route permet de recuperer les infos d'une partie"""
+    id_partie = request.args.get("id_partie", type=str)
+    rouge_pseudo = request.args.get("rouge_pseudo", type=str)
+    vert_pseudo = request.args.get("vert_pseudo", type=str)
+    jaune_pseudo = request.args.get("jaune_pseudo", type=str)
+    bleu_pseudo = request.args.get("bleu_pseudo", type=str)
+    difficulte = request.args.get("difficulte", type=str)
+    Dd = {"0": "Facile", "1": "Moyen", "2": "Difficile", "3": "Expert"}
+    difficulte = Dd[difficulte]
+    return render_template("info_partie.html", id_partie=id_partie, rouge_pseudo=rouge_pseudo, vert_pseudo=vert_pseudo, jaune_pseudo=jaune_pseudo, bleu_pseudo=bleu_pseudo, difficulte=difficulte)
+# ----------------------------------------------------------
 
 @app.errorhandler(404) 
 def not_found(e): 

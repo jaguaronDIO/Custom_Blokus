@@ -1,13 +1,7 @@
-div{
-    margin-top: 10%;
-    height: 100%;
-    display: flex;
+.img_error{
+  margin-top: 0px;
+  display: flex;
   justify-content: center;
-    align-items: center;
-}
-body {
-    background: linear-gradient(to right, #c1c1c1, #c9f5a7); /* Dégradé de couleurs */
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
+  align-items: center;
+  height: 100vh;
 }

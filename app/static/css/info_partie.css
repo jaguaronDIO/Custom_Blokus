@@ -1,0 +1,65 @@
+/* page d'information de la partie */
+
+  .game-info {
+    text-align: center;
+    margin: 20px;
+    padding: 20px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .game-info h2 {
+    font-size: 20px;
+    margin-bottom: 18px;
+  }
+  
+  .joueurs {
+    display: flex;
+    justify-content: space-around;
+    margin: 20px 0;
+  }
+  
+  .joueur {
+    width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 20px;
+  }
+  
+  .rouge {
+    background-color: red;
+  }
+  
+  .vert {
+    background-color: green;
+  }
+  
+  .jaune {
+    background-color: rgba(255, 255, 0, 0.487);
+    color: black;
+  }
+  
+  .bleu {
+    background-color: blue;
+  }
+  
+  button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 20px 30px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 20px;
+  }
+  
+  button:hover {
+    background-color: #45a049;
+  }

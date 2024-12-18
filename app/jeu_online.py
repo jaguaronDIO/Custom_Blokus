@@ -11,7 +11,7 @@ couleurs = {"r": 1, "v": 2, "j": 3, "b": 4}
 
 def get_piece_online():
     bdd = get_db()
-    game_id = session["game_id"]
+    game_id = session["id_partie"]
     id_rouge = id_joueur_from_couleur(bdd, game_id, 1)
     id_vert = id_joueur_from_couleur(bdd, game_id, 2)
     id_jaune = id_joueur_from_couleur(bdd, game_id, 3)
@@ -24,7 +24,7 @@ def get_piece_online():
 
 def launch_game_online(game_id):
     bdd = get_db()
-    session["game_id"] = game_id
+    session["id_partie"] = game_id
     board = reconstituer_plateau(bdd, game_id)
     session["board"] = board
     id_joueur = joueurs_partie(bdd, game_id)
@@ -108,7 +108,7 @@ def preview_online():
 
 def placer_online():
     bdd = get_db()
-    game_id = session["game_id"]
+    game_id = session["id_partie"]
     num_player = tour_actuel(bdd, game_id)
     player_id = id_joueur_from_couleur(bdd, game_id, num_player)
     piece = request.get_json()

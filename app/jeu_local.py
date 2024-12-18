@@ -10,7 +10,7 @@ couleurs = {"r": 1, "v": 2, "j": 3, "b": 4}
 
 def get_piece_local():
     bdd = get_db()
-    game_id = session["game_id"]
+    game_id = session["id_partie"]
     id_rouge = id_joueur_from_couleur(bdd, game_id, 1)
     id_vert = id_joueur_from_couleur(bdd, game_id, 2)
     id_jaune = id_joueur_from_couleur(bdd, game_id, 3)
@@ -21,46 +21,79 @@ def get_piece_local():
     pj4 = pieces_restantes_joueur(bdd, game_id, id_bleu)
     return pj1, pj2, pj3, pj4
 
-def launch_game_local(game_id):
+def lancer_partie_local(id_partie):
     bdd = get_db()
-    session["game_id"] = game_id
-    board = reconstituer_plateau(bdd, game_id)
+    session["id_partie"] = id_partie
+    board = reconstituer_plateau(bdd, id_partie)
     session["board"] = board
-    id_joueur = joueurs_partie(bdd, game_id)
-    session["j1"] = id_joueur[0]
-    session["j2"] = id_joueur[1]
-    session["j3"] = id_joueur[2]
-    session["j4"] = id_joueur[3]
-    session["num_tour"] = tour_actuel(bdd, game_id)
+    ids_joueurs = joueurs_partie(bdd, id_partie)
+    session["j1"] = ids_joueurs[0]
+    session["j2"] = ids_joueurs[1]
+    session["j3"] = ids_joueurs[2]
+    session["j4"] = ids_joueurs[3]
+    session["num_tour"] = tour_actuel(bdd, id_partie)
 
 
-def create_game_local():
+def creer_partie_local(rouge_ia, rouge_pseudo, vert_ia, vert_pseudo, jaune_ia, jaune_pseudo, bleu_ia, bleu_pseudo, difficulte):
     db = get_db()
 
-    game_id = uuid.uuid4().hex
+    # création de l'id de la partie
+    id_partie = uuid.uuid4().hex
 
-    idJ1 = uuid.uuid4().hex
-    idJ2 = uuid.uuid4().hex
-    idJ3 = uuid.uuid4().hex
-    idJ4 = uuid.uuid4().hex
+    # déterminnation si ia ou joueurs invités
+    if rouge_ia == "on":
+        rouge_ia = True
+        rouge_pseudo = "Rougeotte"
+    else:
+        rouge_ia = False
+    if vert_ia == "on":
+        vert_ia = True
+        vert_pseudo = "Vertex"
+    else:
+        vert_ia = False
+    if jaune_ia == "on":
+        jaune_ia = True
+        jaune_pseudo = "Jaunette"
+    else:
+        jaune_ia = False
+    if bleu_ia == "on":
+        bleu_ia = True
+        bleu_pseudo = "Bleuette"
+    else:
+        bleu_ia = False
 
-    couleurj1 = request.form.get("couleurj1")
-    couleurj2 = request.form.get("couleurj2")
-    couleurj3 = request.form.get("couleurj3")
-    couleurj4 = request.form.get("couleurj4")
+    # détermination de la difficulté
+    if difficulte == "1":
+        difficulte = 1
+    elif difficulte == "2":
+        difficulte = 2
+    elif difficulte == "3":
+        difficulte = 3
+    else:
+        difficulte = 0
+    
+    # Modification des pseudos des joueurs
 
-    creer_partie_bdd(db, game_id)
-    ajouter_joueur_partie(db, idJ1, game_id, couleurj1)
-    ajouter_joueur_partie(db, idJ2, game_id, couleurj2)
-    ajouter_joueur_partie(db, idJ3, game_id, couleurj3)
-    ajouter_joueur_partie(db, idJ4, game_id, couleurj4)
 
-    initialisation_pieces_joueur(db, game_id, idJ1)
-    initialisation_pieces_joueur(db, game_id, idJ2)
-    initialisation_pieces_joueur(db, game_id, idJ3)
-    initialisation_pieces_joueur(db, game_id, idJ4)
+    # Id du joueur connecté
+    idJ1 = session["id_joueur"]
+    # Avec 3 autres invités (à changer si IA rejoint)
+    idJ2 = session["id_joueur"]+"-2"
+    idJ3 = session["id_joueur"]+"-3"
+    idJ4 = session["id_joueur"]+"-4"
 
-    return game_id
+    creer_partie_bdd(db, id_partie, difficulte, 0)
+    ajouter_joueur_partie(db, idJ1, id_partie, 1)
+    ajouter_joueur_partie(db, idJ2, id_partie, 2)
+    ajouter_joueur_partie(db, idJ3, id_partie, 3)
+    ajouter_joueur_partie(db, idJ4, id_partie, 4)
+
+    initialisation_pieces_joueur(db, id_partie, idJ1)
+    initialisation_pieces_joueur(db, id_partie, idJ2)
+    initialisation_pieces_joueur(db, id_partie, idJ3)
+    initialisation_pieces_joueur(db, id_partie, idJ4)
+
+    return id_partie, rouge_pseudo, vert_pseudo, jaune_pseudo, bleu_pseudo, difficulte
 
 def preview_local():
     session["board"] = [
@@ -107,7 +140,7 @@ def preview_local():
 
 def placer_local():
     bdd = get_db()
-    game_id = session["game_id"]
+    game_id = session["id_partie"]
     num_player = tour_actuel(bdd, game_id)
     player_id = id_joueur_from_couleur(bdd, game_id, num_player)
     piece = request.get_json()
@@ -160,3 +193,40 @@ def placer_local():
     return jsonify(
         tab=session["board"], pj1=pj1, pj2=pj2, pj3=pj3, pj4=pj4, bool=is_placed
     )
+
+def sauter_tour_local():
+    bdd = get_db()
+    id_partie = session["id_partie"]
+    tour = tour_actuel(bdd, id_partie)
+    update_tour(bdd, id_partie, (tour % 4) + 1)
+
+def annuler_dernier_coup_local():
+    """Renvoie le plateau à l'état précédent"""
+    bdd = get_db()
+    id_partie = session["id_partie"]
+    reussite = False
+    reussite, message = annuler_dernier_coup(bdd, id_partie)
+    plateau = reconstituer_plateau(bdd, id_partie)
+    session["board"] = plateau
+    session["board_avant"] = [cell.copy() for cell in plateau]
+
+    id_rouge = id_joueur_from_couleur(bdd, id_partie, 1)
+    id_vert = id_joueur_from_couleur(bdd, id_partie, 2)
+    id_jaune = id_joueur_from_couleur(bdd, id_partie, 3)
+    id_bleu = id_joueur_from_couleur(bdd, id_partie, 4)
+    pj1 = pieces_restantes_joueur(bdd, id_partie, id_rouge)
+    pj2 = pieces_restantes_joueur(bdd, id_partie, id_vert)
+    pj3 = pieces_restantes_joueur(bdd, id_partie, id_jaune)
+    pj4 = pieces_restantes_joueur(bdd, id_partie, id_bleu)
+    print(pj1, pj2, pj3, pj4)
+
+    return jsonify(
+        tab=session["board"], reussite = reussite, message=message, pj1=pj1, pj2=pj2, pj3=pj3, pj4=pj4)
+
+def pseudo_tour_actuel_local(bdd, id_partie):
+    """Renvoie le pseudo du joueur dont c'est le tour et sa couleur"""
+    num = tour_actuel(bdd, id_partie)
+    id_joueur = id_joueur_from_couleur(bdd, id_partie, num)
+    pseudo = pseudo_joueur(bdd, id_joueur)
+    D_couleur = {1: "rouge", 2: "vert", 3: "jaune", 4: "bleu"}
+    return pseudo, D_couleur[num]

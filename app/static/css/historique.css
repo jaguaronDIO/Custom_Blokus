@@ -1,23 +1,6 @@
-body {
-    background: linear-gradient(to right, #c1c1c1, #c9f5a7); /* Dégradé de couleurs */
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-}
-
-/* Styles pour le header */
-.header {
-    background-color: #333;
-    color: white;
-    padding: 10px;
-    text-align: center;
-    font-size: 24px;
-  }
-
-
   /* Conteneur principal */
 .conteneur {
-    gap: 0px; /* Espace entre le plateau et l'historique */
+    gap: 0px; /* Espace supplémentaire entre le plateau et l'historique */
     display: flex;
   
   }
@@ -53,7 +36,7 @@ body {
 }
 
 .nom_j_3 {
-  color: #ffd000;
+  color: #00000098;
 }
 
 .nom_j_4 {
@@ -74,7 +57,7 @@ button {
   padding: 10px 20px;
   font-size: 16px;
   cursor: pointer;
-  background-color: #4CAF50;
+  background-color: #6a7a6a;
   color: white;
   border: none;
   border-radius: 5px;
@@ -111,7 +94,7 @@ button:hover {
               inset 2px 2px 5px rgba(255, 255, 255, 0.5), /* Ombre interne pour l'effet de profondeur */
               inset -2px -2px 5px rgba(0, 0, 0, 0.1); /* Ombre interne pour l'effet de profondeur */
   padding: 20px;
-  margin: 20px auto; /* Centrer horizontalement avec des marges égales en haut et en bas */
+  margin: 20px auto; /* auto = marges égales en haut et en bas */
 
 }
 
@@ -120,13 +103,11 @@ button:hover {
     grid-template-columns: repeat(20, 3.75vh);
     grid-template-rows: repeat(20, 3.75vh);
     gap: 1px;
-    margin: 0; /* Supprimer les marges pour uniformiser les bords */
+    margin: 0;
     max-width: 80vh;
     background-color: #f0f0f0;
 }
   
-  .case {
-    border: 0.1vh solid black;
-  }
-  
- 
+.case {
+  border: 0.1vh solid black;
+}
