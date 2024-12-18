@@ -200,9 +200,9 @@ def ensemble_coups_possibles(plateau, L_pieces_restantes, joueur):
 
 
 def eval_piece_situation(joueur, id_piece, plateau):
-    endroits_placables = possibiltes_placement(joueur, id_piece, plateau, False)
-    score = eval_poss_placements(endroits_placables)
-    score -= 2 * eval_grosseur_piece(id_piece)
+    # endroits_placables = possibiltes_placement(joueur, id_piece, plateau, False)
+    # score = eval_poss_placements(endroits_placables)
+    score = -2 * eval_grosseur_piece(id_piece)
     return score
 
 
@@ -217,6 +217,7 @@ def eval_situation(plateau, L_pieces_restantes, joueur):
         x = cases_prises[0][i]
         y = cases_prises[1][i]
         score += eval_placement_centre(x, y)
+    score += 2*count_nonzero(plateau == -joueur)
     return score
 
 
@@ -232,8 +233,7 @@ def min_max(
     alpha=-float("inf"),
     beta=float("inf"),
 ):
-    """problèmes avec le premier coup s'en charger plus tard
-    trop long pour l'instant à optimiser avec alpha beta"""
+    """problèmes avec le premier coup s'en charger plus tard"""
     if profondeur == profondeur_max:
         e = eval_situation(plateau, L_pieces_restantes, joueur)
 
@@ -337,7 +337,7 @@ if __name__ == "__main__":
 
     profondeur_max = 4
     print(
-        min_max(plateau, joueur, 1, False, L_pieces_restantes, profondeur_max, joueur)
+        min_max(plateau, joueur,1, False, L_pieces_restantes, profondeur_max, joueur)
     )
 
     # print(eval_situation(plateau, L_pieces_restantes, joueur))
