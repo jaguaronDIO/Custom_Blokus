@@ -151,7 +151,30 @@ def recuperer_mdp(bdd, id_joueur):
     except:
         return False
     return mdp
-def recuperation_information_login(bdd,pseudo1):
-    c=bdd.cursor()
-    c.execute('select mot_de_passe,id_joueur,couleur_favorite from Connexion where pseudo=(?);',(pseudo1,))
+
+def recuperation_information_login(bdd, pseudo1):
+    """Renvoie les informations de connexion d'un joueur"""
+    c = bdd.cursor()
+    c.execute('select mot_de_passe, id_joueur, couleur_favorite from Connexion where pseudo=(?);',(pseudo1,))
     return c 
+
+def calculer_points_j(bdd, id_partie, id_joueur):
+    """Renvoie le nombre de points d'un joueur dans une partie.
+    -1 points par cube des pièces restantes
+    + 15 points si toutes les pièces ont été placées
+    + 5 points si la pièce 1 a été placée en dernier """
+    points = 0
+    D_malus = {1 : 1, 2 : 2, 3 : 3, 4 : 3, 5 : 4, 6 : 4, 7 : 4, 8 : 4, 9 : 4, 10 : 5, 11 : 5, 12 : 5, 13 : 5, 14 : 5, 15 : 5, 16 : 5, 17 : 5, 18 : 5, 19 : 5, 20 : 5, 21 : 5}
+    L_pieces_restantes = pieces_restantes_joueur(bdd, id_partie, id_joueur)
+    if len(L_pieces_restantes) == 0:  # toutes les pièces ont été placées
+        points += 15
+    else:
+        for piece in L_pieces_restantes:
+            points -= D_malus[piece]
+    # vérifier si la pièce 1 a été placée en dernier
+    c = bdd.cursor()
+    c.execute("select id_piece from Historique where id_partie=(?) and id_joueur=(?) and indice=(SELECT MAX(indice) FROM Historique WHERE id_partie=(?) and id_joueur=(?));", (id_partie, id_joueur, id_partie, id_joueur))
+    id_piece = c.fetchall()[0][0]
+    if id_piece == 1:
+        points += 5
+    return points

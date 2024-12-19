@@ -16,3 +16,22 @@ def traiter_donnees_liste_parties():
         etat = D_etat[etat]
         L_infos_parties.append((id_partie, difficulte, etat, date))
     return L_infos_parties
+
+def calculer_points_partie_local():
+    """Renvoie le nombre de points des 4 joueurs dans une partie.
+    -1 points par cube des pièces restantes
+    + 15 points si toutes les pièces ont été placées
+    + 5 points si la pièce 1 a été placée en dernier """
+    bdd = get_db()
+    id_partie = session["id_partie"]
+    id_j1 = session["j1"]
+    id_j2 = session["j2"]
+    id_j3 = session["j3"]
+    id_j4 = session["j4"]
+
+    point_j1 = calculer_points_j(bdd, id_partie, id_j1)
+    point_j2 = calculer_points_j(bdd, id_partie, id_j2)
+    point_j3 = calculer_points_j(bdd, id_partie, id_j3)
+    point_j4 = calculer_points_j(bdd, id_partie, id_j4)
+
+    return [point_j1, point_j2, point_j3, point_j4]
