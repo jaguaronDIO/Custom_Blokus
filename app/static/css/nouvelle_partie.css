@@ -75,3 +75,19 @@ form {
   form button:hover {
     background-color: #45a049;
   }
+
+  #ia_rouge{
+    color: #c61b1a;
+  }
+
+  #ia_vert{
+    color: #10c62c;
+  }
+
+  #ia_bleu{
+    color: #056ff0;
+  }
+
+  #ia_jaune{
+    color: #dada4f;
+  }

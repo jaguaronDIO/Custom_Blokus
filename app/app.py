@@ -30,7 +30,8 @@ def main():
     ajout_joueur_bdd(bdd, "test-4", "JSuisUnTest-4", bot=0)
     session["id_joueur"] = "test"
     session["pseudo"] = "JSuisUnTest"
-    return "Mettre ici la page de connexion/inscription"
+
+    return redirect("/choix_mode")
 
 
 @app.route("/preview", methods=["POST", "GET"])
@@ -42,6 +43,7 @@ def preview():
         JSON(bool) : True si il y a la place d'afficher la pièce False sinon
     """
     return preview_local()
+
 
 @app.route("/placer", methods=["POST", "GET"])
 def placer():
@@ -289,7 +291,10 @@ def lancer_partie(id_partie):
 @app.route("/nouvelle_partie")
 def nouvelle_partie():
     """cette route permet à l'utilisateur d'afficher la page pour créer une nouvelle partie"""
-    return render_template("nouvelle_partie.html")
+    if session["mode"] == 0:
+        return render_template("nouvelle_partie_local.html")
+    else:
+        return render_template("nouvelle_partie_online.html")
 
 
 @app.route("/creer_partie", methods=["POST"])
@@ -322,6 +327,22 @@ def info_partie():
     Dd = {"0": "Facile", "1": "Moyen", "2": "Difficile", "3": "Expert"}
     difficulte = Dd[difficulte]
     return render_template("info_partie.html", id_partie=id_partie, rouge_pseudo=rouge_pseudo, vert_pseudo=vert_pseudo, jaune_pseudo=jaune_pseudo, bleu_pseudo=bleu_pseudo, difficulte=difficulte)
+
+@app.route('/choix_mode', defaults={'choix': None})
+@app.route('/choix_mode/<string:choix>')
+def choix_mode(choix):
+    """Propose à l'utilisateur de choisir le mode de jeu entre local et online
+    """
+    if choix == "local":
+        session["mode"]=0
+        return redirect("/affichage_parties")
+
+    elif choix == "online":
+        session["mode"]=1
+        return redirect("/affichage_parties")
+    else:
+        return render_template("choix_mode.html")
+
 # ----------------------------------------------------------
 
 @app.errorhandler(404) 

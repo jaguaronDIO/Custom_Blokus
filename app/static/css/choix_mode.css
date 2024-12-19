@@ -1,0 +1,23 @@
+.btn {
+    cursor: pointer;
+    border: solid rgb(187, 204, 0);
+    font-family: Roboto;
+    font-size: 50px;
+    color: rgb(255, 255, 255);
+    padding: 10px 30px;
+    transition: 2s;
+    width: 335px;
+    box-shadow: rgb(0, 0, 0) 0px 0px 0px 0px;
+    border-radius: 50px;
+    background: linear-gradient(90deg, rgb(0, 204, 10) 0%, rgb(185, 202, 209) 100%);
+    font-weight: 900;
+    }
+    
+    .btn:hover{
+    color: rgb(255, 255, 255);
+    width: 337px;
+    background: rgb(0, 102, 204);
+    border-color: rgb(204, 0, 105);
+    border-width: 2px;
+    border-style: solid;
+    } 
