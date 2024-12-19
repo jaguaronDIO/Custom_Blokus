@@ -10,11 +10,6 @@ app.config['SECRET_KEY'] = 'sjcHTça5l(11!ù)/fd4BG"'
 app.secret_key = "sjcHTça5l(11!ù)/fd4BG"
 socketio = SocketIO(app)
 
-@app.route("/test_points")
-def test_points():
-    return calculer_points_partie_local()
-
-
 # ----------------------------------------------------------
 # Données globales
 users_in_page = {}
