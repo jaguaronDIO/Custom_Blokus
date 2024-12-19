@@ -68,9 +68,11 @@ function rotate_board() {
   if (bool_animation === false) {
     return;
   }
-  let RotationPlateau = parseInt(plateau_css.style.transform.replace('rotate(', '').replace('deg)', '')) || 0;
-  let NouvelleRotation = RotationPlateau + 90;
-  plateau_css.style.transform = `rotate(${NouvelleRotation}deg)`;
+  else {
+    let RotationPlateau = parseInt(plateau_css.style.transform.replace('rotate(', '').replace('deg)', '')) || 0;
+    let NouvelleRotation = RotationPlateau + 90;
+    plateau_css.style.transform = `rotate(${NouvelleRotation}deg)`;
+  }
 }
 
 function mode_animation() {
@@ -82,6 +84,16 @@ function mode_animation() {
     bool_animation = true;
     bouton_rotation.style.backgroundColor = "#4CAF50";
   }
+}
+
+function sauter_tour_python() {
+  $.ajax({
+    url: "/sauter_tour",
+    type: "POST",
+    contentType: "application/json;charset=UTF-8",
+    success: function (response) {
+    },
+  });
 }
 
 function changement_joueurs() {
@@ -107,7 +119,7 @@ function changement_joueurs() {
     jv.className = "joueur-attente-1";
     jj.className = "joueur-attente-2";
   }
-  if (joueurs_fin.includes(tour_joueur)) {
+  if (joueurs_fin.includes(tour_joueur)) {  // si le joueur a fini de jouer
     if (tour_joueur == 4) {
       tour_joueur = 1;
     } else {
@@ -115,6 +127,7 @@ function changement_joueurs() {
     }
     changement_joueurs();
     rotate_board();
+    sauter_tour_python();
   }
   else {
   MaJTourJoueurPseudo();
@@ -197,7 +210,6 @@ function placer(x) {
           rotate_board();
           changement_joueurs();
           updatePieces(response.pj1, response.pj2, response.pj3, response.pj4);
-          
         }
       },
     });
@@ -408,7 +420,7 @@ function updatePiecePreview(event) {
       }
       else if (RotationPlateau == 180) {
         piecePreview.style.left = (event.pageX - 90) + "px";
-        piecePreview.style.top = (event.pageY - 50) + "px";
+        piecePreview.style.top = (event.pageY - 90) + "px";
       }
       else {
         piecePreview.style.left = (event.pageX - 10) + "px";
@@ -431,4 +443,5 @@ function finir_tour() {
   }
   rotate_board();
   changement_joueurs();
+  sauter_tour_python();
 }

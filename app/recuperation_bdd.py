@@ -151,3 +151,7 @@ def recuperer_mdp(bdd, id_joueur):
     except:
         return False
     return mdp
+def recuperation_information_login(bdd,pseudo1):
+    c=bdd.cursor()
+    c.execute('select mot_de_passe,id_joueur,couleur_favorite from Connexion where pseudo=(?);',(pseudo1,))
+    return c 

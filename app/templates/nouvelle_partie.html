@@ -29,37 +29,68 @@
       <div class="head-elements">Mode de jeu : Hors ligne</div>
     </header>
     <body>
-      <form action="/create_game" method="POST">
-        <select name="couleurj1">
-            <option value="1" selected>Rouge</option>
-            <option value="2">Vert</option>
-            <option value="3">Jaune</option>
-            <option value="4">Bleu</option>
-        </select>
-        <select name="couleurj2">
-            <option value="1">Rouge</option>
-            <option value="2" selected>Vert</option>
-            <option value="3">Jaune</option>
-            <option value="4">Bleu</option>
-        </select>
-        <select name="couleurj3">
-            <option value="1">Rouge</option>
-            <option value="2">Vert</option>
-            <option value="3" selected>Jaune</option>
-            <option value="4">Bleu</option>
-        </select>
-        <select name="couleurj4">
-            <option value="1">Rouge</option>
-            <option value="2">Vert</option>
-            <option value="3">Jaune</option>
-            <option value="4" selected>Bleu</option>
-        </select>
-        <select name="mode">
-          <option value="online">Online</option>
-          <option value="local" selected>Local</option>
-      </select>
-        <input type="submit">
-    </form>
-
+      <!-- Formulaire pour configurer les joueurs -->
+      <form action="/creer_partie" method="post" onsubmit="return validateForm()">
+        <div>
+          <label for="couleur_rouge" class="label-rouge">Rouge</label>
+          <input type="checkbox" id="rouge_ia" name="rouge_ia" onchange="togglePseudo('rouge')">
+          <label for="rouge_ia">Remplacer par une IA ?</label>
+          <input type="text" id="rouge_pseudo" name="rouge_pseudo" placeholder="Pseudo" style="display:inline;">
+        </div>
+        <div>
+          <label for="couleur_vert" class="label-vert">Vert</label>
+          <input type="checkbox" id="vert_ia" name="vert_ia" onchange="togglePseudo('vert')">
+          <label for="vert_ia">Remplacer par une IA ?</label>
+          <input type="text" id="vert_pseudo" name="vert_pseudo" placeholder="Pseudo" style="display:inline;">
+        </div>
+        <div>
+          <label for="couleur_jaune" class="label-jaune">Jaune</label>
+          <input type="checkbox" id="jaune_ia" name="jaune_ia" onchange="togglePseudo('jaune')">
+          <label for="jaune_ia">Remplacer par une IA ?</label>
+          <input type="text" id="jaune_pseudo" name="jaune_pseudo" placeholder="Pseudo" style="display:inline;">
+        </div>
+        <div>
+          <label for="couleur_bleu" class="label-bleu">Bleu</label>
+          <input type="checkbox" id="bleu_ia" name="bleu_ia" onchange="togglePseudo('bleu')">
+          <label for="bleu_ia">Remplacer par une IA ?</label>
+          <input type="text" id="bleu_pseudo" name="bleu_pseudo" placeholder="Pseudo" style="display:inline;">
+        </div>
+        <div>
+          <label for="difficulte">Sélection de la difficulté :</label>
+          <select id="difficulte" name="difficulte">
+            <option value="0">Facile</option>
+            <option value="1">Moyen</option>
+            <option value="2">Difficile</option>
+            <option value="3">Expert</option>
+          </select>
+        </div>
+        <button type="submit">Créer une nouvelle partie</button>
+      </form>
+    
+      <script>
+        function togglePseudo(color) {
+          //  Si ia est coché, on cache le champ pseudo
+          var checkbox = document.getElementById(color + '_ia');
+          var pseudoField = document.getElementById(color + '_pseudo');
+          if (checkbox.checked) {
+            pseudoField.style.display = 'none';
+          } else {
+            pseudoField.style.display = 'inline';
+          }
+        }
+        function validateForm() {
+          // vérifier que les champs pseudo sont bien remplis
+          const colors = ['rouge', 'vert', 'jaune', 'bleu'];
+          for (let color of colors) {
+            const iaCheckbox = document.getElementById(`${color}_ia`);
+            const pseudoInput = document.getElementById(`${color}_pseudo`);
+            if (!iaCheckbox.checked && pseudoInput.style.display !== 'none' && pseudoInput.value.trim() === '') {
+              alert(`Merci de renseigner les informations pour ${color}.`);
+              return false;
+            }
+          }
+          return true;
+        }
+      </script>
     </body>
 </html>

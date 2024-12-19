@@ -4,6 +4,7 @@ from jeu_online import *
 
 from flask_socketio import SocketIO, join_room, leave_room
 from historique import *
+import hashlib as hs
 from gestion import *
 
 app = Flask(__name__)
@@ -77,6 +78,40 @@ def get_piece():
     pj1, pj2, pj3, pj4 = get_piece_local()
     return jsonify(pj1, pj2, pj3, pj4)
 
+@app.route('/inscription', methods=['POST','GET'])
+def signin():
+    bdd=get_db()
+    if request.method == 'GET':
+        return render_template("signin.html")
+    else:
+        pseudo=request.form["Pseudo"]
+        id = request.form["Email"]
+        mdp = request.form["Mot de passe"]
+        couleur_favorite=["Couleur favorite"]
+        m=hs.new("sha256")
+        m.update(b"mdp")
+        mdp=m.hexdigest()
+        id_compte=uuid.uuid4().hex
+        ajout_joueur_bdd(bdd,id_compte,pseudo)
+        ajout_connexion_bdd(bdd,id_compte,mdp,couleur_favorite,pseudo)
+        return redirect("/new_game")
+
+@app.route('/connexion', methods=('POST','GET'))
+def register():
+    bdd=get_db()
+    if request.method == 'POST':
+        pseudo1=request.form["Pseudo"]
+        mdp=request.form["Mot de passe"]
+        m=hs.new("sha256")
+        m.update(b"mdp")
+        mdp=m.hexdigest()
+        vmdp,id_compte,couleur_favorite=recuperation_information_login(bdd,pseudo1)
+        if mdp==vmdp:
+            ajout_connexion_bdd(bdd,id_compte,mdp,couleur_favorite,pseudo1)
+            return redirect("/new_game")
+    else:
+        return render_template("register.html")
+    
 @app.route("/annuler_dernier_coup", methods=["POST", "GET"])
 def annuler_dernier_coup():
     """cette route permet d'annuler le dernier coup joué"""
@@ -89,6 +124,12 @@ def pseudo_tour_actuel():
     id_partie = session["id_partie"]
     pseudo, couleur = pseudo_tour_actuel_local(bdd, id_partie)
     return jsonify([pseudo, couleur])
+
+@app.route("/sauter_tour", methods=["POST", "GET"])
+def sauter_tour():
+    """cette route permet de passer au tour suivant"""
+    sauter_tour_local()
+    return jsonify(True)
 
 # ----------------------------------------------------------
 # Partie online
@@ -236,33 +277,51 @@ def supprimer_partie(id_partie):
     supprimer_partie_bdd(bdd, id_partie)
     return redirect("/affichage_parties")
 
-@app.route("/launch_game/<string:id_partie>")
-def launch_game(id_partie):
+@app.route("/lancer_partie/<string:id_partie>")
+def lancer_partie(id_partie):
     """Cette route permet de lancer une partie pour la premiere fois ou de relancer une partie deja en cours"""
     session["id_partie"] = id_partie
-    launch_game_local(id_partie)
+    lancer_partie_local(id_partie)
     board = session["board"]
     session["board_avant"] = [cell.copy() for cell in board]
     return render_template("main.html", game_id=id_partie, tab=board, pseudo=session["pseudo"])    
 
 @app.route("/nouvelle_partie")
 def nouvelle_partie():
-    """cette route permet à l'utilisateur de créer une nouvelle partie"""
+    """cette route permet à l'utilisateur d'afficher la page pour créer une nouvelle partie"""
     return render_template("nouvelle_partie.html")
 
 
-@app.route("/create_game", methods=["POST"])
-def create_game():
+@app.route("/creer_partie", methods=["POST"])
+def creer_partie():
     """On initialise une nouvelle partie et on l'inscrit dans la bdd"""
-    if request.form.get("mode") == "local":
-        game_id = create_game_local()
-        return redirect("/launch_game/"+game_id)
-    else:
-        game_id = create_game_online()
-        return redirect("/waiting")
+    # Récupérer les données du formulaire
+    rouge_ia = request.form.get('rouge_ia')
+    rouge_pseudo = request.form.get('rouge_pseudo')
+    vert_ia = request.form.get('vert_ia')
+    vert_pseudo = request.form.get('vert_pseudo')
+    jaune_ia = request.form.get('jaune_ia')
+    jaune_pseudo = request.form.get('jaune_pseudo')
+    bleu_ia = request.form.get('bleu_ia')
+    bleu_pseudo = request.form.get('bleu_pseudo')
+    difficulte = request.form.get('difficulte')
 
+    id_partie, rouge_pseudo, vert_pseudo, jaune_pseudo, bleu_pseudo, difficulte = creer_partie_local(rouge_ia, rouge_pseudo, vert_ia, vert_pseudo, jaune_ia, jaune_pseudo, bleu_ia, bleu_pseudo, difficulte)
+    difficulte = str(difficulte)
+    return redirect("/info_partie?id_partie=" + id_partie + "&rouge_pseudo=" + rouge_pseudo + "&vert_pseudo=" + vert_pseudo + "&jaune_pseudo=" + jaune_pseudo + "&bleu_pseudo=" + bleu_pseudo + "&difficulte=" + difficulte)
 
-
+@app.route("/info_partie")
+def info_partie():
+    """Cette route permet de recuperer les infos d'une partie"""
+    id_partie = request.args.get("id_partie", type=str)
+    rouge_pseudo = request.args.get("rouge_pseudo", type=str)
+    vert_pseudo = request.args.get("vert_pseudo", type=str)
+    jaune_pseudo = request.args.get("jaune_pseudo", type=str)
+    bleu_pseudo = request.args.get("bleu_pseudo", type=str)
+    difficulte = request.args.get("difficulte", type=str)
+    Dd = {"0": "Facile", "1": "Moyen", "2": "Difficile", "3": "Expert"}
+    difficulte = Dd[difficulte]
+    return render_template("info_partie.html", id_partie=id_partie, rouge_pseudo=rouge_pseudo, vert_pseudo=vert_pseudo, jaune_pseudo=jaune_pseudo, bleu_pseudo=bleu_pseudo, difficulte=difficulte)
 # ----------------------------------------------------------
 
 @app.errorhandler(404) 
