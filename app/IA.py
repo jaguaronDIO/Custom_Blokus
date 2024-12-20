@@ -156,7 +156,7 @@ def possibiltes_placement(
                         for j in range(len(piece[i])):
                             if piece[i][j] == 1:
                                 oui = placable(
-                                    plateau, x, y, joueur, piece, premier_coup, (i, j)
+                                    plateau, y, x, joueur, piece, premier_coup, (i, j)
                                 )
                                 if oui:
                                     endroits_placables.append(((x, y), orientation, symetrie, (i,j)))
