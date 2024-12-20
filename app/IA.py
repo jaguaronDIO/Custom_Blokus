@@ -65,7 +65,7 @@ def placer_piece_IA(
     joueur: int,
     orientation: int,
     symetrie=0,
-    ancrage = (0, 0)
+    ancrage=(0, 0),
 ) -> bool:
     """
     Place une pièce sur le plateau de jeu à partir du point d'ancrage (x,y) correspondant à la case en haut à gauche de la pièce (peut être vide)
@@ -99,22 +99,17 @@ def placer_piece_IA(
 
 def placable(
     plateau: list[list[int]],
-    id_piece: int,
     x: int,
     y: int,
     joueur: int,
-    orientation: int,
-    symetrie=0,
+    piece,
     premier_coup=False,
-    ancrage = (0, 0)
+    ancrage=(0, 0),
 ) -> bool:
     """
     Place une pièce sur le plateau de jeu à partir du point d'ancrage (x,y) correspondant à la case en haut à gauche de la pièce (peut être vide)
     """
     x_ancrage, y_ancrage = ancrage
-    piece = recuperer_piece(
-        id_piece, orientation, symetrie
-    )  # récupérer la géométrie de la pièce
 
     coin_valide = False  # variable vérifiant si la pièce est connectée à un coin d'une pièce de même couleur
     for i in range(len(piece)):
@@ -139,6 +134,7 @@ def placable(
     # si elle est connectée à un coin d'une pièce de même couleur, on valide son placement
     return coin_valide
 
+
 @cached
 def possibiltes_placement(
     joueur: int, id_piece: int, plateau: list[list[int]], premier_coup=False
@@ -153,19 +149,17 @@ def possibiltes_placement(
             y = e[1][i]
             for orientation in range(4):
                 for symetrie in range(2):
-                    oui = placable(
-                        plateau,
-                        id_piece,
-                        y,
-                        x,
-                        joueur,
-                        orientation,
-                        symetrie,
-                        premier_coup,
-                    )
-                    if oui:
-                        endroits_placables.append(((x, y), orientation, symetrie))
-
+                    piece = recuperer_piece(
+                        id_piece, orientation, symetrie
+                    )  # récupérer la géométrie de la pièce
+                    for i in range(len(piece)):
+                        for j in range(len(piece[i])):
+                            if piece[i][j] == 1:
+                                oui = placable(
+                                    plateau, x, y, joueur, piece, premier_coup, (i, j)
+                                )
+                                if oui:
+                                    endroits_placables.append(((x, y), orientation, symetrie, (i,j)))
 
     return endroits_placables
 
@@ -225,7 +219,7 @@ def eval_situation(plateau, L_pieces_restantes, joueur):
         x = cases_prises[0][i]
         y = cases_prises[1][i]
         score += eval_placement_centre(x, y)
-    score += 2*count_nonzero(plateau == -joueur)
+    score += 2 * count_nonzero(plateau == -joueur)
     return score
 
 
@@ -328,18 +322,15 @@ if __name__ == "__main__":
     id_piece = 21
     joueur = 1
     L_pieces_restantes = [[i for i in range(1, 22)] for p in range(4)]
-    # print(placable(plateau, id_piece, 0, 0, joueur, 1, 0, True))
-    # print(eval_situation(plateau, L_pieces_restantes, joueur))
     placer_piece_IA(plateau, id_piece, 0, 0, joueur, 1, 0)
     placer_piece_IA(plateau, 1, 0, 19, 2, 0, 0)
     placer_piece_IA(plateau, 1, 19, 0, 3, 0, 0)
     placer_piece_IA(plateau, 1, 19, 19, 4, 0, 0)
-    # placer_piece_IA(plateau, 3, 18, 18, 4, 0, 0, (1, 1))
+    
+    print(possibiltes_placement(4, 2, plateau, False))
+    placer_piece_IA(plateau, 2, 18, 18, 4, 3, 1, (1, 0))
     print(plateau)
-    print(placable(plateau, 4, 18, 18, 4, 0, 0, False, (0,2)))
-    # print(possibiltes_placement(1, 21, plateau, False))
-    # print(eval_poss_placements(1, 21, plateau, False))
-    # print(placable(plateau, id_piece, 18, 1, 3, 1, 0))
+
     L_pieces_restantes[0].remove(id_piece)
     L_pieces_restantes[1].remove(1)
     L_pieces_restantes[2].remove(1)
@@ -350,25 +341,3 @@ if __name__ == "__main__":
     #     min_max(plateau, joueur,1, False, L_pieces_restantes, profondeur_max, joueur)
     # )
 
-    # print(eval_situation(plateau, L_pieces_restantes, joueur))
-    # id_piece = 20
-
-    # placer_piece_IA(plateau, id_piece, 4, 1, joueur, 0, 0)
-    # L_pieces_restantes[0].remove(id_piece)
-
-    # placer_piece_IA(plateau, 15, 18, 1, 2, 1, 0)
-    # L_pieces_restantes[1].remove(id_piece)
-
-    # print(eval_situation(plateau, L_pieces_restantes, joueur))
-
-    # placable(plateau, 1, 1, 2, 4, 0, 2, 0, False, True)
-    # afficher_plateau_console(plateau)
-    # L_pieces_restantes.remove(1)
-    # print(eval_ensemble_coups_possibles(plateau, L_pieces_restantes, 4, 3))
-
-    # restaurer_plateau_IA(plateau, 2)
-    # print("\n")
-    # afficher_plateau_console(plateau)
-    # restaurer_plateau_IA(plateau, 1)
-    # print("\n")
-    # afficher_plateau_console(plateau)
