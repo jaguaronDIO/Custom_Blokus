@@ -1,31 +1,12 @@
-<!DOCTYPE html>
-<html>
-  <body>
-    <head>
-      <title>Blokus - Prêt</title>
-      <link
-        rel="icon"
-        type="image/png"
-        href="{{ url_for('static', filename='images/blokus.png') }}"
-      />
-      <link
-        rel="stylesheet"
-        href="{{ url_for('static', filename='css/body_head.css') }}"
-      />
-      <link
-        rel="stylesheet"
-        href="{{ url_for('static', filename='css/info_partie.css') }}"
-      />
-    </head>
-    <!-- Bandeau du haut de page -->
-    <header class="head">
-      <div class="head-elements">Connecté : {{pseudo}}</div>
-      <div class="nav-bar">
-        <button onclick="window.location.href='/'">Accueil</button>
-        <button onclick="window.location.href='/affichage_parties'">Parties</button>
-        <button onclick="window.location.href='/historique'">Historique</button>
-        <button onclick="window.location.href='/deconnexion'">Déconnexion</button>
-      </div>
+{% extends "base.html" %}
+{% block title %}Blokus - Prêt{% endblock %}
+{% block styles %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/info_partie.css') }}"
+/>
+{% endblock %}
+  {% block content %}
       <div class="head-elements">Mode de jeu : Hors ligne</div>
     </header>
     <body>
@@ -49,4 +30,4 @@
             <button onclick="window.location.href='/lancer_partie/{{id_partie}}'">Lancer la partie</button>
           </div>
     </body>
-</html>
+  {% endblock %}
