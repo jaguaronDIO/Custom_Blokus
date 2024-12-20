@@ -65,22 +65,26 @@ def placer_piece_IA(
     joueur: int,
     orientation: int,
     symetrie=0,
+    ancrage = (0, 0)
 ) -> bool:
     """
     Place une pièce sur le plateau de jeu à partir du point d'ancrage (x,y) correspondant à la case en haut à gauche de la pièce (peut être vide)
     """
+    x_ancrage, y_ancrage = ancrage
     piece = recuperer_piece(
         id_piece, orientation, symetrie
     )  # récupérer la géométrie de la pièce
     for i in range(len(piece)):
         for j in range(len(piece[i])):
             if piece[i][j] == 1:  # une case de la pièce est a placer sur le plateau
-                plateau[y + i, x + j] = joueur  # placer la pièce
+                i_ancrage = i - x_ancrage
+                j_ancrage = j - y_ancrage
+                plateau[y + i_ancrage, x + j_ancrage] = joueur  # placer la pièce
                 L_pos_verif = [
-                    (y + i - 1, x + j - 1),
-                    (y + i - 1, x + j + 1),
-                    (y + i + 1, x + j - 1),
-                    (y + i + 1, x + j + 1),
+                    (y + i_ancrage - 1, x + j_ancrage - 1),
+                    (y + i_ancrage - 1, x + j_ancrage + 1),
+                    (y + i_ancrage + 1, x + j_ancrage - 1),
+                    (y + i_ancrage + 1, x + j_ancrage + 1),
                 ]  # liste des 4 positions à vérifier (coins)
                 for pos in L_pos_verif:
                     a, b = pos
@@ -102,10 +106,12 @@ def placable(
     orientation: int,
     symetrie=0,
     premier_coup=False,
+    ancrage = (0, 0)
 ) -> bool:
     """
     Place une pièce sur le plateau de jeu à partir du point d'ancrage (x,y) correspondant à la case en haut à gauche de la pièce (peut être vide)
     """
+    x_ancrage, y_ancrage = ancrage
     piece = recuperer_piece(
         id_piece, orientation, symetrie
     )  # récupérer la géométrie de la pièce
@@ -114,16 +120,18 @@ def placable(
     for i in range(len(piece)):
         for j in range(len(piece[i])):
             if piece[i][j] == 1:  # une case de la pièce est a placer sur le plateau
-                if y + i > 19 or x + j > 19:  # en dehors du plateau
+                i_ancrage = i - x_ancrage
+                j_ancrage = j - y_ancrage
+                if y + i_ancrage > 19 or x + j_ancrage > 19:  # en dehors du plateau
                     return False
-                if plateau[y + i, x + j] <= 0 and verifier_regle1(
-                    plateau, x + j, y + i, joueur
+                if plateau[y + i_ancrage, x + j_ancrage] <= 0 and verifier_regle1(
+                    plateau, x + j_ancrage, y + i_ancrage, joueur
                 ):  # case non occupée et vérifie la regle de ne pas coller une pièce à une autre de sa couleur
                     if (
                         not coin_valide
                     ):  #  si au moins un coin est connecté à la pièce, on ne vérifie pas les autres
                         coin_valide = verifier_regle2(
-                            plateau, x + j, y + i, joueur, premier_coup
+                            plateau, x + j_ancrage, y + i_ancrage, joueur, premier_coup
                         )
                 else:
                     return False
@@ -326,7 +334,9 @@ if __name__ == "__main__":
     placer_piece_IA(plateau, 1, 0, 19, 2, 0, 0)
     placer_piece_IA(plateau, 1, 19, 0, 3, 0, 0)
     placer_piece_IA(plateau, 1, 19, 19, 4, 0, 0)
+    # placer_piece_IA(plateau, 3, 18, 18, 4, 0, 0, (1, 1))
     print(plateau)
+    print(placable(plateau, 4, 18, 18, 4, 0, 0, False, (0,2)))
     # print(possibiltes_placement(1, 21, plateau, False))
     # print(eval_poss_placements(1, 21, plateau, False))
     # print(placable(plateau, id_piece, 18, 1, 3, 1, 0))
@@ -336,9 +346,9 @@ if __name__ == "__main__":
     L_pieces_restantes[3].remove(1)
 
     profondeur_max = 4
-    print(
-        min_max(plateau, joueur,1, False, L_pieces_restantes, profondeur_max, joueur)
-    )
+    # print(
+    #     min_max(plateau, joueur,1, False, L_pieces_restantes, profondeur_max, joueur)
+    # )
 
     # print(eval_situation(plateau, L_pieces_restantes, joueur))
     # id_piece = 20
