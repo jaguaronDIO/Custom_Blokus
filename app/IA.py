@@ -117,7 +117,12 @@ def placable(
             if piece[i][j] == 1:  # une case de la pièce est a placer sur le plateau
                 i_ancrage = i - x_ancrage
                 j_ancrage = j - y_ancrage
-                if y + i_ancrage > 19 or x + j_ancrage > 19:  # en dehors du plateau
+                if (
+                    y + i_ancrage > 19
+                    or x + j_ancrage > 19
+                    or y + i_ancrage < 0
+                    or x + j_ancrage < 0
+                ):  # en dehors du plateau
                     return False
                 if plateau[y + i_ancrage, x + j_ancrage] <= 0 and verifier_regle1(
                     plateau, x + j_ancrage, y + i_ancrage, joueur
@@ -159,7 +164,9 @@ def possibiltes_placement(
                                     plateau, y, x, joueur, piece, premier_coup, (i, j)
                                 )
                                 if oui:
-                                    endroits_placables.append(((x, y), orientation, symetrie, (i,j)))
+                                    endroits_placables.append(
+                                        ((x, y), orientation, symetrie, (i, j))
+                                    )
 
     return endroits_placables
 
@@ -262,7 +269,7 @@ def min_max(
             if alpha >= beta:
                 break
 
-            (x, y), orientation, symetrie = coup
+            (x, y), orientation, symetrie, ancrage = coup
             plateau_copy = plateau.copy()
             placer_piece_IA(
                 plateau_copy,
@@ -272,6 +279,7 @@ def min_max(
                 joueur_actuel,
                 orientation,
                 symetrie,
+                ancrage,
             )
 
             if joueur_actuel == 4:
@@ -326,9 +334,9 @@ if __name__ == "__main__":
     placer_piece_IA(plateau, 1, 0, 19, 2, 0, 0)
     placer_piece_IA(plateau, 1, 19, 0, 3, 0, 0)
     placer_piece_IA(plateau, 1, 19, 19, 4, 0, 0)
-    
-    print(possibiltes_placement(4, 2, plateau, False))
-    placer_piece_IA(plateau, 2, 18, 18, 4, 3, 1, (1, 0))
+
+    # print(possibiltes_placement(4, 2, plateau, False))
+    # placer_piece_IA(plateau, 2, 18, 18, 4, 3, 1, (1, 0))
     print(plateau)
 
     L_pieces_restantes[0].remove(id_piece)
@@ -336,8 +344,7 @@ if __name__ == "__main__":
     L_pieces_restantes[2].remove(1)
     L_pieces_restantes[3].remove(1)
 
-    profondeur_max = 4
-    # print(
-    #     min_max(plateau, joueur,1, False, L_pieces_restantes, profondeur_max, joueur)
-    # )
-
+    profondeur_max = 3
+    print(
+        min_max(plateau, joueur,1, False, L_pieces_restantes, profondeur_max, joueur)
+    )
