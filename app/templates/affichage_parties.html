@@ -1,62 +1,43 @@
-<!DOCTYPE html>
-<html>
+{% extends "base.html" %}
+{% block title %}Blokus - Liste des parties{% endblock %}
+{% block styles %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/affichage_parties.css') }}"
+/>
+{% endblock %}
+{% block content %}
+<div class="head-elements">Mode de jeu : Hors ligne</div>
+</header>
   <body>
-    <head>
-      <title>Blokus - Parties</title>
-      <link
-        rel="icon"
-        type="image/png"
-        href="{{ url_for('static', filename='images/blokus.png') }}"
-      />
-      <link
-        rel="stylesheet"
-        href="{{ url_for('static', filename='css/body_head.css') }}"
-      />
-      <link
-        rel="stylesheet"
-        href="{{ url_for('static', filename='css/affichage_parties.css') }}"
-      />
-    </head>
-    <!-- Bandeau du haut de page -->
-    <header class="head">
-      <div class="head-elements">Connecté : {{pseudo}}</div>
-      <div class="nav-bar">
-        <button onclick="window.location.href='/'">Accueil</button>
-        <button onclick="window.location.href='/affichage_parties'">Parties</button>
-        <button onclick="window.location.href='/historique'">Historique</button>
-        <button onclick="window.location.href='/deconnexion'">Déconnexion</button>
-      </div>
-      <div class="head-elements">Mode de jeu : Hors ligne</div>
-    </header>
-    <body>
-        <button class="nouvelle_partie" onclick="window.location.href='/nouvelle_partie'">Nouvelle partie</button>
-        <table>
-            <thead>
-            <tr>
-                <th>ID de la partie</th>
-                <th>Difficulté</th>
-                <th>Etat partie</th>
-                <th>Date de création</th>
-                <th>Actions</th>
-            </tr>
-            </thead>
-            <tbody>
-            {% for info_partie in L_infos_parties %}
-            <tr>
-                <td>{{info_partie[0][0:5]}}</td>
-                <td>{{info_partie[1]}}</td>
-                <td>{{info_partie[2]}}</td>
-                <td>{{info_partie[3]}}</td>
-                <td>
-                  {% if info_partie[2] == "En cours" %}
-                    <a href="/lancer_partie/{{info_partie[0]}}" class="lancer-lien">Lancer</a>
-                  {% endif %}
-                    <a href="/historique_lien/{{info_partie[0]}}" class="historique-lien">Historique</a>
-                    <a href="/supprimer_partie/{{info_partie[0]}}" class="supprimer-lien" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette partie ?');">Supprimer</a>
-                </td>
-            </tr>
-            {% endfor %}
-            </tbody>
-        </table>
-    </body>
-</html>
+    <button class="nouvelle_partie" onclick="window.location.href='/nouvelle_partie'">Nouvelle partie</button>
+    <table>
+        <thead>
+        <tr>
+            <th>ID de la partie</th>
+            <th>Difficulté</th>
+            <th>Etat partie</th>
+            <th>Date de création</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for info_partie in L_infos_parties %}
+        <tr>
+            <td>{{info_partie[0][0:5]}}</td>
+            <td>{{info_partie[1]}}</td>
+            <td>{{info_partie[2]}}</td>
+            <td>{{info_partie[3]}}</td>
+            <td>
+              {% if info_partie[2] == "En cours" %}
+                <a href="/lancer_partie/{{info_partie[0]}}" class="lancer-lien">Lancer</a>
+              {% endif %}
+                <a href="/historique_lien/{{info_partie[0]}}" class="historique-lien">Historique</a>
+                <a href="/supprimer_partie/{{info_partie[0]}}" class="supprimer-lien" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette partie ?');">Supprimer</a>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+  </body>
+  {% endblock %}
