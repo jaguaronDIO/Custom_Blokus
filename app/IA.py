@@ -208,19 +208,12 @@ def ensemble_coups_possibles(plateau, L_pieces_restantes, joueur):
     return ensemble_coups_tot
 
 
-def eval_piece_situation(joueur, id_piece, plateau):
-    # endroits_placables = possibiltes_placement(joueur, id_piece, plateau, False)
-    # score = eval_poss_placements(endroits_placables)
-    score = -2 * eval_grosseur_piece(id_piece)
-    return score
-
-
 def eval_situation(plateau, L_pieces_restantes, joueur):
     if L_pieces_restantes[joueur - 1] == []:
         return float("inf")
     score = 0
     for id_piece in L_pieces_restantes[joueur - 1]:
-        score += eval_piece_situation(joueur, id_piece, plateau)
+        score -= 2 * eval_grosseur_piece(id_piece)
     cases_prises = where(plateau == joueur)
     for i in range(len(cases_prises[0])):
         x = cases_prises[0][i]
