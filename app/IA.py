@@ -216,7 +216,7 @@ def eval_piece_situation(joueur, id_piece, plateau):
 
 
 def eval_situation(plateau, L_pieces_restantes, joueur):
-    if L_pieces_restantes[joueur] == []:
+    if L_pieces_restantes[joueur - 1] == []:
         return float("inf")
     score = 0
     for id_piece in L_pieces_restantes[joueur - 1]:
@@ -345,6 +345,7 @@ if __name__ == "__main__":
     L_pieces_restantes[3].remove(1)
 
     profondeur_max = 3
+    joueur = 4
     print(
-        min_max(plateau, joueur,1, False, L_pieces_restantes, profondeur_max, joueur)
+        min_max(plateau, joueur, 1, False, L_pieces_restantes, profondeur_max, joueur)
     )
