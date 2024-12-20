@@ -106,7 +106,7 @@ def transformation_piece(id_piece:int, rotation:int, symetrie:int) -> list[list[
     if id_piece not in Dpieces:
         return None
     piece = Dpieces[id_piece][:]
-    # pièce orientée vers le nord (par défault)
+    # pièce orientée vers le nord (par défaut)
     if rotation == 1:  # est
        piece = numpy.rot90(piece, k=-1)
     elif rotation == 2:  # sud

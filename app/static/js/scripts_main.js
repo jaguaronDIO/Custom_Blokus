@@ -434,7 +434,7 @@ function updatePiecePreview(event) {
 }
 
 function finir_tour() {
-  // Passe au joueur suivant et saute les prochains tours
+  // Passe au joueur suivant et l'ajoute dans la liste des joueurs dont les prochains tours seront sautés
   joueurs_fin.push(tour_joueur);
   if (tour_joueur == 4) {
     tour_joueur = 1;

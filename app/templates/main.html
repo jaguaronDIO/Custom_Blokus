@@ -1,36 +1,17 @@
-<!DOCTYPE html>
-<html>
-  <body onload="load()">
-    <head>
-      <title>Blokus - le jeu</title>
-      <link
-        rel="icon"
-        type="image/png"
-        href="{{ url_for('static', filename='images/blokus.png') }}"
-      />
-      <link
-        rel="stylesheet"
-        href="{{ url_for('static', filename='css/body_head.css') }}"
-      />
-      <link
-        rel="stylesheet"
-        href="{{ url_for('static', filename='css/main.css') }}"
-      />
-      <script src="{{ url_for('static', filename='js/scripts_main.js') }}"></script>
-      <script src="{{ url_for('static', filename='js/jquery.js') }}"></script>
-    </head>
-
-    <!-- Bandeau du haut de page -->
-    <header class="head" onmouseover="back()">
-      <div class="head-elements">Connecté : {{pseudo}}</div>
-      <div class="nav-bar">
-        <button onclick="window.location.href='/'">Accueil</button>
-        <button onclick="window.location.href='/affichage_parties'">Parties</button>
-        <button onclick="window.location.href='/historique'">Historique</button>
-        <button onclick="window.location.href='/deconnexion'">Déconnexion</button>
-      </div>
+{% extends "base.html" %}
+{% block title %}Blokus - Le jeu{% endblock %}
+{% block styles %}
+  <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/main.css') }}"
+  />
+  <script src="{{ url_for('static', filename='js/scripts_main.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/jquery.js') }}"></script>
+{% endblock %}
+  {% block content %}
       <div class="head-elements">ID de la partie : {{game_id[0:5]}}</div>
     </header>
+  <body onload="load()">
     <div class="espace-joueurs">
       <div class="joueur-actif" onmouseover="back()" id="jr">
         <!-- Espace du joueur 1 -->
@@ -170,4 +151,4 @@
     </div>
     <img id="piece-preview" class="hidden" />
   </body>
-</html>
+  {% endblock %}

@@ -8,10 +8,9 @@ import hashlib as hs
 from gestion import *
 
 app = Flask(__name__)
-app.config['SECRET_KEY'] = 'secret!'
-app.secret_key = "mdpsecretdefou"
+app.config['SECRET_KEY'] = 'sjcHTça5l(11!ù)/fd4BG"'
+app.secret_key = "sjcHTça5l(11!ù)/fd4BG"
 socketio = SocketIO(app)
-
 
 # ----------------------------------------------------------
 # Données globales
