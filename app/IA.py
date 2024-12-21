@@ -242,10 +242,10 @@ def min_max(
     alpha=-float("inf"),
     beta=float("inf"),
 ):
-    """ bonjour """
+    """bonjour"""
     if premier_coup:
         coup_poss = possibiltes_placement(joueur, 17, plateau, premier_coup)
-        L_pieces_restantes[joueur-1].remove(17)
+        L_pieces_restantes[joueur - 1].remove(17)
         val_meill_coup = -float("inf")
         meill_coup = None
         for coup in coup_poss:
@@ -260,12 +260,12 @@ def min_max(
                 ancrage,
             )
             val_coup_act = eval_situation(plateau_copy, L_pieces_restantes, joueur)
-            if  val_coup_act > val_meill_coup:
+            if val_coup_act > val_meill_coup:
                 val_meill_coup = val_coup_act
                 meill_coup = (17, coup)
-        L_pieces_restantes[joueur-1].append(17)
+        L_pieces_restantes[joueur - 1].append(17)
         return meill_coup, val_meill_coup
-    
+
     if profondeur == profondeur_max:
         e = eval_situation(plateau, L_pieces_restantes, joueur)
 
@@ -346,13 +346,27 @@ def min_max(
 
 
 def IA(plateau_IA, L_pieces_restantes, joueur, premier_coup):
-    meill_coup, val_meill_coup = min_max(plateau_IA, joueur, 1, premier_coup, L_pieces_restantes, 3, joueur)
+    """Prends la situation actuelle du jeu et joue un coup en utilisant l'IA minmax
+
+    Args:
+        plateau_IA (ndarray): le plateau uniquement utilisé par l'IA (doit être initialisé au début de la partie par creer_plateau_vide_IA)
+        L_pieces_restantes (list[list[int]]): liste contenant quatres liste d'entiers correspondant chacune au id_pieces restant pour chaque joueur
+        par exemple L_pieces_restantes[0] renvoie la liste des id_pieces restant au joueur 1
+        joueur (int): numéro du joueur
+        premier_coup (bool): vaut True si c'est le premier coup False sinon
+
+    Returns:
+        tuple[ndarray, ndarray]: le premier array du tuple correspond au plateau_IA modifié par le coup de l'IA
+                                 le deuxième correspond au plateau classique modifié par le coup de l'IA
+    """
+    meill_coup, val_meill_coup = min_max(
+        plateau_IA, joueur, 1, premier_coup, L_pieces_restantes, 3, joueur
+    )
     id_piece, ((x, y), piece, ancrage) = meill_coup
-    L_pieces_restantes[joueur-1].remove(id_piece)
+    L_pieces_restantes[joueur - 1].remove(id_piece)
     placer_piece_IA(plateau_IA, piece, y, x, joueur, ancrage)
     plateau = plateau_IA.copy()
     plateau[plateau < 0] = 0
-    print(val_meill_coup)
     return plateau_IA, plateau
 
 
