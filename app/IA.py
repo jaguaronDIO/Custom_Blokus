@@ -7,7 +7,6 @@ from memoization import *
 
 dic_poss_placement = {}
 dic_piece = {}
-dic_piece_coup = {}
 
 
 def array_dans_tab(array, tab):
@@ -25,7 +24,6 @@ def creer_pieces():
                 piece = array(recuperer_piece(id_piece, orientation, symetrie))
                 if not array_dans_tab(piece, dic_piece[id_piece]):
                     dic_piece[id_piece].append(piece)
-                    dic_piece_coup[str(piece)] = (orientation, symetrie)
 
 
 def creer_plateau_vide_IA() -> ndarray:
@@ -244,7 +242,7 @@ def min_max(
     alpha=-float("inf"),
     beta=float("inf"),
 ):
-    """problèmes avec le premier coup s'en charger plus tard"""
+    """ bonjour """
     if premier_coup:
         coup_poss = possibiltes_placement(joueur, 17, plateau, premier_coup)
         L_pieces_restantes[joueur-1].remove(17)
@@ -265,6 +263,7 @@ def min_max(
             if  val_coup_act > val_meill_coup:
                 val_meill_coup = val_coup_act
                 meill_coup = (17, coup)
+        L_pieces_restantes[joueur-1].append(17)
         return meill_coup, val_meill_coup
     
     if profondeur == profondeur_max:
@@ -346,12 +345,22 @@ def min_max(
     return meill_coup, val_meill_coup
 
 
+def IA(plateau_IA, L_pieces_restantes, joueur, premier_coup):
+    meill_coup, val_meill_coup = min_max(plateau_IA, joueur, 1, premier_coup, L_pieces_restantes, 3, joueur)
+    id_piece, ((x, y), piece, ancrage) = meill_coup
+    L_pieces_restantes[joueur-1].remove(id_piece)
+    placer_piece_IA(plateau_IA, piece, y, x, joueur, ancrage)
+    plateau = plateau_IA.copy()
+    plateau[plateau < 0] = 0
+    print(val_meill_coup)
+    return plateau_IA, plateau
+
+
 if __name__ == "__main__":
     """tests"""
     plateau = creer_plateau_vide_IA()
     creer_pieces()
     # print(dic_piece)
-    # print(dic_piece_coup)
     id_piece = 21
     joueur = 1
     L_pieces_restantes = [[i for i in range(1, 22)] for p in range(4)]
@@ -371,6 +380,9 @@ if __name__ == "__main__":
 
     profondeur_max = 4
     joueur = 4
-    print(
-        min_max(plateau, joueur, 1, True, L_pieces_restantes, profondeur_max, joueur)
-    )
+    # print(
+    #     min_max(plateau, joueur, 1, True, L_pieces_restantes, profondeur_max, joueur)
+    # )
+    rep = IA(plateau, L_pieces_restantes, joueur, True)
+    print(rep[0])
+    print(rep[1])
