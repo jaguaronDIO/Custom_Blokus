@@ -6,6 +6,23 @@ from numpy import *
 from memoization import *
 
 dic_poss_placement = {}
+dic_piece = {}
+
+def array_dans_tab(array, tab):
+    for e in tab:
+        if array_equal(array, e):
+            return True 
+    return False
+        
+
+def creer_pieces():
+    for id_piece in range(1, 22):
+        dic_piece[id_piece] = []
+        for orientation in range(4):
+            for symetrie in range(2):
+                piece = array(recuperer_piece(id_piece, orientation, symetrie))
+                if not array_dans_tab(piece, dic_piece[id_piece]):
+                    dic_piece[id_piece].append(piece)
 
 
 def creer_plateau_vide_IA() -> ndarray:
@@ -320,6 +337,8 @@ def min_max(
 if __name__ == "__main__":
     """tests"""
     plateau = creer_plateau_vide_IA()
+    creer_pieces()
+    print(dic_piece)
     id_piece = 21
     joueur = 1
     L_pieces_restantes = [[i for i in range(1, 22)] for p in range(4)]
@@ -339,6 +358,6 @@ if __name__ == "__main__":
 
     profondeur_max = 3
     joueur = 4
-    print(
-        min_max(plateau, joueur, 1, False, L_pieces_restantes, profondeur_max, joueur)
-    )
+    # print(
+    #     min_max(plateau, joueur, 1, False, L_pieces_restantes, profondeur_max, joueur)
+    # )
