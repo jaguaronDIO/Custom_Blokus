@@ -7,6 +7,7 @@ from memoization import *
 
 dic_poss_placement = {}
 dic_piece = {}
+dic_piece_coup = {}
 
 def array_dans_tab(array, tab):
     for e in tab:
@@ -23,6 +24,7 @@ def creer_pieces():
                 piece = array(recuperer_piece(id_piece, orientation, symetrie))
                 if not array_dans_tab(piece, dic_piece[id_piece]):
                     dic_piece[id_piece].append(piece)
+                    dic_piece_coup[str(piece)] = (orientation, symetrie)
 
 
 def creer_plateau_vide_IA() -> ndarray:
@@ -338,12 +340,13 @@ if __name__ == "__main__":
     """tests"""
     plateau = creer_plateau_vide_IA()
     creer_pieces()
-    print(dic_piece)
+    # print(dic_piece)
+    # print(dic_piece_coup)
     id_piece = 21
     joueur = 1
     L_pieces_restantes = [[i for i in range(1, 22)] for p in range(4)]
     placer_piece_IA(plateau, id_piece, 0, 0, joueur, 1, 0)
-    placer_piece_IA(plateau, 1, 0, 19, 2, 0, 0)
+    placer_piece_IA(plateau, 1, 0, 19, 22, 0, 0)
     placer_piece_IA(plateau, 1, 19, 0, 3, 0, 0)
     placer_piece_IA(plateau, 1, 19, 19, 4, 0, 0)
 
