@@ -9,12 +9,13 @@ dic_poss_placement = {}
 dic_piece = {}
 dic_piece_coup = {}
 
+
 def array_dans_tab(array, tab):
     for e in tab:
         if array_equal(array, e):
-            return True 
+            return True
     return False
-        
+
 
 def creer_pieces():
     for id_piece in range(1, 22):
@@ -78,21 +79,16 @@ def prochains_emplacements_tous(plateau):
 
 def placer_piece_IA(
     plateau: list[list[int]],
-    id_piece: int,
+    piece,
     x: int,
     y: int,
     joueur: int,
-    orientation: int,
-    symetrie=0,
     ancrage=(0, 0),
 ) -> bool:
     """
     Place une pièce sur le plateau de jeu à partir du point d'ancrage (x,y) correspondant à la case en haut à gauche de la pièce (peut être vide)
     """
     x_ancrage, y_ancrage = ancrage
-    piece = recuperer_piece(
-        id_piece, orientation, symetrie
-    )  # récupérer la géométrie de la pièce
     for i in range(len(piece)):
         for j in range(len(piece[i])):
             if piece[i][j] == 1:  # une case de la pièce est a placer sur le plateau
@@ -171,21 +167,15 @@ def possibiltes_placement(
         for i in range(len(e[0])):
             x = e[0][i]
             y = e[1][i]
-            for orientation in range(4):
-                for symetrie in range(2):
-                    piece = recuperer_piece(
-                        id_piece, orientation, symetrie
-                    )  # récupérer la géométrie de la pièce
-                    for i in range(len(piece)):
-                        for j in range(len(piece[i])):
-                            if piece[i][j] == 1:
-                                oui = placable(
-                                    plateau, y, x, joueur, piece, premier_coup, (i, j)
-                                )
-                                if oui:
-                                    endroits_placables.append(
-                                        ((x, y), orientation, symetrie, (i, j))
-                                    )
+            for piece in dic_piece[id_piece]:
+                for i in range(len(piece)):
+                    for j in range(len(piece[i])):
+                        if piece[i][j] == 1:
+                            oui = placable(
+                                plateau, y, x, joueur, piece, premier_coup, (i, j)
+                            )
+                            if oui:
+                                endroits_placables.append(((x, y), piece, (i, j)))
 
     return endroits_placables
 
@@ -281,16 +271,14 @@ def min_max(
             if alpha >= beta:
                 break
 
-            (x, y), orientation, symetrie, ancrage = coup
+            (x, y), piece, ancrage = coup
             plateau_copy = plateau.copy()
             placer_piece_IA(
                 plateau_copy,
-                id_piece,
+                piece,
                 y,
                 x,
                 joueur_actuel,
-                orientation,
-                symetrie,
                 ancrage,
             )
 
@@ -345,10 +333,10 @@ if __name__ == "__main__":
     id_piece = 21
     joueur = 1
     L_pieces_restantes = [[i for i in range(1, 22)] for p in range(4)]
-    placer_piece_IA(plateau, id_piece, 0, 0, joueur, 1, 0)
-    placer_piece_IA(plateau, 1, 0, 19, 22, 0, 0)
-    placer_piece_IA(plateau, 1, 19, 0, 3, 0, 0)
-    placer_piece_IA(plateau, 1, 19, 19, 4, 0, 0)
+    placer_piece_IA(plateau, dic_piece[id_piece][2], 0, 0, joueur)
+    placer_piece_IA(plateau, dic_piece[1][0], 0, 19, 2)
+    placer_piece_IA(plateau, dic_piece[1][0], 19, 0, 3)
+    placer_piece_IA(plateau, dic_piece[1][0], 19, 19, 4)
 
     # print(possibiltes_placement(4, 2, plateau, False))
     # placer_piece_IA(plateau, 2, 18, 18, 4, 3, 1, (1, 0))
@@ -359,8 +347,8 @@ if __name__ == "__main__":
     L_pieces_restantes[2].remove(1)
     L_pieces_restantes[3].remove(1)
 
-    profondeur_max = 3
-    joueur = 4
-    # print(
-    #     min_max(plateau, joueur, 1, False, L_pieces_restantes, profondeur_max, joueur)
-    # )
+    profondeur_max = 4
+    joueur = 3
+    print(
+        min_max(plateau, joueur, 1, False, L_pieces_restantes, profondeur_max, joueur)
+    )
