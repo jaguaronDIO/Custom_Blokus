@@ -215,7 +215,17 @@ def ensemble_coups_possibles(plateau, L_pieces_restantes, joueur):
     return ensemble_coups_tot
 
 
-def eval_situation(plateau, L_pieces_restantes, joueur):
+def eval_situation(plateau : ndarray, L_pieces_restantes : list[list[int]], joueur : int) -> int:
+    """fonction d'évaluation de l'alpha beta, évalue la situation en entrée
+
+    Args:
+        plateau (ndarray): plateau actuel (celui spécial IA avec les entiers négatifs)
+        L_pieces_restantes (list[list[int]]): liste contenant quatres liste d'entiers correspondant chacune aux id_pieces restant pour chaque joueur
+        joueur (int): numéro du joueur maximiseur
+
+    Returns:
+        int: score de la situation
+    """
     if L_pieces_restantes[joueur - 1] == []:
         return float("inf")
     score = 0
@@ -361,7 +371,7 @@ def alpha_beta(
     return meill_coup, val_meill_coup
 
 
-def IA(plateau_IA, L_pieces_restantes, joueur, premier_coup):
+def IA(plateau_IA : ndarray, L_pieces_restantes : list[list[int]], joueur : int, premier_coup : bool) -> tuple[ndarray, ndarray]:
     """Prends la situation actuelle du jeu et joue un coup en utilisant l'IA minmax
 
     Args:
