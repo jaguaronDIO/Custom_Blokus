@@ -178,16 +178,15 @@ def possibiltes_placement(
     return endroits_placables
 
 
-def eval_poss_placements(endroits_placables: list[tuple[tuple, int, int]]):
-    lst_coord = []
-    for e in endroits_placables:
-        if e[0] not in lst_coord:
-            lst_coord.append(e[0])
-    score = len(lst_coord)
-    return score
+def eval_grosseur_piece(id_piece: int)->int:
+    """renvoie la taille de la pièce
 
+    Args:
+        id_piece (int): identifiant de la piece
 
-def eval_grosseur_piece(id_piece):
+    Returns:
+        int: taille de la pièce
+    """
     piece = dic_piece[id_piece][0]
     score = 0
     for e in piece:
@@ -196,7 +195,16 @@ def eval_grosseur_piece(id_piece):
     return score
 
 
-def eval_placement_centre(x, y):
+def eval_placement_centre(x : int, y: int)->int:
+    """ donne 1 point si l'emplacement conquis n'est pas au centre plus sinon
+
+    Args:
+        x (int): ligne sur laquelle est la case conquise
+        y (int): colonne sur laquelle est la case conquise
+
+    Returns:
+        int: score
+    """
     score = 1
     if (9 <= x <= 10) and (9 <= y <= 10):
         score = 3
