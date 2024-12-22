@@ -188,7 +188,7 @@ def eval_poss_placements(endroits_placables: list[tuple[tuple, int, int]]):
 
 
 def eval_grosseur_piece(id_piece):
-    piece = recuperer_piece(id_piece, 0, 0)
+    piece = dic_piece[id_piece][0]
     score = 0
     for e in piece:
         for i in e:
@@ -381,7 +381,7 @@ if __name__ == "__main__":
     placer_piece_IA(plateau, dic_piece[id_piece][2], 0, 0, joueur)
     placer_piece_IA(plateau, dic_piece[1][0], 0, 19, 2)
     placer_piece_IA(plateau, dic_piece[1][0], 19, 0, 3)
-    # placer_piece_IA(plateau, dic_piece[1][0], 19, 19, 4)
+    placer_piece_IA(plateau, dic_piece[1][0], 19, 19, 4)
 
     # print(possibiltes_placement(4, 2, plateau, False))
     # placer_piece_IA(plateau, 2, 18, 18, 4, 3, 1, (1, 0))
@@ -390,13 +390,13 @@ if __name__ == "__main__":
     L_pieces_restantes[0].remove(id_piece)
     L_pieces_restantes[1].remove(1)
     L_pieces_restantes[2].remove(1)
-    # L_pieces_restantes[3].remove(1)
+    L_pieces_restantes[3].remove(1)
 
     profondeur_max = 4
     joueur = 4
     # print(
     #     min_max(plateau, joueur, 1, True, L_pieces_restantes, profondeur_max, joueur)
     # )
-    rep = IA(plateau, L_pieces_restantes, joueur, True)
+    rep = IA(plateau, L_pieces_restantes, joueur, False)
     print(rep[0])
     print(rep[1])
