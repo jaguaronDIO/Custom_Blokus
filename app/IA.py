@@ -231,18 +231,34 @@ def eval_situation(plateau, L_pieces_restantes, joueur):
 
 
 @cached
-def min_max(
-    plateau,
-    joueur,
-    profondeur,
-    premier_coup,
-    L_pieces_restantes,
-    profondeur_max,
-    joueur_actuel,
+def alpha_beta(
+    plateau : ndarray,
+    joueur : int,
+    profondeur : int,
+    premier_coup : bool,
+    L_pieces_restantes: list[list[int]],
+    profondeur_max: int,
+    joueur_actuel : int,
     alpha=-float("inf"),
     beta=float("inf"),
-):
-    """bonjour"""
+) -> tuple[tuple, int]:
+    """Choisit le meilleur coup selon l'algorithme alpha beta pruning en fonction de la situation
+
+    Args:
+        plateau (ndarray): plateau actuel (celui spécial IA avec les entiers négatifs)
+        joueur (int): numéro du joueur maximiseur
+        profondeur (int): profondeur actuelle dans le sens des appels récursifs (1 appel = +1 de profondeur)
+        premier_coup (bool): vaut True si c'est le premier coup False sinon
+        L_pieces_restantes (list[list[int]]): liste contenant quatres liste d'entiers correspondant chacune aux id_pieces restant pour chaque joueur
+        profondeur_max (int): profondeur maximale qu'on peut atteindre (cas de base)
+        joueur_actuel (int): numéro du joueur actuel dans les appels de fonction si différent de joueur alors c'est un minimiseur
+        alpha (float, optional): alpha de l'algorithme alpha beta pruning. Defaults to -float("inf").
+        beta (float, optional): beta de l'algorithme alpha beta pruning. Defaults to float("inf").
+
+    Returns:
+        tuple[tuple, int]: le premier indice de ce tuple correspond a un tuple qui correspond au meilleur coup selon l'algorithme
+                           le deuxième indice correspond à la valeur de ce coup selon l'algorithme
+    """
     if premier_coup:
         coup_poss = possibiltes_placement(joueur, 17, plateau, premier_coup)
         L_pieces_restantes[joueur - 1].remove(17)
@@ -304,7 +320,7 @@ def min_max(
             )
 
             if joueur_actuel == 4:
-                val_coup_actuel = min_max(
+                val_coup_actuel = alpha_beta(
                     plateau_copy,
                     joueur,
                     profondeur + 1,
@@ -316,7 +332,7 @@ def min_max(
                     beta,
                 )[1]
             else:
-                val_coup_actuel = min_max(
+                val_coup_actuel = alpha_beta(
                     plateau_copy,
                     joueur,
                     profondeur + 1,
@@ -350,7 +366,7 @@ def IA(plateau_IA, L_pieces_restantes, joueur, premier_coup):
 
     Args:
         plateau_IA (ndarray): le plateau uniquement utilisé par l'IA (doit être initialisé au début de la partie par creer_plateau_vide_IA)
-        L_pieces_restantes (list[list[int]]): liste contenant quatres liste d'entiers correspondant chacune au id_pieces restant pour chaque joueur
+        L_pieces_restantes (list[list[int]]): liste contenant quatres liste d'entiers correspondant chacune aux id_pieces restant pour chaque joueur
         par exemple L_pieces_restantes[0] renvoie la liste des id_pieces restant au joueur 1
         joueur (int): numéro du joueur
         premier_coup (bool): vaut True si c'est le premier coup False sinon
@@ -359,7 +375,7 @@ def IA(plateau_IA, L_pieces_restantes, joueur, premier_coup):
         tuple[ndarray, ndarray]: le premier array du tuple correspond au plateau_IA modifié par le coup de l'IA
                                  le deuxième correspond au plateau classique modifié par le coup de l'IA
     """
-    meill_coup, val_meill_coup = min_max(
+    meill_coup, val_meill_coup = alpha_beta(
         plateau_IA, joueur, 1, premier_coup, L_pieces_restantes, 3, joueur
     )
     id_piece, ((x, y), piece, ancrage) = meill_coup
@@ -395,7 +411,7 @@ if __name__ == "__main__":
     profondeur_max = 4
     joueur = 4
     # print(
-    #     min_max(plateau, joueur, 1, True, L_pieces_restantes, profondeur_max, joueur)
+    #     alpha_beta(plateau, joueur, 1, True, L_pieces_restantes, profondeur_max, joueur)
     # )
     rep = IA(plateau, L_pieces_restantes, joueur, False)
     print(rep[0])
