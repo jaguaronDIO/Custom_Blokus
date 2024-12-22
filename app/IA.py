@@ -197,7 +197,7 @@ def placable(
     return coin_valide
 
 
-@cached
+@cached # memoisation de la fonction
 def possibiltes_placement(
     joueur: int, id_piece: int, plateau: ndarray, premier_coup=False
 ) -> list[tuple]:
@@ -317,7 +317,7 @@ def eval_situation(
     return score
 
 
-@cached
+@cached # memoisation de la fonction
 def alpha_beta(
     plateau: ndarray,
     joueur: int,
@@ -482,7 +482,6 @@ if __name__ == "__main__":
     """tests"""
     plateau = creer_plateau_vide_IA()
     creer_pieces()
-    # print(dic_piece)
     id_piece = 21
     joueur = 1
     L_pieces_restantes = [[i for i in range(1, 22)] for p in range(4)]
@@ -491,8 +490,6 @@ if __name__ == "__main__":
     placer_piece_IA(plateau, dic_piece[1][0], 19, 0, 3)
     placer_piece_IA(plateau, dic_piece[1][0], 19, 19, 4)
 
-    # print(possibiltes_placement(4, 2, plateau, False))
-    # placer_piece_IA(plateau, 2, 18, 18, 4, 3, 1, (1, 0))
     print(plateau)
 
     L_pieces_restantes[0].remove(id_piece)
@@ -500,11 +497,8 @@ if __name__ == "__main__":
     L_pieces_restantes[2].remove(1)
     L_pieces_restantes[3].remove(1)
 
-    profondeur_max = 4
     joueur = 4
-    # print(
-    #     alpha_beta(plateau, joueur, 1, True, L_pieces_restantes, profondeur_max, joueur)
-    # )
+    
     rep = IA(plateau, L_pieces_restantes, joueur, False)
     print(rep[0])
     print(rep[1])
