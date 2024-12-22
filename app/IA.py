@@ -4,6 +4,7 @@ from jeu_local import *
 from random import *
 from numpy import *
 from memoization import *
+from copy import *
 
 dic_poss_placement = {}
 dic_piece = {}
@@ -195,7 +196,7 @@ def placable(
     return coin_valide
 
 
-@cached # memoisation de la fonction
+@cached  # memoisation de la fonction
 def possibiltes_placement(
     joueur: int, id_piece: int, plateau: ndarray, premier_coup=False
 ) -> list[tuple]:
@@ -315,7 +316,7 @@ def eval_situation(
     return score
 
 
-@cached # memoisation de la fonction
+@cached  # memoisation de la fonction
 def alpha_beta(
     plateau: ndarray,
     joueur: int,
@@ -446,6 +447,140 @@ def alpha_beta(
     return meill_coup, val_meill_coup
 
 
+def monte_carlo(
+    plateau: ndarray,
+    joueur: int,
+    premier_coup: bool,
+    L_pieces_restantes: list[list[int]],
+    simulations: int = 10,
+) -> tuple[tuple, int]:
+    """Choisit le meilleur coup selon l'algorithme de Monte Carlo"""
+    if premier_coup:
+        coup_poss = possibiltes_placement(joueur, 17, plateau, premier_coup)
+        L_pieces_restantes[joueur - 1].remove(17)
+        val_meill_coup = -float("inf")
+        meill_coup = None
+        for coup in coup_poss:
+            (x, y), piece, ancrage = coup
+            plateau_copy = plateau.copy()
+            placer_piece_IA(
+                plateau_copy,
+                piece,
+                y,
+                x,
+                joueur,
+                ancrage,
+            )
+            val_coup_act = eval_situation(plateau_copy, L_pieces_restantes, joueur)
+            if val_coup_act > val_meill_coup:
+                val_meill_coup = val_coup_act
+                meill_coup = (17, coup)
+        L_pieces_restantes[joueur - 1].append(17)
+        return meill_coup, val_meill_coup
+
+    coup_poss = ensemble_coups_possibles(
+        plateau, L_pieces_restantes[joueur - 1], joueur
+    )
+
+    meill_coup = None
+    val_meill_coup = -float("inf")
+    for id_piece, coups_piece in coup_poss.items():
+
+        L_pieces_restantes[joueur - 1].remove(id_piece)
+
+        for coup in coups_piece:
+            score_total = 0
+            for _ in range(simulations):
+                (x, y), piece, ancrage = coup
+                plateau_copy = plateau.copy()
+                L_pieces_restantes_copy= deepcopy(L_pieces_restantes)
+                placer_piece_IA(
+                    plateau_copy,
+                    piece,
+                    y,
+                    x,
+                    joueur,
+                    ancrage,
+                )
+                
+                score = simulation(plateau_copy, L_pieces_restantes_copy, joueur)
+                score_total += score
+                
+            val_coup_act = score_total/simulations
+            if val_coup_act > val_meill_coup:
+                val_meill_coup = val_coup_act
+                meill_coup = (id_piece, coup)
+    return meill_coup
+
+
+def simulation(
+    plateau: ndarray, L_pieces_restantes: list[list[int]], joueur: int
+) -> int:
+    """Simule une partie aléatoire depuis la position actuelle"""
+
+    # Il est préférable de simuler le jeu en suivant des règles simplifiées
+    # (les choix sont faits au hasard, mais l'état du plateau doit évoluer en conséquence)
+    joueur_actuel = joueur
+    while not partie_terminee(plateau, L_pieces_restantes):
+        coup_possibles = ensemble_coups_possibles(
+            plateau, L_pieces_restantes[joueur_actuel - 1], joueur_actuel
+        )
+        # if not coup_possibles:
+        #     break  # Si aucun coup possible, le joueur est bloqué
+
+        # Choisir un coup aléatoire parmi les coups possibles
+        id_piece = choice(coup_possibles.keys())
+        coup = choice(coup_possibles[id_piece])
+
+        # Appliquer le coup
+        (x, y), piece, ancrage = coup
+        placer_piece_IA(plateau, piece, y, x, joueur_actuel, ancrage)
+
+        # Passer au joueur suivant
+        if joueur_actuel == 4:
+            joueur_actuel = 1
+        else: 
+            joueur += 1
+
+    # Retourner l'évaluation de l'état du plateau final (par exemple, basé sur les scores)
+    return eval_situation(plateau, L_pieces_restantes, joueur)
+
+
+def partie_terminee(plateau: ndarray, L_pieces_restantes: list[list[int]]) -> bool:
+    """Vérifie si la partie est terminée"""
+    # Par exemple, la partie est terminée si tous les joueurs n'ont plus de coups possibles
+    for joueur_pieces in L_pieces_restantes:
+        if joueur_pieces:
+            return False
+    return True
+
+
+def eval_partie_finie(plateau: ndarray, L_pieces_restantes: list[list[int]]) -> int:
+    return
+
+def ensemble_coups_possibles_list(
+    plateau: ndarray, L_pieces_restantes: list[list[int]], joueur: int
+) -> dict[int, list[tuple]]:
+    """Calcule et renvoie l'ensemble des coups possibles pour le joueur joueur
+
+    Args:
+        plateau (ndarray): plateau actuel (celui spécial IA avec les entiers négatifs)
+        L_pieces_restantes (list[list[int]]): liste contenant quatres liste d'entiers correspondant chacune aux id_pieces restants pour chaque joueur
+        joueur (int): joueur dont on calcule l'ensemble des coup possibles
+
+    Returns:
+        dict[int , list[tuple]]: ensemble des coups possible classés par id_piece
+    """
+    ensemble_coups_tot = {}
+    for id_piece in L_pieces_restantes:
+        endroits_placables = possibiltes_placement(joueur, id_piece, plateau)
+        ensemble_coups_tot[id_piece] = (
+            endroits_placables.copy()
+        )  # pour pouvoir jouer les coups après
+    return ensemble_coups_tot
+            
+
+
 def IA(
     plateau_IA: ndarray,
     L_pieces_restantes: list[list[int]],
@@ -469,7 +604,7 @@ def IA(
     meill_coup, val_meill_coup = alpha_beta(
         plateau_IA, joueur, 1, premier_coup, L_pieces_restantes, 3, joueur
     )
-    
+
     if meill_coup is None:
         plateau = plateau_IA.copy()
         plateau[plateau < 0] = 0
