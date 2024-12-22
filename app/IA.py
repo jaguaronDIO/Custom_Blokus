@@ -155,8 +155,19 @@ def placable(
 
 @cached
 def possibiltes_placement(
-    joueur: int, id_piece: int, plateau: list[list[int]], premier_coup=False
-):
+    joueur: int, id_piece: int, plateau: ndarray, premier_coup=False
+) -> list[tuple]:
+    """Calcule l'ensemble des coups possibles de la pièce id_piece du joueur joueur
+
+    Args:
+        joueur (int): numéro du joueur que l'on considère
+        id_piece (int): identifiant de la piece
+        plateau (ndarray): plateau IA
+        premier_coup (bool, optional): vaut True si c'est le premier coup False sinon. Defaults to False.
+
+    Returns:
+        list[tuple]: ensemble des coups possibles de la pièce id_piece du joueur joueur
+    """
     endroits_placables = []
     endroits_a_tester_joueur = where(plateau == -joueur)
     endroits_a_tester_tous = where(plateau == -5)
