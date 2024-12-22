@@ -115,12 +115,23 @@ def placable(
     x: int,
     y: int,
     joueur: int,
-    piece,
-    premier_coup=False,
-    ancrage=(0, 0),
+    piece: list[list[int]],
+    premier_coup,
+    ancrage,
 ) -> bool:
-    """
-    Place une pièce sur le plateau de jeu à partir du point d'ancrage (x,y) correspondant à la case en haut à gauche de la pièce (peut être vide)
+    """Vérifie si une piece est plaçable ou non en faisant le coup proposé en entrée
+
+    Args:
+        plateau (list[list[int]]): plateau IA
+        x (int): colonne proposée pour placer le point d'ancrage de la pièce
+        y (int): ligne proposée pour placer le point d'ancrage de la pièce
+        joueur (int): numéro du joueur qui veut placer la pièce
+        piece (list[list[int]]): pièce 
+        premier_coup (bool): vaut True si c'est le premier coup False sinon. 
+        ancrage (tuple): point d'ancrage de la pièce.
+
+    Returns:
+        bool: _description_
     """
     x_ancrage, y_ancrage = ancrage
 
@@ -189,7 +200,7 @@ def possibiltes_placement(
     return endroits_placables
 
 
-def eval_grosseur_piece(id_piece: int)->int:
+def eval_grosseur_piece(id_piece: int) -> int:
     """renvoie la taille de la pièce
 
     Args:
@@ -206,8 +217,8 @@ def eval_grosseur_piece(id_piece: int)->int:
     return score
 
 
-def eval_placement_centre(x : int, y: int)->int:
-    """ donne 1 point si l'emplacement conquis n'est pas au centre plus sinon
+def eval_placement_centre(x: int, y: int) -> int:
+    """donne 1 point si l'emplacement conquis n'est pas au centre plus sinon
 
     Args:
         x (int): ligne sur laquelle est la case conquise
@@ -224,7 +235,9 @@ def eval_placement_centre(x : int, y: int)->int:
     return score
 
 
-def ensemble_coups_possibles(plateau : ndarray, L_pieces_restantes : list[list[int]], joueur: int) -> dict[int , list[tuple]]:
+def ensemble_coups_possibles(
+    plateau: ndarray, L_pieces_restantes: list[list[int]], joueur: int
+) -> dict[int, list[tuple]]:
     """Calcule et renvoie l'ensemble des coups possibles pour le joueur joueur
 
     Args:
@@ -244,7 +257,9 @@ def ensemble_coups_possibles(plateau : ndarray, L_pieces_restantes : list[list[i
     return ensemble_coups_tot
 
 
-def eval_situation(plateau : ndarray, L_pieces_restantes : list[list[int]], joueur : int) -> int:
+def eval_situation(
+    plateau: ndarray, L_pieces_restantes: list[list[int]], joueur: int
+) -> int:
     """fonction d'évaluation de l'alpha beta, évalue la situation en entrée
 
     Args:
@@ -271,13 +286,13 @@ def eval_situation(plateau : ndarray, L_pieces_restantes : list[list[int]], joue
 
 @cached
 def alpha_beta(
-    plateau : ndarray,
-    joueur : int,
-    profondeur : int,
-    premier_coup : bool,
+    plateau: ndarray,
+    joueur: int,
+    profondeur: int,
+    premier_coup: bool,
     L_pieces_restantes: list[list[int]],
     profondeur_max: int,
-    joueur_actuel : int,
+    joueur_actuel: int,
     alpha=-float("inf"),
     beta=float("inf"),
 ) -> tuple[tuple, int]:
@@ -400,7 +415,12 @@ def alpha_beta(
     return meill_coup, val_meill_coup
 
 
-def IA(plateau_IA : ndarray, L_pieces_restantes : list[list[int]], joueur : int, premier_coup : bool) -> tuple[ndarray, ndarray]:
+def IA(
+    plateau_IA: ndarray,
+    L_pieces_restantes: list[list[int]],
+    joueur: int,
+    premier_coup: bool,
+) -> tuple[ndarray, ndarray]:
     """Prends la situation actuelle du jeu et joue un coup en utilisant l'IA minmax
 
     Args:
