@@ -192,8 +192,6 @@ def placable(
                         )
                 else:
                     return False
-    # La pièce est placée temporaiement sur le plateau
-    # si elle est connectée à un coin d'une pièce de même couleur, on valide son placement
     return coin_valide
 
 
@@ -464,18 +462,24 @@ def IA(
         premier_coup (bool): vaut True si c'est le premier coup False sinon
 
     Returns:
-        tuple[ndarray, ndarray]: le premier array du tuple correspond au plateau_IA modifié par le coup de l'IA
+        tuple[ndarray, ndarray, bool]: le premier array du tuple correspond au plateau_IA modifié par le coup de l'IA
                                  le deuxième correspond au plateau classique modifié par le coup de l'IA
+                                 le booléen correspond à si l'IA passe son tour ou pas
     """
     meill_coup, val_meill_coup = alpha_beta(
         plateau_IA, joueur, 1, premier_coup, L_pieces_restantes, 3, joueur
     )
+    
+    if meill_coup is None:
+        plateau = plateau_IA.copy()
+        plateau[plateau < 0] = 0
+        return plateau_IA, plateau, True
     id_piece, ((x, y), piece, ancrage) = meill_coup
     L_pieces_restantes[joueur - 1].remove(id_piece)
     placer_piece_IA(plateau_IA, piece, y, x, joueur, ancrage)
     plateau = plateau_IA.copy()
     plateau[plateau < 0] = 0
-    return plateau_IA, plateau
+    return plateau_IA, plateau, False
 
 
 if __name__ == "__main__":
@@ -498,7 +502,8 @@ if __name__ == "__main__":
     L_pieces_restantes[3].remove(1)
 
     joueur = 4
-    
+
     rep = IA(plateau, L_pieces_restantes, joueur, False)
     print(rep[0])
     print(rep[1])
+    print(rep[2])
