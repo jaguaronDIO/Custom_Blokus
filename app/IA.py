@@ -9,7 +9,16 @@ dic_poss_placement = {}
 dic_piece = {}
 
 
-def array_dans_tab(array, tab):
+def array_dans_tab(array: ndarray, tab: list[ndarray]) -> bool:
+    """Vérifie si un array est dans un tableau d'arrays
+
+    Args:
+        array (ndarray): array
+        tab (list[ndarray]): tableau d'arrays
+
+    Returns:
+        bool: True array est dans tab, False sinon
+    """
     for e in tab:
         if array_equal(array, e):
             return True
@@ -17,6 +26,7 @@ def array_dans_tab(array, tab):
 
 
 def creer_pieces():
+    """remplit le dictionnaire dic_piece de toutes les pieces constructibles sans doublons ordonnées par id_piece"""
     for id_piece in range(1, 22):
         dic_piece[id_piece] = []
         for orientation in range(4):
@@ -27,8 +37,10 @@ def creer_pieces():
 
 
 def creer_plateau_vide_IA() -> ndarray:
-    """
-    Crée un plateau de jeu vide de 20x20 cases
+    """Créer un plateau IA vide
+
+    Returns:
+        ndarray: plateau IA
     """
     plateau = zeros((20, 20), dtype=int)
     plateau[0, 0] = -5
@@ -38,7 +50,14 @@ def creer_plateau_vide_IA() -> ndarray:
     return plateau
 
 
-def prochains_emplacements_joueur(joueur, plateau):
+def prochains_emplacements_joueur(joueur: int, plateau: ndarray):
+    """fais en sorte que les -joueur correspondent bien aux coins des pièces où seul le joueur joueur peut placer
+       des pièces
+
+    Args:
+        joueur (int): numéro du joueur
+        plateau (ndarray): plateau IA
+    """
     emplacements = where(plateau == -joueur)
     for i in range(len(emplacements[0])):
         x = emplacements[0][i]
@@ -49,7 +68,13 @@ def prochains_emplacements_joueur(joueur, plateau):
             plateau[x, y] = 0
 
 
-def prochains_emplacements_tous(plateau):
+def prochains_emplacements_tous(plateau: ndarray):
+    """fais en sorte que les -5 correspondent bien aux coins des pièces où il y a plusieurs joueurs qui peuvent
+       placer une pièce
+
+    Args:
+        plateau (ndarray): plateau IA
+    """
     emplacements = where(plateau == -5)
     for i in range(len(emplacements[0])):
         x = emplacements[0][i]
@@ -76,15 +101,23 @@ def prochains_emplacements_tous(plateau):
 
 
 def placer_piece_IA(
-    plateau: list[list[int]],
-    piece,
+    plateau: ndarray,
+    piece: list[list[int]],
     x: int,
     y: int,
     joueur: int,
     ancrage=(0, 0),
-) -> bool:
-    """
-    Place une pièce sur le plateau de jeu à partir du point d'ancrage (x,y) correspondant à la case en haut à gauche de la pièce (peut être vide)
+):
+    """Place la piece comme décris en entrée de fonction et mets aux coins des carrés placés des -joueur si les cases
+        valaient 0 des -5 si les cases étaient déja négatives et ne place rien sinon
+
+    Args:
+        plateau (ndarray): plateau IA
+        piece (list[list[int]]): pièce
+        x (int): colonne on on va placer le point d'ancrage de la pièce
+        y (int): ligne on on va placer le point d'ancrage de la pièce
+        joueur (int): numéro du joueur
+        ancrage (tuple, optional): point d'ancarge de la pièce. Defaults to (0, 0).
     """
     x_ancrage, y_ancrage = ancrage
     for i in range(len(piece)):
@@ -111,27 +144,27 @@ def placer_piece_IA(
 
 
 def placable(
-    plateau: list[list[int]],
+    plateau: ndarray,
     x: int,
     y: int,
     joueur: int,
     piece: list[list[int]],
-    premier_coup,
-    ancrage,
+    premier_coup: bool,
+    ancrage: tuple,
 ) -> bool:
     """Vérifie si une piece est plaçable ou non en faisant le coup proposé en entrée
 
     Args:
-        plateau (list[list[int]]): plateau IA
+        plateau (ndarray): plateau IA
         x (int): colonne proposée pour placer le point d'ancrage de la pièce
         y (int): ligne proposée pour placer le point d'ancrage de la pièce
         joueur (int): numéro du joueur qui veut placer la pièce
-        piece (list[list[int]]): pièce 
-        premier_coup (bool): vaut True si c'est le premier coup False sinon. 
+        piece (list[list[int]]): pièce
+        premier_coup (bool): vaut True si c'est le premier coup False sinon.
         ancrage (tuple): point d'ancrage de la pièce.
 
     Returns:
-        bool: _description_
+        bool: True si le coup est possible, False sinon
     """
     x_ancrage, y_ancrage = ancrage
 
