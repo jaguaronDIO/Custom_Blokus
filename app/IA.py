@@ -205,7 +205,17 @@ def eval_placement_centre(x, y):
     return score
 
 
-def ensemble_coups_possibles(plateau, L_pieces_restantes, joueur):
+def ensemble_coups_possibles(plateau : ndarray, L_pieces_restantes : list[list[int]], joueur: int) -> dict[int , list[tuple]]:
+    """Calcule et renvoie l'ensemble des coups possibles pour le joueur joueur
+
+    Args:
+        plateau (ndarray): plateau actuel (celui spécial IA avec les entiers négatifs)
+        L_pieces_restantes (list[list[int]]): liste contenant quatres liste d'entiers correspondant chacune aux id_pieces restants pour chaque joueur
+        joueur (int): joueur dont on calcule l'ensemble des coup possibles
+
+    Returns:
+        dict[int , list[tuple]]: ensemble des coups possible classés par id_piece
+    """
     ensemble_coups_tot = {}
     for id_piece in L_pieces_restantes:
         endroits_placables = possibiltes_placement(joueur, id_piece, plateau)
@@ -220,7 +230,7 @@ def eval_situation(plateau : ndarray, L_pieces_restantes : list[list[int]], joue
 
     Args:
         plateau (ndarray): plateau actuel (celui spécial IA avec les entiers négatifs)
-        L_pieces_restantes (list[list[int]]): liste contenant quatres liste d'entiers correspondant chacune aux id_pieces restant pour chaque joueur
+        L_pieces_restantes (list[list[int]]): liste contenant quatres liste d'entiers correspondant chacune aux id_pieces restants pour chaque joueur
         joueur (int): numéro du joueur maximiseur
 
     Returns:
