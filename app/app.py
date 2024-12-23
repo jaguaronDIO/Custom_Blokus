@@ -136,10 +136,14 @@ def pseudo_tour_actuel():
     pseudo, couleur = pseudo_tour_actuel_local(bdd, id_partie)
     return jsonify([pseudo, couleur])
 
-@app.route("/sauter_tour", methods=["POST", "GET"])
-def sauter_tour():
-    """cette route permet de passer au tour suivant"""
-    sauter_tour_local()
+@app.route("/MaJTour_bdd", methods=["POST", "GET"])
+def MaJTour_bdd():
+    """cette route permet de mettre à jour le tour du joueur dans la base de données"""
+    donnee = request.get_json()
+    tour_actuel = donnee["tour_joueur"]
+    bdd = get_db()
+    id_partie = session["id_partie"]
+    update_tour(bdd, id_partie, tour_actuel)
     return jsonify(True)
 
 # ----------------------------------------------------------

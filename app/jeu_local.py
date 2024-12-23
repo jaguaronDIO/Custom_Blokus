@@ -194,12 +194,6 @@ def placer_local():
         tab=session["board"], pj1=pj1, pj2=pj2, pj3=pj3, pj4=pj4, bool=is_placed
     )
 
-def sauter_tour_local():
-    bdd = get_db()
-    id_partie = session["id_partie"]
-    tour = tour_actuel(bdd, id_partie)
-    update_tour(bdd, id_partie, (tour % 4) + 1)
-
 def annuler_dernier_coup_local():
     """Renvoie le plateau à l'état précédent"""
     bdd = get_db()
