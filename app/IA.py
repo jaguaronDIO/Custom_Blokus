@@ -4,13 +4,44 @@ from jeu_local import *
 from random import *
 from numpy import *
 from memoization import *
+from copy import *
 
 dic_poss_placement = {}
+dic_piece = {}
+
+
+def array_dans_tab(array: ndarray, tab: list[ndarray]) -> bool:
+    """Vérifie si un array est dans un tableau d'arrays
+
+    Args:
+        array (ndarray): array
+        tab (list[ndarray]): tableau d'arrays
+
+    Returns:
+        bool: True array est dans tab, False sinon
+    """
+    for e in tab:
+        if array_equal(array, e):
+            return True
+    return False
+
+
+def creer_pieces():
+    """remplit le dictionnaire dic_piece de toutes les pieces constructibles sans doublons ordonnées par id_piece"""
+    for id_piece in range(1, 22):
+        dic_piece[id_piece] = []
+        for orientation in range(4):
+            for symetrie in range(2):
+                piece = array(recuperer_piece(id_piece, orientation, symetrie))
+                if not array_dans_tab(piece, dic_piece[id_piece]):
+                    dic_piece[id_piece].append(piece)
 
 
 def creer_plateau_vide_IA() -> ndarray:
-    """
-    Crée un plateau de jeu vide de 20x20 cases
+    """Créer un plateau IA vide
+
+    Returns:
+        ndarray: plateau IA
     """
     plateau = zeros((20, 20), dtype=int)
     plateau[0, 0] = -5
@@ -20,7 +51,14 @@ def creer_plateau_vide_IA() -> ndarray:
     return plateau
 
 
-def prochains_emplacements_joueur(joueur, plateau):
+def prochains_emplacements_joueur(joueur: int, plateau: ndarray):
+    """fais en sorte que les -joueur correspondent bien aux coins des pièces où seul le joueur joueur peut placer
+       des pièces
+
+    Args:
+        joueur (int): numéro du joueur
+        plateau (ndarray): plateau IA
+    """
     emplacements = where(plateau == -joueur)
     for i in range(len(emplacements[0])):
         x = emplacements[0][i]
@@ -31,7 +69,13 @@ def prochains_emplacements_joueur(joueur, plateau):
             plateau[x, y] = 0
 
 
-def prochains_emplacements_tous(plateau):
+def prochains_emplacements_tous(plateau: ndarray):
+    """fais en sorte que les -5 correspondent bien aux coins des pièces où il y a plusieurs joueurs qui peuvent
+       placer une pièce
+
+    Args:
+        plateau (ndarray): plateau IA
+    """
     emplacements = where(plateau == -5)
     for i in range(len(emplacements[0])):
         x = emplacements[0][i]
@@ -58,22 +102,25 @@ def prochains_emplacements_tous(plateau):
 
 
 def placer_piece_IA(
-    plateau: list[list[int]],
-    id_piece: int,
+    plateau: ndarray,
+    piece: list[list[int]],
     x: int,
     y: int,
     joueur: int,
-    orientation: int,
-    symetrie=0,
     ancrage=(0, 0),
-) -> bool:
-    """
-    Place une pièce sur le plateau de jeu à partir du point d'ancrage (x,y) correspondant à la case en haut à gauche de la pièce (peut être vide)
+):
+    """Place la piece comme décris en entrée de fonction et mets aux coins des carrés placés des -joueur si les cases
+        valaient 0 des -5 si les cases étaient déja négatives et ne place rien sinon
+
+    Args:
+        plateau (ndarray): plateau IA
+        piece (list[list[int]]): pièce
+        x (int): colonne on on va placer le point d'ancrage de la pièce
+        y (int): ligne on on va placer le point d'ancrage de la pièce
+        joueur (int): numéro du joueur
+        ancrage (tuple, optional): point d'ancarge de la pièce. Defaults to (0, 0).
     """
     x_ancrage, y_ancrage = ancrage
-    piece = recuperer_piece(
-        id_piece, orientation, symetrie
-    )  # récupérer la géométrie de la pièce
     for i in range(len(piece)):
         for j in range(len(piece[i])):
             if piece[i][j] == 1:  # une case de la pièce est a placer sur le plateau
@@ -98,16 +145,27 @@ def placer_piece_IA(
 
 
 def placable(
-    plateau: list[list[int]],
+    plateau: ndarray,
     x: int,
     y: int,
     joueur: int,
-    piece,
-    premier_coup=False,
-    ancrage=(0, 0),
+    piece: list[list[int]],
+    premier_coup: bool,
+    ancrage: tuple,
 ) -> bool:
-    """
-    Place une pièce sur le plateau de jeu à partir du point d'ancrage (x,y) correspondant à la case en haut à gauche de la pièce (peut être vide)
+    """Vérifie si une piece est plaçable ou non en faisant le coup proposé en entrée
+
+    Args:
+        plateau (ndarray): plateau IA
+        x (int): colonne proposée pour placer le point d'ancrage de la pièce
+        y (int): ligne proposée pour placer le point d'ancrage de la pièce
+        joueur (int): numéro du joueur qui veut placer la pièce
+        piece (list[list[int]]): pièce
+        premier_coup (bool): vaut True si c'est le premier coup False sinon.
+        ancrage (tuple): point d'ancrage de la pièce.
+
+    Returns:
+        bool: True si le coup est possible, False sinon
     """
     x_ancrage, y_ancrage = ancrage
 
@@ -135,15 +193,24 @@ def placable(
                         )
                 else:
                     return False
-    # La pièce est placée temporaiement sur le plateau
-    # si elle est connectée à un coin d'une pièce de même couleur, on valide son placement
     return coin_valide
 
 
-@cached
+@cached  # memoisation de la fonction
 def possibiltes_placement(
-    joueur: int, id_piece: int, plateau: list[list[int]], premier_coup=False
-):
+    joueur: int, id_piece: int, plateau: ndarray, premier_coup=False
+) -> list[tuple]:
+    """Calcule l'ensemble des coups possibles de la pièce id_piece du joueur joueur
+
+    Args:
+        joueur (int): numéro du joueur que l'on considère
+        id_piece (int): identifiant de la piece
+        plateau (ndarray): plateau IA
+        premier_coup (bool, optional): vaut True si c'est le premier coup False sinon. Defaults to False.
+
+    Returns:
+        list[tuple]: ensemble des coups possibles de la pièce id_piece du joueur joueur
+    """
     endroits_placables = []
     endroits_a_tester_joueur = where(plateau == -joueur)
     endroits_a_tester_tous = where(plateau == -5)
@@ -152,36 +219,29 @@ def possibiltes_placement(
         for i in range(len(e[0])):
             x = e[0][i]
             y = e[1][i]
-            for orientation in range(4):
-                for symetrie in range(2):
-                    piece = recuperer_piece(
-                        id_piece, orientation, symetrie
-                    )  # récupérer la géométrie de la pièce
-                    for i in range(len(piece)):
-                        for j in range(len(piece[i])):
-                            if piece[i][j] == 1:
-                                oui = placable(
-                                    plateau, y, x, joueur, piece, premier_coup, (i, j)
-                                )
-                                if oui:
-                                    endroits_placables.append(
-                                        ((x, y), orientation, symetrie, (i, j))
-                                    )
+            for piece in dic_piece[id_piece]:
+                for i in range(len(piece)):
+                    for j in range(len(piece[i])):
+                        if piece[i][j] == 1:
+                            oui = placable(
+                                plateau, y, x, joueur, piece, premier_coup, (i, j)
+                            )
+                            if oui:
+                                endroits_placables.append(((x, y), piece, (i, j)))
 
     return endroits_placables
 
 
-def eval_poss_placements(endroits_placables: list[tuple[tuple, int, int]]):
-    lst_coord = []
-    for e in endroits_placables:
-        if e[0] not in lst_coord:
-            lst_coord.append(e[0])
-    score = len(lst_coord)
-    return score
+def eval_grosseur_piece(id_piece: int) -> int:
+    """renvoie la taille de la pièce
 
+    Args:
+        id_piece (int): identifiant de la piece
 
-def eval_grosseur_piece(id_piece):
-    piece = recuperer_piece(id_piece, 0, 0)
+    Returns:
+        int: taille de la pièce
+    """
+    piece = dic_piece[id_piece][0]
     score = 0
     for e in piece:
         for i in e:
@@ -189,7 +249,16 @@ def eval_grosseur_piece(id_piece):
     return score
 
 
-def eval_placement_centre(x, y):
+def eval_placement_centre(x: int, y: int) -> int:
+    """donne 1 point si l'emplacement conquis n'est pas au centre plus sinon
+
+    Args:
+        x (int): ligne sur laquelle est la case conquise
+        y (int): colonne sur laquelle est la case conquise
+
+    Returns:
+        int: score
+    """
     score = 1
     if (9 <= x <= 10) and (9 <= y <= 10):
         score = 3
@@ -198,7 +267,19 @@ def eval_placement_centre(x, y):
     return score
 
 
-def ensemble_coups_possibles(plateau, L_pieces_restantes, joueur):
+def ensemble_coups_possibles(
+    plateau: ndarray, L_pieces_restantes: list[list[int]], joueur: int
+) -> dict[int, list[tuple]]:
+    """Calcule et renvoie l'ensemble des coups possibles pour le joueur joueur
+
+    Args:
+        plateau (ndarray): plateau actuel (celui spécial IA avec les entiers négatifs)
+        L_pieces_restantes (list[list[int]]): liste contenant quatres liste d'entiers correspondant chacune aux id_pieces restants pour chaque joueur
+        joueur (int): joueur dont on calcule l'ensemble des coup possibles
+
+    Returns:
+        dict[int , list[tuple]]: ensemble des coups possible classés par id_piece
+    """
     ensemble_coups_tot = {}
     for id_piece in L_pieces_restantes:
         endroits_placables = possibiltes_placement(joueur, id_piece, plateau)
@@ -208,7 +289,19 @@ def ensemble_coups_possibles(plateau, L_pieces_restantes, joueur):
     return ensemble_coups_tot
 
 
-def eval_situation(plateau, L_pieces_restantes, joueur):
+def eval_situation(
+    plateau: ndarray, L_pieces_restantes: list[list[int]], joueur: int
+) -> int:
+    """fonction d'évaluation de l'alpha beta, évalue la situation en entrée
+
+    Args:
+        plateau (ndarray): plateau actuel (celui spécial IA avec les entiers négatifs)
+        L_pieces_restantes (list[list[int]]): liste contenant quatres liste d'entiers correspondant chacune aux id_pieces restants pour chaque joueur
+        joueur (int): numéro du joueur maximiseur
+
+    Returns:
+        int: score de la situation
+    """
     if L_pieces_restantes[joueur - 1] == []:
         return float("inf")
     score = 0
@@ -223,19 +316,58 @@ def eval_situation(plateau, L_pieces_restantes, joueur):
     return score
 
 
-@cached
-def min_max(
-    plateau,
-    joueur,
-    profondeur,
-    premier_coup,
-    L_pieces_restantes,
-    profondeur_max,
-    joueur_actuel,
+@cached  # memoisation de la fonction
+def alpha_beta(
+    plateau: ndarray,
+    joueur: int,
+    profondeur: int,
+    premier_coup: bool,
+    L_pieces_restantes: list[list[int]],
+    profondeur_max: int,
+    joueur_actuel: int,
     alpha=-float("inf"),
     beta=float("inf"),
-):
-    """problèmes avec le premier coup s'en charger plus tard"""
+) -> tuple[tuple, int]:
+    """Choisit le meilleur coup selon l'algorithme alpha beta pruning en fonction de la situation
+
+    Args:
+        plateau (ndarray): plateau actuel (celui spécial IA avec les entiers négatifs)
+        joueur (int): numéro du joueur maximiseur
+        profondeur (int): profondeur actuelle dans le sens des appels récursifs (1 appel = +1 de profondeur)
+        premier_coup (bool): vaut True si c'est le premier coup False sinon
+        L_pieces_restantes (list[list[int]]): liste contenant quatres liste d'entiers correspondant chacune aux id_pieces restant pour chaque joueur
+        profondeur_max (int): profondeur maximale qu'on peut atteindre (cas de base)
+        joueur_actuel (int): numéro du joueur actuel dans les appels de fonction si différent de joueur alors c'est un minimiseur
+        alpha (float, optional): alpha de l'algorithme alpha beta pruning. Defaults to -float("inf").
+        beta (float, optional): beta de l'algorithme alpha beta pruning. Defaults to float("inf").
+
+    Returns:
+        tuple[tuple, int]: le premier indice de ce tuple correspond a un tuple qui correspond au meilleur coup selon l'algorithme
+                           le deuxième indice correspond à la valeur de ce coup selon l'algorithme
+    """
+    if premier_coup:
+        coup_poss = possibiltes_placement(joueur, 17, plateau, premier_coup)
+        L_pieces_restantes[joueur - 1].remove(17)
+        val_meill_coup = -float("inf")
+        meill_coup = None
+        for coup in coup_poss:
+            (x, y), piece, ancrage = coup
+            plateau_copy = plateau.copy()
+            placer_piece_IA(
+                plateau_copy,
+                piece,
+                y,
+                x,
+                joueur_actuel,
+                ancrage,
+            )
+            val_coup_act = eval_situation(plateau_copy, L_pieces_restantes, joueur)
+            if val_coup_act > val_meill_coup:
+                val_meill_coup = val_coup_act
+                meill_coup = (17, coup)
+        L_pieces_restantes[joueur - 1].append(17)
+        return meill_coup, val_meill_coup
+
     if profondeur == profondeur_max:
         e = eval_situation(plateau, L_pieces_restantes, joueur)
 
@@ -262,21 +394,19 @@ def min_max(
             if alpha >= beta:
                 break
 
-            (x, y), orientation, symetrie, ancrage = coup
+            (x, y), piece, ancrage = coup
             plateau_copy = plateau.copy()
             placer_piece_IA(
                 plateau_copy,
-                id_piece,
+                piece,
                 y,
                 x,
                 joueur_actuel,
-                orientation,
-                symetrie,
                 ancrage,
             )
 
             if joueur_actuel == 4:
-                val_coup_actuel = min_max(
+                val_coup_actuel = alpha_beta(
                     plateau_copy,
                     joueur,
                     profondeur + 1,
@@ -288,7 +418,7 @@ def min_max(
                     beta,
                 )[1]
             else:
-                val_coup_actuel = min_max(
+                val_coup_actuel = alpha_beta(
                     plateau_copy,
                     joueur,
                     profondeur + 1,
@@ -317,19 +447,188 @@ def min_max(
     return meill_coup, val_meill_coup
 
 
+def monte_carlo(
+    plateau: ndarray,
+    joueur: int,
+    premier_coup: bool,
+    L_pieces_restantes: list[list[int]],
+    simulations: int = 10,
+) -> tuple[tuple, int]:
+    """Choisit le meilleur coup selon l'algorithme de Monte Carlo"""
+    if premier_coup:
+        coup_poss = possibiltes_placement(joueur, 17, plateau, premier_coup)
+        L_pieces_restantes[joueur - 1].remove(17)
+        val_meill_coup = -float("inf")
+        meill_coup = None
+        for coup in coup_poss:
+            (x, y), piece, ancrage = coup
+            plateau_copy = plateau.copy()
+            placer_piece_IA(
+                plateau_copy,
+                piece,
+                y,
+                x,
+                joueur,
+                ancrage,
+            )
+            val_coup_act = eval_situation(plateau_copy, L_pieces_restantes, joueur)
+            if val_coup_act > val_meill_coup:
+                val_meill_coup = val_coup_act
+                meill_coup = (17, coup)
+        L_pieces_restantes[joueur - 1].append(17)
+        return meill_coup, val_meill_coup
+
+    coup_poss = ensemble_coups_possibles(
+        plateau, L_pieces_restantes[joueur - 1], joueur
+    )
+
+    meill_coup = None
+    val_meill_coup = -float("inf")
+    for id_piece, coups_piece in coup_poss.items():
+
+        L_pieces_restantes[joueur - 1].remove(id_piece)
+
+        for coup in coups_piece:
+            score_total = 0
+            for _ in range(simulations):
+                (x, y), piece, ancrage = coup
+                plateau_copy = plateau.copy()
+                L_pieces_restantes_copy= deepcopy(L_pieces_restantes)
+                placer_piece_IA(
+                    plateau_copy,
+                    piece,
+                    y,
+                    x,
+                    joueur,
+                    ancrage,
+                )
+                
+                score = simulation(plateau_copy, L_pieces_restantes_copy, joueur)
+                score_total += score
+                
+            val_coup_act = score_total/simulations
+            if val_coup_act > val_meill_coup:
+                val_meill_coup = val_coup_act
+                meill_coup = (id_piece, coup)
+    return meill_coup
+
+
+def simulation(
+    plateau: ndarray, L_pieces_restantes: list[list[int]], joueur: int
+) -> int:
+    """Simule une partie aléatoire depuis la position actuelle"""
+
+    # Il est préférable de simuler le jeu en suivant des règles simplifiées
+    # (les choix sont faits au hasard, mais l'état du plateau doit évoluer en conséquence)
+    joueur_actuel = joueur
+    while not partie_terminee(plateau, L_pieces_restantes):
+        coup_possibles = ensemble_coups_possibles(
+            plateau, L_pieces_restantes[joueur_actuel - 1], joueur_actuel
+        )
+        # if not coup_possibles:
+        #     break  # Si aucun coup possible, le joueur est bloqué
+
+        # Choisir un coup aléatoire parmi les coups possibles
+        id_piece = choice(coup_possibles.keys())
+        coup = choice(coup_possibles[id_piece])
+
+        # Appliquer le coup
+        (x, y), piece, ancrage = coup
+        placer_piece_IA(plateau, piece, y, x, joueur_actuel, ancrage)
+
+        # Passer au joueur suivant
+        if joueur_actuel == 4:
+            joueur_actuel = 1
+        else: 
+            joueur += 1
+
+    # Retourner l'évaluation de l'état du plateau final (par exemple, basé sur les scores)
+    return eval_situation(plateau, L_pieces_restantes, joueur)
+
+
+def partie_terminee(plateau: ndarray, L_pieces_restantes: list[list[int]]) -> bool:
+    """Vérifie si la partie est terminée"""
+    # Par exemple, la partie est terminée si tous les joueurs n'ont plus de coups possibles
+    for joueur_pieces in L_pieces_restantes:
+        if joueur_pieces:
+            return False
+    return True
+
+
+def eval_partie_finie(plateau: ndarray, L_pieces_restantes: list[list[int]]) -> int:
+    return
+
+def ensemble_coups_possibles_list(
+    plateau: ndarray, L_pieces_restantes: list[list[int]], joueur: int
+) -> dict[int, list[tuple]]:
+    """Calcule et renvoie l'ensemble des coups possibles pour le joueur joueur
+
+    Args:
+        plateau (ndarray): plateau actuel (celui spécial IA avec les entiers négatifs)
+        L_pieces_restantes (list[list[int]]): liste contenant quatres liste d'entiers correspondant chacune aux id_pieces restants pour chaque joueur
+        joueur (int): joueur dont on calcule l'ensemble des coup possibles
+
+    Returns:
+        dict[int , list[tuple]]: ensemble des coups possible classés par id_piece
+    """
+    ensemble_coups_tot = {}
+    for id_piece in L_pieces_restantes:
+        endroits_placables = possibiltes_placement(joueur, id_piece, plateau)
+        ensemble_coups_tot[id_piece] = (
+            endroits_placables.copy()
+        )  # pour pouvoir jouer les coups après
+    return ensemble_coups_tot
+            
+
+
+def IA(
+    plateau_IA: ndarray,
+    L_pieces_restantes: list[list[int]],
+    joueur: int,
+    premier_coup: bool,
+) -> tuple[ndarray, ndarray]:
+    """Prends la situation actuelle du jeu et joue un coup en utilisant l'IA minmax
+
+    Args:
+        plateau_IA (ndarray): le plateau uniquement utilisé par l'IA (doit être initialisé au début de la partie par creer_plateau_vide_IA)
+        L_pieces_restantes (list[list[int]]): liste contenant quatres liste d'entiers correspondant chacune aux id_pieces restant pour chaque joueur
+        par exemple L_pieces_restantes[0] renvoie la liste des id_pieces restant au joueur 1
+        joueur (int): numéro du joueur
+        premier_coup (bool): vaut True si c'est le premier coup False sinon
+
+    Returns:
+        tuple[ndarray, ndarray, bool]: le premier array du tuple correspond au plateau_IA modifié par le coup de l'IA
+                                 le deuxième correspond au plateau classique modifié par le coup de l'IA
+                                 le booléen correspond à si l'IA passe son tour ou pas
+    """
+    meill_coup, val_meill_coup = alpha_beta(
+        plateau_IA, joueur, 1, premier_coup, L_pieces_restantes, 3, joueur
+    )
+
+    if meill_coup is None:
+        plateau = plateau_IA.copy()
+        plateau[plateau < 0] = 0
+        return plateau_IA, plateau, True
+    id_piece, ((x, y), piece, ancrage) = meill_coup
+    L_pieces_restantes[joueur - 1].remove(id_piece)
+    placer_piece_IA(plateau_IA, piece, y, x, joueur, ancrage)
+    plateau = plateau_IA.copy()
+    plateau[plateau < 0] = 0
+    return plateau_IA, plateau, False
+
+
 if __name__ == "__main__":
     """tests"""
     plateau = creer_plateau_vide_IA()
+    creer_pieces()
     id_piece = 21
     joueur = 1
     L_pieces_restantes = [[i for i in range(1, 22)] for p in range(4)]
-    placer_piece_IA(plateau, id_piece, 0, 0, joueur, 1, 0)
-    placer_piece_IA(plateau, 1, 0, 19, 2, 0, 0)
-    placer_piece_IA(plateau, 1, 19, 0, 3, 0, 0)
-    placer_piece_IA(plateau, 1, 19, 19, 4, 0, 0)
+    placer_piece_IA(plateau, dic_piece[id_piece][2], 0, 0, joueur)
+    placer_piece_IA(plateau, dic_piece[1][0], 0, 19, 2)
+    placer_piece_IA(plateau, dic_piece[1][0], 19, 0, 3)
+    placer_piece_IA(plateau, dic_piece[1][0], 19, 19, 4)
 
-    # print(possibiltes_placement(4, 2, plateau, False))
-    # placer_piece_IA(plateau, 2, 18, 18, 4, 3, 1, (1, 0))
     print(plateau)
 
     L_pieces_restantes[0].remove(id_piece)
@@ -337,8 +636,9 @@ if __name__ == "__main__":
     L_pieces_restantes[2].remove(1)
     L_pieces_restantes[3].remove(1)
 
-    profondeur_max = 3
     joueur = 4
-    print(
-        min_max(plateau, joueur, 1, False, L_pieces_restantes, profondeur_max, joueur)
-    )
+
+    rep = IA(plateau, L_pieces_restantes, joueur, False)
+    print(rep[0])
+    print(rep[1])
+    print(rep[2])

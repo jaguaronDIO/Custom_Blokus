@@ -1,7 +1,7 @@
 let is_keep = [false, -1]; // stocke la pièce sélectionnée vaut [false, -1] quand aucune pièce sélectionnée
 let orientation = 0; // stocke l'orientation des pièces
 let element; // stocke la case ou se trouve la souris lors d'une preview
-let tour_joueur = 0; // tour du joueur de 0 à 3
+let tour_joueur = 1; // tour du joueur de 1 à 4
 let symétrie = 0; // état de la symétrie 0 à 1
 let bool_animation = true; // état de l'animation de rotation du plateau
 let etat_preview = true; // état de la preview des images des pièces
@@ -10,8 +10,7 @@ let joueurs_fin = []; // stocke les joueurs ayant fini de jouer
 document.addEventListener("keypress", clavier); // lorsqu'une touche est pressée appelle clavier
 document.addEventListener("click", deselect); // lorsqu'on clique appelle deselect
 document.addEventListener("wheel", rotate); // lorqu'on fait rouler la molette appelle rotate
-// lorsuq'on clique avec le bouton du milieu appelle sym
-document.addEventListener("auxclick", function(event) {
+document.addEventListener("auxclick", function(event) {  // lorsuq'on clique avec le bouton du milieu appelle sym
   if (event.button === 1) {
     sym();
   }
@@ -64,7 +63,7 @@ function rotate_board_initial() {
 }
 
 function rotate_board() {
-  // fais tourner le plateau et plateau_css
+  // fais tourner le plateau et plateau_css (bords du plateau)
   if (bool_animation === false) {
     return;
   }
@@ -86,10 +85,11 @@ function mode_animation() {
   }
 }
 
-function sauter_tour_python() {
+function MaJTour_bdd() {
   $.ajax({
-    url: "/sauter_tour",
+    url: "/MaJTour_bdd",
     type: "POST",
+    data: JSON.stringify({ tour_joueur }),
     contentType: "application/json;charset=UTF-8",
     success: function (response) {
     },
@@ -97,40 +97,45 @@ function sauter_tour_python() {
 }
 
 function changement_joueurs() {
-  // change de joueur qui peut jouer
-  if (tour_joueur == 1) {
-    jv.className = "joueur-suivant";
-    jr.className = "joueur-actif";
-    jj.className = "joueur-attente-1";
-    jb.className = "joueur-attente-2";
-  } else if (tour_joueur == 2) {
-    jj.className = "joueur-suivant";
-    jv.className = "joueur-actif";
-    jb.className = "joueur-attente-1";
-    jr.className = "joueur-attente-2";
-  } else if (tour_joueur ==3) {
-    jb.className = "joueur-suivant";
-    jj.className = "joueur-actif";
-    jr.className = "joueur-attente-1";
-    jv.className = "joueur-attente-2";
+  // passe au joueur suivant et place les pièces au bon endroit
+
+  if (tour_joueur == 4) {  // passage au joueur suivant
+    tour_joueur = 1;
   } else {
-    jr.className = "joueur-suivant";
-    jb.className = "joueur-actif";
-    jv.className = "joueur-attente-1";
-    jj.className = "joueur-attente-2";
+    tour_joueur = tour_joueur + 1;
   }
-  if (joueurs_fin.includes(tour_joueur)) {  // si le joueur a fini de jouer
-    if (tour_joueur == 4) {
-      tour_joueur = 1;
-    } else {
-      tour_joueur = tour_joueur + 1;
-    }
+  rotate_board();
+  if (joueurs_fin.length === 4) {  // si la liste contient les 4 joueurs, fin de partie
+    alert("Fin de la partie !");
+  }
+
+  if (joueurs_fin.includes(tour_joueur)) {  // si le joueur a fini de jouer on saute son tour
     changement_joueurs();
-    rotate_board();
-    sauter_tour_python();
   }
-  else {
-  MaJTourJoueurPseudo();
+  else {  // sinon on place les pièces au bon endroit et on met à jour les infos
+    if (tour_joueur == 1) {
+      jv.className = "joueur-suivant";
+      jr.className = "joueur-actif";
+      jj.className = "joueur-attente-1";
+      jb.className = "joueur-attente-2";
+    } else if (tour_joueur == 2) {
+      jj.className = "joueur-suivant";
+      jv.className = "joueur-actif";
+      jb.className = "joueur-attente-1";
+      jr.className = "joueur-attente-2";
+    } else if (tour_joueur == 3) {
+      jb.className = "joueur-suivant";
+      jj.className = "joueur-actif";
+      jr.className = "joueur-attente-1";
+      jv.className = "joueur-attente-2";
+    } else {
+      jr.className = "joueur-suivant";
+      jb.className = "joueur-actif";
+      jv.className = "joueur-attente-1";
+      jj.className = "joueur-attente-2";
+    }
+    MaJTourJoueurPseudo();
+    MaJTour_bdd();
   }
 }
 function load(){
@@ -158,10 +163,10 @@ function load(){
     },
   });
   back();
-  
 }
+
 function deselect(x) {
-  // déselectionne la pièce selectionnée si on click ailleurs que sur une pièce
+  // déselectionne la pièce selectionnée si on clique ailleurs que sur une pièce
   if (
     x.target.className != "img-responsive" &&
     x.target.className != "pièce-joueur" &&
@@ -202,12 +207,6 @@ function placer(x) {
           alert("Vous ne pouvez pas placer cette pièce ici.");
         }
         else{
-          if (tour_joueur == 4) {
-            tour_joueur = 1;
-          } else {
-            tour_joueur = tour_joueur + 1;
-          }
-          rotate_board();
           changement_joueurs();
           updatePieces(response.pj1, response.pj2, response.pj3, response.pj4);
         }
@@ -436,12 +435,5 @@ function updatePiecePreview(event) {
 function finir_tour() {
   // Passe au joueur suivant et l'ajoute dans la liste des joueurs dont les prochains tours seront sautés
   joueurs_fin.push(tour_joueur);
-  if (tour_joueur == 4) {
-    tour_joueur = 1;
-  } else {
-    tour_joueur = tour_joueur + 1;
-  }
-  rotate_board();
   changement_joueurs();
-  sauter_tour_python();
 }

@@ -13,6 +13,19 @@ app.secret_key = "sjcHTça5l(11!ù)/fd4BG"
 socketio = SocketIO(app)
 
 # ----------------------------------------------------------
+# TEST A ENLEVER
+@app.route("/test")
+def test():
+    bdd = get_db()
+    ajout_joueur_bdd(bdd, "test", "JSuisUnTest", bot=0)
+    ajout_joueur_bdd(bdd, "test-2", "JSuisUnTest-2", bot=0)
+    ajout_joueur_bdd(bdd, "test-3", "JSuisUnTest-3", bot=0)
+    ajout_joueur_bdd(bdd, "test-4", "JSuisUnTest-4", bot=0)
+    session["id_joueur"] = "test"
+    session["pseudo"] = "JSuisUnTest"
+    return "connecté avec joueur test"
+
+# ----------------------------------------------------------
 # Données globales
 users_in_page = {}
 user_sessions = {}
@@ -22,15 +35,15 @@ user_sessions = {}
 
 @app.route("/")
 def main():
-    bdd = get_db()
-    ajout_joueur_bdd(bdd, "test", "JSuisUnTest", bot=0)
-    ajout_joueur_bdd(bdd, "test-2", "JSuisUnTest-2", bot=0)
-    ajout_joueur_bdd(bdd, "test-3", "JSuisUnTest-3", bot=0)
-    ajout_joueur_bdd(bdd, "test-4", "JSuisUnTest-4", bot=0)
-    session["id_joueur"] = "test"
-    session["pseudo"] = "JSuisUnTest"
-
-    return redirect("/choix_mode")
+    """cette route permet de lancer la page d'accueil si l'utilisateur est connecté, sinon la page de connexion"""
+    try:
+        session["id_joueur"]
+        session["pseudo"]
+        return render_template("accueil.html", pseudo=session["pseudo"])
+    except:
+        return "mettre la page de connexion"
+        return render_template("connexion.html")
+    
 
 
 @app.route("/preview", methods=["POST", "GET"])
@@ -126,10 +139,14 @@ def pseudo_tour_actuel():
     pseudo, couleur = pseudo_tour_actuel_local(bdd, id_partie)
     return jsonify([pseudo, couleur])
 
-@app.route("/sauter_tour", methods=["POST", "GET"])
-def sauter_tour():
-    """cette route permet de passer au tour suivant"""
-    sauter_tour_local()
+@app.route("/MaJTour_bdd", methods=["POST", "GET"])
+def MaJTour_bdd():
+    """cette route permet de mettre à jour le tour du joueur dans la base de données"""
+    donnee = request.get_json()
+    tour_actuel = donnee["tour_joueur"]
+    bdd = get_db()
+    id_partie = session["id_partie"]
+    update_tour(bdd, id_partie, tour_actuel)
     return jsonify(True)
 
 # ----------------------------------------------------------
@@ -146,7 +163,7 @@ def maj_tab():
 
 @app.route("/waiting/<string:id_partie>")
 def waiting(id_partie):
-    session[]
+    session["mode"]
     return jsonify(session)
 
 # Associe les IDs de socket à leurs utilisateurs
