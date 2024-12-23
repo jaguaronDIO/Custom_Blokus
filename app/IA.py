@@ -269,7 +269,7 @@ def eval_placement_centre(x: int, y: int) -> int:
 
 
 def eval_situation(
-    plateau: ndarray, L_pieces_restantes: list[list[int]], joueur: int
+    plateau: ndarray, L_pieces_restantes: list[list[int]], joueur: int, petit_carre = False
 ) -> int:
     """fonction d'évaluation de l'alpha beta, évalue la situation en entrée
 
@@ -281,9 +281,11 @@ def eval_situation(
     Returns:
         int: score de la situation
     """
-    if L_pieces_restantes[joueur - 1] == []:
-        return float("inf")
     score = 0
+    if L_pieces_restantes[joueur - 1] == []:
+        score += 15
+    if petit_carre:
+        score += 5
     for id_piece in L_pieces_restantes[joueur - 1]:
         score -= 2 * eval_grosseur_piece(id_piece)
     cases_prises = where(plateau == joueur)
@@ -306,6 +308,7 @@ def alpha_beta(
     joueur_actuel: int,
     alpha=-float("inf"),
     beta=float("inf"),
+    petit_carre = False
 ) -> tuple[tuple, int]:
     """Choisit le meilleur coup selon l'algorithme alpha beta pruning en fonction de la situation
 
@@ -353,6 +356,9 @@ def alpha_beta(
         return meill_coup, val_meill_coup
 
     coup_poss = possibiltes_placement_list(joueur_actuel, L_pieces_restantes, plateau)
+    
+    if coup_poss == []:
+        return None, eval_situation(plateau, L_pieces_restantes, joueur, petit_carre)
 
     meill_coup = None
     if joueur_actuel == joueur:
@@ -377,6 +383,11 @@ def alpha_beta(
                 joueur_actuel,
                 ancrage,
             )
+        
+        if id_piece == 1:
+            petit_carre = True
+        else:
+            petit_carre = False
 
         if joueur_actuel == 4:
             val_coup_actuel = alpha_beta(
@@ -389,6 +400,7 @@ def alpha_beta(
                     1,
                     alpha,
                     beta,
+                    petit_carre
                 )[1]
         else:
             val_coup_actuel = alpha_beta(
@@ -401,6 +413,7 @@ def alpha_beta(
                     joueur_actuel + 1,
                     alpha,
                     beta,
+                    petit_carre
                 )[1]
 
         if joueur_actuel == joueur:
@@ -636,8 +649,8 @@ if __name__ == "__main__":
     L_pieces_restantes[3].remove(1)
 
     joueur = 4
-
-    rep = IA(plateau, L_pieces_restantes, joueur, False, 3)
+    # plateau[plateau < 0] = 0
+    rep = IA(plateau, L_pieces_restantes, joueur, False, 1)
     print(rep[0])
     print(rep[1])
     print(rep[2])
