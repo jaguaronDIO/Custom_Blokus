@@ -569,7 +569,7 @@ def joueur_a_gagne(
         if L_pieces_restantes[joueur - 1] == []:
             score[j - 1] += 15
         else:
-            for id_piece in L_pieces_restantes[joueur - 1]:
+            for id_piece in L_pieces_restantes[j - 1]:
                 score[j - 1] -= eval_grosseur_piece(id_piece)
         if petit_carre[j - 1]:
             score[j - 1] += 5
