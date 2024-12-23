@@ -35,6 +35,7 @@ CREATE TABLE IF NOT EXISTS "Parties" (
     "date" DATE NOT NULL,
     "difficulte" INTEGER NOT NULL DEFAULT 0,
     "online" INTEGER NOT NULL DEFAULT 0,
+    "createur" TEXT NOT NULL,
     CONSTRAINT "parties_pk" PRIMARY KEY("id_partie"),
     CONSTRAINT "bool_partie" CHECK (partie_finie IN (0,1)),
     CONSTRAINT "type_difficulte" CHECK (difficulte IN (0,1,2,3)),

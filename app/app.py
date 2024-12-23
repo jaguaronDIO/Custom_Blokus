@@ -144,19 +144,16 @@ def maj_tab():
     return jsonify(True)
 
 
-@app.route("/waiting")
-def waiting():
-    return render_template("waiting.html")
+@app.route("/waiting/<string:id_partie>")
+def waiting(id_partie):
+    session[]
+    return jsonify(session)
 
 # Associe les IDs de socket à leurs utilisateurs
 @socketio.on('join_page')
 def join_page(data):
     username = data.get('username')
-    page = data.get('page')
-    sid = request.sid  # Session ID unique pour chaque socket
 
-    if page not in users_in_page:
-        users_in_page[page] = {}
 
     users_in_page[page][sid] = username
     user_sessions[sid] = page
@@ -268,8 +265,8 @@ def deconnexion():
 @app.route("/affichage_parties")
 def affichage_parties():
     """cette route permet d'afficher les parties d'un joueur"""
-    L_infos_parties = traiter_donnees_liste_parties()
-    return render_template("affichage_parties.html", L_infos_parties=L_infos_parties , pseudo=session["pseudo"])
+    L_infos_parties = traiter_donnees_liste_parties(session["mode"])
+    return render_template("affichage_parties.html", L_infos_parties=L_infos_parties , pseudo=session["pseudo"], mode=session["mode"])
 
 @app.route("/supprimer_partie/<string:id_partie>")
 def supprimer_partie(id_partie):
@@ -310,10 +307,18 @@ def creer_partie():
     bleu_pseudo = request.form.get('bleu_pseudo')
     difficulte = request.form.get('difficulte')
 
-    id_partie, rouge_pseudo, vert_pseudo, jaune_pseudo, bleu_pseudo, difficulte = creer_partie_local(rouge_ia, rouge_pseudo, vert_ia, vert_pseudo, jaune_ia, jaune_pseudo, bleu_ia, bleu_pseudo, difficulte)
-    difficulte = str(difficulte)
-    return redirect("/info_partie?id_partie=" + id_partie + "&rouge_pseudo=" + rouge_pseudo + "&vert_pseudo=" + vert_pseudo + "&jaune_pseudo=" + jaune_pseudo + "&bleu_pseudo=" + bleu_pseudo + "&difficulte=" + difficulte)
 
+    if session["mode"] == 0:
+        id_partie, rouge_pseudo, vert_pseudo, jaune_pseudo, bleu_pseudo, difficulte = creer_partie_local(rouge_ia, rouge_pseudo, vert_ia, vert_pseudo, jaune_ia, jaune_pseudo, bleu_ia, bleu_pseudo, difficulte)
+        difficulte = str(difficulte)
+        return redirect("/info_partie?id_partie=" + id_partie + "&rouge_pseudo=" + rouge_pseudo + "&vert_pseudo=" + vert_pseudo + "&jaune_pseudo=" + jaune_pseudo + "&bleu_pseudo=" + bleu_pseudo + "&difficulte=" + difficulte)
+
+    else:
+        id_partie, rouge_pseudo, vert_pseudo, jaune_pseudo, bleu_pseudo, difficulte = creer_partie_online(rouge_ia, rouge_pseudo, vert_ia, vert_pseudo, jaune_ia, jaune_pseudo, bleu_ia, bleu_pseudo, difficulte)
+        difficulte = str(difficulte)
+        return redirect("/waiting/"+id_partie)
+
+    
 @app.route("/info_partie")
 def info_partie():
     """Cette route permet de recuperer les infos d'une partie"""

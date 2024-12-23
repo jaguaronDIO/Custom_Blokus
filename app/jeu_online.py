@@ -158,3 +158,55 @@ def placer_online():
     return jsonify(
         tab=session["board"], pj1=pj1, pj2=pj2, pj3=pj3, pj4=pj4, bool=is_placed
     )
+
+
+def creer_partie_online(rouge_ia, rouge_pseudo, vert_ia, vert_pseudo, jaune_ia, jaune_pseudo, bleu_ia, bleu_pseudo, difficulte):
+    db = get_db()
+
+    # création de l'id de la partie
+    id_partie = uuid.uuid4().hex
+
+    # déterminnation si ia ou joueurs invités
+    if rouge_ia == "on":
+        rouge_ia = True
+        rouge_pseudo = "Rougeotte"
+    else:
+        rouge_ia = False
+    if vert_ia == "on":
+        vert_ia = True
+        vert_pseudo = "Vertex"
+    else:
+        vert_ia = False
+    if jaune_ia == "on":
+        jaune_ia = True
+        jaune_pseudo = "Jaunette"
+    else:
+        jaune_ia = False
+    if bleu_ia == "on":
+        bleu_ia = True
+        bleu_pseudo = "Bleuette"
+    else:
+        bleu_ia = False
+
+    # détermination de la difficulté
+    if difficulte == "1":
+        difficulte = 1
+    elif difficulte == "2":
+        difficulte = 2
+    elif difficulte == "3":
+        difficulte = 3
+    else:
+        difficulte = 0
+    
+    # Modification des pseudos des joueurs
+
+
+    # Id du joueur connecté
+    idJ1 = session["id_joueur"]
+
+    creer_partie_bdd(db, id_partie, difficulte, 1)
+    ajouter_joueur_partie(db, idJ1, id_partie, 1)
+
+    initialisation_pieces_joueur(db, id_partie, idJ1)
+
+    return id_partie, rouge_pseudo, vert_pseudo, jaune_pseudo, bleu_pseudo, difficulte
