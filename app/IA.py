@@ -328,7 +328,7 @@ def alpha_beta(
         e = eval_situation(plateau, L_pieces_restantes, joueur)
 
         return (), e
-    
+
     if premier_coup:
         coup_poss = possibiltes_placement(joueur, 17, plateau, premier_coup)
         L_pieces_restantes[joueur - 1].remove(17)
@@ -353,37 +353,14 @@ def alpha_beta(
         return meill_coup, val_meill_coup
 
     coup_poss = possibiltes_placement_list(joueur_actuel, L_pieces_restantes, plateau)
-    
+
     if coup_poss == []:
-        return None, eval_situation(plateau, L_pieces_restantes, joueur)
-
-    meill_coup = None
-    if joueur_actuel == joueur:
-        val_meill_coup = -float("inf")
-    else:
-        val_meill_coup = float("inf")
-
-    for coup in coup_poss:
-        
-        if alpha >= beta:
-            break
-        id_piece, (x, y), piece, ancrage = coup
-
-        L_pieces_restantes[joueur_actuel - 1].remove(id_piece)
-
-        plateau_copy = plateau.copy()
-        placer_piece_IA(
-                plateau_copy,
-                piece,
-                y,
-                x,
-                joueur_actuel,
-                ancrage,
-            )
-
-        if joueur_actuel == 4:
-            val_coup_actuel = alpha_beta(
-                    plateau_copy,
+        if joueur == joueur_actuel:
+            return None, eval_situation(plateau, L_pieces_restantes, joueur)
+        else:
+            if joueur_actuel == 4:
+                return alpha_beta(
+                    plateau,
                     joueur,
                     profondeur + 1,
                     premier_coup,
@@ -392,10 +369,10 @@ def alpha_beta(
                     1,
                     alpha,
                     beta,
-                )[1]
-        else:
-            val_coup_actuel = alpha_beta(
-                    plateau_copy,
+                )
+            else:
+                return alpha_beta(
+                    plateau,
                     joueur,
                     profondeur + 1,
                     premier_coup,
@@ -404,7 +381,56 @@ def alpha_beta(
                     joueur_actuel + 1,
                     alpha,
                     beta,
-                )[1]
+                )
+
+    meill_coup = None
+    if joueur_actuel == joueur:
+        val_meill_coup = -float("inf")
+    else:
+        val_meill_coup = float("inf")
+
+    for coup in coup_poss:
+
+        if alpha >= beta:
+            break
+        id_piece, (x, y), piece, ancrage = coup
+
+        L_pieces_restantes[joueur_actuel - 1].remove(id_piece)
+
+        plateau_copy = plateau.copy()
+        placer_piece_IA(
+            plateau_copy,
+            piece,
+            y,
+            x,
+            joueur_actuel,
+            ancrage,
+        )
+
+        if joueur_actuel == 4:
+            val_coup_actuel = alpha_beta(
+                plateau_copy,
+                joueur,
+                profondeur + 1,
+                premier_coup,
+                L_pieces_restantes,
+                profondeur_max,
+                1,
+                alpha,
+                beta,
+            )[1]
+        else:
+            val_coup_actuel = alpha_beta(
+                plateau_copy,
+                joueur,
+                profondeur + 1,
+                premier_coup,
+                L_pieces_restantes,
+                profondeur_max,
+                joueur_actuel + 1,
+                alpha,
+                beta,
+            )[1]
 
         if joueur_actuel == joueur:
             if val_coup_actuel > alpha:
@@ -554,7 +580,7 @@ def possibiltes_placement_list(
     plateau: ndarray,
     premier_coup=False,
 ) -> list[tuple]:
-    
+
     endroits_placables = []
     endroits_a_tester_joueur = where(plateau == -joueur)
     endroits_a_tester_tous = where(plateau == -5)
@@ -584,7 +610,7 @@ def IA(
     L_pieces_restantes: list[list[int]],
     joueur: int,
     premier_coup: bool,
-    difficulte :int
+    difficulte: int,
 ) -> tuple[ndarray, ndarray]:
     """Prends la situation actuelle du jeu et joue un coup en utilisant l'IA alpha beta
 
@@ -605,7 +631,9 @@ def IA(
             plateau_IA, joueur, 1, premier_coup, L_pieces_restantes, 3, joueur
         )
     else:
-        meill_coup = monte_carlo(plateau_IA, joueur, premier_coup, L_pieces_restantes, 3, 5)
+        meill_coup = monte_carlo(
+            plateau_IA, joueur, premier_coup, L_pieces_restantes, 3, 5
+        )
 
     if meill_coup is None:
         plateau = plateau_IA.copy()
@@ -638,7 +666,7 @@ if __name__ == "__main__":
     L_pieces_restantes[2].remove(1)
     L_pieces_restantes[3].remove(1)
 
-    joueur = 4
+    joueur = 3
     # plateau[plateau < 0] = 0
     rep = IA(plateau, L_pieces_restantes, joueur, False, 1)
     print(rep[0])
