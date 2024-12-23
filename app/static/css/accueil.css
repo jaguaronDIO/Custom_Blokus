@@ -1,0 +1,42 @@
+/* Accueil */
+
+.container {
+    text-align: center;
+}
+
+.accueil_titre {
+    font-size: 48px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #343a40;
+}
+
+.accueil_sous_titre {
+    font-size: 24px;
+    margin-bottom: 40px;
+    color: #6c757d;
+}
+
+.button-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.button {
+    display: inline-block;
+    padding: 20px 40px;
+    margin: 10px;
+    font-size: 20px;
+    color: #fff;
+    background-color: #007bff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+}
+
+.button:hover {
+    background-color: #0056b3;
+}
