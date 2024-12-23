@@ -5,6 +5,7 @@ from random import *
 from numpy import *
 from memoization import *
 from copy import *
+from time import *
 
 dic_poss_placement = {}
 dic_piece = {}
@@ -452,7 +453,8 @@ def monte_carlo(
     joueur: int,
     premier_coup: bool,
     L_pieces_restantes: list[list[int]],
-    simulations: int = 1,
+    max_profondeur: int,
+    simulations: int = 10,
 ) -> tuple[tuple, int]:
     """Choisit le meilleur coup selon l'algorithme de Monte Carlo"""
     if premier_coup:
@@ -502,31 +504,38 @@ def monte_carlo(
                     joueur,
                     ancrage,
                 )
-                score = simulation(plateau_copy, L_pieces_restantes_copy, joueur)
+                score = simulation(
+                    plateau_copy, L_pieces_restantes_copy, joueur, max_profondeur
+                )
                 score_total += score
 
             val_coup_act = score_total / simulations
             if val_coup_act > val_meill_coup:
                 val_meill_coup = val_coup_act
                 meill_coup = (id_piece, coup)
-                
+
         L_pieces_restantes[joueur - 1].append(id_piece)
     return meill_coup
 
 
 def simulation(
-    plateau: ndarray, L_pieces_restantes: list[list[int]], joueur: int
+    plateau: ndarray,
+    L_pieces_restantes: list[list[int]],
+    joueur: int,
+    max_profondeur: int,
 ) -> int:
     """Simule une partie aléatoire depuis la position actuelle"""
 
     # Il est préférable de simuler le jeu en suivant des règles simplifiées
     # (les choix sont faits au hasard, mais l'état du plateau doit évoluer en conséquence)
-    joueur_actuel = joueur
+    if joueur == 4:
+        joueur_actuel = 1
+    else:
+        joueur_actuel = joueur + 1
     joueur_passe = [False, False, False, False]
-    petit_carre = [False, False, False, False]
-    while not (
-        joueur_passe[0] and joueur_passe[1] and joueur_passe[2] and joueur_passe[3]
-    ):
+    for _ in range(max_profondeur):
+        if joueur_passe[0] and joueur_passe[1] and joueur_passe[2] and joueur_passe[3]:
+            break
         if not joueur_passe[joueur_actuel - 1]:
             coup_possibles = possibiltes_placement_list(
                 joueur_actuel, L_pieces_restantes, plateau
@@ -540,11 +549,6 @@ def simulation(
 
                 id_piece, (x, y), piece, ancrage = coup
 
-                if id_piece == 1:
-                    petit_carre[joueur_actuel - 1] = True
-                else:
-                    petit_carre[joueur_actuel - 1] = False
-
                 placer_piece_IA(plateau, piece, y, x, joueur_actuel, ancrage)
                 L_pieces_restantes[joueur_actuel - 1].remove(id_piece)
 
@@ -555,10 +559,7 @@ def simulation(
             joueur_actuel += 1
 
     # Retourner l'évaluation de l'état du plateau final (par exemple, basé sur les scores)
-    if joueur_a_gagne(L_pieces_restantes, joueur, petit_carre):
-        return 1
-    else:
-        return 0
+    return eval_situation(plateau, L_pieces_restantes, joueur)
 
 
 def joueur_a_gagne(
@@ -680,5 +681,13 @@ if __name__ == "__main__":
     # print(rep[1])
     # print(rep[2])
 
-    # print(monte_carlo(plateau, joueur, False, L_pieces_restantes))
-    print(simulation(plateau, L_pieces_restantes, joueur))
+    # a = perf_counter()
+    # print(alpha_beta(plateau, joueur, 1, False, L_pieces_restantes, 3, joueur))
+    # b = perf_counter()
+    # print(b-a)
+
+    a = perf_counter()
+    print(monte_carlo(plateau, joueur, False, L_pieces_restantes, 3, 5))
+    b = perf_counter()
+    print(b - a)
+    # print(simulation(plateau, L_pieces_restantes, joueur, 8))
