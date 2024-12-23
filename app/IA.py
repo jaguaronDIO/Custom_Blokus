@@ -348,7 +348,7 @@ def alpha_beta(
             val_coup_act = eval_situation(plateau_copy, L_pieces_restantes, joueur)
             if val_coup_act > val_meill_coup:
                 val_meill_coup = val_coup_act
-                meill_coup = (17, coup)
+                meill_coup = (17, coup[0], coup[1], coup[2])
         L_pieces_restantes[joueur - 1].append(17)
         return meill_coup, val_meill_coup
 
@@ -477,9 +477,9 @@ def monte_carlo(
             val_coup_act = eval_situation(plateau_copy, L_pieces_restantes, joueur)
             if val_coup_act > val_meill_coup:
                 val_meill_coup = val_coup_act
-                meill_coup = (17, coup)
+                meill_coup = (17, coup[0], coup[1], coup[2])
         L_pieces_restantes[joueur - 1].append(17)
-        return meill_coup, val_meill_coup
+        return meill_coup
 
     coup_poss = possibiltes_placement_list(joueur, L_pieces_restantes, plateau)
 
@@ -635,6 +635,8 @@ def IA(
             plateau_IA, joueur, premier_coup, L_pieces_restantes, 3, 5
         )
 
+    print(meill_coup)
+    
     if meill_coup is None:
         plateau = plateau_IA.copy()
         plateau[plateau < 0] = 0
@@ -649,29 +651,28 @@ def IA(
 
 if __name__ == "__main__":
     """tests"""
-    plateau = creer_plateau_vide_IA()
-    creer_pieces()
-    id_piece = 21
-    joueur = 1
-    L_pieces_restantes = [[i for i in range(1, 22)] for p in range(4)]
-    placer_piece_IA(plateau, dic_piece[id_piece][2], 0, 0, joueur)
-    placer_piece_IA(plateau, dic_piece[1][0], 0, 19, 2)
-    placer_piece_IA(plateau, dic_piece[1][0], 19, 0, 3)
-    placer_piece_IA(plateau, dic_piece[1][0], 19, 19, 4)
+    # plateau = creer_plateau_vide_IA()
+    # id_piece = 21
+    # joueur = 1
+    # L_pieces_restantes = [[i for i in range(1, 22)] for p in range(4)]
+    # placer_piece_IA(plateau, dic_piece[id_piece][2], 0, 0, joueur)
+    # placer_piece_IA(plateau, dic_piece[1][0], 0, 19, 2)
+    # placer_piece_IA(plateau, dic_piece[1][0], 19, 0, 3)
+    # placer_piece_IA(plateau, dic_piece[1][0], 19, 19, 4)
 
-    print(plateau)
+    # print(plateau)
 
-    L_pieces_restantes[0].remove(id_piece)
-    L_pieces_restantes[1].remove(1)
-    L_pieces_restantes[2].remove(1)
-    L_pieces_restantes[3].remove(1)
+    # L_pieces_restantes[0].remove(id_piece)
+    # L_pieces_restantes[1].remove(1)
+    # L_pieces_restantes[2].remove(1)
+    # L_pieces_restantes[3].remove(1)
 
-    joueur = 3
+    # joueur = 3
     # plateau[plateau < 0] = 0
-    rep = IA(plateau, L_pieces_restantes, joueur, False, 1)
-    print(rep[0])
-    print(rep[1])
-    print(rep[2])
+    # rep = IA(plateau, L_pieces_restantes, joueur, False, 1)
+    # print(rep[0])
+    # print(rep[1])
+    # print(rep[2])
 
     # a = perf_counter()
     # print(alpha_beta(plateau, joueur, 1, False, L_pieces_restantes, 3, joueur))
@@ -683,3 +684,23 @@ if __name__ == "__main__":
     # b = perf_counter()
     # print(b - a)
     # print(simulation(plateau, L_pieces_restantes, joueur, 8))
+    
+    plateau_IA = creer_plateau_vide_IA()
+    plateau = creer_plateau_vide()
+    creer_pieces()
+    L_pieces_restantes = [[i for i in range(1, 22)] for p in range(4)]
+    
+    passer_tour1 = False
+    passer_tour2 = False
+    passer_tour3 = False
+    passer_tour4 = False
+    
+    plateau_IA, plateau, passer_tour1 = IA(plateau_IA, L_pieces_restantes, 1, True, 1)
+    plateau_IA, plateau, passer_tour2 = IA(plateau_IA, L_pieces_restantes, 2, True, 2)
+    plateau_IA, plateau, passer_tour3 = IA(plateau_IA, L_pieces_restantes, 3, True, 3)
+    plateau_IA, plateau, passer_tour4 = IA(plateau_IA, L_pieces_restantes, 4, True, 4)
+    
+    print(plateau)
+
+    # while not(passer_tour1 and passer_tour2 and passer_tour3 and passer_tour4):
+        
