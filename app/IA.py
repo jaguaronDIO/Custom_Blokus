@@ -493,7 +493,7 @@ def monte_carlo(
             for _ in range(simulations):
                 (x, y), piece, ancrage = coup
                 plateau_copy = plateau.copy()
-                L_pieces_restantes_copy= deepcopy(L_pieces_restantes)
+                L_pieces_restantes_copy = deepcopy(L_pieces_restantes)
                 placer_piece_IA(
                     plateau_copy,
                     piece,
@@ -502,11 +502,11 @@ def monte_carlo(
                     joueur,
                     ancrage,
                 )
-                
+
                 score = simulation(plateau_copy, L_pieces_restantes_copy, joueur)
                 score_total += score
-                
-            val_coup_act = score_total/simulations
+
+            val_coup_act = score_total / simulations
             if val_coup_act > val_meill_coup:
                 val_meill_coup = val_coup_act
                 meill_coup = (id_piece, coup)
@@ -521,42 +521,59 @@ def simulation(
     # Il est préférable de simuler le jeu en suivant des règles simplifiées
     # (les choix sont faits au hasard, mais l'état du plateau doit évoluer en conséquence)
     joueur_actuel = joueur
-    while not partie_terminee(plateau, L_pieces_restantes):
-        coup_possibles = ensemble_coups_possibles(
-            plateau, L_pieces_restantes[joueur_actuel - 1], joueur_actuel
-        )
-        # if not coup_possibles:
-        #     break  # Si aucun coup possible, le joueur est bloqué
+    joueur_passe = [False, False, False, False]
+    petit_carre = [False, False, False, False]
+    while not (
+        joueur_passe[0] and joueur_passe[1] and joueur_passe[2] and joueur_passe[3]
+    ):
+        if not joueur_passe[joueur_actuel - 1]:
+            coup_possibles = ensemble_coups_possibles(
+                plateau, L_pieces_restantes[joueur_actuel - 1], joueur_actuel
+            )
+            if coup_possibles == []:
+                joueur_passe[joueur_actuel - 1] = True
+            else:
 
-        # Choisir un coup aléatoire parmi les coups possibles
-        id_piece = choice(coup_possibles.keys())
-        coup = choice(coup_possibles[id_piece])
+                # Choisir un coup aléatoire parmi les coups possibles
+                coup = choice(coup_possibles)
 
-        # Appliquer le coup
-        (x, y), piece, ancrage = coup
-        placer_piece_IA(plateau, piece, y, x, joueur_actuel, ancrage)
+                id_piece, ((x, y), piece, ancrage) = coup
 
-        # Passer au joueur suivant
-        if joueur_actuel == 4:
-            joueur_actuel = 1
-        else: 
-            joueur += 1
+                if id_piece == 1:
+                    petit_carre[joueur_actuel - 1] = True
+                else:
+                    petit_carre[joueur_actuel - 1] = False
+
+                placer_piece_IA(plateau, piece, y, x, joueur_actuel, ancrage)
+                L_pieces_restantes[joueur_actuel - 1].remove(id_piece)
+
+            # Passer au joueur suivant
+            if joueur_actuel == 4:
+                joueur_actuel = 1
+            else:
+                joueur_actuel += 1
 
     # Retourner l'évaluation de l'état du plateau final (par exemple, basé sur les scores)
-    return eval_situation(plateau, L_pieces_restantes, joueur)
+    if joueur_a_gagne(L_pieces_restantes, joueur, petit_carre):
+        return 1
+    else:
+        return 0
 
 
-def partie_terminee(plateau: ndarray, L_pieces_restantes: list[list[int]]) -> bool:
-    """Vérifie si la partie est terminée"""
-    # Par exemple, la partie est terminée si tous les joueurs n'ont plus de coups possibles
-    for joueur_pieces in L_pieces_restantes:
-        if joueur_pieces:
-            return False
-    return True
+def joueur_a_gagne(
+    L_pieces_restantes: list[list[int]], joueur: int, petit_carre: list[bool]
+) -> int:
+    score = [0, 0, 0, 0]
+    for j in range(4):
+        if L_pieces_restantes[joueur - 1] == []:
+            score[j - 1] += 15
+        else:
+            for id_piece in L_pieces_restantes[joueur - 1]:
+                score[j - 1] -= eval_grosseur_piece(id_piece)
+        if petit_carre[j - 1]:
+            score[j - 1] += 5
+    return max(score) == score[joueur - 1]
 
-
-def eval_partie_finie(plateau: ndarray, L_pieces_restantes: list[list[int]]) -> int:
-    return
 
 def ensemble_coups_possibles_list(
     plateau: ndarray, L_pieces_restantes: list[list[int]], joueur: int
@@ -571,14 +588,11 @@ def ensemble_coups_possibles_list(
     Returns:
         dict[int , list[tuple]]: ensemble des coups possible classés par id_piece
     """
-    ensemble_coups_tot = {}
+    ensemble_coups_tot = []
     for id_piece in L_pieces_restantes:
         endroits_placables = possibiltes_placement(joueur, id_piece, plateau)
-        ensemble_coups_tot[id_piece] = (
-            endroits_placables.copy()
-        )  # pour pouvoir jouer les coups après
+        ensemble_coups_tot.append((id_piece, endroits_placables.copy()))
     return ensemble_coups_tot
-            
 
 
 def IA(
@@ -635,7 +649,7 @@ if __name__ == "__main__":
     L_pieces_restantes[1].remove(1)
     L_pieces_restantes[2].remove(1)
     L_pieces_restantes[3].remove(1)
-
+    
     joueur = 4
 
     rep = IA(plateau, L_pieces_restantes, joueur, False)
