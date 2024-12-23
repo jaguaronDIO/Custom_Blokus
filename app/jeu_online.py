@@ -36,29 +36,6 @@ def launch_game_online(game_id):
 
 
 
-def create_game_online():
-    db = get_db()
-
-    game_id = uuid.uuid4().hex
-
-    # Id du joueur connecté
-    idJ1 = session["id_joueur"]
-
-
-    couleurj1 = request.form.get("couleurj1")
-    couleurj2 = request.form.get("couleurj2")
-    couleurj3 = request.form.get("couleurj3")
-    couleurj4 = request.form.get("couleurj4")
-
-    creer_partie_bdd(db, game_id)
-    ajouter_joueur_partie(db, idJ1, game_id, couleurj1)
-
-
-    initialisation_pieces_joueur(db, game_id, idJ1)
-
-
-    return game_id
-
 
 def preview_online():
     session["board"] = [
@@ -160,7 +137,7 @@ def placer_online():
     )
 
 
-def creer_partie_online(rouge_ia, rouge_pseudo, vert_ia, vert_pseudo, jaune_ia, jaune_pseudo, bleu_ia, bleu_pseudo, difficulte):
+def creer_partie_online(rouge_ia, vert_ia, jaune_ia, bleu_ia, couleur_hote, difficulte):
     db = get_db()
 
     # création de l'id de la partie
@@ -204,9 +181,9 @@ def creer_partie_online(rouge_ia, rouge_pseudo, vert_ia, vert_pseudo, jaune_ia, 
     # Id du joueur connecté
     idJ1 = session["id_joueur"]
 
-    creer_partie_bdd(db, id_partie, difficulte, 1)
+    creer_partie_bdd(db, id_partie, session["id_joueur"], difficulte, 1)
     ajouter_joueur_partie(db, idJ1, id_partie, 1)
 
     initialisation_pieces_joueur(db, id_partie, idJ1)
 
-    return id_partie, rouge_pseudo, vert_pseudo, jaune_pseudo, bleu_pseudo, difficulte
+    return id_partie, difficulte, couleur_hote

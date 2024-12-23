@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Blokus - Choisir sa couleur{% endblock %}
+{% block head %}
+<script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
+<link
+rel="stylesheet"
+href="{{ url_for('static', filename='css/choix_mode.css') }}"
+/>
+<script>
+  const socket = io();
+
+  function choix_couleur(couleur){
+    socket.emit('choix_couleur', { couleur: couleur});
+    location.href = "/rejoindre_partie/{{id_partie}}/"+couleur
+  }
+  // Rejoindre la page
+
+  // Écouter les mises à jour des utilisateurs
+  socket.on('maj_couleur', (couleurs_dispo) => {
+    document.getElementById("C1").style.display="none";
+    document.getElementById("C2").style.display="none";
+    document.getElementById("C3").style.display="none";
+    document.getElementById("C4").style.display="none";
+
+    couleurs_dispo.forEach(couleur => {
+          document.getElementById("C"+couleur).style.display="inline";
+      });
+  });
+
+</script>
+{% endblock %}
+{% block header %}
+<div class="head-elements">Mode de jeu : {{mode}}</div>
+{% endblock %}
+
+{% block content %}
+
+<main>
+    {% if 1 in couleurs_dispo %}
+    <button class="btn" onclick="choix_couleur(1)" id="C1">1</button>
+    {% endif %}
+    {% if 2 in couleurs_dispo %}
+    <button class="btn" onclick="choix_couleur(2)" id="C2">2</button>
+    {% endif %}
+    {% if 3 in couleurs_dispo %}
+    <button class="btn" onclick="choix_couleur(3)" id="C3">3</button>
+    {% endif %}
+    {% if 4 in couleurs_dispo %}
+    <button class="btn" onclick="choix_couleur(4)" id="C4">4</button>
+
+    {% endif %}
+</main>
+  </body>
+  {% endblock %}
+
+ 

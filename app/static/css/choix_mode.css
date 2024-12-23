@@ -21,3 +21,20 @@
     border-width: 2px;
     border-style: solid;
     } 
+
+#C1{
+    border: solid rgb(131, 2, 2);
+    background: linear-gradient(90deg, rgb(204, 0, 0) 0%, rgb(194, 72, 72) 100%);
+}
+#C3{
+    border: solid rgb(168, 157, 4);
+    background: linear-gradient(90deg, rgb(199, 146, 2) 0%, rgb(207, 221, 9) 100%);
+}
+#C2{
+    border: solid rgb(27, 100, 20);
+    background: linear-gradient(90deg, rgb(67, 163, 3) 0%, rgb(30, 216, 6) 100%);
+}
+#C4{
+    border: solid rgb(0, 19, 126);
+    background: linear-gradient(90deg, rgb(4, 90, 148) 0%, rgb(7, 177, 177) 100%);
+}

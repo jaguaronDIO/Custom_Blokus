@@ -50,7 +50,7 @@ def ajout_connexion_bdd(bdd, id_joueur:str, mot_de_passe:str, couleur_favorite, 
         return False, "Une erreur est survenue"
 
 
-def creer_partie_bdd(bdd, id_partie:str, difficulte=0, online=0)->tuple[bool, str]:
+def creer_partie_bdd(bdd, id_partie:str, createur:str, difficulte=0, online=0)->tuple[bool, str]:
     """Créer ci-possible une partie à la base de données.
     Renvoie un booléen selon la réussite et un message associé"""
     date = time.strftime("%Y-%m-%d %H:%M:%S")
@@ -61,11 +61,11 @@ def creer_partie_bdd(bdd, id_partie:str, difficulte=0, online=0)->tuple[bool, st
             return False, "Cette partie existe déjà"
     # la partie peut être créée   
     try:
-        c.execute("insert into Parties (id_partie, partie_finie, tour_joueur, date, difficulte, online) values (?, ?, ?, ?, ?, ?);", (id_partie, 0, 1, date, difficulte, online))
+        c.execute("insert into Parties (id_partie, partie_finie, tour_joueur, date, difficulte, online, createur) values (?, ?, ?, ?, ?, ?, ?);", (id_partie, 0, 1, date, difficulte, online, createur))
         bdd.commit()
         return True, "Partie créée"
-    except:
-        return False, "Une erreur est survenue"
+    except Exception as e:
+        return False, e
 
 def ajouter_joueur_partie(bdd, id_joueur:str, id_partie:str, couleur:int)->tuple[bool, str]:
     """Associe un joueur à une partie dans la base de données.

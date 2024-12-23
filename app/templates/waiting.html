@@ -1,33 +1,31 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Users in Page</title>
-    <script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
-</head>
-<body>
-    <h1>Liste des utilisateurs sur cette page</h1>
-    <ul id="user-list"></ul>
+{% extends "base.html" %}
+{% block title %} Blokus - Waiting  {% endblock %}
+{% block head %}
+<script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
 
-    <script>
-        const socket = io();
-        const username = prompt("Quel est votre nom ?");
-        const page = "page1"; // Changez selon la page ou URL actuelle
 
-        // Rejoindre la page
-        socket.emit('join_page', { username: username, page: page });
+{% endblock %}
+{% block header %}
+    <div class="head-elements">{{id_partie}}</div>
+{% endblock %}
+{% block content %}
+  <main>
+    <p id="nb_joueurs">Nombre de personnes :{{couleurs_dispo}}/4</p> 
+    {% if is_createur %}
+    <p>x</p>
+    {% endif %}
+  </main>
+  <script>
+    const socket = io();
+  
+    // Rejoindre la page
+    const nb_joueurs = document.getElementById('nb_joueurs');
+    // Écouter les mises à jour des utilisateurs
+    socket.on('maj_couleur', (couleurs_dispo) => {
+            nb_joueurs.innerHTML = 'Nombre de personnes :'+(4-couleurs_dispo.length)+"/4"; // Vider la liste existante
+  
+    });
+  
+  </script> 
+{% endblock %}
 
-        // Écouter les mises à jour des utilisateurs
-        socket.on('update_users', (users) => {
-            const userList = document.getElementById('user-list');
-            userList.innerHTML = ''; // Vider la liste existante
-            users.forEach(user => {
-                const li = document.createElement('li');
-                li.textContent = user;
-                userList.appendChild(li);
-            });
-        });
-
-    </script>
-</body>
-</html>

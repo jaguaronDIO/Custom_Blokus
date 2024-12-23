@@ -1,15 +1,18 @@
 {% extends "base.html" %}
 {% block title %}Blokus - Liste des parties{% endblock %}
-{% block styles %}
+{% block head %}
 <link
   rel="stylesheet"
   href="{{ url_for('static', filename='css/affichage_parties.css') }}"
 />
 {% endblock %}
+
+{% block header %}
+<div class="head-elements">Mode de jeu : {{mode}}</div>
+{% endblock %}
+
 {% block content %}
-<div class="head-elements">Mode de jeu : Hors ligne</div>
-</header>
-  <body>
+  <main>
     <button class="nouvelle_partie" onclick="window.location.href='/nouvelle_partie'">Nouvelle partie</button>
     <table>
         <thead>
@@ -34,7 +37,7 @@
                 <a href="/lancer_partie/{{info_partie[0]}}" class="lancer-lien">Lancer</a>
                 {% endif %}
                 {% if mode == 1 %}
-                <a href="/waiting" class="lancer-lien">Lancer</a>
+                <a href="/waiting/{{info_partie[0]}}" class="lancer-lien">Lancer</a>
                 {% endif %}
               {% endif %}
                 <a href="/historique_lien/{{info_partie[0]}}" class="historique-lien">Historique</a>
@@ -44,5 +47,5 @@
         {% endfor %}
         </tbody>
     </table>
-  </body>
+  </main>
   {% endblock %}

@@ -6,6 +6,7 @@ def couleurs_prises_partie(bdd, id_partie:str)->list[int]:
     L_couleurs = []
     for tpl in c.fetchall():
         L_couleurs.append(tpl[0])
+
     return L_couleurs
 
 def verifier_existence_partie(bdd, id_partie:str)->bool:
@@ -127,7 +128,7 @@ def joueurs_partie(bdd, id_partie:str)->list[str]:
 def liste_parties_j(bdd, id_joueur, online)-> list[str]:
     """Renvoie tous les IDs de chaque partie locale/online où un joueur est présent"""
     c = bdd.cursor()
-    c.execute("SELECT P.id_partie, P.difficulte, P.partie_finie, P.date FROM Parties AS P INNER JOIN Joueurs_Partie AS J ON J.id_partie = P.id_partie WHERE id_joueur=(?) AND online=(?) ORDER BY date DESC; ", (id_joueur, online))
+    c.execute("SELECT id_partie, difficulte, partie_finie, date FROM Parties WHERE createur=(?) AND online=(?) ORDER BY date DESC; ", (id_joueur, online))
     infos = c.fetchall()
     return infos
 
@@ -178,3 +179,10 @@ def calculer_points_j(bdd, id_partie, id_joueur):
     if id_piece == 1:
         points += 5
     return points
+
+
+def createur_partie(bdd, id_partie:str)->str:
+    """Renvoie le createur d'une partie"""
+    c = bdd.cursor()
+    c.execute("select createur from Parties WHERE id_partie = (?)", (id_partie,))
+    return c.fetchall()[0][0]

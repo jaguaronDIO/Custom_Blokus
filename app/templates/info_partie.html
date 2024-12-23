@@ -1,33 +1,34 @@
 {% extends "base.html" %}
 {% block title %}Blokus - Prêt{% endblock %}
-{% block styles %}
+{% block head %}
 <link
   rel="stylesheet"
   href="{{ url_for('static', filename='css/info_partie.css') }}"
 />
 {% endblock %}
-  {% block content %}
+{% block header %}
       <div class="head-elements">Mode de jeu : Hors ligne</div>
-    </header>
-    <body>
-        <div class="game-info">
-            <h1>À vos marques, prêts, feu, bloquez !</h1>
-            <h2> Résumé : partie {{id_partie[0:5]}}, difficulté : {{difficulte}}</h2>
-            <div class="joueurs">
-              <div class="joueur rouge">
-                <p>{{rouge_pseudo}}</p>
-              </div>
-              <div class="joueur vert">
-                <p>{{vert_pseudo}}</p>
-              </div>
-              <div class="joueur jaune">
-                <p>{{jaune_pseudo}}</p>
-              </div>
-              <div class="joueur bleu">
-                <p>{{bleu_pseudo}}</p>
-              </div>
+{% endblock %}
+{% block content %}
+  <main>
+      <div class="game-info">
+          <h1>À vos marques, prêts, feu, bloquez !</h1>
+          <h2> Résumé : partie {{id_partie[0:5]}}, difficulté : {{difficulte}}</h2>
+          <div class="joueurs">
+            <div class="joueur rouge">
+              <p>{{rouge_pseudo}}</p>
             </div>
-            <button onclick="window.location.href='/lancer_partie/{{id_partie}}'">Lancer la partie</button>
+            <div class="joueur vert">
+              <p>{{vert_pseudo}}</p>
+            </div>
+            <div class="joueur jaune">
+              <p>{{jaune_pseudo}}</p>
+            </div>
+            <div class="joueur bleu">
+              <p>{{bleu_pseudo}}</p>
+            </div>
           </div>
-    </body>
-  {% endblock %}
+          <button onclick="window.location.href='/lancer_partie/{{id_partie}}'">Lancer la partie</button>
+        </div>
+  </main>
+{% endblock %}
