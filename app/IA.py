@@ -480,39 +480,34 @@ def monte_carlo(
         L_pieces_restantes[joueur - 1].append(17)
         return meill_coup, val_meill_coup
 
-    coup_poss = ensemble_coups_possibles(
-        plateau, L_pieces_restantes[joueur - 1], joueur
-    )
+    coup_poss = possibiltes_placement_list(joueur, L_pieces_restantes, plateau)
 
     meill_coup = None
     val_meill_coup = -float("inf")
-    for id_piece, coups_piece in coup_poss.items():
-
+    for coup in coup_poss:
+        id_piece, (x, y), piece, ancrage = coup
         L_pieces_restantes[joueur - 1].remove(id_piece)
+        score_total = 0
+        for _ in range(simulations):
+            plateau_copy = plateau.copy()
+            L_pieces_restantes_copy = deepcopy(L_pieces_restantes)
+            placer_piece_IA(
+                plateau_copy,
+                piece,
+                y,
+                x,
+                joueur,
+                ancrage,
+            )
+            score = simulation(
+                plateau_copy, L_pieces_restantes_copy, joueur, max_profondeur
+            )
+            score_total += score
 
-        for coup in coups_piece:
-            score_total = 0
-            for _ in range(simulations):
-                (x, y), piece, ancrage = coup
-                plateau_copy = plateau.copy()
-                L_pieces_restantes_copy = deepcopy(L_pieces_restantes)
-                placer_piece_IA(
-                    plateau_copy,
-                    piece,
-                    y,
-                    x,
-                    joueur,
-                    ancrage,
-                )
-                score = simulation(
-                    plateau_copy, L_pieces_restantes_copy, joueur, max_profondeur
-                )
-                score_total += score
-
-            val_coup_act = score_total / simulations
-            if val_coup_act > val_meill_coup:
-                val_meill_coup = val_coup_act
-                meill_coup = (id_piece, coup)
+        val_coup_act = score_total / simulations
+        if val_coup_act > val_meill_coup:
+            val_meill_coup = val_coup_act
+            meill_coup = (id_piece, coup)
 
         L_pieces_restantes[joueur - 1].append(id_piece)
     return meill_coup
