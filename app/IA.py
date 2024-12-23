@@ -558,19 +558,17 @@ def simulation(
     return eval_situation(plateau, L_pieces_restantes, joueur)
 
 
-def joueur_a_gagne(
-    L_pieces_restantes: list[list[int]], joueur: int, petit_carre: list[bool]
+def score_fin_partie(
+    L_pieces_restantes: list[list[int]]
 ) -> int:
     score = [0, 0, 0, 0]
     for j in range(4):
-        if L_pieces_restantes[joueur - 1] == []:
+        if L_pieces_restantes[j - 1] == []:
             score[j - 1] += 15
         else:
             for id_piece in L_pieces_restantes[j - 1]:
                 score[j - 1] -= eval_grosseur_piece(id_piece)
-        if petit_carre[j - 1]:
-            score[j - 1] += 5
-    return max(score) == score[joueur - 1]
+    return score
 
 
 @cached  # memoisation de la fonction
@@ -632,11 +630,9 @@ def IA(
         )
     else:
         meill_coup = monte_carlo(
-            plateau_IA, joueur, premier_coup, L_pieces_restantes, 3, 5
+            plateau_IA, joueur, premier_coup, L_pieces_restantes, 1, 10
         )
 
-    print(meill_coup)
-    
     if meill_coup is None:
         plateau = plateau_IA.copy()
         plateau[plateau < 0] = 0
@@ -684,23 +680,54 @@ if __name__ == "__main__":
     # b = perf_counter()
     # print(b - a)
     # print(simulation(plateau, L_pieces_restantes, joueur, 8))
-    
+
     plateau_IA = creer_plateau_vide_IA()
     plateau = creer_plateau_vide()
     creer_pieces()
     L_pieces_restantes = [[i for i in range(1, 22)] for p in range(4)]
-    
+
     passer_tour1 = False
     passer_tour2 = False
     passer_tour3 = False
     passer_tour4 = False
-    
+
     plateau_IA, plateau, passer_tour1 = IA(plateau_IA, L_pieces_restantes, 1, True, 1)
     plateau_IA, plateau, passer_tour2 = IA(plateau_IA, L_pieces_restantes, 2, True, 2)
     plateau_IA, plateau, passer_tour3 = IA(plateau_IA, L_pieces_restantes, 3, True, 3)
     plateau_IA, plateau, passer_tour4 = IA(plateau_IA, L_pieces_restantes, 4, True, 4)
-    
+
     print(plateau)
 
-    # while not(passer_tour1 and passer_tour2 and passer_tour3 and passer_tour4):
+    while not (passer_tour1 and passer_tour2 and passer_tour3 and passer_tour4):
+        a = perf_counter()
+        plateau_IA, plateau, passer_tour1 = IA(
+            plateau_IA, L_pieces_restantes, 1, False, 1
+        )
+        # print(plateau)
+        b = perf_counter()
+        print(b-a, 1)
+        a = perf_counter()
+        plateau_IA, plateau, passer_tour2 = IA(
+            plateau_IA, L_pieces_restantes, 2, False, 2
+        )
+        # print(plateau)
+        b = perf_counter()
+        print(b-a, 2)
+        a = perf_counter()
+        plateau_IA, plateau, passer_tour3 = IA(
+            plateau_IA, L_pieces_restantes, 3, False, 3
+        )
+        b = perf_counter()
+        print(b-a, 3)
+        a = perf_counter()
+        plateau_IA, plateau, passer_tour4 = IA(
+            plateau_IA, L_pieces_restantes, 4, False, 4
+        )
+        b = perf_counter()
+        print(b-a, 4)
+        # print(plateau)
         
+    print("")
+    print(plateau)
+    print(score_fin_partie(L_pieces_restantes))
+
