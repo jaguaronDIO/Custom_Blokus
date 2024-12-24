@@ -16,14 +16,32 @@ dic_plac = {
     -5: [1, 2],
     -6: [1, 3],
     -7: [1, 4],
-    -9: [2, 3],
-    -10: [2, 4],
-    -11: [3, 4],
-    -12: [1, 2, 3],
-    -13: [2, 3, 4],
-    -14: [3, 4, 1],
-    -15: [4, 1, 2],
-    -16: [1, 2, 3, 4],
+    -8: [2, 3],
+    -9: [2, 4],
+    -10: [3, 4],
+    -11: [1, 2, 3],
+    -12: [2, 3, 4],
+    -13: [1, 3, 4],
+    -14: [1, 2, 4],
+    -15: [1, 2, 3, 4],
+}
+
+dic_plac_inv = {
+    [1]: -1,
+    [2]: -2,
+    [3]: -3,
+    [4]: -4,
+    [1, 2]: -5,
+    [1, 3]: -6,
+    [1, 4]: -7,
+    [2, 3]: -8,
+    [2, 4]: -9,
+    [3, 4]: -10,
+    [1, 2, 3]: -11,
+    [2, 3, 4]: -12,
+    [1, 3, 4]: -13,
+    [1, 2, 4]: -14,
+    [1, 2, 3, 4]: -15,
 }
 
 
@@ -155,7 +173,9 @@ def placer_piece_IA(
                     if a >= 0 and a < 20 and b >= 0 and b < 20:
                         if plateau[a, b] == 0:
                             plateau[a, b] = -joueur
-                        elif plateau[a, b] < 0 and (joueur not in dic_plac[plateau[a, b]]):
+                        elif plateau[a, b] < 0 and (
+                            joueur not in dic_plac[plateau[a, b]]
+                        ):
                             plateau[a, b] = -5
     prochains_emplacements_joueur(joueur, plateau)
     prochains_emplacements_tous(plateau)
