@@ -44,6 +44,13 @@ dic_plac_inv = {
     [1, 2, 3, 4]: -15,
 }
 
+dic_plac_j = {
+    1: [-1, -5, -6, -7, -11, -13, -14, -15],
+    2: [-2, -5, -8, -9, -11, -12, -14, -15],
+    3: [-3, -6, -8, -10, -11, -12, -13, -15],
+    4: [-4, -7, -9, -10, -12, -13, -14, -15],
+}
+
 
 def array_dans_tab(array: ndarray, tab: list[ndarray]) -> bool:
     """Vérifie si un array est dans un tableau d'arrays
@@ -94,46 +101,19 @@ def prochains_emplacements_joueur(joueur: int, plateau: ndarray):
         joueur (int): numéro du joueur
         plateau (ndarray): plateau IA
     """
-    emplacements = where(plateau == -joueur)
-    for i in range(len(emplacements[0])):
-        x = emplacements[0][i]
-        y = emplacements[1][i]
-        if not (verifier_regle2(plateau, y, x, joueur)) or not (
-            verifier_regle1(plateau, y, x, joueur)
-        ):
-            plateau[x, y] = 0
-
-
-def prochains_emplacements_tous(plateau: ndarray):
-    """fais en sorte que les -5 correspondent bien aux coins des pièces où il y a plusieurs joueurs qui peuvent
-       placer une pièce
-
-    Args:
-        plateau (ndarray): plateau IA
-    """
-    emplacements = where(plateau == -5)
-    for i in range(len(emplacements[0])):
-        x = emplacements[0][i]
-        y = emplacements[1][i]
-        if (
-            (x, y) != (0, 19)
-            and (x, y) != (19, 19)
-            and (x, y) != (19, 0)
-            and (x, y) != (0, 0)
-        ):
-            if not (verifier_regle2(plateau, y, x, 1)) or not (
-                verifier_regle1(plateau, y, x, 1)
+    emplacements_tot = []
+    for e in dic_plac_j[joueur]:
+        emplacements_tot.append(where(plateau == e))
+    for emplacements in emplacements_tot:
+        for i in range(len(emplacements[0])):
+            x = emplacements[0][i]
+            y = emplacements[1][i]
+            if not (verifier_regle2(plateau, y, x, joueur)) or not (
+                verifier_regle1(plateau, y, x, joueur)
             ):
-                if not (verifier_regle2(plateau, y, x, 2)) or not (
-                    verifier_regle1(plateau, y, x, 2)
-                ):
-                    if not (verifier_regle2(plateau, y, x, 3)) or not (
-                        verifier_regle1(plateau, y, x, 3)
-                    ):
-                        if not (verifier_regle2(plateau, y, x, 4)) or not (
-                            verifier_regle1(plateau, y, x, 4)
-                        ):
-                            plateau[x, y] = 0
+                lst_poss = dic_plac[plateau[x, y]].copy()
+                lst_poss.remove(joueur)
+                plateau[x, y] = dic_plac_inv[lst_poss]
 
 
 def placer_piece_IA(
@@ -173,12 +153,14 @@ def placer_piece_IA(
                     if a >= 0 and a < 20 and b >= 0 and b < 20:
                         if plateau[a, b] == 0:
                             plateau[a, b] = -joueur
-                        elif plateau[a, b] < 0 and (
-                            joueur not in dic_plac[plateau[a, b]]
-                        ):
-                            plateau[a, b] = -5
+                        elif plateau[a, b] < 0:
+                            lst_joueur_poss = dic_plac[plateau[a, b]].copy()
+                            if joueur not in lst_joueur_poss:
+                                lst_joueur_poss.append(joueur)
+                                lst_joueur_poss.sort()
+                                plateau[a, b] = dic_plac_inv[lst_joueur_poss]
+
     prochains_emplacements_joueur(joueur, plateau)
-    prochains_emplacements_tous(plateau)
 
 
 def placable(
