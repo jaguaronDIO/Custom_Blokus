@@ -583,6 +583,7 @@ def possibiltes_placement_list(
     endroits_a_tester_joueur = where(plateau == -joueur)
     endroits_a_tester_tous = where(plateau == -5)
     endroits_a_tester = (endroits_a_tester_joueur, endroits_a_tester_tous)
+    L_pieces_restantes[joueur - 1].sort(reverse=True) # on regarde d'bord les plus grandes pour que l'alpha beta puisse couper des branches au plus tôt possible
     for e in endroits_a_tester:
         for id_piece in L_pieces_restantes[joueur - 1]:
             for i in range(len(e[0])):
@@ -647,39 +648,6 @@ def IA(
 
 if __name__ == "__main__":
     """tests"""
-    # plateau = creer_plateau_vide_IA()
-    # id_piece = 21
-    # joueur = 1
-    # L_pieces_restantes = [[i for i in range(1, 22)] for p in range(4)]
-    # placer_piece_IA(plateau, dic_piece[id_piece][2], 0, 0, joueur)
-    # placer_piece_IA(plateau, dic_piece[1][0], 0, 19, 2)
-    # placer_piece_IA(plateau, dic_piece[1][0], 19, 0, 3)
-    # placer_piece_IA(plateau, dic_piece[1][0], 19, 19, 4)
-
-    # print(plateau)
-
-    # L_pieces_restantes[0].remove(id_piece)
-    # L_pieces_restantes[1].remove(1)
-    # L_pieces_restantes[2].remove(1)
-    # L_pieces_restantes[3].remove(1)
-
-    # joueur = 3
-    # plateau[plateau < 0] = 0
-    # rep = IA(plateau, L_pieces_restantes, joueur, False, 1)
-    # print(rep[0])
-    # print(rep[1])
-    # print(rep[2])
-
-    # a = perf_counter()
-    # print(alpha_beta(plateau, joueur, 1, False, L_pieces_restantes, 3, joueur))
-    # b = perf_counter()
-    # print(b-a)
-
-    # a = perf_counter()
-    # print(monte_carlo(plateau, joueur, False, L_pieces_restantes, 3, 5))
-    # b = perf_counter()
-    # print(b - a)
-    # print(simulation(plateau, L_pieces_restantes, joueur, 8))
 
     plateau_IA = creer_plateau_vide_IA()
     plateau = creer_plateau_vide()
@@ -693,8 +661,8 @@ if __name__ == "__main__":
 
     plateau_IA, plateau, passer_tour1 = IA(plateau_IA, L_pieces_restantes, 1, True, 1)
     plateau_IA, plateau, passer_tour2 = IA(plateau_IA, L_pieces_restantes, 2, True, 2)
-    plateau_IA, plateau, passer_tour3 = IA(plateau_IA, L_pieces_restantes, 3, True, 3)
-    plateau_IA, plateau, passer_tour4 = IA(plateau_IA, L_pieces_restantes, 4, True, 4)
+    plateau_IA, plateau, passer_tour3 = IA(plateau_IA, L_pieces_restantes, 3, True, 1)
+    plateau_IA, plateau, passer_tour4 = IA(plateau_IA, L_pieces_restantes, 4, True, 1)
 
     print(plateau)
 
@@ -715,13 +683,13 @@ if __name__ == "__main__":
         print(b-a, 2)
         a = perf_counter()
         plateau_IA, plateau, passer_tour3 = IA(
-            plateau_IA, L_pieces_restantes, 3, False, 3
+            plateau_IA, L_pieces_restantes, 3, False, 1
         )
         b = perf_counter()
         print(b-a, 3)
         a = perf_counter()
         plateau_IA, plateau, passer_tour4 = IA(
-            plateau_IA, L_pieces_restantes, 4, False, 4
+            plateau_IA, L_pieces_restantes, 4, False, 1
         )
         b = perf_counter()
         print(b-a, 4)
