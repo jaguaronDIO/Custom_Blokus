@@ -7,8 +7,24 @@ from memoization import *
 from copy import *
 from time import *
 
-dic_poss_placement = {}
 dic_piece = {}
+dic_plac = {
+    -1: [1],
+    -2: [2],
+    -3: [3],
+    -4: [4],
+    -5: [1, 2],
+    -6: [1, 3],
+    -7: [1, 4],
+    -9: [2, 3],
+    -10: [2, 4],
+    -11: [3, 4],
+    -12: [1, 2, 3],
+    -13: [2, 3, 4],
+    -14: [3, 4, 1],
+    -15: [4, 1, 2],
+    -16: [1, 2, 3, 4],
+}
 
 
 def array_dans_tab(array: ndarray, tab: list[ndarray]) -> bool:
@@ -139,7 +155,7 @@ def placer_piece_IA(
                     if a >= 0 and a < 20 and b >= 0 and b < 20:
                         if plateau[a, b] == 0:
                             plateau[a, b] = -joueur
-                        elif plateau[a, b] < 0 and plateau[a, b] != -joueur:
+                        elif plateau[a, b] < 0 and (joueur not in dic_plac[plateau[a, b]]):
                             plateau[a, b] = -5
     prochains_emplacements_joueur(joueur, plateau)
     prochains_emplacements_tous(plateau)
@@ -306,7 +322,7 @@ def alpha_beta(
     joueur_actuel: int,
     alpha=-float("inf"),
     beta=float("inf"),
-    coeff_rand= 0
+    coeff_rand=0,
 ) -> tuple[tuple, int]:
     """Choisit le meilleur coup selon l'algorithme alpha beta pruning en fonction de la situation
 
@@ -357,7 +373,7 @@ def alpha_beta(
 
     plus_grande_piece = L_pieces_restantes[joueur_actuel - 1][0]
     proba_pass = 0
-    
+
     if coup_poss == []:
         if joueur == joueur_actuel:
             return None, eval_situation(plateau, L_pieces_restantes, joueur)
@@ -394,14 +410,14 @@ def alpha_beta(
         val_meill_coup = float("inf")
 
     for coup in coup_poss:
-        
+
         if alpha >= beta:
             break
-        
+
         id_piece, (x, y), piece, ancrage = coup
-        
-        proba_pass = coeff_rand*(plus_grande_piece-id_piece)/plus_grande_piece
-        
+
+        proba_pass = coeff_rand * (plus_grande_piece - id_piece) / plus_grande_piece
+
         if uniform(0, 1) < proba_pass:
             break
 
@@ -568,9 +584,7 @@ def simulation(
     return eval_situation(plateau, L_pieces_restantes, joueur)
 
 
-def score_fin_partie(
-    L_pieces_restantes: list[list[int]]
-) -> int:
+def score_fin_partie(L_pieces_restantes: list[list[int]]) -> int:
     score = [0, 0, 0, 0]
     for j in range(4):
         if L_pieces_restantes[j - 1] == []:
@@ -593,7 +607,9 @@ def possibiltes_placement_list(
     endroits_a_tester_joueur = where(plateau == -joueur)
     endroits_a_tester_tous = where(plateau == -5)
     endroits_a_tester = (endroits_a_tester_joueur, endroits_a_tester_tous)
-    L_pieces_restantes[joueur - 1].sort(reverse=True) # on regarde d'bord les plus grandes pour que l'alpha beta puisse couper des branches au plus tôt possible
+    L_pieces_restantes[joueur - 1].sort(
+        reverse=True
+    )  # on regarde d'bord les plus grandes pour que l'alpha beta puisse couper des branches au plus tôt possible
     for e in endroits_a_tester:
         for id_piece in L_pieces_restantes[joueur - 1]:
             for i in range(len(e[0])):
@@ -635,7 +651,7 @@ def IA(
                                  le deuxième correspond au plateau classique modifié par le coup de l'IA
                                  le booléen correspond à si l'IA passe son tour ou pas
     """
-        
+
     if difficulte == 1:
         meill_coup, val_meill_coup = alpha_beta(
             plateau_IA, joueur, 1, premier_coup, L_pieces_restantes, 2, joueur
@@ -646,7 +662,14 @@ def IA(
         )
     elif difficulte == 3:
         meill_coup, val_meill_coup = alpha_beta(
-            plateau_IA, joueur, 1, premier_coup, L_pieces_restantes, 3, joueur, coeff_rand=0.1
+            plateau_IA,
+            joueur,
+            1,
+            premier_coup,
+            L_pieces_restantes,
+            3,
+            joueur,
+            coeff_rand=0.1,
         )
     elif difficulte == 4:
         meill_coup, val_meill_coup = alpha_beta(
@@ -692,29 +715,28 @@ if __name__ == "__main__":
         )
         # print(plateau)
         b = perf_counter()
-        print(b-a, 1)
+        print(b - a, 1)
         a = perf_counter()
         plateau_IA, plateau, passer_tour2 = IA(
             plateau_IA, L_pieces_restantes, 2, False, 2
         )
         # print(plateau)
         b = perf_counter()
-        print(b-a, 2)
+        print(b - a, 2)
         a = perf_counter()
         plateau_IA, plateau, passer_tour3 = IA(
             plateau_IA, L_pieces_restantes, 3, False, 3
         )
         b = perf_counter()
-        print(b-a, 3)
+        print(b - a, 3)
         a = perf_counter()
         plateau_IA, plateau, passer_tour4 = IA(
             plateau_IA, L_pieces_restantes, 4, False, 4
         )
         b = perf_counter()
-        print(b-a, 4)
+        print(b - a, 4)
         # print(plateau)
-        
+
     print("")
     print(plateau)
     print(score_fin_partie(L_pieces_restantes))
-
