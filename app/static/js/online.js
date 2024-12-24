@@ -5,6 +5,7 @@ let tour_joueur = 1; // tour du joueur de 1 à 4
 let symétrie = 0; // état de la symétrie 0 à 1
 const socket = io();
 
+window.addEventListener('load', load);
 document.addEventListener("keypress", clavier); // lorsqu'une touche est pressée appelle clavier
 document.addEventListener("click", deselect); // lorsqu'on clique appelle deselect
 document.addEventListener("wheel", rotate); // lorqu'on fait rouler la molette appelle rotate
@@ -95,6 +96,7 @@ function load(){
       num_joueur = response
       changement_joueurs();
       rotate_board();
+      console.log(num_joueur);
     },
   });
 
@@ -103,6 +105,8 @@ function load(){
     type: "GET",
     contentType: "application/json;charset=UTF-8",
     success: function (response) {
+      console.log(response)
+
       if (response!=num_joueur){
           document.getElementsByClassName("joueur-actif")[0].style.display = "none";
           document.getElementsByClassName("joueur-actif-disabled")[0].style.display = "grid";

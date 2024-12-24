@@ -6,7 +6,8 @@
     rel="stylesheet"
     href="{{ url_for('static', filename='css/main.css') }}"
   />
-  <script src="{{ url_for('static', filename='js/scripts_main.js') }}"></script>
+
+  <script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
   <script src="{{ url_for('static', filename='js/jquery.js') }}"></script>
   <script src="{{ url_for('static', filename='js/online.js') }}"></script>
 
@@ -16,7 +17,7 @@
 {% endblock %}
 
 {% block content %}
-<main onload="load()">
+<main>
   <div class="espace-joueurs">
     <div class="joueur-actif" onmouseover="back()" id="jr">
       <!-- Espace du joueur 1 -->

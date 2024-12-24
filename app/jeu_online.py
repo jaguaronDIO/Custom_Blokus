@@ -175,15 +175,19 @@ def creer_partie_online(rouge_ia, vert_ia, jaune_ia, bleu_ia, couleur_hote, diff
     else:
         difficulte = 0
     
-    # Modification des pseudos des joueurs
+    try:
+        couleur_hote=int(couleur_hote)
+    except:
+        print("Erreur")
 
 
     # Id du joueur connecté
     idJ1 = session["id_joueur"]
 
-    creer_partie_bdd(db, id_partie, session["id_joueur"], difficulte, 1)
-    ajouter_joueur_partie(db, idJ1, id_partie, 1)
+    s, err = creer_partie_bdd(db, id_partie, session["id_joueur"], difficulte, 1)
+    ajouter_joueur_partie(db, idJ1, id_partie, couleur_hote)
 
     initialisation_pieces_joueur(db, id_partie, idJ1)
+    print("ch", couleur_hote)
 
-    return id_partie, difficulte, couleur_hote
+    return id_partie, couleur_hote, difficulte

@@ -17,12 +17,26 @@ href="{{ url_for('static', filename='css/choix_mode.css') }}"
 
   // Écouter les mises à jour des utilisateurs
   socket.on('maj_couleur', (couleurs_dispo) => {
-    document.getElementById("C1").style.display="none";
-    document.getElementById("C2").style.display="none";
-    document.getElementById("C3").style.display="none";
-    document.getElementById("C4").style.display="none";
+    console.log(couleurs_dispo)
+    let C1 = document.getElementById("C1");
+    let C2 = document.getElementById("C2");
+    let C3 = document.getElementById("C3");
+    let C4 = document.getElementById("C4");
+    if (C1){
+      C1.style.display="none";
+    }
+    if (C2){
+      C2.style.display="none";
+    }
+    if (C3){
+      C3.style.display="none";
+    }
+    if (C4){
+      C4.style.display="none";
+    }
 
     couleurs_dispo.forEach(couleur => {
+      console.log(couleur)
           document.getElementById("C"+couleur).style.display="inline";
       });
   });
@@ -30,7 +44,7 @@ href="{{ url_for('static', filename='css/choix_mode.css') }}"
 </script>
 {% endblock %}
 {% block header %}
-<div class="head-elements">Mode de jeu : {{mode}}</div>
+<div class="head-elements">Mode de jeu : {{modeDD}}</div>
 {% endblock %}
 
 {% block content %}

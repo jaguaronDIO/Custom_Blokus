@@ -12,7 +12,7 @@
 }
 
 /* Styles pour les ensembles de pièces des joueurs */
-.joueur-actif {
+.joueur-actif, .joueur-actif-disabled {
   grid-column: 1;
   grid-row: 1 / span 2;
   display: grid;
@@ -32,7 +32,9 @@
   justify-content: center;
   align-items: center;
 }
-
+.joueur-actif-disabled{
+  display: none;
+}
 .joueur-suivant {
   grid-column: 3;
   grid-row: 1 / span 2;

@@ -30,9 +30,15 @@ def choix_pseudo(pseudo):
     if pseudo == 1:
         session["id_joueur"] = "qwerty"
         session["pseudo"] = "7lox"
-    else:
+    elif pseudo == 2:
         session["id_joueur"]="azert"
         session["pseudo"] = "7low"
+    elif pseudo == 3:
+        session["id_joueur"]="azert3"
+        session["pseudo"] = "7low3"
+    elif pseudo == 4:
+        session["id_joueur"]="azert4"
+        session["pseudo"] = "7low4"
     return redirect("/")
 
 # ----------------------------------------------------------
@@ -167,13 +173,12 @@ def maj_tab():
     board = reconstituer_plateau(bdd, session["id_partie"])
     session["board"] = board
     session["board_avant"] = [cell.copy() for cell in board]
-    print(session["board"], session["joueur_online"])
     return jsonify(True)
 
 
 @app.route("/waiting/<string:id_partie>")
 def waiting(id_partie):
-    
+    session["id_partie"]=id_partie
     bdd = get_db()
 
     is_createur = False
@@ -185,9 +190,7 @@ def waiting(id_partie):
     couleurs_prises=couleurs_prises_partie(bdd, session["id_partie"])
     couleurs_dispo=[x for x in [1,2,3,4] if x not in couleurs_prises]
     session["couleurs_dispo"] = couleurs_dispo
-
-    print(session )
-    return render_template("waiting.html", couleurs_dispo=4-len(session["couleurs_dispo"]), pseudo=session["pseudo"], id_partie=session["id_partie"][:5], is_createur=is_createur)
+    return render_template("waiting.html", couleurs_dispo=4-len(session["couleurs_dispo"]), pseudo=session["pseudo"], id_partie=session["id_partie"][:5], id_partie_l = session["id_partie"], is_createur=is_createur)
 
 # Associe les IDs de socket à leurs utilisateurs
 @socketio.on('join_page')
@@ -226,8 +229,8 @@ def launch_online_game():
 
 @app.route("/get_online_player")
 def get_online_player():
-    print(type(session["joueur_online"]))
-    return jsonify(session["joueur_online"])
+    print((session["couleur"]))
+    return jsonify(session["couleur"])
 
 
 @app.route("/partie_online", methods=["POST", "GET"])
@@ -241,7 +244,7 @@ def partie_online():
     session["board"] = board
     session["board_avant"] = [cell.copy() for cell in board]
 
-    return render_template("online.html", game_id=session["id_partie"], tab=board, online=True)
+    return render_template("online.html", game_id=session["id_partie"], tab=board, online=True, pseudo=session["pseudo"])
 
 
 @socketio.on('place')
@@ -306,7 +309,7 @@ def deconnexion():
 def affichage_parties():
     """cette route permet d'afficher les parties d'un joueur"""
     L_infos_parties = traiter_donnees_liste_parties(session["mode"])
-    return render_template("affichage_parties.html", L_infos_parties=L_infos_parties , pseudo=session["pseudo"], mode=mode[session["mode"]])
+    return render_template("affichage_parties.html", L_infos_parties=L_infos_parties , pseudo=session["pseudo"], mode=session["mode"], modeD=mode[session["mode"]])
 
 @app.route("/supprimer_partie/<string:id_partie>")
 def supprimer_partie(id_partie):
@@ -356,7 +359,6 @@ def creer_partie():
 
     else:
         couleur_hote = request.form.get('couleur_hote')
-
         id_partie, couleur_hote, difficulte = creer_partie_online(rouge_ia, vert_ia, jaune_ia, bleu_ia, couleur_hote, difficulte)
         session["couleur"]=couleur_hote
         session["id_partie"]=id_partie
@@ -409,25 +411,29 @@ def rejoindre_partie(id_partie, couleur):
         if not(session["id_joueur"]):
             return "Erreur : vous n'êtes pas connecté"
         else:
-            session["couleurs_dispo"].remove(couleur)
-            ajouter_joueur_partie(bdd, session["id_joueur"], id_partie, couleur)
             session["id_partie"]=id_partie
+            ajouter_joueur_partie(bdd, session["id_joueur"], id_partie, couleur)
+            initialisation_pieces_joueur(bdd, session["id_partie"], session["id_joueur"])   
+            session["id_partie"]=id_partie
+            session["couleur"]=couleur
+
+            couleurs_prises=couleurs_prises_partie(bdd, session["id_partie"])
+            couleurs_dispo=[x for x in [1,2,3,4] if x not in couleurs_prises]
+            session["couleurs_dispo"] = couleurs_dispo
+
+            socketio.emit('maj_couleur', data=couleurs_dispo)
             return redirect("/waiting/"+id_partie)
 
 
-@socketio.on('choix_couleur')
-def maj_couleurs(data):
-    bdd = get_db()
-    couleur = data.get('couleur')
-    session["couleur"] = couleur
-    ajouter_joueur_partie(bdd, session["id_joueur"], session["id_partie"], couleur)    
-    couleurs_prises=couleurs_prises_partie(bdd, session["id_partie"])
-    couleurs_dispo=[x for x in [1,2,3,4] if x not in couleurs_prises]
-    session["couleurs_dispo"] = couleurs_dispo
-    socketio.emit('maj_couleur', data=couleurs_dispo)
+
+
+@app.route('/session')
+def get_session():
+    return jsonify({"session_data": session})
 
 
 # ----------------------------------------------------------
+
 
 @app.errorhandler(404) 
 def not_found(e): 

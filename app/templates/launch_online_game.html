@@ -11,7 +11,7 @@
             </select>
             <select name="game_id">
             {% for i in game_ids %}
-            <option value="{{i}}">{{i}}</option>
+            <option value="{{i}}">{{i[0]}}</option>
             {% endfor %}
             </select>
             <input type="submit">

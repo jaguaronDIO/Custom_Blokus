@@ -185,4 +185,6 @@ def createur_partie(bdd, id_partie:str)->str:
     """Renvoie le createur d'une partie"""
     c = bdd.cursor()
     c.execute("select createur from Parties WHERE id_partie = (?)", (id_partie,))
-    return c.fetchall()[0][0]
+    a= c.fetchall()
+    print(a)
+    return a[0][0]
