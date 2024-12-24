@@ -9,46 +9,47 @@ from time import *
 
 dic_piece = {}
 dic_plac = {
-    -1: [1],
-    -2: [2],
-    -3: [3],
-    -4: [4],
-    -5: [1, 2],
-    -6: [1, 3],
-    -7: [1, 4],
-    -8: [2, 3],
-    -9: [2, 4],
-    -10: [3, 4],
-    -11: [1, 2, 3],
-    -12: [2, 3, 4],
-    -13: [1, 3, 4],
-    -14: [1, 2, 4],
-    -15: [1, 2, 3, 4],
+    -1: (1,),
+    -2: (2,),
+    -3: (3,),
+    -4: (4,),
+    -5: (1, 2),
+    -6: (1, 3),
+    -7: (1, 4),
+    -8: (2, 3),
+    -9: (2, 4),
+    -10: (3, 4),
+    -11: (1, 2, 3),
+    -12: (2, 3, 4),
+    -13: (1, 3, 4),
+    -14: (1, 2, 4),
+    -15: (1, 2, 3, 4),
 }
 
 dic_plac_inv = {
-    [1]: -1,
-    [2]: -2,
-    [3]: -3,
-    [4]: -4,
-    [1, 2]: -5,
-    [1, 3]: -6,
-    [1, 4]: -7,
-    [2, 3]: -8,
-    [2, 4]: -9,
-    [3, 4]: -10,
-    [1, 2, 3]: -11,
-    [2, 3, 4]: -12,
-    [1, 3, 4]: -13,
-    [1, 2, 4]: -14,
-    [1, 2, 3, 4]: -15,
+    (): 0,
+    (1,): -1,
+    (2,): -2,
+    (3,): -3,
+    (4,): -4,
+    (1, 2): -5,
+    (1, 3): -6,
+    (1, 4): -7,
+    (2, 3): -8,
+    (2, 4): -9,
+    (3, 4): -10,
+    (1, 2, 3): -11,
+    (2, 3, 4): -12,
+    (1, 3, 4): -13,
+    (1, 2, 4): -14,
+    (1, 2, 3, 4): -15,
 }
 
 dic_plac_j = {
-    1: [-1, -5, -6, -7, -11, -13, -14, -15],
-    2: [-2, -5, -8, -9, -11, -12, -14, -15],
-    3: [-3, -6, -8, -10, -11, -12, -13, -15],
-    4: [-4, -7, -9, -10, -12, -13, -14, -15],
+    1: (-1, -5, -6, -7, -11, -13, -14, -15),
+    2: (-2, -5, -8, -9, -11, -12, -14, -15),
+    3: (-3, -6, -8, -10, -11, -12, -13, -15),
+    4: (-4, -7, -9, -10, -12, -13, -14, -15),
 }
 
 
@@ -86,10 +87,10 @@ def creer_plateau_vide_IA() -> ndarray:
         ndarray: plateau IA
     """
     plateau = zeros((20, 20), dtype=int)
-    plateau[0, 0] = -5
-    plateau[0, 19] = -5
-    plateau[19, 0] = -5
-    plateau[19, 19] = -5
+    plateau[0, 0] = -15
+    plateau[0, 19] = -15
+    plateau[19, 0] = -15
+    plateau[19, 19] = -15
     return plateau
 
 
@@ -111,9 +112,9 @@ def prochains_emplacements_joueur(joueur: int, plateau: ndarray):
             if not (verifier_regle2(plateau, y, x, joueur)) or not (
                 verifier_regle1(plateau, y, x, joueur)
             ):
-                lst_poss = dic_plac[plateau[x, y]].copy()
+                lst_poss = list(dic_plac[plateau[x, y]])
                 lst_poss.remove(joueur)
-                plateau[x, y] = dic_plac_inv[lst_poss]
+                plateau[x, y] = dic_plac_inv[tuple(lst_poss)]
 
 
 def placer_piece_IA(
@@ -154,11 +155,11 @@ def placer_piece_IA(
                         if plateau[a, b] == 0:
                             plateau[a, b] = -joueur
                         elif plateau[a, b] < 0:
-                            lst_joueur_poss = dic_plac[plateau[a, b]].copy()
+                            lst_joueur_poss = list(dic_plac[plateau[a, b]])
                             if joueur not in lst_joueur_poss:
                                 lst_joueur_poss.append(joueur)
                                 lst_joueur_poss.sort()
-                                plateau[a, b] = dic_plac_inv[lst_joueur_poss]
+                                plateau[a, b] = dic_plac_inv[tuple(lst_joueur_poss)]
 
     prochains_emplacements_joueur(joueur, plateau)
 
