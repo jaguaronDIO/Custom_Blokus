@@ -10,6 +10,16 @@ document.addEventListener("keypress", clavier); // lorsqu'une touche est pressé
 document.addEventListener("click", deselect); // lorsqu'on clique appelle deselect
 document.addEventListener("wheel", rotate); // lorqu'on fait rouler la molette appelle rotate
 
+$.ajax({
+  url: "/get_id_partie",
+  type: "GET",
+  contentType: "application/json;charset=UTF-8",
+  success: function (response) {
+    id_partie = response
+  },
+});
+
+
 function rotate() {
   // fais tourner une pièce en faisant rouler la molette
   if (orientation == 3) {
@@ -304,6 +314,8 @@ function updatePieces(pj1, pj2, pj3, pj4) {
 
 
 socket.on('change_tour', (data) => {
+  if (id_partie == data["id_partie"]){
+
   const goutteAudio = new Audio('static/sons/goutte.mp3');
 
       goutteAudio.currentTime = 0; 
@@ -331,4 +343,4 @@ socket.on('change_tour', (data) => {
 
       },
     });
-});
+}});

@@ -2,6 +2,7 @@
 {% block title %} Blokus - Waiting  {% endblock %}
 {% block head %}
 <script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
+<script src="{{ url_for('static', filename='js/jquery.js') }}"></script>
 
 
 {% endblock %}
@@ -12,21 +13,38 @@
   <main>
     <p id="nb_joueurs">Nombre de personnes :{{couleurs_dispo}}/4</p> 
     {% if is_createur %}
-    <p>x</p>
+    <button onclick="launch_game()">Launch</button>
     {% endif %}
     <a href="http://127.0.0.1:5000/rejoindre_partie/{{id_partie_l}}">http://127.0.0.1:5000/rejoindre_partie/{{id_partie_l}}</a>
   </main>
   <script>
     const socket = io();
-  
+    $.ajax({
+    url: "/get_id_partie",
+    type: "GET",
+    contentType: "application/json;charset=UTF-8",
+    success: function (response) {
+      id_partie = response
+    },
+    });
     // Rejoindre la page
     const nb_joueurs = document.getElementById('nb_joueurs');
     // Écouter les mises à jour des utilisateurs
-    socket.on('maj_couleur', (couleurs_dispo) => {
-            nb_joueurs.innerHTML = 'Nombre de personnes :'+(4-couleurs_dispo.length)+"/4"; // Vider la liste existante
+    socket.on('maj_couleur', (data) => {
+      console.log(id_partie);
+      //console.log(data["id_"])
+      if (id_partie == data["id_partie"]){
+            nb_joueurs.innerHTML = 'Nombre de personnes :'+(4-data["couleurs_dispo"].length)+"/4"; // Vider la liste existante
   
-    });
+    }});
+    function launch_game(){
+      socket.emit("launch_game");
+    }
+    socket.on('launch_game', (data) => {
+      if (id_partie == data){
+      location.href = "/partie_online";
   
+    }});
   </script> 
 {% endblock %}
 

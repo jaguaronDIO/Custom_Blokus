@@ -192,32 +192,7 @@ def waiting(id_partie):
     session["couleurs_dispo"] = couleurs_dispo
     return render_template("waiting.html", couleurs_dispo=4-len(session["couleurs_dispo"]), pseudo=session["pseudo"], id_partie=session["id_partie"][:5], id_partie_l = session["id_partie"], is_createur=is_createur)
 
-# Associe les IDs de socket à leurs utilisateurs
-@socketio.on('join_page')
-def join_page(data):
-    username = data.get('username')
 
-
-    users_in_page[page][sid] = username
-    user_sessions[sid] = page
-
-    join_room(page)
-    socketio.emit('update_users', list(users_in_page[page].values()), room=page)
-
-@socketio.on('disconnect')
-def handle_disconnect():
-    sid = request.sid  # Session ID de la connexion déconnectée
-    page = user_sessions.get(sid)
-
-    if page and sid in users_in_page.get(page, {}):
-        username = users_in_page[page].pop(sid, None)
-        if username:
-            print(f'{username} a quitté la page {page}')
-
-        socketio.emit('update_users', list(users_in_page[page].values()), room=page)
-
-    # Nettoyer la session de l'utilisateur
-    user_sessions.pop(sid, None)
 
 
 @app.route("/launch_online_game")
@@ -231,6 +206,10 @@ def launch_online_game():
 def get_online_player():
     print((session["couleur"]))
     return jsonify(session["couleur"])
+
+@app.route("/get_id_partie")
+def get_id_partie():
+    return jsonify(session["id_partie"])
 
 
 @app.route("/partie_online", methods=["POST", "GET"])
@@ -255,6 +234,7 @@ def place(data):
     session["board_avant"] = [cell.copy() for cell in board]
     pj1, pj2, pj3, pj4 = get_piece_local()
     data={
+        "id_partie": session["id_partie"],
         "tab":board,
         "pieces":{
             "pj1":pj1,
@@ -404,6 +384,7 @@ def rejoindre_partie(id_partie, couleur):
     if verifier_existence_joueur_partie(bdd, id_partie, session["id_joueur"]):
         return redirect("/waiting/"+id_partie)
     if not(couleur):
+        session["id_partie"] = id_partie
         return render_template("choix_couleur.html", id_partie=id_partie, couleurs_dispo=couleurs_dispo, mode=mode[session["mode"]], pseudo=session["pseudo"])
     if not(verifier_existence_partie(bdd, id_partie)):
         return "Erreur : La partie n'existe pas"
@@ -414,18 +395,19 @@ def rejoindre_partie(id_partie, couleur):
             session["id_partie"]=id_partie
             ajouter_joueur_partie(bdd, session["id_joueur"], id_partie, couleur)
             initialisation_pieces_joueur(bdd, session["id_partie"], session["id_joueur"])   
-            session["id_partie"]=id_partie
             session["couleur"]=couleur
 
             couleurs_prises=couleurs_prises_partie(bdd, session["id_partie"])
             couleurs_dispo=[x for x in [1,2,3,4] if x not in couleurs_prises]
             session["couleurs_dispo"] = couleurs_dispo
 
-            socketio.emit('maj_couleur', data=couleurs_dispo)
+            socketio.emit('maj_couleur', data={"couleurs_dispo" : couleurs_dispo, "id_partie":session["id_partie"]})
             return redirect("/waiting/"+id_partie)
 
 
-
+@socketio.on('launch_game')
+def launch_game():
+    socketio.emit("launch_game", data=session["id_partie"])
 
 @app.route('/session')
 def get_session():
