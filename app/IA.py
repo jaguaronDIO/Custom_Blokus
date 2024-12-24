@@ -701,7 +701,6 @@ def IA(
     placer_piece_IA(plateau_IA, piece, y, x, joueur, ancrage)
     plateau = plateau_IA.copy()
     plateau[plateau < 0] = 0
-    print(piece)
     return plateau_IA, plateau, False
 
 
@@ -718,42 +717,42 @@ if __name__ == "__main__":
     passer_tour3 = False
     passer_tour4 = False
 
-    plateau_IA, plateau, passer_tour1 = IA(plateau_IA, L_pieces_restantes, 1, True, 1)
+    plateau_IA, plateau, passer_tour1 = IA(plateau_IA, L_pieces_restantes, 1, True, 2)
     plateau_IA, plateau, passer_tour2 = IA(plateau_IA, L_pieces_restantes, 2, True, 2)
-    plateau_IA, plateau, passer_tour3 = IA(plateau_IA, L_pieces_restantes, 3, True, 3)
-    plateau_IA, plateau, passer_tour4 = IA(plateau_IA, L_pieces_restantes, 4, True, 4)
+    plateau_IA, plateau, passer_tour3 = IA(plateau_IA, L_pieces_restantes, 3, True, 2)
+    plateau_IA, plateau, passer_tour4 = IA(plateau_IA, L_pieces_restantes, 4, True, 2)
 
-    print(plateau)
+    # print(plateau)
 
     while not (passer_tour1 and passer_tour2 and passer_tour3 and passer_tour4):
-        a = perf_counter()
+        # a = perf_counter()
         plateau_IA, plateau, passer_tour1 = IA(
             plateau_IA, L_pieces_restantes, 1, False, 2
         )
         # print(plateau)
-        b = perf_counter()
-        print(b - a, 1)
-        a = perf_counter()
+        # b = perf_counter()
+        # print(b - a, 1)
+        # a = perf_counter()
         plateau_IA, plateau, passer_tour2 = IA(
-            plateau_IA, L_pieces_restantes, 2, False, 1
+            plateau_IA, L_pieces_restantes, 2, False, 2
         )
         # print(plateau)
-        b = perf_counter()
-        print(b - a, 2)
-        a = perf_counter()
+        # b = perf_counter()
+        # print(b - a, 2)
+        # a = perf_counter()
         plateau_IA, plateau, passer_tour3 = IA(
-            plateau_IA, L_pieces_restantes, 3, False, 1
+            plateau_IA, L_pieces_restantes, 3, False, 2
         )
-        b = perf_counter()
-        print(b - a, 3)
-        a = perf_counter()
+        # b = perf_counter()
+        # print(b - a, 3)
+        # a = perf_counter()
         plateau_IA, plateau, passer_tour4 = IA(
-            plateau_IA, L_pieces_restantes, 4, False, 1
+            plateau_IA, L_pieces_restantes, 4, False, 2
         )
-        b = perf_counter()
-        print(b - a, 4)
+        # b = perf_counter()
+        # print(b - a, 4)
         # print(plateau)
 
-    print("")
-    print(plateau)
-    print(score_fin_partie(L_pieces_restantes))
+    # print("")
+    # print(plateau)
+    print(sum(score_fin_partie(L_pieces_restantes)))
