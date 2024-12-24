@@ -306,6 +306,7 @@ def alpha_beta(
     joueur_actuel: int,
     alpha=-float("inf"),
     beta=float("inf"),
+    coeff_rand= 0
 ) -> tuple[tuple, int]:
     """Choisit le meilleur coup selon l'algorithme alpha beta pruning en fonction de la situation
 
@@ -354,6 +355,9 @@ def alpha_beta(
 
     coup_poss = possibiltes_placement_list(joueur_actuel, L_pieces_restantes, plateau)
 
+    plus_grande_piece = L_pieces_restantes[joueur_actuel - 1][0]
+    proba_pass = 0
+    
     if coup_poss == []:
         if joueur == joueur_actuel:
             return None, eval_situation(plateau, L_pieces_restantes, joueur)
@@ -390,10 +394,16 @@ def alpha_beta(
         val_meill_coup = float("inf")
 
     for coup in coup_poss:
-
+        
         if alpha >= beta:
             break
+        
         id_piece, (x, y), piece, ancrage = coup
+        
+        proba_pass = coeff_rand*(plus_grande_piece-id_piece)/plus_grande_piece
+        
+        if uniform(0, 1) < proba_pass:
+            break
 
         L_pieces_restantes[joueur_actuel - 1].remove(id_piece)
 
@@ -625,13 +635,22 @@ def IA(
                                  le deuxième correspond au plateau classique modifié par le coup de l'IA
                                  le booléen correspond à si l'IA passe son tour ou pas
     """
-    if difficulte == 1 or difficulte == 2:
+        
+    if difficulte == 1:
+        meill_coup, val_meill_coup = alpha_beta(
+            plateau_IA, joueur, 1, premier_coup, L_pieces_restantes, 2, joueur
+        )
+    elif difficulte == 2:
+        meill_coup, val_meill_coup = alpha_beta(
+            plateau_IA, joueur, 1, premier_coup, L_pieces_restantes, 2, joueur
+        )
+    elif difficulte == 3:
+        meill_coup, val_meill_coup = alpha_beta(
+            plateau_IA, joueur, 1, premier_coup, L_pieces_restantes, 3, joueur, coeff_rand=0.1
+        )
+    elif difficulte == 4:
         meill_coup, val_meill_coup = alpha_beta(
             plateau_IA, joueur, 1, premier_coup, L_pieces_restantes, 3, joueur
-        )
-    else:
-        meill_coup = monte_carlo(
-            plateau_IA, joueur, premier_coup, L_pieces_restantes, 1, 10
         )
 
     if meill_coup is None:
@@ -661,8 +680,8 @@ if __name__ == "__main__":
 
     plateau_IA, plateau, passer_tour1 = IA(plateau_IA, L_pieces_restantes, 1, True, 1)
     plateau_IA, plateau, passer_tour2 = IA(plateau_IA, L_pieces_restantes, 2, True, 2)
-    plateau_IA, plateau, passer_tour3 = IA(plateau_IA, L_pieces_restantes, 3, True, 1)
-    plateau_IA, plateau, passer_tour4 = IA(plateau_IA, L_pieces_restantes, 4, True, 1)
+    plateau_IA, plateau, passer_tour3 = IA(plateau_IA, L_pieces_restantes, 3, True, 3)
+    plateau_IA, plateau, passer_tour4 = IA(plateau_IA, L_pieces_restantes, 4, True, 4)
 
     print(plateau)
 
@@ -683,13 +702,13 @@ if __name__ == "__main__":
         print(b-a, 2)
         a = perf_counter()
         plateau_IA, plateau, passer_tour3 = IA(
-            plateau_IA, L_pieces_restantes, 3, False, 1
+            plateau_IA, L_pieces_restantes, 3, False, 3
         )
         b = perf_counter()
         print(b-a, 3)
         a = perf_counter()
         plateau_IA, plateau, passer_tour4 = IA(
-            plateau_IA, L_pieces_restantes, 4, False, 1
+            plateau_IA, L_pieces_restantes, 4, False, 4
         )
         b = perf_counter()
         print(b-a, 4)
