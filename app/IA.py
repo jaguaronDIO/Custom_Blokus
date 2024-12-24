@@ -231,9 +231,9 @@ def possibiltes_placement(
         list[tuple]: ensemble des coups possibles de la pièce id_piece du joueur joueur
     """
     endroits_placables = []
-    endroits_a_tester_joueur = where(plateau == -joueur)
-    endroits_a_tester_tous = where(plateau == -5)
-    endroits_a_tester = (endroits_a_tester_joueur, endroits_a_tester_tous)
+    endroits_a_tester = []
+    for e1 in dic_plac_j[joueur]:
+        endroits_a_tester.append(where(plateau == e1))
     for e in endroits_a_tester:
         for i in range(len(e[0])):
             x = e[0][i]
