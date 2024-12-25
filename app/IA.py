@@ -747,7 +747,7 @@ def IA(
             plateau_IA, joueur, 1, premier_coup, L_pieces_restantes, 2, joueur
         )
     elif difficulte == 3:
-        meill_coup = monte_carlo(plateau_IA, joueur, premier_coup, L_pieces_restantes, 4, 15
+        meill_coup = monte_carlo(plateau_IA, joueur, premier_coup, L_pieces_restantes, 4, 10
         )
     elif difficulte == 4:
         meill_coup, val_meill_coup = alpha_beta(
@@ -768,6 +768,8 @@ def IA(
 
 if __name__ == "__main__":
     """tests"""
+    
+    c = perf_counter()
 
     plateau_IA = creer_plateau_vide_IA()
     plateau = creer_plateau_vide()
@@ -818,3 +820,5 @@ if __name__ == "__main__":
     # print("")
     # print(plateau)
     print(score_fin_partie(L_pieces_restantes))
+    d = perf_counter()
+    print(d-c)
