@@ -821,6 +821,16 @@ def IA(
     return plateau_IA, plateau, False
 
 
+def init_IA() -> ndarray:
+    """Initialise une partie où il y a une ou des IA
+
+    Returns:
+        ndarray: plateau IA
+    """
+    plateau_IA = creer_plateau_vide_IA()
+    creer_pieces()
+    return plateau_IA
+
 if __name__ == "__main__":
     """tests"""
 
@@ -830,9 +840,9 @@ if __name__ == "__main__":
 
     for _ in range(it):
 
-        plateau_IA = creer_plateau_vide_IA()
+        plateau_IA = init_IA()
         plateau = creer_plateau_vide()
-        creer_pieces()
+        
         L_pieces_restantes = [[i for i in range(1, 22)] for p in range(4)]
 
         passer_tour1 = False
