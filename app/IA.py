@@ -373,19 +373,112 @@ def alpha_beta(
         L_pieces_restantes[joueur - 1].append(17)
         return meill_coup, val_meill_coup
 
-    coup_poss = possibiltes_placement_list(joueur_actuel, L_pieces_restantes, plateau)
+    meill_coup = None
+    if joueur_actuel == joueur:
+        val_meill_coup = -float("inf")
+    else:
+        val_meill_coup = float("inf")
 
-    if coup_poss == []:
-        if joueur == joueur_actuel:
-            return None, eval_situation(plateau, L_pieces_restantes, joueur)
-        else:
+    endroits_a_tester = []
+    for e1 in dic_plac_j[joueur]:
+        endroits_a_tester.append(where(plateau == e1))
+    L_pieces_restantes[joueur - 1].sort(
+        reverse=True
+    )  # on regarde d'bord les plus grandes pour que l'alpha beta puisse couper des branches au plus tôt possible
+    for e in endroits_a_tester:
+        if alpha >= beta:
+            break
+        for id_piece in L_pieces_restantes[joueur - 1]:
+            if alpha >= beta:
+                break
+            for i in range(len(e[0])):
+                if alpha >= beta:
+                    break
+                x = e[0][i]
+                y = e[1][i]
+                for piece in dic_piece[id_piece]:
+                    if alpha >= beta:
+                        break
+                    for i in range(len(piece)):
+                        if alpha >= beta:
+                            break
+                        for j in range(len(piece[i])):
+                            if alpha >= beta:
+                                break
+                            if piece[i][j] == 1:
+                                oui = placable(
+                                    plateau, y, x, joueur, piece, premier_coup, (i, j)
+                                )
+                                if oui:
+
+                                    coup = id_piece, (x, y), piece, (i, j)
+
+                                    L_pieces_restantes_copy = deepcopy(
+                                        L_pieces_restantes
+                                    )
+
+                                    L_pieces_restantes_copy[joueur_actuel - 1].remove(
+                                        id_piece
+                                    )
+
+                                    plateau_copy = plateau.copy()
+                                    placer_piece_IA(
+                                        plateau_copy,
+                                        piece,
+                                        y,
+                                        x,
+                                        joueur_actuel,
+                                        (i, j),
+                                    )
+
+                                    if joueur_actuel == 4:
+                                        val_coup_actuel = alpha_beta(
+                                            plateau_copy,
+                                            joueur,
+                                            profondeur + 1,
+                                            premier_coup,
+                                            L_pieces_restantes_copy,
+                                            profondeur_max,
+                                            1,
+                                            alpha,
+                                            beta,
+                                        )[1]
+                                    else:
+                                        val_coup_actuel = alpha_beta(
+                                            plateau_copy,
+                                            joueur,
+                                            profondeur + 1,
+                                            premier_coup,
+                                            L_pieces_restantes_copy,
+                                            profondeur_max,
+                                            joueur_actuel + 1,
+                                            alpha,
+                                            beta,
+                                        )[1]
+
+                                    if joueur_actuel == joueur:
+                                        if val_coup_actuel > alpha:
+                                            alpha = val_coup_actuel
+                                        if val_meill_coup < val_coup_actuel:
+                                            val_meill_coup = val_coup_actuel
+                                            meill_coup = coup
+                                    else:
+                                        if val_coup_actuel < beta:
+                                            beta = val_coup_actuel
+                                        if val_meill_coup > val_coup_actuel:
+                                            val_meill_coup = val_coup_actuel
+                                            meill_coup = coup
+
+                                    # L_pieces_restantes[joueur_actuel - 1].append(id_piece)
+    if meill_coup is None:
+        if joueur_actuel != joueur:
             if joueur_actuel == 4:
                 return alpha_beta(
-                    plateau,
+                    plateau_copy,
                     joueur,
                     profondeur + 1,
                     premier_coup,
-                    L_pieces_restantes,
+                    L_pieces_restantes_copy,
                     profondeur_max,
                     1,
                     alpha,
@@ -393,89 +486,18 @@ def alpha_beta(
                 )
             else:
                 return alpha_beta(
-                    plateau,
+                    plateau_copy,
                     joueur,
                     profondeur + 1,
                     premier_coup,
-                    L_pieces_restantes,
+                    L_pieces_restantes_copy,
                     profondeur_max,
                     joueur_actuel + 1,
                     alpha,
                     beta,
                 )
-
-    plus_grande_piece = L_pieces_restantes[joueur_actuel - 1][0]
-    proba_pass = 0
-
-    meill_coup = None
-    if joueur_actuel == joueur:
-        val_meill_coup = -float("inf")
-    else:
-        val_meill_coup = float("inf")
-
-    for coup in coup_poss:
-
-        if alpha >= beta:
-            break
-
-        id_piece, (x, y), piece, ancrage = coup
-
-        proba_pass = coeff_rand * (plus_grande_piece - id_piece) / plus_grande_piece
-
-        if uniform(0, 1) < proba_pass:
-            break
-
-        L_pieces_restantes[joueur_actuel - 1].remove(id_piece)
-
-        plateau_copy = plateau.copy()
-        placer_piece_IA(
-            plateau_copy,
-            piece,
-            y,
-            x,
-            joueur_actuel,
-            ancrage,
-        )
-
-        if joueur_actuel == 4:
-            val_coup_actuel = alpha_beta(
-                plateau_copy,
-                joueur,
-                profondeur + 1,
-                premier_coup,
-                L_pieces_restantes,
-                profondeur_max,
-                1,
-                alpha,
-                beta,
-            )[1]
         else:
-            val_coup_actuel = alpha_beta(
-                plateau_copy,
-                joueur,
-                profondeur + 1,
-                premier_coup,
-                L_pieces_restantes,
-                profondeur_max,
-                joueur_actuel + 1,
-                alpha,
-                beta,
-            )[1]
-
-        if joueur_actuel == joueur:
-            if val_coup_actuel > alpha:
-                alpha = val_coup_actuel
-            if val_meill_coup < val_coup_actuel:
-                val_meill_coup = val_coup_actuel
-                meill_coup = coup
-        else:
-            if val_coup_actuel < beta:
-                beta = val_coup_actuel
-            if val_meill_coup > val_coup_actuel:
-                val_meill_coup = val_coup_actuel
-                meill_coup = coup
-
-        L_pieces_restantes[joueur_actuel - 1].append(id_piece)
+            return None, eval_situation(plateau, L_pieces_restantes, joueur)
     return meill_coup, val_meill_coup
 
 
@@ -725,34 +747,34 @@ if __name__ == "__main__":
     # print(plateau)
 
     while not (passer_tour1 and passer_tour2 and passer_tour3 and passer_tour4):
-        # a = perf_counter()
+        a = perf_counter()
         plateau_IA, plateau, passer_tour1 = IA(
-            plateau_IA, L_pieces_restantes, 1, False, 2
+            plateau_IA, L_pieces_restantes, 1, False, 1
         )
         # print(plateau)
-        # b = perf_counter()
-        # print(b - a, 1)
-        # a = perf_counter()
+        b = perf_counter()
+        print(b - a, 1)
+        a = perf_counter()
         plateau_IA, plateau, passer_tour2 = IA(
             plateau_IA, L_pieces_restantes, 2, False, 2
         )
         # print(plateau)
-        # b = perf_counter()
-        # print(b - a, 2)
-        # a = perf_counter()
+        b = perf_counter()
+        print(b - a, 2)
+        a = perf_counter()
         plateau_IA, plateau, passer_tour3 = IA(
-            plateau_IA, L_pieces_restantes, 3, False, 2
+            plateau_IA, L_pieces_restantes, 3, False, 3
         )
-        # b = perf_counter()
-        # print(b - a, 3)
-        # a = perf_counter()
+        b = perf_counter()
+        print(b - a, 3)
+        a = perf_counter()
         plateau_IA, plateau, passer_tour4 = IA(
-            plateau_IA, L_pieces_restantes, 4, False, 2
+            plateau_IA, L_pieces_restantes, 4, False, 4
         )
-        # b = perf_counter()
-        # print(b - a, 4)
+        b = perf_counter()
+        print(b - a, 4)
         # print(plateau)
 
     # print("")
     # print(plateau)
-    print(sum(score_fin_partie(L_pieces_restantes)))
+    print(score_fin_partie(L_pieces_restantes))
