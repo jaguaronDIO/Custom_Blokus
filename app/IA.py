@@ -326,7 +326,6 @@ def alpha_beta(
     joueur_actuel: int,
     alpha=-float("inf"),
     beta=float("inf"),
-    coeff_rand=0,
 ) -> tuple[tuple, int]:
     """Choisit le meilleur coup selon l'algorithme alpha beta pruning en fonction de la situation
 
@@ -380,15 +379,15 @@ def alpha_beta(
         val_meill_coup = float("inf")
 
     endroits_a_tester = []
-    for e1 in dic_plac_j[joueur]:
+    for e1 in dic_plac_j[joueur_actuel]:
         endroits_a_tester.append(where(plateau == e1))
-    L_pieces_restantes[joueur - 1].sort(
+    L_pieces_restantes[joueur_actuel - 1].sort(
         reverse=True
-    )  # on regarde d'bord les plus grandes pour que l'alpha beta puisse couper des branches au plus tôt possible
+    )  # on regarde d'abord les plus grandes pour que l'alpha beta puisse couper des branches au plus tôt possible
     for e in endroits_a_tester:
         if alpha >= beta:
             break
-        for id_piece in L_pieces_restantes[joueur - 1]:
+        for id_piece in L_pieces_restantes[joueur_actuel - 1]:
             if alpha >= beta:
                 break
             for i in range(len(e[0])):
@@ -407,7 +406,13 @@ def alpha_beta(
                                 break
                             if piece[i][j] == 1:
                                 oui = placable(
-                                    plateau, y, x, joueur, piece, premier_coup, (i, j)
+                                    plateau,
+                                    y,
+                                    x,
+                                    joueur_actuel,
+                                    piece,
+                                    premier_coup,
+                                    (i, j),
                                 )
                                 if oui:
 
@@ -474,11 +479,11 @@ def alpha_beta(
         if joueur_actuel != joueur:
             if joueur_actuel == 4:
                 return alpha_beta(
-                    plateau_copy,
+                    plateau,
                     joueur,
                     profondeur + 1,
                     premier_coup,
-                    L_pieces_restantes_copy,
+                    L_pieces_restantes,
                     profondeur_max,
                     1,
                     alpha,
@@ -486,11 +491,11 @@ def alpha_beta(
                 )
             else:
                 return alpha_beta(
-                    plateau_copy,
+                    plateau,
                     joueur,
                     profondeur + 1,
                     premier_coup,
-                    L_pieces_restantes_copy,
+                    L_pieces_restantes,
                     profondeur_max,
                     joueur_actuel + 1,
                     alpha,
@@ -707,7 +712,6 @@ def IA(
             L_pieces_restantes,
             3,
             joueur,
-            coeff_rand=0.1,
         )
     elif difficulte == 4:
         meill_coup, val_meill_coup = alpha_beta(
