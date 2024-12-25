@@ -7,7 +7,7 @@ from memoization import *
 from copy import *
 from time import *
 
-dic_piece = {}
+dic_piece = {} 
 dic_plac = {
     -1: (1,),
     -2: (2,),
@@ -512,9 +512,21 @@ def monte_carlo(
     premier_coup: bool,
     L_pieces_restantes: list[list[int]],
     max_profondeur: int,
-    simulations,
+    simulations : int,
 ) -> tuple[tuple, int]:
-    """Choisit le meilleur coup selon l'algorithme de Monte Carlo"""
+    """Calcule le meilleur coup selon l'algorithme de Monte Carlo
+
+    Args:
+        plateau (ndarray): plateau IA
+        joueur (int): numéro du joueur
+        premier_coup (bool): vaut True si c'est le premier coup False sinon
+        L_pieces_restantes (list[list[int]]): liste contenant quatres liste d'entiers correspondant chacune aux id_pieces restant pour chaque joueur
+        max_profondeur (int): profondeur maximale à atteindre dans les simulations
+        simulations (int): nombre de simulations à effectuer pour chaque coup placé
+
+    Returns:
+        tuple[tuple, int]: meilleur coup selon cette IA
+    """
     if premier_coup:
         coup_poss = possibiltes_placement(joueur, 17, plateau, premier_coup)
         L_pieces_restantes[joueur - 1].remove(17)
@@ -577,8 +589,17 @@ def simulation(
     joueur: int,
     max_profondeur: int,
 ) -> int:
-    """Simule une partie aléatoire depuis la position actuelle"""
+    """Simule une partie jusqu'à la profondeur (dans le sens des appels récursifs) maxprofondeur
 
+    Args:
+        plateau (ndarray): plateau IA
+        L_pieces_restantes (list[list[int]]): liste contenant quatres liste d'entiers correspondant chacune aux id_pieces restant pour chaque joueur
+        joueur (int): numéro du joueur
+        max_profondeur (int): profonseur maximale à atteindre
+
+    Returns:
+        int: évaluation de la situation pour le joueur joueur à la fin de la simulation
+    """
     # Il est préférable de simuler le jeu en suivant des règles simplifiées
     # (les choix sont faits au hasard, mais l'état du plateau doit évoluer en conséquence)
     if joueur == 4:
@@ -658,7 +679,16 @@ def simulation(
     return eval_situation(plateau, L_pieces_restantes, joueur)
 
 
-def score_fin_partie(L_pieces_restantes: list[list[int]]) -> int:
+def score_fin_partie(L_pieces_restantes: list[list[int]]) -> list[int]:
+    """Calcule le score de fin de partie sans prendre en compte le petit carré
+
+    Args:
+        L_pieces_restantes (list[list[int]]): liste contenant quatres liste d'entiers correspondant chacune aux id_pieces restant pour chaque joueur
+
+    Returns: 
+        list[int] : liste des scores de chaque joueur
+        
+    """
     score = [0, 0, 0, 0]
     for j in range(4):
         if L_pieces_restantes[j - 1] == []:
@@ -676,6 +706,17 @@ def possibiltes_placement_list(
     plateau: ndarray,
     premier_coup=False,
 ) -> list[tuple]:
+    """calcule l'ensemble des coup possibles à partir d'une situation
+
+    Args:
+        joueur (int): numéro de joueur
+        L_pieces_restantes (list[list[int]]): liste contenant quatres liste d'entiers correspondant chacune aux id_pieces restant pour chaque joueur
+        plateau (ndarray): plateau IA
+        premier_coup (bool, optional): vaut True si c'est le premier coup False sinon. Defaults to False.
+
+    Returns:
+        list[tuple]: _description_
+    """
 
     endroits_placables = []
     endroits_a_tester = []
@@ -709,7 +750,19 @@ def aleatoire(
     joueur: int,
     premier_coup: bool,
     L_pieces_restantes: list[list[int]],
-):
+) -> tuple:
+    """IA aléatoire
+
+    Args:
+        plateau (ndarray): plateau IA
+        joueur (int): numéro du joueur
+        premier_coup (bool): vaut True si c'est le premier coup False sinon
+        L_pieces_restantes (list[list[int]]): liste contenant quatres liste d'entiers correspondant chacune aux id_pieces restant pour chaque joueur
+
+    Returns:
+        tuple: coup choisi aléatoirement
+    """
+
     coups_poss = possibiltes_placement_list(
         joueur, L_pieces_restantes, plateau, premier_coup
     )
@@ -733,6 +786,7 @@ def IA(
         par exemple L_pieces_restantes[0] renvoie la liste des id_pieces restant au joueur 1
         joueur (int): numéro du joueur
         premier_coup (bool): vaut True si c'est le premier coup False sinon
+        difficulte (int) : choisit l'IA qui va être jouée
 
     Returns:
         tuple[ndarray, ndarray, bool]: le premier array du tuple correspond au plateau_IA modifié par le coup de l'IA
@@ -787,17 +841,22 @@ if __name__ == "__main__":
         passer_tour3 = False
         passer_tour4 = False
 
+        difficulte1 = 1
+        difficulte2 = 1
+        difficulte3 = 1
+        difficulte4 = 1
+
         plateau_IA, plateau, passer_tour1 = IA(
-            plateau_IA, L_pieces_restantes, 1, True, 1
+            plateau_IA, L_pieces_restantes, 1, True, difficulte1
         )
         plateau_IA, plateau, passer_tour2 = IA(
-            plateau_IA, L_pieces_restantes, 2, True, 2
+            plateau_IA, L_pieces_restantes, 2, True, difficulte2
         )
         plateau_IA, plateau, passer_tour3 = IA(
-            plateau_IA, L_pieces_restantes, 3, True, 1
+            plateau_IA, L_pieces_restantes, 3, True, difficulte3
         )
         plateau_IA, plateau, passer_tour4 = IA(
-            plateau_IA, L_pieces_restantes, 4, True, 1
+            plateau_IA, L_pieces_restantes, 4, True, difficulte4
         )
 
         # print(plateau)
@@ -805,27 +864,27 @@ if __name__ == "__main__":
         while not (passer_tour1 and passer_tour2 and passer_tour3 and passer_tour4):
             a = perf_counter()
             plateau_IA, plateau, passer_tour1 = IA(
-                plateau_IA, L_pieces_restantes, 1, False, 1
+                plateau_IA, L_pieces_restantes, 1, False, difficulte1
             )
             # print(plateau)
             # b = perf_counter()
             # print(b - a, 1)
             # a = perf_counter()
             plateau_IA, plateau, passer_tour2 = IA(
-                plateau_IA, L_pieces_restantes, 2, False, 4
+                plateau_IA, L_pieces_restantes, 2, False, difficulte2
             )
             # print(plateau)
             # b = perf_counter()
             # print(b - a, 2)
             # a = perf_counter()
             plateau_IA, plateau, passer_tour3 = IA(
-                plateau_IA, L_pieces_restantes, 3, False, 1
+                plateau_IA, L_pieces_restantes, 3, False, difficulte3
             )
             # b = perf_counter()
             # print(b - a, 3)
             # a = perf_counter()
             plateau_IA, plateau, passer_tour4 = IA(
-                plateau_IA, L_pieces_restantes, 4, False, 1
+                plateau_IA, L_pieces_restantes, 4, False, difficulte4
             )
             # b = perf_counter()
             # print(b - a, 4)
@@ -836,4 +895,5 @@ if __name__ == "__main__":
         score_moy += array(score_fin_partie(L_pieces_restantes))
         # d = perf_counter()
         # print(d - c)
-    print(score_moy/it)
+    print(plateau)
+    print(score_moy / it)
