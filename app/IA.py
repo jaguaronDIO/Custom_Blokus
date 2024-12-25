@@ -7,7 +7,10 @@ from memoization import *
 from copy import *
 from time import *
 
-dic_piece = {} 
+dic_piece = {}  # stockera les différentes configurations possible de chaque pièce
+
+# les dictonnaires suivants servent à comprendre quels joueurs peuvent placer une pièce à partir d'une case
+# ayant un numéro négatif sur la plateau IA
 dic_plac = {
     -1: (1,),
     -2: (2,),
@@ -148,8 +151,9 @@ def placer_piece_IA(
                     (y + i_ancrage - 1, x + j_ancrage + 1),
                     (y + i_ancrage + 1, x + j_ancrage - 1),
                     (y + i_ancrage + 1, x + j_ancrage + 1),
-                ]  # liste des 4 positions à vérifier (coins)
-                for pos in L_pos_verif:
+                ]  # liste des 4 positions où on pourra peut-être placer une pièce ensuite (coins)
+                for pos in L_pos_verif: # toute cette partie s'occupe de mettre à jour le plateau IA pour savoir 
+                                        # qui peut placer ces pièces autour de la pièce qu'on est en train de placer
                     a, b = pos
                     if a >= 0 and a < 20 and b >= 0 and b < 20:
                         if plateau[a, b] == 0:
@@ -161,7 +165,7 @@ def placer_piece_IA(
                                 lst_joueur_poss.sort()
                                 plateau[a, b] = dic_plac_inv[tuple(lst_joueur_poss)]
 
-    prochains_emplacements_joueur(joueur, plateau)
+    prochains_emplacements_joueur(joueur, plateau) # affine les endroits ou on peut placer ces pièces
 
 
 def placable(
@@ -240,9 +244,9 @@ def possibiltes_placement(
             x = e[0][i]
             y = e[1][i]
             for piece in dic_piece[id_piece]:
-                for i in range(len(piece)):
-                    for j in range(len(piece[i])):
-                        if piece[i][j] == 1:
+                for i in range(len(piece)): # pour tous les ancrages possibles
+                    for j in range(len(piece[i])): # pour tous les ancrages possibles
+                        if piece[i][j] == 1: # pour tous les ancrages possibles
                             oui = placable(
                                 plateau, y, x, joueur, piece, premier_coup, (i, j)
                             )
@@ -349,7 +353,7 @@ def alpha_beta(
 
         return (), e
 
-    if premier_coup:
+    if premier_coup: # le premier coup est hardcodé vu que c'est celui qui a la meilleure évaluation au début
         coup_poss = possibiltes_placement(joueur, 17, plateau, premier_coup)
         L_pieces_restantes[joueur - 1].remove(17)
         val_meill_coup = -float("inf")
@@ -414,7 +418,7 @@ def alpha_beta(
                                     premier_coup,
                                     (i, j),
                                 )
-                                if oui:
+                                if oui: #on vérifie si le coup est possible et on teste le coup
 
                                     coup = id_piece, (x, y), piece, (i, j)
 
@@ -461,22 +465,21 @@ def alpha_beta(
                                             beta,
                                         )[1]
 
-                                    if joueur_actuel == joueur:
+                                    if joueur_actuel == joueur: # si on est le joueur qui nous intéresse on devient maximiseur
                                         if val_coup_actuel > alpha:
                                             alpha = val_coup_actuel
                                         if val_meill_coup < val_coup_actuel:
                                             val_meill_coup = val_coup_actuel
                                             meill_coup = coup
-                                    else:
+                                    else: # sinon on est minimiseur
                                         if val_coup_actuel < beta:
                                             beta = val_coup_actuel
                                         if val_meill_coup > val_coup_actuel:
                                             val_meill_coup = val_coup_actuel
                                             meill_coup = coup
 
-                                    # L_pieces_restantes[joueur_actuel - 1].append(id_piece)
-    if meill_coup is None:
-        if joueur_actuel != joueur:
+    if meill_coup is None: # si le joueur actuel ne peut plus jouer
+        if joueur_actuel != joueur: # si c'est un autre joueur que celui qui nous intéresse on passe sont tour
             if joueur_actuel == 4:
                 return alpha_beta(
                     plateau,
@@ -501,7 +504,7 @@ def alpha_beta(
                     alpha,
                     beta,
                 )
-        else:
+        else: # sinon il ne sert plus à rien de continuer on s'arrête ici
             return None, eval_situation(plateau, L_pieces_restantes, joueur)
     return meill_coup, val_meill_coup
 
@@ -512,7 +515,7 @@ def monte_carlo(
     premier_coup: bool,
     L_pieces_restantes: list[list[int]],
     max_profondeur: int,
-    simulations : int,
+    simulations: int,
 ) -> tuple[tuple, int]:
     """Calcule le meilleur coup selon l'algorithme de Monte Carlo
 
@@ -527,8 +530,8 @@ def monte_carlo(
     Returns:
         tuple[tuple, int]: meilleur coup selon cette IA
     """
-    if premier_coup:
-        coup_poss = possibiltes_placement(joueur, 17, plateau, premier_coup)
+    if premier_coup: # le premier coup est hardcodé vu que c'est celui qui a la meilleure évaluation au début
+        coup_poss = possibiltes_placement(joueur, 17, plateau, premier_coup) 
         L_pieces_restantes[joueur - 1].remove(17)
         val_meill_coup = -float("inf")
         meill_coup = None
@@ -550,7 +553,9 @@ def monte_carlo(
         L_pieces_restantes[joueur - 1].append(17)
         return meill_coup
 
-    coup_poss = possibiltes_placement_list(joueur, L_pieces_restantes, plateau)
+    coup_poss = possibiltes_placement_list(joueur, L_pieces_restantes, plateau) # il ne sert à rien de calculer les coups
+                                                                                # possibles au fur et à mesure comme dans l'alpha beta
+                                                                                # car de toute les façons on va tous les tester
 
     meill_coup = None
     val_meill_coup = -float("inf")
@@ -560,7 +565,8 @@ def monte_carlo(
         score_total = 0
         for _ in range(simulations):
             plateau_copy = plateau.copy()
-            L_pieces_restantes_copy = deepcopy(L_pieces_restantes)
+            L_pieces_restantes_copy = deepcopy(L_pieces_restantes) # fais une copie en prenant compte le fait que c'est
+                                                                   # un tableau de tableaux
             placer_piece_IA(
                 plateau_copy,
                 piece,
@@ -600,27 +606,26 @@ def simulation(
     Returns:
         int: évaluation de la situation pour le joueur joueur à la fin de la simulation
     """
-    # Il est préférable de simuler le jeu en suivant des règles simplifiées
-    # (les choix sont faits au hasard, mais l'état du plateau doit évoluer en conséquence)
-    if joueur == 4:
+    
+    if joueur == 4: # on passe au joueur suivant on a déja joué notre coup avant
         joueur_actuel = 1
     else:
         joueur_actuel = joueur + 1
     joueur_passe = [False, False, False, False]
     for _ in range(max_profondeur):
-        if joueur_passe[0] and joueur_passe[1] and joueur_passe[2] and joueur_passe[3]:
+        if joueur_passe[0] and joueur_passe[1] and joueur_passe[2] and joueur_passe[3]: # si c'est une fin de partie on arrête la simualation
             break
-        if not joueur_passe[joueur_actuel - 1]:
+        if not joueur_passe[joueur_actuel - 1]: # si le joueur actuel peut encore jouer
 
             endroits_a_tester = []
             for e1 in dic_plac_j[joueur_actuel]:
                 endroits_a_tester.append(where(plateau == e1))
 
-            shuffle(L_pieces_restantes[joueur_actuel - 1])  # simule le choix aléatoire
+            shuffle(L_pieces_restantes[joueur_actuel - 1])  # simule le choix de pièce aléatoire
 
             passer_j_suiv = False
 
-            for e in endroits_a_tester:
+            for e in endroits_a_tester: # vu que le plateau est déja mélangé aléatoirement il suffit de jouer le premier coup possible en suivant l'ordre des pièces du tableau en question
                 if passer_j_suiv:
                     break
                 for id_piece in L_pieces_restantes[joueur_actuel - 1]:
@@ -664,18 +669,16 @@ def simulation(
                                                 joueur_actuel - 1
                                             ].remove(id_piece)
 
-                                            passer_j_suiv = True
+                                            passer_j_suiv = True # lorsqu'on a trouvé un coup applicable on arrête d'en chercher, on l'applique et on passe au joueur suivant
 
         if not (passer_j_suiv):
             joueur_passe[joueur_actuel - 1] = True
 
-            # Passer au joueur suivant
-        if joueur_actuel == 4:
+        if joueur_actuel == 4: # Passage au joueur suivant
             joueur_actuel = 1
         else:
             joueur_actuel += 1
 
-    # Retourner l'évaluation de l'état du plateau après simulation
     return eval_situation(plateau, L_pieces_restantes, joueur)
 
 
@@ -685,9 +688,9 @@ def score_fin_partie(L_pieces_restantes: list[list[int]]) -> list[int]:
     Args:
         L_pieces_restantes (list[list[int]]): liste contenant quatres liste d'entiers correspondant chacune aux id_pieces restant pour chaque joueur
 
-    Returns: 
+    Returns:
         list[int] : liste des scores de chaque joueur
-        
+
     """
     score = [0, 0, 0, 0]
     for j in range(4):
@@ -722,9 +725,6 @@ def possibiltes_placement_list(
     endroits_a_tester = []
     for e1 in dic_plac_j[joueur]:
         endroits_a_tester.append(where(plateau == e1))
-    L_pieces_restantes[joueur - 1].sort(
-        reverse=True
-    )  # on regarde d'bord les plus grandes pour que l'alpha beta puisse couper des branches au plus tôt possible
     for e in endroits_a_tester:
         for id_piece in L_pieces_restantes[joueur - 1]:
             for i in range(len(e[0])):
@@ -824,8 +824,7 @@ def IA(
 if __name__ == "__main__":
     """tests"""
 
-    # c = perf_counter()
-    it = 1
+    it = 1 # nombre de simulations de parties IA vs IA que vous voulez (attention les IA associées aux difficultés 3 et 4 sont longues)
 
     score_moy = array([0, 0, 0, 0])
 
@@ -842,9 +841,9 @@ if __name__ == "__main__":
         passer_tour4 = False
 
         difficulte1 = 1
-        difficulte2 = 1
-        difficulte3 = 1
-        difficulte4 = 1
+        difficulte2 = 2
+        difficulte3 = 3
+        difficulte4 = 4
 
         plateau_IA, plateau, passer_tour1 = IA(
             plateau_IA, L_pieces_restantes, 1, True, difficulte1
@@ -859,41 +858,25 @@ if __name__ == "__main__":
             plateau_IA, L_pieces_restantes, 4, True, difficulte4
         )
 
-        # print(plateau)
-
         while not (passer_tour1 and passer_tour2 and passer_tour3 and passer_tour4):
             a = perf_counter()
             plateau_IA, plateau, passer_tour1 = IA(
                 plateau_IA, L_pieces_restantes, 1, False, difficulte1
             )
-            # print(plateau)
-            # b = perf_counter()
-            # print(b - a, 1)
-            # a = perf_counter()
+
             plateau_IA, plateau, passer_tour2 = IA(
                 plateau_IA, L_pieces_restantes, 2, False, difficulte2
             )
-            # print(plateau)
-            # b = perf_counter()
-            # print(b - a, 2)
-            # a = perf_counter()
+
             plateau_IA, plateau, passer_tour3 = IA(
                 plateau_IA, L_pieces_restantes, 3, False, difficulte3
             )
-            # b = perf_counter()
-            # print(b - a, 3)
-            # a = perf_counter()
+
             plateau_IA, plateau, passer_tour4 = IA(
                 plateau_IA, L_pieces_restantes, 4, False, difficulte4
             )
-            # b = perf_counter()
-            # print(b - a, 4)
-            # print(plateau)
 
-        # print("")
-        # print(plateau)
         score_moy += array(score_fin_partie(L_pieces_restantes))
-        # d = perf_counter()
-        # print(d - c)
+
     print(plateau)
     print(score_moy / it)
