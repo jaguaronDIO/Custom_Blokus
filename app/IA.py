@@ -590,20 +590,63 @@ def simulation(
         if joueur_passe[0] and joueur_passe[1] and joueur_passe[2] and joueur_passe[3]:
             break
         if not joueur_passe[joueur_actuel - 1]:
-            coup_possibles = possibiltes_placement_list(
-                joueur_actuel, L_pieces_restantes, plateau
-            )
-            if coup_possibles == []:
-                joueur_passe[joueur_actuel - 1] = True
-            else:
 
-                # Choisir un coup aléatoire parmi les coups possibles
-                coup = choice(coup_possibles)
+            endroits_a_tester = []
+            for e1 in dic_plac_j[joueur_actuel]:
+                endroits_a_tester.append(where(plateau == e1))
 
-                id_piece, (x, y), piece, ancrage = coup
+            shuffle(L_pieces_restantes[joueur_actuel - 1])  # simule le choix aléatoire
 
-                placer_piece_IA(plateau, piece, y, x, joueur_actuel, ancrage)
-                L_pieces_restantes[joueur_actuel - 1].remove(id_piece)
+            passer_j_suiv = False
+
+            for e in endroits_a_tester:
+                if passer_j_suiv:
+                    break
+                for id_piece in L_pieces_restantes[joueur_actuel - 1]:
+                    if passer_j_suiv:
+                        break
+                    for i in range(len(e[0])):
+                        if passer_j_suiv:
+                            break
+                        x = e[0][i]
+                        y = e[1][i]
+                        for piece in dic_piece[id_piece]:
+                            if passer_j_suiv:
+                                break
+                            for i in range(len(piece)):
+                                if passer_j_suiv:
+                                    break
+                                for j in range(len(piece[i])):
+                                    if passer_j_suiv:
+                                        break
+                                    if piece[i][j] == 1:
+                                        oui = placable(
+                                            plateau,
+                                            y,
+                                            x,
+                                            joueur_actuel,
+                                            piece,
+                                            False,
+                                            (i, j),
+                                        )
+                                        if oui:
+
+                                            placer_piece_IA(
+                                                plateau,
+                                                piece,
+                                                y,
+                                                x,
+                                                joueur_actuel,
+                                                (i, j),
+                                            )
+                                            L_pieces_restantes[
+                                                joueur_actuel - 1
+                                            ].remove(id_piece)
+
+                                            passer_j_suiv = True
+
+        if not (passer_j_suiv):
+            joueur_passe[joueur_actuel - 1] = True
 
             # Passer au joueur suivant
         if joueur_actuel == 4:
@@ -611,7 +654,7 @@ def simulation(
         else:
             joueur_actuel += 1
 
-    # Retourner l'évaluation de l'état du plateau final (par exemple, basé sur les scores)
+    # Retourner l'évaluation de l'état du plateau après simulation
     return eval_situation(plateau, L_pieces_restantes, joueur)
 
 
@@ -704,14 +747,7 @@ def IA(
             plateau_IA, joueur, 1, premier_coup, L_pieces_restantes, 2, joueur
         )
     elif difficulte == 3:
-        meill_coup, val_meill_coup = alpha_beta(
-            plateau_IA,
-            joueur,
-            1,
-            premier_coup,
-            L_pieces_restantes,
-            3,
-            joueur,
+        meill_coup = monte_carlo(plateau, joueur, premier_coup, L_pieces_restantes, 2, 10
         )
     elif difficulte == 4:
         meill_coup, val_meill_coup = alpha_beta(
