@@ -512,7 +512,7 @@ def monte_carlo(
     premier_coup: bool,
     L_pieces_restantes: list[list[int]],
     max_profondeur: int,
-    simulations: int = 10,
+    simulations,
 ) -> tuple[tuple, int]:
     """Choisit le meilleur coup selon l'algorithme de Monte Carlo"""
     if premier_coup:
@@ -747,7 +747,7 @@ def IA(
             plateau_IA, joueur, 1, premier_coup, L_pieces_restantes, 2, joueur
         )
     elif difficulte == 3:
-        meill_coup = monte_carlo(plateau, joueur, premier_coup, L_pieces_restantes, 2, 10
+        meill_coup = monte_carlo(plateau_IA, joueur, premier_coup, L_pieces_restantes, 4, 15
         )
     elif difficulte == 4:
         meill_coup, val_meill_coup = alpha_beta(
