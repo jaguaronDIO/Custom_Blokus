@@ -747,11 +747,12 @@ def IA(
             plateau_IA, joueur, 1, premier_coup, L_pieces_restantes, 2, joueur
         )
     elif difficulte == 3:
-        meill_coup = monte_carlo(plateau_IA, joueur, premier_coup, L_pieces_restantes, 4, 10
-        )
-    elif difficulte == 4:
         meill_coup, val_meill_coup = alpha_beta(
             plateau_IA, joueur, 1, premier_coup, L_pieces_restantes, 3, joueur
+        )
+    elif difficulte == 4:
+        meill_coup = monte_carlo(
+            plateau_IA, joueur, premier_coup, L_pieces_restantes, 4, 10
         )
 
     if meill_coup is None:
@@ -768,57 +769,71 @@ def IA(
 
 if __name__ == "__main__":
     """tests"""
-    
-    c = perf_counter()
 
-    plateau_IA = creer_plateau_vide_IA()
-    plateau = creer_plateau_vide()
-    creer_pieces()
-    L_pieces_restantes = [[i for i in range(1, 22)] for p in range(4)]
+    # c = perf_counter()
+    it = 1
 
-    passer_tour1 = False
-    passer_tour2 = False
-    passer_tour3 = False
-    passer_tour4 = False
+    score_moy = array([0, 0, 0, 0])
 
-    plateau_IA, plateau, passer_tour1 = IA(plateau_IA, L_pieces_restantes, 1, True, 2)
-    plateau_IA, plateau, passer_tour2 = IA(plateau_IA, L_pieces_restantes, 2, True, 2)
-    plateau_IA, plateau, passer_tour3 = IA(plateau_IA, L_pieces_restantes, 3, True, 2)
-    plateau_IA, plateau, passer_tour4 = IA(plateau_IA, L_pieces_restantes, 4, True, 2)
+    for _ in range(it):
 
-    # print(plateau)
+        plateau_IA = creer_plateau_vide_IA()
+        plateau = creer_plateau_vide()
+        creer_pieces()
+        L_pieces_restantes = [[i for i in range(1, 22)] for p in range(4)]
 
-    while not (passer_tour1 and passer_tour2 and passer_tour3 and passer_tour4):
-        a = perf_counter()
+        passer_tour1 = False
+        passer_tour2 = False
+        passer_tour3 = False
+        passer_tour4 = False
+
         plateau_IA, plateau, passer_tour1 = IA(
-            plateau_IA, L_pieces_restantes, 1, False, 1
+            plateau_IA, L_pieces_restantes, 1, True, 1
         )
-        # print(plateau)
-        b = perf_counter()
-        print(b - a, 1)
-        a = perf_counter()
         plateau_IA, plateau, passer_tour2 = IA(
-            plateau_IA, L_pieces_restantes, 2, False, 2
+            plateau_IA, L_pieces_restantes, 2, True, 2
         )
-        # print(plateau)
-        b = perf_counter()
-        print(b - a, 2)
-        a = perf_counter()
         plateau_IA, plateau, passer_tour3 = IA(
-            plateau_IA, L_pieces_restantes, 3, False, 3
+            plateau_IA, L_pieces_restantes, 3, True, 1
         )
-        b = perf_counter()
-        print(b - a, 3)
-        a = perf_counter()
         plateau_IA, plateau, passer_tour4 = IA(
-            plateau_IA, L_pieces_restantes, 4, False, 4
+            plateau_IA, L_pieces_restantes, 4, True, 1
         )
-        b = perf_counter()
-        print(b - a, 4)
+
         # print(plateau)
 
-    # print("")
-    # print(plateau)
-    print(score_fin_partie(L_pieces_restantes))
-    d = perf_counter()
-    print(d-c)
+        while not (passer_tour1 and passer_tour2 and passer_tour3 and passer_tour4):
+            a = perf_counter()
+            plateau_IA, plateau, passer_tour1 = IA(
+                plateau_IA, L_pieces_restantes, 1, False, 1
+            )
+            # print(plateau)
+            # b = perf_counter()
+            # print(b - a, 1)
+            # a = perf_counter()
+            plateau_IA, plateau, passer_tour2 = IA(
+                plateau_IA, L_pieces_restantes, 2, False, 4
+            )
+            # print(plateau)
+            # b = perf_counter()
+            # print(b - a, 2)
+            # a = perf_counter()
+            plateau_IA, plateau, passer_tour3 = IA(
+                plateau_IA, L_pieces_restantes, 3, False, 1
+            )
+            # b = perf_counter()
+            # print(b - a, 3)
+            # a = perf_counter()
+            plateau_IA, plateau, passer_tour4 = IA(
+                plateau_IA, L_pieces_restantes, 4, False, 1
+            )
+            # b = perf_counter()
+            # print(b - a, 4)
+            # print(plateau)
+
+        # print("")
+        # print(plateau)
+        score_moy += array(score_fin_partie(L_pieces_restantes))
+        # d = perf_counter()
+        # print(d - c)
+    print(score_moy/it)
