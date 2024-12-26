@@ -34,9 +34,10 @@ def main():
     try:
         session["id_joueur"]
         session["pseudo"]
-        return render_template("accueil.html", pseudo=session["pseudo"])
+        session["niveau"]
+        return render_template("accueil.html", pseudo=session["pseudo"], niveau=session["niveau"])
     except:
-        return "mettre la page de connexion"
+        return render_template("connexion.html")
 
 
 @app.errorhandler(404)

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <title>Blokus - Inscription</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="{{ url_for('static', filename='images/blokus.png') }}"
+    />
+    <link rel="stylesheet", href="{{url_for('static', filename='css/connexion_inscription.css') }}" >
+  </head>
+  <body>
+    <header class="head">
+    </header>
+    <form method="POST" action="/inscription">
+        <div class="input-group">
+            <input type="text" name="pseudo" id="pseudo" placeholder="Pseudo">
+            <label for="pseudo">Pseudo</label>
+        </div>
+        <div class="input-group">
+            <input type="password" name="mdp" id="mdp" placeholder="MonMotDePasse">
+            <label for="mdp">Mot de passe</label>
+        </div>
+        <div>
+            <label for="couleur_favorite">Couleur favorite</label>
+            <select name="couleur_favorite" id="couleur_favorite">
+                <option value=1>Rouge</option>
+                <option value=2>Vert</option>
+                <option value=3>Bleue</option>
+                <option value=4>Jaune</option>
+            </select>
+        </div>
+        <button type="submit">Inscription</button>
+        <div class="erreur">
+            <p>{{erreur}}</p>
+        </div>
+    </form>
+    <div class="redirection">
+        <p>Déjà inscrit ?</p>
+        <a href="{{ url_for('compte.connexion') }}">Connexion</a>
+    </div>
+</body>
+</html>

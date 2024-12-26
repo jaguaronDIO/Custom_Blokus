@@ -2,6 +2,7 @@ from flask import *
 from jeu_local import *
 from jeu_online import *
 from gestion import *
+from connexion_inscription import *
 
 
 interface_bp = Blueprint('interface', __name__)
@@ -87,11 +88,11 @@ def choix_mode(choix):
     else:
         return render_template("choix_mode.html")
 
-
-
 @interface_bp.route("/supprimer_partie/<string:id_partie>")
 def supprimer_partie(id_partie):
     """Cette route permet de supprimer une partie"""
     bdd = get_db()
     supprimer_partie_bdd(bdd, id_partie)
     return redirect("/affichage_parties")
+
+    
