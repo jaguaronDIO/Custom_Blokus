@@ -3,7 +3,7 @@ import sqlite3
 import uuid
 
 def creer_bdd():
-    # Obtenir le chemin absolu du répertoire actuel
+    # Création des chemins
     base_dir = os.path.dirname(os.path.abspath(__file__))
     db_path = os.path.join(base_dir, 'data', 'bdd.db')
     schema_path = os.path.join(base_dir, 'data', 'schema bdd.txt')
@@ -31,9 +31,7 @@ def creer_bdd():
         conn.execute("insert into Joueurs (id_joueur, pseudo, niveau, bot) values (?, ?, ?, ?);", (id_joueur, p, 0, 1))
         conn.commit()
     
-    # Fermer la connexion
     conn.close()
 
 if __name__ == "__main__":
-    # Appeler la fonction pour créer la base de données
     creer_bdd()
