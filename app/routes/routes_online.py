@@ -1,0 +1,125 @@
+from flask import *
+from jeu_local import *
+from jeu_online import *
+
+from flask_socketio import SocketIO, join_room, leave_room
+from historique import *
+import hashlib as hs
+from gestion import *
+
+
+
+def create_online_routes(socketio):
+    online_bp = Blueprint('online', __name__)
+    mode={1:"En ligne", 0: "Hors ligne"}
+
+    @online_bp.route("/maj_tab")
+    def maj_tab():
+        bdd = get_db()
+        board = reconstituer_plateau(bdd, session["id_partie"])
+        session["board"] = board
+        session["board_avant"] = [cell.copy() for cell in board]
+        return jsonify(True)
+
+
+    @online_bp.route("/waiting/<string:id_partie>")
+    def waiting(id_partie):
+        session["id_partie"]=id_partie
+        bdd = get_db()
+
+        is_createur = False
+        createur = createur_partie(bdd, id_partie)
+        print(createur, session["id_joueur"])
+        if createur == session["id_joueur"]:
+            is_createur = True
+
+        couleurs_prises=couleurs_prises_partie(bdd, session["id_partie"])
+        couleurs_dispo=[x for x in [1,2,3,4] if x not in couleurs_prises]
+        session["couleurs_dispo"] = couleurs_dispo
+        return render_template("waiting.html", couleurs_dispo=4-len(session["couleurs_dispo"]), pseudo=session["pseudo"], id_partie=session["id_partie"][:5], id_partie_l = session["id_partie"], is_createur=is_createur)
+
+
+    @online_bp.route('/rejoindre_partie/<string:id_partie>', defaults={'couleur': None})
+    @online_bp.route('/rejoindre_partie/<string:id_partie>/<int:couleur>')
+    def rejoindre_partie(id_partie, couleur):
+        bdd = get_db()
+        couleurs_prises=couleurs_prises_partie(bdd, id_partie)
+        couleurs_dispo=[x for x in [1,2,3,4] if x not in couleurs_prises]
+        session["couleurs_dispo"] = couleurs_dispo
+        if verifier_existence_joueur_partie(bdd, id_partie, session["id_joueur"]):
+            return redirect("/waiting/"+id_partie)
+        if not(couleur):
+            session["id_partie"] = id_partie
+            return render_template("choix_couleur.html", id_partie=id_partie, couleurs_dispo=couleurs_dispo, mode=mode[session["mode"]], pseudo=session["pseudo"])
+        if not(verifier_existence_partie(bdd, id_partie)):
+            return "Erreur : La partie n'existe pas"
+        else:
+            if not(session["id_joueur"]):
+                return "Erreur : vous n'êtes pas connecté"
+            else:
+                session["id_partie"]=id_partie
+                ajouter_joueur_partie(bdd, session["id_joueur"], id_partie, couleur)
+                initialisation_pieces_joueur(bdd, session["id_partie"], session["id_joueur"])   
+                session["couleur"]=couleur
+
+                couleurs_prises=couleurs_prises_partie(bdd, session["id_partie"])
+                couleurs_dispo=[x for x in [1,2,3,4] if x not in couleurs_prises]
+                session["couleurs_dispo"] = couleurs_dispo
+
+                socketio.emit('maj_couleur', data={"couleurs_dispo" : couleurs_dispo, "id_partie":session["id_partie"]})
+                return redirect("/waiting/"+id_partie)
+
+    @online_bp.route("/launch_online_game")
+    def launch_online_game():
+        bdd = get_db()
+        id_joueur = session["id_joueur"]
+        game_ids = liste_parties_j(bdd, id_joueur, 1)
+        return render_template("launch_online_game.html", game_ids=game_ids)
+
+    @online_bp.route("/get_online_player")
+    def get_online_player():
+        print((session["couleur"]))
+        return jsonify(session["couleur"])
+
+    @online_bp.route("/get_id_partie")
+    def get_id_partie():
+        return jsonify(session["id_partie"])
+
+
+    @online_bp.route("/partie_online", methods=["POST", "GET"])
+    def partie_online():
+        """Cette route permet de jouer à une partie"""
+        
+
+
+        bdd = get_db()
+        board = reconstituer_plateau(bdd, session["id_partie"])
+        session["board"] = board
+        session["board_avant"] = [cell.copy() for cell in board]
+
+        return render_template("online.html", game_id=session["id_partie"], tab=board, online=True, pseudo=session["pseudo"])
+
+
+    @socketio.on('place')
+    def place(data):
+        bdd = get_db()
+        board = reconstituer_plateau(bdd, session["id_partie"])
+        session["board"] = board
+        session["board_avant"] = [cell.copy() for cell in board]
+        pj1, pj2, pj3, pj4 = get_piece_local()
+        data={
+            "id_partie": session["id_partie"],
+            "tab":board,
+            "pieces":{
+                "pj1":pj1,
+                "pj2":pj2,
+                "pj3":pj3,
+                "pj4":pj4,
+        }}
+        socketio.emit('change_tour', data)
+
+    @socketio.on('launch_game')
+    def launch_game():
+        socketio.emit("launch_game", data=session["id_partie"])
+
+    return online_bp
