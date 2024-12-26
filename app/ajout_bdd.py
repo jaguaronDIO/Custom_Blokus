@@ -33,23 +33,6 @@ def ajout_connexion_bdd(bdd, id_joueur:str, mot_de_passe:str, couleur_favorite=1
     except:
         return False, "Une erreur est survenue"
 
-def ajout_connexion_bdd(bdd, id_joueur:str, mot_de_passe:str, couleur_favorite, pseudo:str)->tuple[bool, str]:
-    """Ajoute ci-possible un joueur ses paramètres de connexion à la base de données.
-    Renvoie un booléen selon la réussite et un message associé"""
-    c = bdd.cursor()
-    c.execute("select id_joueur from Connexion;")
-    for tpl in c.fetchall():
-        if tpl[0] == id_joueur:
-            return False, "Paramètres de connexion déjà enregistrés"   
-    try:
-        date_inscription = time.strftime('%d-%m-%Y')
-        c.execute("insert into Connexion (id_joueur, mot_de_passe, date_inscription, couleur_favorite, pseudo) values (?, ?, ?, ?, ?);", (id_joueur, mot_de_passe, date_inscription, couleur_favorite, pseudo))
-        bdd.commit()
-        return True, "Ajout des paramètre de connexion : ok"
-    except:
-        return False, "Une erreur est survenue"
-
-
 def creer_partie_bdd(bdd, id_partie:str, createur:str, difficulte=0, online=0)->tuple[bool, str]:
     """Créer ci-possible une partie à la base de données.
     Renvoie un booléen selon la réussite et un message associé"""

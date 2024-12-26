@@ -10,7 +10,7 @@ let joueurs_fin = []; // stocke les joueurs ayant fini de jouer
 document.addEventListener("keypress", clavier); // lorsqu'une touche est pressée appelle clavier
 document.addEventListener("click", deselect); // lorsqu'on clique appelle deselect
 document.addEventListener("wheel", rotate); // lorqu'on fait rouler la molette appelle rotate
-document.addEventListener("auxclick", function(event) {  // lorsuq'on clique avec le bouton du milieu appelle sym
+document.addEventListener("auxclick", function(event) {  // lorsqu'on clique avec le bouton du milieu appelle sym
   if (event.button === 1) {
     sym();
   }

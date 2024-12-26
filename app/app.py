@@ -1,19 +1,17 @@
-#from routes.routes_local import local_bp
+from flask import *
+from bdd_connect import close_connection
+from flask_socketio import SocketIO
+
+# Importation des routes
 from routes.routes_online import create_online_routes
 from routes.routes_test import test_bp
 from routes.routes_historique import historique_bp
 from routes.routes_jeu import jeu_bp
 from routes.routes_compte import compte_bp
 from routes.routes_interface import interface_bp
+#from routes.routes_local import local_bp
 
-from flask import *
-from jeu_local import *
-from jeu_online import *
-
-from flask_socketio import SocketIO, join_room, leave_room
-from historique import *
-import hashlib as hs
-from gestion import *
+# Configuration de l'application
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'sjcHTça5l(11!ù)/fd4BG"'
 app.secret_key = "sjcHTça5l(11!ù)/fd4BG"
@@ -36,93 +34,18 @@ def main():
     try:
         session["id_joueur"]
         session["pseudo"]
-        return render_template("choix_mode.html", pseudo=session["pseudo"])
+        return render_template("accueil.html", pseudo=session["pseudo"])
     except:
-        #return "mettre la page de connexion"
-        return render_template("choix_mode.html")
+        return "mettre la page de connexion"
 
 
 @app.errorhandler(404)
 def not_found(e):
     return render_template("404.html")
 
-
-if __name__ == "__main__":
-    socketio.run(app, debug=True, host='0.0.0.0', use_reloader=True)
-
-
 @app.teardown_appcontext
 def fermeture(exception):
     close_connection(exception)
 
-'''
-
-
-from flask import *
-from jeu_local import *
-from jeu_online import *
-
-from flask_socketio import SocketIO, join_room, leave_room
-from historique import *
-import hashlib as hs
-from gestion import *
-
-app = Flask(__name__)
-app.config['SECRET_KEY'] = 'sjcHTça5l(11!ù)/fd4BG"'
-app.secret_key = "sjcHTça5l(11!ù)/fd4BG"
-socketio = SocketIO(app)
-
-# ----------------------------------------------------------
-# TEST A ENLEVER
-
-
-# ----------------------------------------------------------
-# Données globales
-users_in_page = {}
-user_sessions = {}
-mode={1:"En ligne", 0: "Hors ligne"}
-# ----------------------------------------------------------
-# Fonctions principales (jeu local)
-
-
-    
-
-
-
-
-    
-
-# ----------------------------------------------------------
-# Partie online
-
-
-# ----------------------------------------------------------
-# Partie historique
-
-
-# ----------------------------------------------------------
-# Partie gestion
-
-
-
-
-
-
-
-
-
-
-
-# ----------------------------------------------------------
-
-
-@app.errorhandler(404) 
-def not_found(e): 
-  return render_template("404.html") 
-
 if __name__ == "__main__":
-    app.run(debug=True, host='0.0.0.0', use_reloader=True)
-
-@app.teardown_appcontext
-def fermeture(exception):
-    close_connection(exception)'''
+    socketio.run(app, debug=True, host='0.0.0.0', use_reloader=True)
