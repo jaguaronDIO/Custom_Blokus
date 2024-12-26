@@ -1,3 +1,6 @@
+''' 
+Routes concernant la partie online
+'''
 from flask import *
 from jeu_local import *
 from jeu_online import *
@@ -118,8 +121,22 @@ def create_online_routes(socketio):
         }}
         socketio.emit('change_tour', data)
 
+    @socketio.on("stop_jouer_joueur_online")
+    def MaJTour_bdd():
+        """Appelle la base de donnée pour indiquer qu'un joueur ne joue plus"""
+        bdd = get_db()
+        id_partie = session["id_partie"]
+        id_joueur = session["id_joueur"]
+        joueur_arrete_jouer(bdd, id_partie, id_joueur)
+        socketio.emit("stop_jouer_joueur_online_out", data={"id_partie": session["id_partie"], "couleur": session["couleur"]})
+
+
+
     @socketio.on('launch_game')
     def launch_game():
         socketio.emit("launch_game", data=session["id_partie"])
 
     return online_bp
+
+
+

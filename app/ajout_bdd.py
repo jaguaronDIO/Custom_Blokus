@@ -81,7 +81,7 @@ def ajouter_joueur_partie(bdd, id_joueur:str, id_partie:str, couleur:int)->tuple
             return False, "Cette couleur est déjà prise"
     # le joueur peut être ajouté à la partie
     try:
-        c.execute("insert into Joueurs_Partie (id_joueur, id_partie, couleur) values (?, ?, ?);", (id_joueur, id_partie, couleur))
+        c.execute("insert into Joueurs_Partie (id_joueur, id_partie, couleur, playing) values (?, ?, ?, ?);", (id_joueur, id_partie, couleur, 1))
         bdd.commit()
 
         return True, "Vous avez rejoint la partie"

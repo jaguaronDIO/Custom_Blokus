@@ -191,3 +191,6 @@ def creer_partie_online(rouge_ia, vert_ia, jaune_ia, bleu_ia, couleur_hote, diff
     print("ch", couleur_hote)
 
     return id_partie, couleur_hote, difficulte
+
+
+    

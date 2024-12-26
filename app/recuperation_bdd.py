@@ -184,7 +184,13 @@ def calculer_points_j(bdd, id_partie, id_joueur):
 def createur_partie(bdd, id_partie:str)->str:
     """Renvoie le createur d'une partie"""
     c = bdd.cursor()
-    c.execute("select createur from Parties WHERE id_partie = (?)", (id_partie,))
+    c.execute("select createur from Parties WHERE id_partie = (?);", (id_partie,))
     a= c.fetchall()
-    print(a)
+    return a[0][0]
+
+def joue_encore(bdd, id_partie:str, couleur:int)->str:
+    """Renvoie le createur d'une partie"""
+    c = bdd.cursor()
+    c.execute("select playing from PartiJoueurs_Partiees WHERE id_partie = (?) AND couleur = (?);", (id_partie, couleur))
+    a= c.fetchall()
     return a[0][0]

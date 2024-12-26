@@ -53,3 +53,9 @@ def supprimer_partie_bdd(bdd, id_partie):
         return True
     except:
         return False
+
+def joueur_arrete_jouer(bdd, id_partie, id_joueur):
+    """Indique qu'un joueur ne joue plus dans une partie"""
+    c = bdd.cursor()
+    c.execute("UPDATE Joueurs_Partie SET playing=1 WHERE id_partie=(?) AND id_joueur= (?);", (id_partie, id_joueur))
+    bdd.commit()
