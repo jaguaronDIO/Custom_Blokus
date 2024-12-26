@@ -40,12 +40,14 @@ def creer_partie_local(rouge_ia, rouge_pseudo, vert_ia, vert_pseudo, jaune_ia, j
     # création de l'id de la partie
     id_partie = uuid.uuid4().hex
 
-    # déterminnation si ia ou joueurs invités
+    # déterminnation si ia ou joueurs invités, et affecte les bon ID
+    ind_j = 0  # pour savoir combien de joueur non ia sont ajoutés
     if rouge_ia == "on":
         rouge_ia = True
         rouge_pseudo = "Rougeotte"
     else:
         rouge_ia = False
+
     if vert_ia == "on":
         vert_ia = True
         vert_pseudo = "Vertex"
