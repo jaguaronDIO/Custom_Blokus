@@ -6,7 +6,7 @@ from connexion_inscription import *
 
 
 interface_bp = Blueprint('interface', __name__)
-mode = {1:"En ligne", 0: "Hors ligne"}
+mode = {0: "Hors ligne", 1:"En ligne"}
 
 
 @interface_bp.route("/affichage_parties")

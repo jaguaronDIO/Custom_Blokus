@@ -82,12 +82,13 @@ def creer_partie_local(rouge_ia, rouge_pseudo, vert_ia, vert_pseudo, jaune_ia, j
     idJ3 = session["id_joueur"]+"-3"
     idJ4 = session["id_joueur"]+"-4"
 
-    e, err = creer_partie_bdd(db, id_partie, idJ1, difficulte, 0)
-    print(err)
-    ajouter_joueur_partie(db, idJ1, id_partie, 1)
-    ajouter_joueur_partie(db, idJ2, id_partie, 2)
-    ajouter_joueur_partie(db, idJ3, id_partie, 3)
-    ajouter_joueur_partie(db, idJ4, id_partie, 4)
+    creer_partie_bdd(db, id_partie, idJ1, difficulte, 0)
+
+
+    ajouter_joueur_partie(db, idJ1, id_partie, 1, rouge_pseudo)
+    ajouter_joueur_partie(db, idJ2, id_partie, 2, vert_pseudo)
+    ajouter_joueur_partie(db, idJ3, id_partie, 3, jaune_pseudo)
+    ajouter_joueur_partie(db, idJ4, id_partie, 4, bleu_pseudo)
 
     initialisation_pieces_joueur(db, id_partie, idJ1)
     initialisation_pieces_joueur(db, id_partie, idJ2)

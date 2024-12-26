@@ -58,7 +58,7 @@ def create_online_routes(socketio):
                 return "Erreur : vous n'êtes pas connecté"
             else:
                 session["id_partie"]=id_partie
-                ajouter_joueur_partie(bdd, session["id_joueur"], id_partie, couleur)
+                ajouter_joueur_partie(bdd, session["id_joueur"], id_partie, couleur, session["pseudo"])
                 initialisation_pieces_joueur(bdd, session["id_partie"], session["id_joueur"])   
                 session["couleur"]=couleur
 
