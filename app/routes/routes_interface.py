@@ -86,7 +86,7 @@ def choix_mode(choix):
         session["mode"] = 1
         return redirect("/affichage_parties")
     else:
-        return render_template("choix_mode.html")
+        return render_template("accueil.html", pseudo=session["pseudo"], niveau=session["niveau"])
 
 @interface_bp.route("/supprimer_partie/<string:id_partie>")
 def supprimer_partie(id_partie):
