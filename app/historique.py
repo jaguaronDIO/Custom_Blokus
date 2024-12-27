@@ -13,7 +13,7 @@ def chargement_hist_initial(id_partie):
     L_joueurs_couleur = []
     L_j = joueurs_partie(bdd, id_partie)
     L_c = [couleur_joueur(bdd, id_partie, i) for i in L_j]
-    L_p = [pseudo_joueur(bdd, i) for i in L_j]
+    L_p = [recuperer_pseudo_local(bdd, id_partie, i) for i in L_j]
     for i in range(len(L_j)):
         L_joueurs_couleur.append((L_p[i], L_c[i]))
     return render_template("historique.html", id_partie=id_partie, plateau=plateau, indice_max=indice_max, L_joueurs_couleur=L_joueurs_couleur, pseudo=pseudo)

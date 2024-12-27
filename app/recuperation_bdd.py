@@ -202,3 +202,13 @@ def recuperer_niveau(bdd, id_joueur):
     except:
         return False
     return niveau
+
+def recuperer_pseudo_local(bdd, id_partie, id_joueur):
+    """Renvoie le pseudo d'un joueur dans une partie locale"""
+    c = bdd.cursor()
+    c.execute("SELECT pseudo_local FROM Joueurs_Partie WHERE id_partie=(?) and id_joueur=(?)", (id_partie, id_joueur))
+    try:
+        pseudo = c.fetchall()[0][0]
+    except:
+        pseudo = "Joueur inconnu"
+    return pseudo

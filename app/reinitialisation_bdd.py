@@ -26,7 +26,7 @@ def creer_bdd():
     print("Tables créées selon le schéma")
 
     # Créer les 4 joueurs IA
-    for p in ["Rougeotte", "Vertex", "Jaunette", "Bleuette"]:
+    for p in ["Rougeotte (IA)", "Vertex (IA)", "Jaunette (IA)", "Bleuette (IA)"]:
         id_joueur = uuid.uuid4().hex
         conn.execute("insert into Joueurs (id_joueur, pseudo, niveau, bot) values (?, ?, ?, ?);", (id_joueur, p, 0, 1))
         conn.commit()

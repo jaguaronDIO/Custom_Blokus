@@ -163,6 +163,7 @@ function load(){
     },
   });
   back();
+  MaJTourJoueurPseudo();
 }
 
 function deselect(x) {

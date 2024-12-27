@@ -41,10 +41,10 @@ def creer_partie_local(rouge_ia, rouge_pseudo, vert_ia, vert_pseudo, jaune_ia, j
     id_partie = uuid.uuid4().hex
 
     # déterminnation si ia ou joueurs invités, et affecte les bon ID
-    ind_j = 0  # pour savoir combien de joueur non ia sont ajoutés
+    ind_j = 1  # pour savoir combien de joueur non ia sont ajoutés
     if rouge_ia == "on":
         rouge_ia = True
-        rouge_pseudo = "Rougeotte"
+        rouge_pseudo = "Rougeotte (IA)"
         idJ1 = id_joueur_from_pseudo(bdd, rouge_pseudo)
     else:
         rouge_ia = False
@@ -53,23 +53,23 @@ def creer_partie_local(rouge_ia, rouge_pseudo, vert_ia, vert_pseudo, jaune_ia, j
 
     if vert_ia == "on":
         vert_ia = True
-        vert_pseudo = "Vertex"
+        vert_pseudo = "Vertex (IA)"
         idJ2 = id_joueur_from_pseudo(bdd, vert_pseudo)
     else:
         vert_ia = False
-        if ind_j == 0:
+        if ind_j == 1:
             idJ2 = session["id_joueur"]
         else:
-            idJ2 = session["id_joueur"] + "-2"
+            idJ2 = session["id_joueur"] + "-" + str(ind_j)
         ind_j += 1
 
     if jaune_ia == "on":
         jaune_ia = True
-        jaune_pseudo = "Jaunette"
+        jaune_pseudo = "Jaunette (IA)"
         idJ3 = id_joueur_from_pseudo(bdd, jaune_pseudo)
     else:
         jaune_ia = False
-        if ind_j == 0:
+        if ind_j == 1:
             idJ3 = session["id_joueur"]
         else:
             idJ3 = session["id_joueur"] + "-" + str(ind_j)
@@ -77,11 +77,11 @@ def creer_partie_local(rouge_ia, rouge_pseudo, vert_ia, vert_pseudo, jaune_ia, j
 
     if bleu_ia == "on":
         bleu_ia = True
-        bleu_pseudo = "Bleuette"
+        bleu_pseudo = "Bleuette (IA)"
         idJ4 = id_joueur_from_pseudo(bdd, bleu_pseudo)
     else:
         bleu_ia = False
-        if ind_j == 0:
+        if ind_j == 1:
             idJ4 = session["id_joueur"]
         else:
             idJ4 = session["id_joueur"] + "-" + str(ind_j)
@@ -240,6 +240,6 @@ def pseudo_tour_actuel_local(bdd, id_partie):
     """Renvoie le pseudo du joueur dont c'est le tour et sa couleur"""
     num = tour_actuel(bdd, id_partie)
     id_joueur = id_joueur_from_couleur(bdd, id_partie, num)
-    pseudo = pseudo_joueur(bdd, id_joueur)
+    pseudo = recuperer_pseudo_local(bdd, id_partie, id_joueur)
     D_couleur = {1: "rouge", 2: "vert", 3: "jaune", 4: "bleu"}
     return pseudo, D_couleur[num]
