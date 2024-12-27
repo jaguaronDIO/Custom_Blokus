@@ -114,32 +114,38 @@ function changement_joueurs() {
   if (joueurs_fin.includes(tour_joueur)) {  // si le joueur a fini de jouer on saute son tour
     changement_joueurs();
   }
-  else {  // sinon on place les pièces au bon endroit et on met à jour les infos
-    if (tour_joueur == 1) {  // au rouge de jouer
-      jv.className = "joueur-suivant";
-      jr.className = "joueur-actif";
-      jj.className = "joueur-attente-1";
-      jb.className = "joueur-attente-2";
-    } else if (tour_joueur == 2) {  // au vert de jouer
-      jj.className = "joueur-suivant";
-      jv.className = "joueur-actif";
-      jb.className = "joueur-attente-1";
-      jr.className = "joueur-attente-2";
-    } else if (tour_joueur == 3) {  // au jaune de jouer
-      jb.className = "joueur-suivant";
-      jj.className = "joueur-actif";
-      jr.className = "joueur-attente-1";
-      jv.className = "joueur-attente-2";
-    } else {  // au bleu de jouer
-      jr.className = "joueur-suivant";
-      jb.className = "joueur-actif";
-      jv.className = "joueur-attente-1";
-      jj.className = "joueur-attente-2";
-    }
-    MaJTourJoueurPseudo();
-    MaJTour_bdd();
+  else {
+    chargement_joueurs();
   }
 }
+
+function chargement_joueurs() {
+  // place les pièces au bon endroit et on met à jour les infos
+  if (tour_joueur == 1) {  // au rouge de jouer
+    jv.className = "joueur-suivant";
+    jr.className = "joueur-actif";
+    jj.className = "joueur-attente-1";
+    jb.className = "joueur-attente-2";
+  } else if (tour_joueur == 2) {  // au vert de jouer
+    jj.className = "joueur-suivant";
+    jv.className = "joueur-actif";
+    jb.className = "joueur-attente-1";
+    jr.className = "joueur-attente-2";
+  } else if (tour_joueur == 3) {  // au jaune de jouer
+    jb.className = "joueur-suivant";
+    jj.className = "joueur-actif";
+    jr.className = "joueur-attente-1";
+    jv.className = "joueur-attente-2";
+  } else {  // au bleu de jouer
+    jr.className = "joueur-suivant";
+    jb.className = "joueur-actif";
+    jv.className = "joueur-attente-1";
+    jj.className = "joueur-attente-2";
+  }
+  MaJTourJoueurPseudo();
+  MaJTour_bdd();
+}
+
 function load(){
   //recupere l'etat de la partie et met a jour la page 
   $.ajax({
@@ -149,7 +155,7 @@ function load(){
     success: function (response) {
       tour_joueur = response;
       rotate_board_initial();
-      MaJTour_bdd();
+      chargement_joueurs();
     },
   });
   $.ajax({
