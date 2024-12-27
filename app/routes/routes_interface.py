@@ -15,7 +15,7 @@ def affichage_parties():
     try:
         session["mode"]  #  erreur si l'utilisateur n'a pas choisi de mode
     except:
-        render_template("accueil.html", pseudo=session["pseudo"], niveau=session["niveau"])
+        return render_template("accueil.html", pseudo=session["pseudo"], niveau=session["niveau"])
     L_infos_parties = traiter_donnees_liste_parties(session["mode"])
     return render_template("affichage_parties.html", L_infos_parties=L_infos_parties , pseudo=session["pseudo"], mode=session["mode"], modeD=mode[session["mode"]])
 
