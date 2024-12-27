@@ -18,7 +18,7 @@ document.addEventListener("auxclick", function(event) {  // lorsqu'on clique ave
 document.addEventListener("mousemove", updatePiecePreview); // lorsqu'on bouge la souris appelle updatePiecePreview
 
 function rotate() {
-  // fais tourner une pièce en faisant rouler la molette
+  // fait tourner une pièce de 90°
   if (orientation == 3) {
     orientation = 0;
   } else {
@@ -47,7 +47,7 @@ function clavier(x) {
 }
 
 function rotate_board_initial() {
-  // fais tourner le plateau et plateau_css au chargement
+  // fait tourner le plateau et plateau_css au chargement
   if (bool_animation === false) {
     return;
   }
@@ -63,12 +63,12 @@ function rotate_board_initial() {
 }
 
 function rotate_board() {
-  // fais tourner le plateau et plateau_css (bords du plateau)
+  // fait tourner le plateau et plateau_css (bords du plateau)
   if (bool_animation === false) {
     return;
   }
   else {
-    let RotationPlateau = parseInt(plateau_css.style.transform.replace('rotate(', '').replace('deg)', '')) || 0;
+    let RotationPlateau = parseInt(plateau_css.style.transform.replace('rotate(', '').replace('deg)', '')) || 0;  // récupère la valeur actuelle de la rotation (et prend 0 en cas d'échec)
     let NouvelleRotation = RotationPlateau + 90;
     plateau_css.style.transform = `rotate(${NouvelleRotation}deg)`;
   }
@@ -99,12 +99,14 @@ function MaJTour_bdd() {
 function changement_joueurs() {
   // passe au joueur suivant et place les pièces au bon endroit
 
-  if (tour_joueur == 4) {  // passage au joueur suivant
+  if (tour_joueur == 4) {  // reprise au 1er joueur
     tour_joueur = 1;
   } else {
     tour_joueur = tour_joueur + 1;
   }
+
   rotate_board();
+
   if (joueurs_fin.length === 4) {  // si la liste contient les 4 joueurs, fin de partie
     alert("Fin de la partie !");
   }
@@ -113,22 +115,22 @@ function changement_joueurs() {
     changement_joueurs();
   }
   else {  // sinon on place les pièces au bon endroit et on met à jour les infos
-    if (tour_joueur == 1) {
+    if (tour_joueur == 1) {  // au rouge de jouer
       jv.className = "joueur-suivant";
       jr.className = "joueur-actif";
       jj.className = "joueur-attente-1";
       jb.className = "joueur-attente-2";
-    } else if (tour_joueur == 2) {
+    } else if (tour_joueur == 2) {  // au vert de jouer
       jj.className = "joueur-suivant";
       jv.className = "joueur-actif";
       jb.className = "joueur-attente-1";
       jr.className = "joueur-attente-2";
-    } else if (tour_joueur == 3) {
+    } else if (tour_joueur == 3) {  // au jaune de jouer
       jb.className = "joueur-suivant";
       jj.className = "joueur-actif";
       jr.className = "joueur-attente-1";
       jv.className = "joueur-attente-2";
-    } else {
+    } else {  // au bleu de jouer
       jr.className = "joueur-suivant";
       jb.className = "joueur-actif";
       jv.className = "joueur-attente-1";
@@ -145,9 +147,9 @@ function load(){
     type: "GET",
     contentType: "application/json;charset=UTF-8",
     success: function (response) {
-      tour_joueur = response
-      changement_joueurs();
+      tour_joueur = response;
       rotate_board_initial();
+      MaJTour_bdd();
     },
   });
   $.ajax({
@@ -162,8 +164,8 @@ function load(){
       updatePieces(pj1, pj2, pj3, pj4);
     },
   });
-  back();
   MaJTourJoueurPseudo();
+  back();
 }
 
 function deselect(x) {
