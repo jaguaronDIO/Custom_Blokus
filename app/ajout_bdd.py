@@ -33,23 +33,6 @@ def ajout_connexion_bdd(bdd, id_joueur:str, mot_de_passe:str, couleur_favorite=1
     except:
         return False, "Une erreur est survenue"
 
-def ajout_connexion_bdd(bdd, id_joueur:str, mot_de_passe:str, couleur_favorite, pseudo:str)->tuple[bool, str]:
-    """Ajoute ci-possible un joueur ses paramètres de connexion à la base de données.
-    Renvoie un booléen selon la réussite et un message associé"""
-    c = bdd.cursor()
-    c.execute("select id_joueur from Connexion;")
-    for tpl in c.fetchall():
-        if tpl[0] == id_joueur:
-            return False, "Paramètres de connexion déjà enregistrés"   
-    try:
-        date_inscription = time.strftime('%d-%m-%Y')
-        c.execute("insert into Connexion (id_joueur, mot_de_passe, date_inscription, couleur_favorite, pseudo) values (?, ?, ?, ?, ?);", (id_joueur, mot_de_passe, date_inscription, couleur_favorite, pseudo))
-        bdd.commit()
-        return True, "Ajout des paramètre de connexion : ok"
-    except:
-        return False, "Une erreur est survenue"
-
-
 def creer_partie_bdd(bdd, id_partie:str, createur:str, difficulte=0, online=0)->tuple[bool, str]:
     """Créer ci-possible une partie à la base de données.
     Renvoie un booléen selon la réussite et un message associé"""
@@ -64,10 +47,10 @@ def creer_partie_bdd(bdd, id_partie:str, createur:str, difficulte=0, online=0)->
         c.execute("insert into Parties (id_partie, partie_finie, tour_joueur, date, difficulte, online, createur) values (?, ?, ?, ?, ?, ?, ?);", (id_partie, 0, 1, date, difficulte, online, createur))
         bdd.commit()
         return True, "Partie créée"
-    except Exception as e:
-        return False, e
+    except Exception as erreur:
+        return False, erreur
 
-def ajouter_joueur_partie(bdd, id_joueur:str, id_partie:str, couleur:int)->tuple[bool, str]:
+def ajouter_joueur_partie(bdd, id_joueur:str, id_partie:str, couleur:int, pseudo_local)->tuple[bool, str]:
     """Associe un joueur à une partie dans la base de données.
     Renvoie un booléen selon la réussite et un message associé"""
     c = bdd.cursor()
@@ -81,12 +64,12 @@ def ajouter_joueur_partie(bdd, id_joueur:str, id_partie:str, couleur:int)->tuple
             return False, "Cette couleur est déjà prise"
     # le joueur peut être ajouté à la partie
     try:
-        c.execute("insert into Joueurs_Partie (id_joueur, id_partie, couleur) values (?, ?, ?);", (id_joueur, id_partie, couleur))
+        c.execute("insert into Joueurs_Partie (id_joueur, id_partie, couleur, pseudo_local, playing) values (?, ?, ?, ?, 1);", (id_joueur, id_partie, couleur, pseudo_local))
         bdd.commit()
 
         return True, "Vous avez rejoint la partie"
-    except:
-        return False, "Une erreur est survenue"
+    except Exception as erreur:
+        return False, erreur
 
 def ajout_piece_plateau(bdd, id_partie:str, id_joueur:str, id_piece:str, orientation:int, symetrie:int, cases:list[tuple[int, int]])->tuple[bool, str]:
     """Ajoute à la table plateau les cases recouverte par la pièce"""

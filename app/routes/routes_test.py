@@ -7,21 +7,7 @@ from historique import *
 import hashlib as hs
 from gestion import *
 
-
-
 test_bp = Blueprint('test', __name__)
-
-
-@test_bp.route("/test")
-def test():
-    bdd = get_db()
-    ajout_joueur_bdd(bdd, "test", "JSuisUnTest", bot=0)
-    ajout_joueur_bdd(bdd, "test-2", "JSuisUnTest-2", bot=0)
-    ajout_joueur_bdd(bdd, "test-3", "JSuisUnTest-3", bot=0)
-    ajout_joueur_bdd(bdd, "test-4", "JSuisUnTest-4", bot=0)
-    session["id_joueur"] = "test"
-    session["pseudo"] = "JSuisUnTest"
-    return "connecté avec joueur test"
 
 @test_bp.route("/choix_pseudo/<int:pseudo>")
 def choix_pseudo(pseudo):

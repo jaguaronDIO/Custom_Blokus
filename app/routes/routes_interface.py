@@ -1,26 +1,23 @@
-
 from flask import *
 from jeu_local import *
 from jeu_online import *
-
-from flask_socketio import SocketIO, join_room, leave_room
-from historique import *
-import hashlib as hs
 from gestion import *
-
+from connexion_inscription import *
 
 
 interface_bp = Blueprint('interface', __name__)
-mode={1:"En ligne", 0: "Hors ligne"}
-
+mode = {0: "Hors ligne", 1:"En ligne"}
 
 
 @interface_bp.route("/affichage_parties")
 def affichage_parties():
     """cette route permet d'afficher les parties d'un joueur"""
+    try:
+        session["mode"]  #  erreur si l'utilisateur n'a pas choisi de mode
+    except:
+        render_template("accueil.html", pseudo=session["pseudo"], niveau=session["niveau"])
     L_infos_parties = traiter_donnees_liste_parties(session["mode"])
     return render_template("affichage_parties.html", L_infos_parties=L_infos_parties , pseudo=session["pseudo"], mode=session["mode"], modeD=mode[session["mode"]])
-
 
 @interface_bp.route("/lancer_partie/<string:id_partie>")
 def lancer_partie(id_partie):
@@ -39,7 +36,6 @@ def nouvelle_partie():
     else:
         return render_template("nouvelle_partie_online.html", pseudo=session["pseudo"])
 
-
 @interface_bp.route("/creer_partie", methods=["POST"])
 def creer_partie():
     """On initialise une nouvelle partie et on l'inscrit dans la bdd"""
@@ -50,8 +46,7 @@ def creer_partie():
     bleu_ia = request.form.get('bleu_ia')
     difficulte = request.form.get('difficulte')
 
-
-    if session["mode"] == 0:
+    if session["mode"] == 0:  # Mode local
         rouge_pseudo = request.form.get('rouge_pseudo')
         vert_pseudo = request.form.get('vert_pseudo')
         jaune_pseudo = request.form.get('jaune_pseudo')
@@ -61,15 +56,14 @@ def creer_partie():
         difficulte = str(difficulte)
         return redirect("/info_partie?id_partie=" + id_partie + "&rouge_pseudo=" + rouge_pseudo + "&vert_pseudo=" + vert_pseudo + "&jaune_pseudo=" + jaune_pseudo + "&bleu_pseudo=" + bleu_pseudo + "&difficulte=" + difficulte)
 
-    else:
+    else:  # Mode online
         couleur_hote = request.form.get('couleur_hote')
         id_partie, couleur_hote, difficulte = creer_partie_online(rouge_ia, vert_ia, jaune_ia, bleu_ia, couleur_hote, difficulte)
-        session["couleur"]=couleur_hote
-        session["id_partie"]=id_partie
+        session["couleur"] = couleur_hote
+        session["id_partie"] = id_partie
         difficulte = str(difficulte)
-        return redirect("/waiting/"+id_partie)
+        return redirect("/waiting/" + id_partie)
 
-    
 @interface_bp.route("/info_partie")
 def info_partie():
     """Cette route permet de recuperer les infos d'une partie"""
@@ -83,24 +77,20 @@ def info_partie():
     difficulte = Dd[difficulte]
     return render_template("info_partie.html", id_partie=id_partie, rouge_pseudo=rouge_pseudo, vert_pseudo=vert_pseudo, jaune_pseudo=jaune_pseudo, bleu_pseudo=bleu_pseudo, difficulte=difficulte)
 
-
 @interface_bp.route('/choix_mode', defaults={'choix': None})
 @interface_bp.route('/choix_mode/<string:choix>')
 def choix_mode(choix):
     """Propose à l'utilisateur de choisir le mode de jeu entre local et online
     """
-    print("eeee")
     if choix == "local":
-        session["mode"]=0
+        session["mode"] = 0
         return redirect("/affichage_parties")
 
     elif choix == "online":
-        session["mode"]=1
+        session["mode"] = 1
         return redirect("/affichage_parties")
     else:
-        return render_template("choix_mode.html")
-
-
+        return render_template("accueil.html", pseudo=session["pseudo"], niveau=session["niveau"])
 
 @interface_bp.route("/supprimer_partie/<string:id_partie>")
 def supprimer_partie(id_partie):
@@ -108,3 +98,5 @@ def supprimer_partie(id_partie):
     bdd = get_db()
     supprimer_partie_bdd(bdd, id_partie)
     return redirect("/affichage_parties")
+
+    

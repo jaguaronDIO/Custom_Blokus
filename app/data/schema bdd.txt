@@ -22,8 +22,11 @@ CREATE TABLE IF NOT EXISTS "Joueurs_Partie" (
     "id_partie" TEXT NOT NULL,
     "id_joueur" TEXT NOT NULL,
     "couleur" INTEGER NOT NULL,
+    "playing" INTEGER NOT NULL,
+    "pseudo_local" TEXT NOT NULL,
     CONSTRAINT "informations_joueur_pk" PRIMARY KEY("id_partie", "id_joueur"),
     CONSTRAINT "nb_couleur" CHECK (couleur BETWEEN 1 AND 4),
+    CONSTRAINT "bool_playing" CHECK (playing IN (0,1)),
     FOREIGN KEY (id_joueur) REFERENCES Joueurs(id_joueur),
     FOREIGN KEY (id_partie) REFERENCES Parties(id_partie)
 );

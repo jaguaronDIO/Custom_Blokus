@@ -2,13 +2,6 @@ from flask import *
 from jeu_local import *
 from jeu_online import *
 
-from flask_socketio import SocketIO, join_room, leave_room
-from historique import *
-import hashlib as hs
-from gestion import *
-
-
-
 jeu_bp = Blueprint('jeu', __name__)
 
 
@@ -63,7 +56,6 @@ def get_piece():
 def annuler_dernier_coup():
     """cette route permet d'annuler le dernier coup joué"""
     return annuler_dernier_coup_local()
-
 
 
 @jeu_bp.route("/MaJTour_bdd", methods=["POST", "GET"])

@@ -1,16 +1,9 @@
-
 from flask import *
-from jeu_local import *
-from jeu_online import *
-
-from flask_socketio import SocketIO, join_room, leave_room
 from historique import *
-import hashlib as hs
-from gestion import *
-
 
 
 historique_bp = Blueprint('historique', __name__)
+
 
 @historique_bp.route("/historique")
 def historique():

@@ -133,7 +133,7 @@ def liste_parties_j(bdd, id_joueur, online)-> list[str]:
     return infos
 
 def pseudo_joueur(bdd, id_joueur):
-    """Renvoie le pseudo du joueur"""
+    """Renvoie le pseudo du joueur en fonction de son ID"""
     c = bdd.cursor()
     c.execute("SELECT pseudo FROM Joueurs WHERE id_joueur = (?)", (id_joueur,))
     try:
@@ -141,6 +141,16 @@ def pseudo_joueur(bdd, id_joueur):
     except:
         pseudo = "Joueur inconnu"
     return pseudo
+
+def id_joueur_from_pseudo(bdd, pseudo):
+    """Renvoie l'ID d'un joueur en fonction de son pseudo"""
+    c = bdd.cursor()
+    c.execute("SELECT id_joueur FROM Joueurs WHERE pseudo = (?)", (pseudo,))
+    try:
+        id_joueur = c.fetchall()[0][0]
+    except:
+        id_joueur = None
+    return id_joueur
 
 
 def recuperer_mdp(bdd, id_joueur):
@@ -152,12 +162,6 @@ def recuperer_mdp(bdd, id_joueur):
     except:
         return False
     return mdp
-
-def recuperation_information_login(bdd, pseudo1):
-    """Renvoie les informations de connexion d'un joueur"""
-    c = bdd.cursor()
-    c.execute('select mot_de_passe, id_joueur, couleur_favorite from Connexion where pseudo=(?);',(pseudo1,))
-    return c 
 
 def calculer_points_j(bdd, id_partie, id_joueur):
     """Renvoie le nombre de points d'un joueur dans une partie.
@@ -188,3 +192,23 @@ def createur_partie(bdd, id_partie:str)->str:
     a= c.fetchall()
     print(a)
     return a[0][0]
+
+def recuperer_niveau(bdd, id_joueur):
+    """Renvoie le niveau d'un joueur"""
+    c = bdd.cursor()
+    c.execute("SELECT niveau FROM Joueurs WHERE id_joueur = (?)", (id_joueur,))
+    try:
+        niveau = c.fetchall()[0][0]
+    except:
+        return False
+    return niveau
+
+def recuperer_pseudo_local(bdd, id_partie, id_joueur):
+    """Renvoie le pseudo d'un joueur dans une partie locale"""
+    c = bdd.cursor()
+    c.execute("SELECT pseudo_local FROM Joueurs_Partie WHERE id_partie=(?) and id_joueur=(?)", (id_partie, id_joueur))
+    try:
+        pseudo = c.fetchall()[0][0]
+    except:
+        pseudo = "Joueur inconnu"
+    return pseudo

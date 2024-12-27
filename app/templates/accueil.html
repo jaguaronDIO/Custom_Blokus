@@ -6,16 +6,19 @@
   href="{{ url_for('static', filename='css/accueil.css') }}"
 />
 {% endblock %}
+
+{% block header %}
+<div class="head-elements">Niveau : {{niveau}}</div>
+{% endblock %}
+
   {% block content %}
-  <div class="head-elements">Niveau : (à mettre ?)</div>
-    </header>
     <body>
         <div class="container">
             <p class="accueil_titre">Blokus</p>
             <p class="accueil_sous_titre">Choisissez votre mode de jeu :</p>
             <div class="button-container">
-                <button class="button" onclick="window.location.href='/affichage_parties'">Jeu local</button>
-                <button class="button" onclick="window.location.href='/'">Jeu multijoueurs</button>
+                <button class="button" onclick="window.location.href='/choix_mode/local'">Jeu local</button>
+                <button class="button" onclick="window.location.href='/choix_mode/online'">Jeu multijoueurs</button>
             </div>
         </div>
     </body>
