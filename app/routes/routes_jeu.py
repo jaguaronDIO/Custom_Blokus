@@ -16,17 +16,6 @@ def preview():
     return preview_local()
 
 
-@jeu_bp.route("/placer", methods=["POST", "GET"])
-def placer():
-    """Construit le tableau de placement et dit si les règles sont respectées
-
-    Returns:
-        JSON(tab) : tableau de placement
-        JSON(bool) : True si règles respectées false sinon
-    """
-    return placer_local()
-
-
 @jeu_bp.route("/back", methods=["POST", "GET"])
 def back():
     """Retourne à l'état du jeu d'avant la preview
@@ -50,12 +39,6 @@ def get_piece():
     """cette route permet de recuperer les pièces restantes de chaque joueurs de la partie en cours"""
     pj1, pj2, pj3, pj4 = get_piece_local()
     return jsonify(pj1, pj2, pj3, pj4)
-
-
-@jeu_bp.route("/annuler_dernier_coup", methods=["POST", "GET"])
-def annuler_dernier_coup():
-    """cette route permet d'annuler le dernier coup joué"""
-    return annuler_dernier_coup_local()
 
 
 @jeu_bp.route("/MaJTour_bdd", methods=["POST", "GET"])

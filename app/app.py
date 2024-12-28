@@ -9,7 +9,7 @@ from routes.routes_historique import historique_bp
 from routes.routes_jeu import jeu_bp
 from routes.routes_compte import compte_bp
 from routes.routes_interface import interface_bp
-#from routes.routes_local import local_bp
+from routes.routes_local import local_bp
 
 # Configuration de l'application
 app = Flask(__name__)
@@ -18,7 +18,7 @@ app.secret_key = "sjcHTça5l(11!ù)/fd4BG"
 socketio = SocketIO(app)
 
 # Enregistrement des Blueprints
-#app.register_blueprint(local_bp)
+app.register_blueprint(local_bp)
 app.register_blueprint(create_online_routes(socketio))
 app.register_blueprint(test_bp)
 app.register_blueprint(historique_bp)

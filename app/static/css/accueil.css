@@ -2,6 +2,12 @@
 
 .container {
     text-align: center;
+    margin: 40px;
+    padding: 20px;
+    background-color: #f8f9faa5;
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 .accueil_titre {
@@ -39,4 +45,29 @@
 
 .button:hover {
     background-color: #0056b3;
+}
+
+.tuto_sous_titre {
+    font-size: 22px;
+    font-weight: bold;
+    color: #343a40;
+    margin-bottom: 20px;
+}
+
+.button_tuto {
+    display: inline-block;
+    padding: 15px 30px;
+    margin: 10px;
+    font-size: 18px;
+    color: #fff;
+    background-color: #c8ab18;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+}
+
+.button_tuto:hover {
+    background-color: #ab4a4a;
 }
