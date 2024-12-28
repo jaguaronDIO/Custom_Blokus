@@ -92,11 +92,13 @@ def choix_mode(choix):
     else:
         return render_template("accueil.html", pseudo=session["pseudo"], niveau=session["niveau"])
 
-@interface_bp.route("/supprimer_partie/<string:id_partie>")
 def supprimer_partie(id_partie):
     """Cette route permet de supprimer une partie"""
     bdd = get_db()
     supprimer_partie_bdd(bdd, id_partie)
     return redirect("/affichage_parties")
 
-    
+@interface_bp.route("/tutoriel")
+def tutoriel():
+    """Cette route permet d'afficher le tutoriel"""
+    return render_template("tutoriel.html")
