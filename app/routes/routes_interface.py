@@ -101,4 +101,9 @@ def supprimer_partie(id_partie):
 @interface_bp.route("/tutoriel")
 def tutoriel():
     """Cette route permet d'afficher le tutoriel"""
-    return render_template("tutoriel.html")
+    try:
+        session["pseudo"]
+        session["niveau"]
+    except:
+        return render_template("tutoriel.html", niveau="/", pseudo="Non connecté")
+    return render_template("tutoriel.html", niveau=session["niveau"], pseudo=session["pseudo"])
