@@ -177,7 +177,7 @@ def placer_local():
     case_coord = [int(x) for x in case_coord]
     x, y = case_coord[0], case_coord[1]
     session["board"] = [cell.copy() for cell in session["board_avant"]]
-    if session["num_tour"] < 4:
+    if session["num_tour"] + len(c_jouent_plus(bdd, session["id_partie"])) < 4:
         premier_tour = True
     else:
         premier_tour = False
