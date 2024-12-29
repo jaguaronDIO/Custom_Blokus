@@ -1,5 +1,5 @@
 let is_keep = [false, -1]; // stocke la pièce sélectionnée vaut [false, -1] quand aucune pièce sélectionnée
-let orientation = 0; // stocke l'orientation des pièces
+let orientationation = 0; // stocke l'orientationation des pièces
 let element; // stocke la case ou se trouve la souris lors d'une preview
 let tour_joueur = 1; // tour du joueur de 1 à 4
 let symétrie = 0; // état de la symétrie 0 à 1
@@ -30,10 +30,10 @@ $.ajax({
 
 function rotate() {
   // fais tourner une pièce en faisant rouler la molette
-  if (orientation == 3) {
-    orientation = 0;
+  if (orientationation == 3) {
+    orientationation = 0;
   } else {
-    orientation = orientation + 1;
+    orientationation = orientationation + 1;
   }
   preview(element);
 }
@@ -174,7 +174,7 @@ function keep(x) {
 function placer(x) {
   // place une pièce sélectionnée
   if (is_keep[0]) {
-    piece = [is_keep[1], x.id, orientation, symétrie];
+    piece = [is_keep[1], x.id, orientationation, symétrie];
     $.ajax({
       url: "/placer",
       type: "POST",
@@ -206,7 +206,7 @@ function preview(x) {
   // fais la preview d'un pièce sélectionnée
   if (is_keep[0]) {
     element = x;
-    piece = [is_keep[1], x.id, orientation, symétrie];
+    piece = [is_keep[1], x.id, orientationation, symétrie];
     $.ajax({
       url: "/preview",
       type: "POST",

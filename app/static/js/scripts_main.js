@@ -1,6 +1,6 @@
 //déclaration des variables
 let is_keep = [false, -1]; // stocke la pièce sélectionnée vaut [false, -1] quand aucune pièce sélectionnée
-let orient = 0; // stocke l'orient des pièces
+let orientation = 0; // stocke l'orientation des pièces
 let element; // stocke la case ou se trouve la souris lors d'une preview
 let tour_joueur = 1; // tour du joueur de 1 à 4
 let symétrie = 0; // état de la symétrie 0 à 1
@@ -64,10 +64,10 @@ function load(){
 
 function rotate() {
   // fait tourner une pièce de 90°
-  if (orient == 3) {
-    orient = 0;
+  if (orientation == 3) {
+    orientation = 0;
   } else {
-    orient = orient + 1;
+    orientation = orientation + 1;
   }
   preview(element);
 }
@@ -206,13 +206,13 @@ function deselect(x) {
 function keep(x) {
   // selectionne une pièce et prend sa géométrie par défaut en fonction de la rotation du plateau
   if (tour_joueur == 1) {
-    orient = 0;
+    orientation = 0;
   } else if (tour_joueur == 2) {
-    orient = 3;
+    orientation = 3;
   } else if (tour_joueur == 3) {
-    orient = 2;
+    orientation = 2;
   } else {
-    orient = 1;
+    orientation = 1;
   }
   symétrie = 0;
   x.focus();
@@ -222,7 +222,7 @@ function keep(x) {
 function placer(x) {
   // place une pièce sélectionnée
   if (is_keep[0]) {
-    piece = [is_keep[1], x.id, orient, symétrie];
+    piece = [is_keep[1], x.id, orientation, symétrie];
     $.ajax({
       url: "/placer",
       type: "POST",
@@ -247,7 +247,7 @@ function preview(x) {
   if (is_keep[0]) {
     etat_preview = false;
     element = x;
-    piece = [is_keep[1], x.id, orient, symétrie];
+    piece = [is_keep[1], x.id, orientation, symétrie];
     $.ajax({
       url: "/preview",
       type: "POST",
@@ -399,7 +399,7 @@ function updatePiecePreview(event) {
     if (pieceElement) {
       const imgSrc = pieceElement.querySelector("img").src;
       piecePreview.src = imgSrc;
-      // récupère l'orient du plateau
+      // récupère l'orientation du plateau
       let RotationPlateau = parseInt(plateau_css.style.transform.replace('rotate(', '').replace('deg)', '')) || 0;
       RotationPlateau = RotationPlateau % 360;
 
@@ -411,12 +411,12 @@ function updatePiecePreview(event) {
       if (symétrie === 1 && (RotationPlateau === 90 || RotationPlateau === 270)) {
         transformString += " scaleY(-1)";
       }
-      transformString += `rotate(${(orient) * 90 + RotationPlateau}deg)`;
+      transformString += `rotate(${(orientation) * 90 + RotationPlateau}deg)`;
       
 
       piecePreview.style.transform = transformString;
       
-      // position de l'image par rapport à la souris, dépend de l'orient du plateau
+      // position de l'image par rapport à la souris, dépend de l'orientation du plateau
       if (RotationPlateau == 0) {
         piecePreview.style.left = (event.pageX - 0) + "px";
         piecePreview.style.top = (event.pageY - 30) + "px";
