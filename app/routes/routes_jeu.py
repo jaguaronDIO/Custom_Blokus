@@ -50,3 +50,4 @@ def MaJTour_bdd():
     id_partie = session["id_partie"]
     update_tour(bdd, id_partie, tour_actuel)
     return jsonify(True)
+

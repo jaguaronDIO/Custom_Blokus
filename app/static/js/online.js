@@ -3,6 +3,8 @@ let orientation = 0; // stocke l'orientation des pièces
 let element; // stocke la case ou se trouve la souris lors d'une preview
 let tour_joueur = 1; // tour du joueur de 1 à 4
 let symétrie = 0; // état de la symétrie 0 à 1
+let joueurs_fin = []; // stocke les joueurs ayant fini de jouer
+
 const socket = io();
 
 window.addEventListener('load', load);
@@ -310,7 +312,29 @@ function updatePieces(pj1, pj2, pj3, pj4) {
 
 
 
+function passer_tour(){
+  $.ajax({ //maj du tableau pour les joueurs
+    url: "/maj_tab",
+    type: "GET"
+  });
+  $.ajax({ //maj du joueur courant
+    url: "/tour",
+    type: "GET",
+    contentType: "application/json;charset=UTF-8",
+    success: function (response) { //activation et desactivation des pieces
+      console.log(document.getElementsByClassName("joueur-actif")[0], num_joueur)
+      if (response!==num_joueur){
+          document.getElementsByClassName("joueur-actif")[0].style.display = "none";
+          document.getElementsByClassName("joueur-actif-disabled")[0].style.display = "grid";
+      }
+      if (response===num_joueur){
+        document.getElementsByClassName("joueur-actif")[0].style.display = "grid";
+        document.getElementsByClassName("joueur-actif-disabled")[0].style.display = "none";
+    }
 
+    },
+  });
+}
 
 
 socket.on('change_tour', (data) => {
@@ -323,24 +347,26 @@ socket.on('change_tour', (data) => {
   
     updatePieces(data["pieces"]["pj1"], data["pieces"]["pj2"], data["pieces"]["pj3"], data["pieces"]["pj4"]);
     updateBoard(data["tab"])
-    $.ajax({ //maj du tableau pour les joueurs
-      url: "/maj_tab",
-      type: "GET"
-    });
-    $.ajax({ //maj du joueur courant
-      url: "/tour",
-      type: "GET",
-      contentType: "application/json;charset=UTF-8",
-      success: function (response) { //activation et desactivation des pieces
-        if (response!==num_joueur){
-            document.getElementsByClassName("joueur-actif")[0].style.display = "none";
-            document.getElementsByClassName("joueur-actif-disabled")[0].style.display = "grid";
-        }
-        if (response===num_joueur){
-          document.getElementsByClassName("joueur-actif")[0].style.display = "grid";
-          document.getElementsByClassName("joueur-actif-disabled")[0].style.display = "none";
-      }
-
-      },
-    });
+    passer_tour()
 }});
+
+socket.on('stop_jouer_joueur_online_out', (data) => {
+  if (id_partie == data["id_partie"]){
+    joueurs_fin.push(data["couleur"]);
+    passer_tour()
+  }
+
+});
+
+function finir_tour() {
+  socket.emit("stop_jouer_joueur_online")
+  
+}
+
+socket.on("fin_partie", (data) => {
+  console.log(id_partie, data)
+  if (id_partie==data){
+    console.log(id_partie)
+    window.location.href="fin";
+  }
+});

@@ -120,7 +120,14 @@ def placer_online():
             bdd, game_id, player_id, id_piece, orientation, symetrie, pieces
         )
         tour = tour_actuel(bdd, game_id)
-        update_tour(bdd, game_id, (tour % 4) + 1)
+        if joue_encore(bdd, session["id_partie"],(tour % 4) + 1):
+            update_tour(bdd, game_id, ((tour) % 4) + 1)
+        elif joue_encore(bdd, session["id_partie"],((tour+1) % 4) + 1):
+            update_tour(bdd, game_id, ((tour + 1) % 4) + 1)
+        elif joue_encore(bdd, session["id_partie"],((tour + 2) % 4) + 1):
+            update_tour(bdd, game_id, ((tour + 2) % 4) + 1)
+        elif joue_encore(bdd, session["id_partie"],((tour + 3) % 4) + 1):
+            update_tour(bdd, game_id, ((tour + 3) % 4) + 1)
 
     # on recupere les pieces restantes de chaque joueur
     id_rouge = id_joueur_from_couleur(bdd, game_id, 1)
@@ -191,3 +198,6 @@ def creer_partie_online(rouge_ia, vert_ia, jaune_ia, bleu_ia, couleur_hote, diff
     print("ch", couleur_hote)
 
     return id_partie, couleur_hote, difficulte
+
+
+    
