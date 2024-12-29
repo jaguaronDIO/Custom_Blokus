@@ -807,8 +807,8 @@ def IA(
     joueur: int,
     premier_coup: bool,
     difficulte: int,
-) -> tuple[ndarray, ndarray]:
-    """Prends la situation actuelle du jeu et joue un coup en utilisant l'IA alpha beta
+) -> tuple[ndarray, tuple, bool]:
+    """Prends la situation actuelle du jeu et joue un coup en utilisant l'IA correspondant au niveau de difficulté choisi
 
     Args:
         plateau_IA (ndarray): le plateau uniquement utilisé par l'IA (doit être initialisé au début de la partie par creer_plateau_vide_IA)
@@ -819,8 +819,9 @@ def IA(
         difficulte (int) : choisit l'IA qui va être jouée
 
     Returns:
-        tuple[ndarray, ndarray, bool]: le premier array du tuple correspond au plateau_IA modifié par le coup de l'IA
-                                 le deuxième correspond au plateau classique modifié par le coup de l'IA
+        tuple[ndarray, tuple, bool]: l'array du tuple correspond au plateau_IA modifié par le coup de l'IA
+                                 le tuple en deuxième élément corresponds au coup de l'IA sous la forme :
+                                 (id_piece, x, y, orientation, symetrie)
                                  le booléen correspond à si l'IA passe son tour ou pas
     """
 
@@ -900,6 +901,6 @@ if __name__ == "__main__":
     print(coup)
     print(plateau_IA)
     plateau = creer_plateau_vide()
-    id_piece, x, y , orientation, symetrie = coup
+    id_piece, x, y, orientation, symetrie = coup
     placer_piece(plateau, id_piece, x, y, 4, orientation, symetrie, True)
     afficher_plateau_console(plateau)
