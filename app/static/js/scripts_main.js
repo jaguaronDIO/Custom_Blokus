@@ -388,7 +388,7 @@ function annuler_dernier_coup() {
         alert(response.message);
       }
     },
-  }).done(function() {
+  }).done(function() {  // bien attendre la fin de la requête pour recharger le jeu
     load();
   });
 }

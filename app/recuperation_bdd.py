@@ -173,15 +173,15 @@ def calculer_points_j(bdd, id_partie, id_joueur):
     L_pieces_restantes = pieces_restantes_joueur(bdd, id_partie, id_joueur)
     if len(L_pieces_restantes) == 0:  # toutes les pièces ont été placées
         points += 15
+        # vérifier si la pièce 1 a été placée en dernier
+        c = bdd.cursor()
+        c.execute("select id_piece from Historique where id_partie=(?) and id_joueur=(?) and indice=(SELECT MAX(indice) FROM Historique WHERE id_partie=(?) and id_joueur=(?));", (id_partie, id_joueur, id_partie, id_joueur))
+        id_piece = c.fetchall()[0][0]
+        if id_piece == 1:
+            points += 5
     else:
         for piece in L_pieces_restantes:
             points -= D_malus[piece]
-    # vérifier si la pièce 1 a été placée en dernier
-    c = bdd.cursor()
-    c.execute("select id_piece from Historique where id_partie=(?) and id_joueur=(?) and indice=(SELECT MAX(indice) FROM Historique WHERE id_partie=(?) and id_joueur=(?));", (id_partie, id_joueur, id_partie, id_joueur))
-    id_piece = c.fetchall()[0][0]
-    if id_piece == 1:
-        points += 5
     return points
 
 

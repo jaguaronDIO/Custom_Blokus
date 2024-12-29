@@ -5,6 +5,7 @@ from plateau import *
 from ajout_bdd import *
 from recuperation_bdd import *
 from modification_bdd import *
+from gestion import *
 
 couleurs = {"r": 1, "v": 2, "j": 3, "b": 4}
 
@@ -256,4 +257,11 @@ def fin_partie_local():
     """Affiche la page de fin de partie et attribue les points"""
     bdd = get_db()
     id_partie = session["id_partie"]
-    return render_template("page_de_fin.html", id_partie=id_partie, pseudo=session["pseudo"])
+    L_points = calculer_points_partie_local()
+    L_joueurs_couleur = []
+    L_j = joueurs_partie(bdd, id_partie)
+    L_c = [couleur_joueur(bdd, id_partie, i) for i in L_j]
+    L_p = [recuperer_pseudo_local(bdd, id_partie, i) for i in L_j]
+    for i in range(len(L_j)):
+        L_joueurs_couleur.append((L_p[i], L_c[i]))
+    return render_template("page_de_fin.html", id_partie=id_partie, pseudo=session["pseudo"], L_points=L_points, L_joueurs_couleur=L_joueurs_couleur)

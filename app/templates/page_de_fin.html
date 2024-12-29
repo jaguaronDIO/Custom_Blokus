@@ -12,6 +12,22 @@
 
 {% block content %}
 <main>
-  <p>Fin de partie</p>
+  <h1>Fin de partie</h1>
+  <table class="recap-points">
+    <thead>
+      <tr>
+        <th>Joueur</th>
+        <th>Points</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for pseudo, couleur in L_joueurs_couleur %}
+      <tr>
+        <td class="nom_j_{{couleur}}">{{pseudo}}</td>
+        <td>{{L_points[loop.index0]}}</td> <!-- loop.index0 est l'index de la boucle, commençant à 0 -->
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
 </main>
 {% endblock %}
