@@ -189,26 +189,24 @@ def createur_partie(bdd, id_partie:str)->str:
     """Renvoie le createur d'une partie"""
     c = bdd.cursor()
     c.execute("select createur from Parties WHERE id_partie = (?);", (id_partie,))
-    a= c.fetchall()
+    a = c.fetchall()
     return a[0][0]
 
 def joue_encore(bdd, id_partie:str, couleur:int)->int:
     """Indique si une couleur est encore entrain de jouer"""
     c = bdd.cursor()
     c.execute("select playing from Joueurs_Partie WHERE id_partie = (?) AND couleur = (?);", (id_partie, couleur))
-    a= c.fetchall()
-    print(a)
+    a = c.fetchall()
     return a[0][0]
 
-def c_jouent_encore(bdd, id_partie:str)->list[int]:
-    """Renvoie la liste des couleurs qui jouent toujours"""
+def c_jouent_plus(bdd, id_partie:str)->list[int]:
+    """Renvoie la liste des couleurs qui ne jouent plus"""
     c = bdd.cursor()
     c.execute("select couleur from Joueurs_Partie WHERE id_partie = (?) AND playing = (?);", (id_partie, 0))
-    a= c.fetchall()
-    l=[]
+    a = c.fetchall()
+    l = []
     for e in a:
         l.append(e[0])
-    print(l)
     return l
 
 def recuperer_niveau(bdd, id_joueur):
@@ -230,3 +228,14 @@ def recuperer_pseudo_local(bdd, id_partie, id_joueur):
     except:
         pseudo = "Joueur inconnu"
     return pseudo
+
+def partie_terminee_ou_pas(bdd, id_partie):
+    """Indique si une partie est terminée ou pas"""
+    c = bdd.cursor()
+    c.execute("SELECT partie_finie FROM Parties WHERE id_partie = (?)", (id_partie,))
+    a = c.fetchall()
+    b = a[0][0]
+    if b == 1:
+        return True
+    else:
+        return False

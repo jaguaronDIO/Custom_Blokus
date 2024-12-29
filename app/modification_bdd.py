@@ -36,7 +36,6 @@ def annuler_dernier_coup(bdd, id_partie:str)->bool:
 def update_tour(bdd, id_partie, nouveau_tour):
     """Met à jour le tour du joueur dans la base de données"""
     c = bdd.cursor()
-    print(nouveau_tour, "nouveau")
     c.execute("UPDATE Parties SET tour_joueur=(?) WHERE id_partie=(?);", (nouveau_tour, id_partie))
     bdd.commit()
 
@@ -45,11 +44,11 @@ def supprimer_partie_bdd(bdd, id_partie):
     """Supprime une partie de la base de données"""
     c = bdd.cursor()
     try:
-        c.execute("DELETE FROM Parties WHERE id_partie = ? ;", (id_partie,))
-        c.execute("DELETE FROM Joueurs_Partie WHERE id_partie = ? ;", (id_partie,))
-        c.execute("DELETE FROM Plateau WHERE id_partie = ? ;", (id_partie,))
-        c.execute("DELETE FROM Pieces WHERE id_partie = ? ;", (id_partie,))
-        c.execute("DELETE FROM Historique WHERE id_partie = ? ;", (id_partie,))
+        c.execute("DELETE FROM Parties WHERE id_partie=(?);", (id_partie,))
+        c.execute("DELETE FROM Joueurs_Partie WHERE id_partie=(?);", (id_partie,))
+        c.execute("DELETE FROM Plateau WHERE id_partie=(?);", (id_partie,))
+        c.execute("DELETE FROM Pieces WHERE id_partie=(?);", (id_partie,))
+        c.execute("DELETE FROM Historique WHERE id_partie=(?);", (id_partie,))
         bdd.commit()
         return True
     except:
@@ -58,12 +57,11 @@ def supprimer_partie_bdd(bdd, id_partie):
 def joueur_arrete_jouer(bdd, id_partie, id_joueur):
     """Indique qu'un joueur ne joue plus dans une partie"""
     c = bdd.cursor()
-    c.execute("UPDATE Joueurs_Partie SET playing=0 WHERE id_partie=(?) AND id_joueur= (?);", (id_partie, id_joueur))
+    c.execute("UPDATE Joueurs_Partie SET playing=0 WHERE id_partie=(?) AND id_joueur=(?);", (id_partie, id_joueur))
     bdd.commit()
 
-def fin_partie(bdd, id_partie):
-    '''Indique qu'une partie est fini'''
-    print(id_partie)
+def fin_partie_bdd(bdd, id_partie):
+    '''Indique qu'une partie est finie'''
     c = bdd.cursor()
-    c.execute("UPDATE Parties SET partie_finie=1 WHERE id_partie=(?) ;", (id_partie,))
+    c.execute("UPDATE Parties SET partie_finie=1 WHERE id_partie=(?);", (id_partie,))
     bdd.commit()

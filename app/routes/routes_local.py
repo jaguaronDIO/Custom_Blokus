@@ -21,9 +21,10 @@ def placer():
 
 @local_bp.route("/stop_jeu", methods=["POST"])
 def stop_jeu():
-    bdd=get_db()
+    bdd = get_db()
     tour_joueur = request.get_json()["tour_joueur"]
-    joueur_arrete_jouer(bdd, session["id_partie"], session["id_joueur"]+"-"+str(tour_joueur))
+    id_joueur_arrete = id_joueur_from_couleur(bdd, session["id_partie"], tour_joueur)
+    joueur_arrete_jouer(bdd, session["id_partie"], id_joueur_arrete)
     if joue_encore(bdd, session["id_partie"],(tour_joueur % 4) + 1):
         update_tour(bdd, session["id_partie"], ((tour_joueur) % 4) + 1)
     elif joue_encore(bdd, session["id_partie"],((tour_joueur + 1) % 4) + 1):
@@ -33,5 +34,14 @@ def stop_jeu():
     elif joue_encore(bdd, session["id_partie"],((tour_joueur + 3) % 4) + 1):
         update_tour(bdd, session["id_partie"], ((tour_joueur + 3) % 4) + 1)
     else:
-        fin_partie(bdd, session["id_partie"])
-    return jsonify(True)
+        fin_partie_bdd(bdd, session["id_partie"])
+        return jsonify(fin_partie=True)
+    return jsonify(fin_partie=False)
+
+@local_bp.route("/fin_de_partie", methods=["GET"])
+def fin_de_partie():
+    bdd = get_db()
+    id_partie = session["id_partie"]
+    if partie_terminee_ou_pas(bdd, id_partie):
+        return fin_partie_local()
+    return redirect("/")

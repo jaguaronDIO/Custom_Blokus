@@ -100,13 +100,6 @@ def create_online_routes(socketio):
         session["board_avant"] = [cell.copy() for cell in board]
 
         return render_template("online.html", game_id=session["id_partie"], tab=board, online=True, pseudo=session["pseudo"])
-
-    @online_bp.route("/couleur_jouent", methods=["GET"])
-    def couleur_jouent():
-        '''Cette route renvoie les couleurs d'une partie qui jouent encore'''
-        bdd = get_db()
-        L_couleurs=c_jouent_encore(bdd, session["id_partie"])
-        return jsonify(L_couleurs)
     
     @socketio.on('place')
     def place(data):

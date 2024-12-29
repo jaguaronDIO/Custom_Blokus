@@ -51,3 +51,9 @@ def MaJTour_bdd():
     update_tour(bdd, id_partie, tour_actuel)
     return jsonify(True)
 
+@jeu_bp.route("/couleur_jouent_plus", methods=["GET"])
+def couleur_jouent_plus():
+    '''Cette route renvoie les couleurs d'une partie qui ne jouent plus'''
+    bdd = get_db()
+    L_couleurs_fin = c_jouent_plus(bdd, session["id_partie"])
+    return jsonify(L_couleurs_fin)

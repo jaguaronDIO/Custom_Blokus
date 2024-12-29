@@ -28,7 +28,7 @@ document.addEventListener("auxclick", function(event) {  // lorsqu'on clique ave
 function load(){
   //recupere l'etat de la partie et met a jour la page 
   $.ajax({
-    url: "/couleur_jouent",
+    url: "/couleur_jouent_plus",
     type: "GET",
     contentType: "application/json;charset=UTF-8",
     success: function (response) {
@@ -127,6 +127,9 @@ function mode_animation() {
   } else {
     bool_animation = true;
     bouton_rotation.style.backgroundColor = "#4CAF50";
+    // remet le plateau à la rotation actuelle
+    let RotationPlateau = (tour_joueur-1) * 90;
+    plateau_css.style.transform = `rotate(${RotationPlateau}deg)`;
   }
 }
 
@@ -153,7 +156,7 @@ function changement_joueurs() {
   rotate_board();
 
   if (joueurs_fin.length === 4) {  // si la liste contient les 4 joueurs, fin de partie
-    alert("Fin de la partie !");
+    return;
   }
 
   if (joueurs_fin.includes(tour_joueur)) {  // si le joueur a fini de jouer on saute son tour
@@ -450,7 +453,16 @@ function finir_tour() {
     contentType: "application/json;charset=UTF-8",
     data: JSON.stringify({ tour_joueur }),
     success: function (response) {
+      if (response.fin_partie == true) {
+        redirection_fin_de_partie();
+        return;
+      }
     },
   });
   changement_joueurs();
+}
+
+function redirection_fin_de_partie() {
+  // Fin de la partie
+  window.location.replace('/fin_de_partie');;
 }

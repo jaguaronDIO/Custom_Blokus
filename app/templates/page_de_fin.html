@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Blokus - Fin de partie{% endblock %}
+{% block head %}
+  <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/page_de_fin.css') }}"
+  />
+{% endblock %}
+{% block header %}
+    <div class="head-elements">ID de la partie : {{id_partie[0:5]}}</div>
+{% endblock %}
+
+{% block content %}
+<main>
+  <p>Fin de partie</p>
+</main>
+{% endblock %}

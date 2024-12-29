@@ -193,25 +193,19 @@ def placer_local():
         ]  # si la pièce est placée on change session['board_avant'] on ne pourra donc plus retourner en arrière
         # on ajoute la pièce dans la bdd et on change de tour
 
-        r = ajout_piece_plateau(
-            bdd, game_id, player_id, id_piece, orientation, symetrie, pieces
-        )
+        ajout_piece_plateau(
+            bdd, game_id, player_id, id_piece, orientation, symetrie, pieces)
         tour = tour_actuel(bdd, game_id)
-        print(((tour+1) % 4) + 1)
         if joue_encore(bdd, session["id_partie"],(tour % 4) + 1):
             update_tour(bdd, session["id_partie"], ((tour) % 4) + 1)
-            print("1111")
         elif joue_encore(bdd, session["id_partie"],((tour + 1) % 4) + 1):
             update_tour(bdd, session["id_partie"], ((tour + 1) % 4) + 1)
-            print("222")
         elif joue_encore(bdd, session["id_partie"],((tour + 2) % 4) + 1):
             update_tour(bdd, session["id_partie"], ((tour + 2) % 4) + 1)
-            print("333")
         elif joue_encore(bdd, session["id_partie"],((tour + 3) % 4) + 1):
             update_tour(bdd, session["id_partie"], ((tour + 3) % 4) + 1)
-            print("444")
         else:
-            fin_partie(bdd, session["id_partie"])
+            fin_partie_local(bdd, session["id_partie"])
 
     # on recupere les pieces restantes de chaque joueur
     id_rouge = id_joueur_from_couleur(bdd, game_id, 1)
@@ -245,7 +239,6 @@ def annuler_dernier_coup_local():
     pj2 = pieces_restantes_joueur(bdd, id_partie, id_vert)
     pj3 = pieces_restantes_joueur(bdd, id_partie, id_jaune)
     pj4 = pieces_restantes_joueur(bdd, id_partie, id_bleu)
-    print(pj1, pj2, pj3, pj4)
 
     return jsonify(
         tab=session["board"], reussite = reussite, message=message, pj1=pj1, pj2=pj2, pj3=pj3, pj4=pj4)
@@ -257,3 +250,10 @@ def pseudo_tour_actuel_local(bdd, id_partie):
     pseudo = recuperer_pseudo_local(bdd, id_partie, id_joueur)
     D_couleur = {1: "rouge", 2: "vert", 3: "jaune", 4: "bleu"}
     return pseudo, D_couleur[num]
+
+
+def fin_partie_local():
+    """Affiche la page de fin de partie et attribue les points"""
+    bdd = get_db()
+    id_partie = session["id_partie"]
+    return render_template("page_de_fin.html", id_partie=id_partie, pseudo=session["pseudo"])

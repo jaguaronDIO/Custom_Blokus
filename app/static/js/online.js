@@ -119,7 +119,7 @@ function load(){
   });
 
   $.ajax({
-    url: "/couleur_jouent",
+    url: "/couleur_jouent_plus",
     type: "GET",
     contentType: "application/json;charset=UTF-8",
     success: function (response) {

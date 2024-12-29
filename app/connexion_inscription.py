@@ -30,6 +30,7 @@ def connexion_jeu(pseudo, mdp):
 def inscription_jeu(pseudo, mdp, couleur_favorite):
     """Inscrit si possible un joueur dans la base de données"""
     bdd = get_db()
+    mdp_sauvegarde = mdp
     if len(pseudo) > 14:
         return render_template("inscription.html", erreur="Pseudo trop long")
     elif len(pseudo) < 3:
@@ -54,4 +55,4 @@ def inscription_jeu(pseudo, mdp, couleur_favorite):
         # ajout des paramètres de connexion
         ajout_connexion_bdd(bdd, id_joueur, mdp, couleur_favorite)
         # sinon, inscription réussie, on se connecte
-        return connexion_jeu(pseudo, mdp)
+        return connexion_jeu(pseudo, mdp_sauvegarde)
