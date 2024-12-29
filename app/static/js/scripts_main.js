@@ -1,6 +1,6 @@
 //déclaration des variables
 let is_keep = [false, -1]; // stocke la pièce sélectionnée vaut [false, -1] quand aucune pièce sélectionnée
-let orientation = 0; // stocke l'orientation des pièces
+let orientationPiece = 0; // stocke l'orientation des pièces
 let element; // stocke la case ou se trouve la souris lors d'une preview
 let tour_joueur = 1; // tour du joueur de 1 à 4
 let symétrie = 0; // état de la symétrie 0 à 1
@@ -64,10 +64,10 @@ function load(){
 
 function rotate() {
   // fait tourner une pièce de 90°
-  if (orientation == 3) {
-    orientation = 0;
+  if (orientationPiece == 3) {
+    orientationPiece = 0;
   } else {
-    orientation = orientation + 1;
+    orientationPiece = orientationPiece + 1;
   }
   preview(element);
 }
@@ -206,13 +206,13 @@ function deselect(x) {
 function keep(x) {
   // selectionne une pièce et prend sa géométrie par défaut en fonction de la rotation du plateau
   if (tour_joueur == 1) {
-    orientation = 0;
+    orientationPiece = 0;
   } else if (tour_joueur == 2) {
-    orientation = 3;
+    orientationPiece = 3;
   } else if (tour_joueur == 3) {
-    orientation = 2;
+    orientationPiece = 2;
   } else {
-    orientation = 1;
+    orientationPiece = 1;
   }
   symétrie = 0;
   x.focus();
@@ -222,7 +222,7 @@ function keep(x) {
 function placer(x) {
   // place une pièce sélectionnée
   if (is_keep[0]) {
-    piece = [is_keep[1], x.id, orientation, symétrie];
+    piece = [is_keep[1], x.id, orientationPiece, symétrie];
     $.ajax({
       url: "/placer",
       type: "POST",
@@ -247,7 +247,7 @@ function preview(x) {
   if (is_keep[0]) {
     etat_preview = false;
     element = x;
-    piece = [is_keep[1], x.id, orientation, symétrie];
+    piece = [is_keep[1], x.id, orientationPiece, symétrie];
     $.ajax({
       url: "/preview",
       type: "POST",
@@ -411,7 +411,7 @@ function updatePiecePreview(event) {
       if (symétrie === 1 && (RotationPlateau === 90 || RotationPlateau === 270)) {
         transformString += " scaleY(-1)";
       }
-      transformString += `rotate(${(orientation) * 90 + RotationPlateau}deg)`;
+      transformString += `rotate(${(orientationPiece) * 90 + RotationPlateau}deg)`;
       
 
       piecePreview.style.transform = transformString;
