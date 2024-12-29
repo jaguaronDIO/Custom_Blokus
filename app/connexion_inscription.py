@@ -10,7 +10,7 @@ def connexion_jeu(pseudo, mdp):
     """Connecte si possible un joueur et le redirige vers la page d'accueil"""
     bdd = get_db()
     m = hs.new("sha256")
-    m.update(b"mdp")
+    m.update(mdp.encode('utf-8'))
     mdp = m.hexdigest()
 
     # Récupération de l'id d'un joueur en fonction de son pseudo
@@ -39,7 +39,7 @@ def inscription_jeu(pseudo, mdp, couleur_favorite):
     else:
         couleur_favorite = int(couleur_favorite)
         m = hs.new("sha256")
-        m.update(b"mdp")
+        m.update(mdp.encode('utf-8'))
         mdp = m.hexdigest()
         id_joueur = uuid.uuid4().hex
         reussite, message = ajout_joueur_bdd(bdd, id_joueur, pseudo, 0)
