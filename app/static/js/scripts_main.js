@@ -1,5 +1,6 @@
+//déclaration des variables
 let is_keep = [false, -1]; // stocke la pièce sélectionnée vaut [false, -1] quand aucune pièce sélectionnée
-let orientation = 0; // stocke l'orientation des pièces
+let orient = 0; // stocke l'orient des pièces
 let element; // stocke la case ou se trouve la souris lors d'une preview
 let tour_joueur = 1; // tour du joueur de 1 à 4
 let symétrie = 0; // état de la symétrie 0 à 1
@@ -7,22 +8,66 @@ let bool_animation = true; // état de l'animation de rotation du plateau
 let etat_preview = true; // état de la preview des images des pièces
 let joueurs_fin = []; // stocke les joueurs ayant fini de jouer
 
+//chargement de la page
+document.addEventListener('DOMContentLoaded', function() {
+  load();
+});
+
+//controles
 document.addEventListener("keypress", clavier); // lorsqu'une touche est pressée appelle clavier
 document.addEventListener("click", deselect); // lorsqu'on clique appelle deselect
 document.addEventListener("wheel", rotate); // lorqu'on fait rouler la molette appelle rotate
+document.addEventListener("mousemove", updatePiecePreview); // lorsqu'on bouge la souris appelle updatePiecePreview
 document.addEventListener("auxclick", function(event) {  // lorsqu'on clique avec le bouton du milieu appelle sym
   if (event.button === 1) {
     sym();
   }
 });
-document.addEventListener("mousemove", updatePiecePreview); // lorsqu'on bouge la souris appelle updatePiecePreview
+
+
+function load(){
+  //recupere l'etat de la partie et met a jour la page 
+  $.ajax({
+    url: "/couleur_jouent",
+    type: "GET",
+    contentType: "application/json;charset=UTF-8",
+    success: function (response) {
+      joueurs_fin = response;
+    },
+  });
+  $.ajax({
+    url: "/tour",
+    type: "GET",
+    contentType: "application/json;charset=UTF-8",
+    success: function (response) {
+      tour_joueur = response;
+      rotate_board_initial();
+      chargement_joueurs();
+    },
+  });
+  $.ajax({
+    url: "/get_piece",
+    type: "GET",
+    contentType: "application/json;charset=UTF-8",
+    success: function (response) {
+      pj1 = response[0];
+      pj2 = response[1];
+      pj3 = response[2];
+      pj4 = response[3];
+      updatePieces(pj1, pj2, pj3, pj4);
+    },
+  });
+  MaJTourJoueurPseudo();
+  back();
+}
+
 
 function rotate() {
   // fait tourner une pièce de 90°
-  if (orientation == 3) {
-    orientation = 0;
+  if (orient == 3) {
+    orient = 0;
   } else {
-    orientation = orientation + 1;
+    orient = orient + 1;
   }
   preview(element);
 }
@@ -143,36 +188,9 @@ function chargement_joueurs() {
     jj.className = "joueur-attente-2";
   }
   MaJTourJoueurPseudo();
-  MaJTour_bdd();
 }
 
-function load(){
-  //recupere l'etat de la partie et met a jour la page 
-  $.ajax({
-    url: "/tour",
-    type: "GET",
-    contentType: "application/json;charset=UTF-8",
-    success: function (response) {
-      tour_joueur = response;
-      rotate_board_initial();
-      chargement_joueurs();
-    },
-  });
-  $.ajax({
-    url: "/get_piece",
-    type: "GET",
-    contentType: "application/json;charset=UTF-8",
-    success: function (response) {
-      pj1 = response[0];
-      pj2 = response[1];
-      pj3 = response[2];
-      pj4 = response[3];
-      updatePieces(pj1, pj2, pj3, pj4);
-    },
-  });
-  MaJTourJoueurPseudo();
-  back();
-}
+
 
 function deselect(x) {
   // déselectionne la pièce selectionnée si on clique ailleurs que sur une pièce
@@ -188,13 +206,13 @@ function deselect(x) {
 function keep(x) {
   // selectionne une pièce et prend sa géométrie par défaut en fonction de la rotation du plateau
   if (tour_joueur == 1) {
-    orientation = 0;
+    orient = 0;
   } else if (tour_joueur == 2) {
-    orientation = 3;
+    orient = 3;
   } else if (tour_joueur == 3) {
-    orientation = 2;
+    orient = 2;
   } else {
-    orientation = 1;
+    orient = 1;
   }
   symétrie = 0;
   x.focus();
@@ -204,7 +222,7 @@ function keep(x) {
 function placer(x) {
   // place une pièce sélectionnée
   if (is_keep[0]) {
-    piece = [is_keep[1], x.id, orientation, symétrie];
+    piece = [is_keep[1], x.id, orient, symétrie];
     $.ajax({
       url: "/placer",
       type: "POST",
@@ -229,7 +247,7 @@ function preview(x) {
   if (is_keep[0]) {
     etat_preview = false;
     element = x;
-    piece = [is_keep[1], x.id, orientation, symétrie];
+    piece = [is_keep[1], x.id, orient, symétrie];
     $.ajax({
       url: "/preview",
       type: "POST",
@@ -343,32 +361,14 @@ function updatePieces(pj1, pj2, pj3, pj4) {
 
 function restorePieces(pj1, pj2, pj3, pj4) {
   // remet les pièces des joueurs non utilisées
-  pj1.forEach(element => {
-    var p = document.getElementById("r" + element);
-    if (p) {
-      p.classList.remove("hidden");
-    }
-  });
-
-  pj2.forEach(element => {
-    var p = document.getElementById("v" + element);
-    if (p) {
-      p.classList.remove("hidden");
-    }
-  });
-
-  pj3.forEach(element => {
-    var p = document.getElementById("j" + element);
-    if (p) {
-      p.classList.remove("hidden");
-    }
-  });
-
-  pj4.forEach(element => {
-    var p = document.getElementById("b" + element);
-    if (p) {
-      p.classList.remove("hidden");
-    }
+  const prefixes = ["r", "v", "j", "b"];
+  [pj1, pj2, pj3, pj4].forEach((pieces, index) => {
+    pieces.forEach(element => {
+      const p = document.getElementById(prefixes[index] + element);
+      if (p) {
+        p.classList.remove("hidden");
+      }
+    });
   });
 }
 
@@ -399,7 +399,7 @@ function updatePiecePreview(event) {
     if (pieceElement) {
       const imgSrc = pieceElement.querySelector("img").src;
       piecePreview.src = imgSrc;
-      // récupère l'orientation du plateau
+      // récupère l'orient du plateau
       let RotationPlateau = parseInt(plateau_css.style.transform.replace('rotate(', '').replace('deg)', '')) || 0;
       RotationPlateau = RotationPlateau % 360;
 
@@ -411,12 +411,12 @@ function updatePiecePreview(event) {
       if (symétrie === 1 && (RotationPlateau === 90 || RotationPlateau === 270)) {
         transformString += " scaleY(-1)";
       }
-      transformString += `rotate(${(orientation) * 90 + RotationPlateau}deg)`;
+      transformString += `rotate(${(orient) * 90 + RotationPlateau}deg)`;
       
 
       piecePreview.style.transform = transformString;
       
-      // position de l'image par rapport à la souris, dépend de l'orientation du plateau
+      // position de l'image par rapport à la souris, dépend de l'orient du plateau
       if (RotationPlateau == 0) {
         piecePreview.style.left = (event.pageX - 0) + "px";
         piecePreview.style.top = (event.pageY - 30) + "px";
@@ -444,5 +444,13 @@ function updatePiecePreview(event) {
 function finir_tour() {
   // Passe au joueur suivant et l'ajoute dans la liste des joueurs dont les prochains tours seront sautés
   joueurs_fin.push(tour_joueur);
+  $.ajax({
+    url: "/stop_jeu",
+    type: "POST",
+    contentType: "application/json;charset=UTF-8",
+    data: JSON.stringify({ tour_joueur }),
+    success: function (response) {
+    },
+  });
   changement_joueurs();
 }

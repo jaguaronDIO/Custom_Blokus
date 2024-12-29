@@ -7,6 +7,12 @@ let joueurs_fin = []; // stocke les joueurs ayant fini de jouer
 
 const socket = io();
 
+document.addEventListener('DOMContentLoaded', function() {
+  // Code de la fonction à exécuter
+  load();
+});
+
+
 window.addEventListener('load', load);
 document.addEventListener("keypress", clavier); // lorsqu'une touche est pressée appelle clavier
 document.addEventListener("click", deselect); // lorsqu'on clique appelle deselect
@@ -109,6 +115,15 @@ function load(){
       changement_joueurs();
       rotate_board();
       console.log(num_joueur);
+    },
+  });
+
+  $.ajax({
+    url: "/couleur_jouent",
+    type: "GET",
+    contentType: "application/json;charset=UTF-8",
+    success: function (response) {
+      joueurs_fin = response;
     },
   });
 

@@ -192,13 +192,24 @@ def createur_partie(bdd, id_partie:str)->str:
     a= c.fetchall()
     return a[0][0]
 
-def joue_encore(bdd, id_partie:str, couleur:int)->str:
-    """Renvoie le createur d'une partie"""
+def joue_encore(bdd, id_partie:str, couleur:int)->int:
+    """Indique si une couleur est encore entrain de jouer"""
     c = bdd.cursor()
     c.execute("select playing from Joueurs_Partie WHERE id_partie = (?) AND couleur = (?);", (id_partie, couleur))
     a= c.fetchall()
     print(a)
     return a[0][0]
+
+def c_jouent_encore(bdd, id_partie:str)->list[int]:
+    """Renvoie la liste des couleurs qui jouent toujours"""
+    c = bdd.cursor()
+    c.execute("select couleur from Joueurs_Partie WHERE id_partie = (?) AND playing = (?);", (id_partie, 0))
+    a= c.fetchall()
+    l=[]
+    for e in a:
+        l.append(e[0])
+    print(l)
+    return l
 
 def recuperer_niveau(bdd, id_joueur):
     """Renvoie le niveau d'un joueur"""

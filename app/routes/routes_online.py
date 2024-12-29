@@ -46,6 +46,8 @@ def create_online_routes(socketio):
     @online_bp.route('/rejoindre_partie/<string:id_partie>/<int:couleur>')
     def rejoindre_partie(id_partie, couleur):
         bdd = get_db()
+        if not("id_joueur" in session):
+            return redirect("/connexion")
         couleurs_prises=couleurs_prises_partie(bdd, id_partie)
         couleurs_dispo=[x for x in [1,2,3,4] if x not in couleurs_prises]
         session["couleurs_dispo"] = couleurs_dispo
@@ -91,10 +93,7 @@ def create_online_routes(socketio):
 
     @online_bp.route("/partie_online", methods=["POST", "GET"])
     def partie_online():
-        """Cette route permet de jouer à une partie"""
-        
-
-
+        '''Cette route permet de jouer à une partie'''
         bdd = get_db()
         board = reconstituer_plateau(bdd, session["id_partie"])
         session["board"] = board
@@ -102,7 +101,13 @@ def create_online_routes(socketio):
 
         return render_template("online.html", game_id=session["id_partie"], tab=board, online=True, pseudo=session["pseudo"])
 
-
+    @online_bp.route("/couleur_jouent", methods=["GET"])
+    def couleur_jouent():
+        '''Cette route renvoie les couleurs d'une partie qui jouent encore'''
+        bdd = get_db()
+        L_couleurs=c_jouent_encore(bdd, session["id_partie"])
+        return jsonify(L_couleurs)
+    
     @socketio.on('place')
     def place(data):
         bdd = get_db()

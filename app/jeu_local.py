@@ -197,7 +197,21 @@ def placer_local():
             bdd, game_id, player_id, id_piece, orientation, symetrie, pieces
         )
         tour = tour_actuel(bdd, game_id)
-        update_tour(bdd, game_id, (tour % 4) + 1)
+        print(((tour+1) % 4) + 1)
+        if joue_encore(bdd, session["id_partie"],(tour % 4) + 1):
+            update_tour(bdd, session["id_partie"], ((tour) % 4) + 1)
+            print("1111")
+        elif joue_encore(bdd, session["id_partie"],((tour + 1) % 4) + 1):
+            update_tour(bdd, session["id_partie"], ((tour + 1) % 4) + 1)
+            print("222")
+        elif joue_encore(bdd, session["id_partie"],((tour + 2) % 4) + 1):
+            update_tour(bdd, session["id_partie"], ((tour + 2) % 4) + 1)
+            print("333")
+        elif joue_encore(bdd, session["id_partie"],((tour + 3) % 4) + 1):
+            update_tour(bdd, session["id_partie"], ((tour + 3) % 4) + 1)
+            print("444")
+        else:
+            fin_partie(bdd, session["id_partie"])
 
     # on recupere les pieces restantes de chaque joueur
     id_rouge = id_joueur_from_couleur(bdd, game_id, 1)
