@@ -843,7 +843,7 @@ def IA(
         return plateau_IA, None, True
     id_piece, (x, y), piece, ancrage = meill_coup
     orientation, symetrie = dic_piec_or_sym[str(piece)]
-    coup_placable = id_piece, x - ancrage[0], y - ancrage[1], orientation, symetrie
+    coup_placable = id_piece, y - ancrage[1], x - ancrage[0], orientation, symetrie
     L_pieces_restantes[joueur - 1].remove(id_piece)
     placer_piece_IA(plateau_IA, piece, y, x, joueur, ancrage)
     return plateau_IA, coup_placable, False
