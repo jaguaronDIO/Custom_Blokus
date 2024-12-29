@@ -125,10 +125,22 @@ def create_online_routes(socketio):
     def MaJTour_bdd():
         """Appelle la base de donnée pour indiquer qu'un joueur ne joue plus"""
         bdd = get_db()
-        id_partie = session["id_partie"]
-        id_joueur = session["id_joueur"]
-        joueur_arrete_jouer(bdd, id_partie, id_joueur)
-        socketio.emit("stop_jouer_joueur_online_out", data={"id_partie": session["id_partie"], "couleur": session["couleur"]})
+
+        tour = tour_actuel(bdd, session["id_partie"])
+        if tour == session["couleur"]:
+            joueur_arrete_jouer(bdd, session["id_partie"], session["id_joueur"])
+            if joue_encore(bdd, session["id_partie"],(tour % 4) + 1):
+                update_tour(bdd, session["id_partie"], ((tour) % 4) + 1)
+            elif joue_encore(bdd, session["id_partie"],((tour + 1) % 4) + 1):
+                update_tour(bdd, session["id_partie"], ((tour + 1) % 4) + 1)
+            elif joue_encore(bdd, session["id_partie"],((tour + 2) % 4) + 1):
+                update_tour(bdd, session["id_partie"], ((tour + 2) % 4) + 1)
+            elif joue_encore(bdd, session["id_partie"],((tour + 3) % 4) + 1):
+                update_tour(bdd, session["id_partie"], ((tour + 3) % 4) + 1)
+            else:
+                fin_partie(bdd, session["id_partie"])
+                socketio.emit("fin_partie", data=session["id_partie"])
+            socketio.emit("stop_jouer_joueur_online_out", data={"id_partie": session["id_partie"], "couleur": session["couleur"]})
 
 
 

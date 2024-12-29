@@ -191,6 +191,6 @@ def createur_partie(bdd, id_partie:str)->str:
 def joue_encore(bdd, id_partie:str, couleur:int)->str:
     """Renvoie le createur d'une partie"""
     c = bdd.cursor()
-    c.execute("select playing from PartiJoueurs_Partiees WHERE id_partie = (?) AND couleur = (?);", (id_partie, couleur))
+    c.execute("select playing from Joueurs_Partie WHERE id_partie = (?) AND couleur = (?);", (id_partie, couleur))
     a= c.fetchall()
     return a[0][0]

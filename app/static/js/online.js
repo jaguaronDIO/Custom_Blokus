@@ -362,3 +362,11 @@ function finir_tour() {
   socket.emit("stop_jouer_joueur_online")
   
 }
+
+socket.on("fin_partie", (data) => {
+  console.log(id_partie, data)
+  if (id_partie==data){
+    console.log(id_partie)
+    window.location.href="fin";
+  }
+});
