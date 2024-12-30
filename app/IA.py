@@ -888,19 +888,29 @@ if __name__ == "__main__":
         plateau_IA, coup, passer_tour1 = IA(
             plateau_IA, L_pieces_restantes, 1, True, difficulte1
         )
+        print("tour 1 :")
+        print("coup", coup)
+        print(plateau_IA)
+        print('----------------------')
         plateau_IA, coup, passer_tour2 = IA(
             plateau_IA, L_pieces_restantes, 2, True, difficulte2
         )
+        print("tour 2 :")
+        print("coup", coup)
+        print(plateau_IA)
+        print('----------------------')
         plateau_IA, coup, passer_tour3 = IA(
             plateau_IA, L_pieces_restantes, 3, True, difficulte3
         )
+        print("tour 3 :")
+        print("coup", coup)
+        print(plateau_IA)
+        print('----------------------')
         plateau_IA, coup, passer_tour4 = IA(
             plateau_IA, L_pieces_restantes, 4, True, difficulte4
         )
+        print("tour 4 :")
+        print("coup", coup)
+        print(plateau_IA)
+        print('----------------------')
 
-    print(coup)
-    print(plateau_IA)
-    plateau = creer_plateau_vide()
-    id_piece, x, y, orientation, symetrie = coup
-    placer_piece(plateau, id_piece, x, y, 4, orientation, symetrie, True)
-    afficher_plateau_console(plateau)

@@ -52,7 +52,5 @@ def fermeture(exception):
     close_connection(exception)
 
 if __name__ == "__main__":
-    if os.environ.get("WERKZEUG_RUN_MAIN") == "true":  # Ouvre la page internet uniquement si le serveur est lancé
-        webbrowser.open("http://127.0.0.1:5000")
+    # webbrowser.open("http://127.0.0.1:5000")
     socketio.run(app, debug=True, host='0.0.0.0', use_reloader=True)
-    
