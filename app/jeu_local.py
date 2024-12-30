@@ -5,6 +5,7 @@ from plateau import *
 from ajout_bdd import *
 from recuperation_bdd import *
 from modification_bdd import *
+from gestion import *
 
 couleurs = {"r": 1, "v": 2, "j": 3, "b": 4}
 
@@ -26,11 +27,6 @@ def lancer_partie_local(id_partie):
     session["id_partie"] = id_partie
     board = reconstituer_plateau(bdd, id_partie)
     session["board"] = board
-    ids_joueurs = joueurs_partie(bdd, id_partie)
-    session["j1"] = ids_joueurs[0]
-    session["j2"] = ids_joueurs[1]
-    session["j3"] = ids_joueurs[2]
-    session["j4"] = ids_joueurs[3]
     session["num_tour"] = tour_actuel(bdd, id_partie)
 
 
@@ -177,7 +173,7 @@ def placer_local():
     case_coord = [int(x) for x in case_coord]
     x, y = case_coord[0], case_coord[1]
     session["board"] = [cell.copy() for cell in session["board_avant"]]
-    if session["num_tour"] < 4:
+    if session["num_tour"] + len(c_jouent_plus(bdd, session["id_partie"])) < 4:
         premier_tour = True
     else:
         premier_tour = False
@@ -193,25 +189,19 @@ def placer_local():
         ]  # si la pièce est placée on change session['board_avant'] on ne pourra donc plus retourner en arrière
         # on ajoute la pièce dans la bdd et on change de tour
 
-        r = ajout_piece_plateau(
-            bdd, game_id, player_id, id_piece, orientation, symetrie, pieces
-        )
+        ajout_piece_plateau(
+            bdd, game_id, player_id, id_piece, orientation, symetrie, pieces)
         tour = tour_actuel(bdd, game_id)
-        print(((tour+1) % 4) + 1)
         if joue_encore(bdd, session["id_partie"],(tour % 4) + 1):
             update_tour(bdd, session["id_partie"], ((tour) % 4) + 1)
-            print("1111")
         elif joue_encore(bdd, session["id_partie"],((tour + 1) % 4) + 1):
             update_tour(bdd, session["id_partie"], ((tour + 1) % 4) + 1)
-            print("222")
         elif joue_encore(bdd, session["id_partie"],((tour + 2) % 4) + 1):
             update_tour(bdd, session["id_partie"], ((tour + 2) % 4) + 1)
-            print("333")
         elif joue_encore(bdd, session["id_partie"],((tour + 3) % 4) + 1):
             update_tour(bdd, session["id_partie"], ((tour + 3) % 4) + 1)
-            print("444")
         else:
-            fin_partie(bdd, session["id_partie"])
+            return jsonify(fin_partie=True)
 
     # on recupere les pieces restantes de chaque joueur
     id_rouge = id_joueur_from_couleur(bdd, game_id, 1)
@@ -245,7 +235,6 @@ def annuler_dernier_coup_local():
     pj2 = pieces_restantes_joueur(bdd, id_partie, id_vert)
     pj3 = pieces_restantes_joueur(bdd, id_partie, id_jaune)
     pj4 = pieces_restantes_joueur(bdd, id_partie, id_bleu)
-    print(pj1, pj2, pj3, pj4)
 
     return jsonify(
         tab=session["board"], reussite = reussite, message=message, pj1=pj1, pj2=pj2, pj3=pj3, pj4=pj4)
@@ -257,3 +246,20 @@ def pseudo_tour_actuel_local(bdd, id_partie):
     pseudo = recuperer_pseudo_local(bdd, id_partie, id_joueur)
     D_couleur = {1: "rouge", 2: "vert", 3: "jaune", 4: "bleu"}
     return pseudo, D_couleur[num]
+
+
+def fin_partie_local():
+    """Affiche la page de fin de partie et attribue les points"""
+    bdd = get_db()
+    id_partie = session["id_partie"]
+    L_points = calculer_points_partie_local()  # contient les points de chaque joueur sous forme de tuple (points, id_couleur_joueur)
+    L_points = sorted(L_points, key=lambda tup: tup[0], reverse=True)  # tri par points
+
+    L_joueurs_couleur_points = []
+    for elem in L_points:
+        couleur = elem[1]
+        id_joueur = id_joueur_from_couleur(bdd, id_partie, couleur)
+        pseudo = recuperer_pseudo_local(bdd, id_partie, id_joueur)
+        L_joueurs_couleur_points.append((pseudo, couleur, elem[0]))
+
+    return render_template("page_de_fin.html", id_partie=id_partie, pseudo=session["pseudo"], L_joueurs_couleur_points=L_joueurs_couleur_points)

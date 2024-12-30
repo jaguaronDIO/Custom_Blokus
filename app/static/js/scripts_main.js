@@ -1,6 +1,6 @@
 //déclaration des variables
 let is_keep = [false, -1]; // stocke la pièce sélectionnée vaut [false, -1] quand aucune pièce sélectionnée
-let orientation = 0; // stocke l'orientation des pièces
+let orientationPiece = 0; // stocke l'orientation des pièces
 let element; // stocke la case ou se trouve la souris lors d'une preview
 let tour_joueur = 1; // tour du joueur de 1 à 4
 let symétrie = 0; // état de la symétrie 0 à 1
@@ -28,7 +28,7 @@ document.addEventListener("auxclick", function(event) {  // lorsqu'on clique ave
 function load(){
   //recupere l'etat de la partie et met a jour la page 
   $.ajax({
-    url: "/couleur_jouent",
+    url: "/couleur_jouent_plus",
     type: "GET",
     contentType: "application/json;charset=UTF-8",
     success: function (response) {
@@ -64,10 +64,10 @@ function load(){
 
 function rotate() {
   // fait tourner une pièce de 90°
-  if (orientation == 3) {
-    orientation = 0;
+  if (orientationPiece == 3) {
+    orientationPiece = 0;
   } else {
-    orientation = orientation + 1;
+    orientationPiece = orientationPiece + 1;
   }
   preview(element);
 }
@@ -127,6 +127,9 @@ function mode_animation() {
   } else {
     bool_animation = true;
     bouton_rotation.style.backgroundColor = "#4CAF50";
+    // remet le plateau à la rotation actuelle
+    let RotationPlateau = (tour_joueur-1) * 90;
+    plateau_css.style.transform = `rotate(${RotationPlateau}deg)`;
   }
 }
 
@@ -153,7 +156,7 @@ function changement_joueurs() {
   rotate_board();
 
   if (joueurs_fin.length === 4) {  // si la liste contient les 4 joueurs, fin de partie
-    alert("Fin de la partie !");
+    return;
   }
 
   if (joueurs_fin.includes(tour_joueur)) {  // si le joueur a fini de jouer on saute son tour
@@ -206,13 +209,13 @@ function deselect(x) {
 function keep(x) {
   // selectionne une pièce et prend sa géométrie par défaut en fonction de la rotation du plateau
   if (tour_joueur == 1) {
-    orientation = 0;
+    orientationPiece = 0;
   } else if (tour_joueur == 2) {
-    orientation = 3;
+    orientationPiece = 3;
   } else if (tour_joueur == 3) {
-    orientation = 2;
+    orientationPiece = 2;
   } else {
-    orientation = 1;
+    orientationPiece = 1;
   }
   symétrie = 0;
   x.focus();
@@ -222,13 +225,17 @@ function keep(x) {
 function placer(x) {
   // place une pièce sélectionnée
   if (is_keep[0]) {
-    piece = [is_keep[1], x.id, orientation, symétrie];
+    piece = [is_keep[1], x.id, orientationPiece, symétrie];
     $.ajax({
       url: "/placer",
       type: "POST",
       contentType: "application/json;charset=UTF-8",
       data: JSON.stringify({ piece }),
       success: function (response) {
+        if (response.fin_partie == true) {
+          finir_tour();
+          return;
+        }
         updateBoard(response.tab);
         if (!response.bool) {
           alert("Vous ne pouvez pas placer cette pièce ici.");
@@ -247,7 +254,7 @@ function preview(x) {
   if (is_keep[0]) {
     etat_preview = false;
     element = x;
-    piece = [is_keep[1], x.id, orientation, symétrie];
+    piece = [is_keep[1], x.id, orientationPiece, symétrie];
     $.ajax({
       url: "/preview",
       type: "POST",
@@ -385,7 +392,7 @@ function annuler_dernier_coup() {
         alert(response.message);
       }
     },
-  }).done(function() {
+  }).done(function() {  // bien attendre la fin de la requête pour recharger le jeu
     load();
   });
 }
@@ -411,7 +418,7 @@ function updatePiecePreview(event) {
       if (symétrie === 1 && (RotationPlateau === 90 || RotationPlateau === 270)) {
         transformString += " scaleY(-1)";
       }
-      transformString += `rotate(${(orientation) * 90 + RotationPlateau}deg)`;
+      transformString += `rotate(${(orientationPiece) * 90 + RotationPlateau}deg)`;
       
 
       piecePreview.style.transform = transformString;
@@ -450,7 +457,16 @@ function finir_tour() {
     contentType: "application/json;charset=UTF-8",
     data: JSON.stringify({ tour_joueur }),
     success: function (response) {
+      if (response.fin_partie == true) {
+        redirection_fin_de_partie();
+        return;
+      }
     },
   });
   changement_joueurs();
+}
+
+function redirection_fin_de_partie() {
+  // Fin de la partie
+  window.location.replace('/fin_de_partie');;
 }

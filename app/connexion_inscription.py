@@ -22,6 +22,7 @@ def connexion_jeu(pseudo, mdp):
         session["id_joueur"] = id_joueur
         session["pseudo"] = pseudo
         session["niveau"] = recuperer_niveau(bdd, id_joueur)
+        session["couleur_favorite"] = recuperer_couleur_favorite(bdd, id_joueur)
         return render_template("accueil.html", pseudo=pseudo, niveau=session["niveau"])
     else:
         return render_template("connexion.html", erreur="Mot de passe incorrect")
@@ -30,7 +31,7 @@ def connexion_jeu(pseudo, mdp):
 def inscription_jeu(pseudo, mdp, couleur_favorite):
     """Inscrit si possible un joueur dans la base de données"""
     bdd = get_db()
-    pseudo = pseudo.replace(" ", "")
+    mdp_sauvegarde = mdp
     if len(pseudo) > 14:
         return render_template("inscription.html", erreur="Pseudo trop long")
     elif len(pseudo) < 3:
@@ -55,4 +56,4 @@ def inscription_jeu(pseudo, mdp, couleur_favorite):
         # ajout des paramètres de connexion
         ajout_connexion_bdd(bdd, id_joueur, mdp, couleur_favorite)
         # sinon, inscription réussie, on se connecte
-        return connexion_jeu(pseudo, mdp)
+        return connexion_jeu(pseudo, mdp_sauvegarde)

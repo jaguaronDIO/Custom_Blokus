@@ -12,16 +12,14 @@
 {% endblock %}
 
   {% block content %}
-    <body>
-        <div class="container">
-            <p class="accueil_titre">Blokus</p>
-            <p class="accueil_sous_titre">Choisissez votre mode de jeu :</p>
-            <div class="button-container">
-                <button class="button" onclick="window.location.href='/choix_mode/local'">Jeu local</button>
-                <button class="button" onclick="window.location.href='/choix_mode/online'">Jeu en ligne</button>
-            </div>
-              <p class="tuto_sous_titre">Comment jouer ?</p>
-              <button class="button_tuto" onclick="window.location.href='/tutoriel'">Tutoriel</button>
-        </div>
-    </body>
+      <div class="container">
+          <p class="accueil_titre">Blokus</p>
+          <p class="accueil_sous_titre">Choisissez votre mode de jeu :</p>
+          <div class="button-container">
+              <button class="button" onclick="window.location.href='/choix_mode/local'">Jeu local</button>
+              <button class="button" onclick="window.location.href='/choix_mode/online'">Jeu en ligne</button>
+          </div>
+            <p class="tuto_sous_titre">Comment jouer ?</p>
+            <button class="button_tuto" onclick="window.location.href='/tutoriel'">Tutoriel</button>
+      </div>
   {% endblock %}

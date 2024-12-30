@@ -27,11 +27,6 @@ def launch_game_online(game_id):
     session["id_partie"] = game_id
     board = reconstituer_plateau(bdd, game_id)
     session["board"] = board
-    id_joueur = joueurs_partie(bdd, game_id)
-    session["j1"] = id_joueur[0]
-    session["j2"] = id_joueur[1]
-    session["j3"] = id_joueur[2]
-    session["j4"] = id_joueur[3]
     session["num_tour"] = tour_actuel(bdd, game_id)
 
 
@@ -100,7 +95,7 @@ def placer_online():
     case_coord = [int(x) for x in case_coord]
     x, y = case_coord[0], case_coord[1]
     session["board"] = [cell.copy() for cell in session["board_avant"]]
-    if session["num_tour"] < 4:
+    if session["num_tour"] + len(c_jouent_plus(bdd, session["id_partie"])) < 4:
         premier_tour = True
     else:
         premier_tour = False

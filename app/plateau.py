@@ -158,10 +158,3 @@ def placer_piece(
     else:
         plateau = restaurer_plateau(plateau)
         return False, []
-
-
-
-if __name__ == "__main__":
-    plateau = creer_plateau_vide()
-    placer_piece(plateau, 16, 18, 0, 4, 3, 0, True)
-    afficher_plateau_console(plateau)

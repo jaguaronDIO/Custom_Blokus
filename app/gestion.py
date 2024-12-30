@@ -24,14 +24,14 @@ def calculer_points_partie_local():
     + 5 points si la pièce 1 a été placée en dernier """
     bdd = get_db()
     id_partie = session["id_partie"]
-    id_j1 = session["j1"]
-    id_j2 = session["j2"]
-    id_j3 = session["j3"]
-    id_j4 = session["j4"]
+    id_j1 = id_joueur_from_couleur(bdd, id_partie, 1)
+    id_j2 = id_joueur_from_couleur(bdd, id_partie, 2)
+    id_j3 = id_joueur_from_couleur(bdd, id_partie, 3)
+    id_j4 = id_joueur_from_couleur(bdd, id_partie, 4)
 
     point_j1 = calculer_points_j(bdd, id_partie, id_j1)
     point_j2 = calculer_points_j(bdd, id_partie, id_j2)
     point_j3 = calculer_points_j(bdd, id_partie, id_j3)
     point_j4 = calculer_points_j(bdd, id_partie, id_j4)
 
-    return [point_j1, point_j2, point_j3, point_j4]
+    return [(point_j1, 1), (point_j2, 2), (point_j3, 3), (point_j4, 4)]

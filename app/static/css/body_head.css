@@ -1,10 +1,22 @@
 /* Styles généraux */
 body {
-    background: linear-gradient(to right, #c1c1c1, #c9f5a7); /* Dégradé de couleurs */
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 0;
   }
+
+.couleur_fav1{
+    background: linear-gradient(to right, #c1c1c1, #e77e7e); /* Dégradé de couleurs */
+}
+.couleur_fav2{
+  background: linear-gradient(to right, #c1c1c1, #c9f5a7);
+}
+.couleur_fav3{
+  background: linear-gradient(to right, #c1c1c1, #c6c600);
+}
+.couleur_fav4{
+  background: linear-gradient(to right, #c1c1c1, #6d9ce2);
+}
   
   /* Styles pour le header */
   .head {

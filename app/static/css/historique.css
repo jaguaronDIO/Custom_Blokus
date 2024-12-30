@@ -111,3 +111,15 @@ button:hover {
 .case {
   border: 0.1vh solid black;
 }
+
+.classement button {
+  background-color: #656261;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+}
+
+.classement button:hover {
+  background-color: #b5cd00;
+}
