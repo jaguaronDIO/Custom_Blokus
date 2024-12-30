@@ -32,6 +32,7 @@ def inscription_jeu(pseudo, mdp, couleur_favorite):
     """Inscrit si possible un joueur dans la base de données"""
     bdd = get_db()
     mdp_sauvegarde = mdp
+    pseudo=pseudo.replace(" ", "")
     if len(pseudo) > 14:
         return render_template("inscription.html", erreur="Pseudo trop long")
     elif len(pseudo) < 3:
