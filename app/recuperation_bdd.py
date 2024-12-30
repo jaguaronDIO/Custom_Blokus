@@ -239,3 +239,13 @@ def partie_terminee_ou_pas(bdd, id_partie):
         return True
     else:
         return False
+    
+def recuperer_couleur_favorite(bdd, id_joueur):
+    """Renvoie la couleur favorite d'un joueur"""
+    c = bdd.cursor()
+    c.execute("SELECT couleur_favorite FROM Connexion WHERE id_joueur=(?)", (id_joueur,))
+    try:
+        couleur = c.fetchall()[0][0]
+    except:
+        return 2  # vert par défaut car tout le monde doit aime le vert
+    return couleur

@@ -35,6 +35,7 @@ def main():
         session["id_joueur"]
         session["pseudo"]
         session["niveau"]
+        session["couleur_favorite"]
         return render_template("accueil.html", pseudo=session["pseudo"], niveau=session["niveau"])
     except:
         return render_template("connexion.html")

@@ -22,6 +22,7 @@ def connexion_jeu(pseudo, mdp):
         session["id_joueur"] = id_joueur
         session["pseudo"] = pseudo
         session["niveau"] = recuperer_niveau(bdd, id_joueur)
+        session["couleur_favorite"] = recuperer_couleur_favorite(bdd, id_joueur)
         return render_template("accueil.html", pseudo=pseudo, niveau=session["niveau"])
     else:
         return render_template("connexion.html", erreur="Mot de passe incorrect")
