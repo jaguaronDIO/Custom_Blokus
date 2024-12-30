@@ -65,3 +65,11 @@ def fin_partie_bdd(bdd, id_partie):
     c = bdd.cursor()
     c.execute("UPDATE Parties SET partie_finie=1 WHERE id_partie=(?);", (id_partie,))
     bdd.commit()
+
+
+def ajout_niveau(bdd, id_joueur, niveau):
+    '''Ajoute des niveaux à un joueur'''
+    c = bdd.cursor()
+    niveau_actuel = recuperer_niveau(bdd, id_joueur)
+    c.execute("UPDATE Joueurs SET niveau=(?) WHERE id_joueur=(?);", (niveau + niveau_actuel, id_joueur))
+    bdd.commit()

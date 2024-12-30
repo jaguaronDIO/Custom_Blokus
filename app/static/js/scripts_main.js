@@ -232,6 +232,10 @@ function placer(x) {
       contentType: "application/json;charset=UTF-8",
       data: JSON.stringify({ piece }),
       success: function (response) {
+        if (response.fin_partie == true) {
+          finir_tour();
+          return;
+        }
         updateBoard(response.tab);
         if (!response.bool) {
           alert("Vous ne pouvez pas placer cette pièce ici.");

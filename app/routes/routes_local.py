@@ -34,6 +34,9 @@ def stop_jeu():
     elif joue_encore(bdd, session["id_partie"],((tour_joueur + 3) % 4) + 1):
         update_tour(bdd, session["id_partie"], ((tour_joueur + 3) % 4) + 1)
     else:
+        if not partie_terminee_ou_pas(bdd, session["id_partie"]):  # si déjà marqué comme terminée, on ne redonne pas de points
+            ajout_niveau(bdd, session["id_joueur"], 1)
+            session["niveau"] = recuperer_niveau(bdd, session["id_joueur"])
         fin_partie_bdd(bdd, session["id_partie"])
         return jsonify(fin_partie=True)
     return jsonify(fin_partie=False)

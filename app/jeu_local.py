@@ -201,8 +201,7 @@ def placer_local():
         elif joue_encore(bdd, session["id_partie"],((tour + 3) % 4) + 1):
             update_tour(bdd, session["id_partie"], ((tour + 3) % 4) + 1)
         else:
-            fin_partie_bdd(bdd, session["id_partie"])
-            fin_partie_local(bdd, session["id_partie"])
+            return jsonify(fin_partie=True)
 
     # on recupere les pieces restantes de chaque joueur
     id_rouge = id_joueur_from_couleur(bdd, game_id, 1)
