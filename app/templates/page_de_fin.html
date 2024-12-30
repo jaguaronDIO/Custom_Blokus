@@ -16,15 +16,17 @@
   <table class="recap-points">
     <thead>
       <tr>
+        <th>Classement</th>
         <th>Joueur</th>
         <th>Points</th>
       </tr>
     </thead>
     <tbody>
-      {% for pseudo, couleur in L_joueurs_couleur %}
+      {% for pseudo, couleur, points in L_joueurs_couleur_points %}
       <tr>
+        <td>{{loop.index0 + 1}}</td>  <!-- index de la boucle en partant de 0 -->
         <td class="nom_j_{{couleur}}">{{pseudo}}</td>
-        <td>{{L_points[loop.index0]}}</td> <!-- loop.index0 est l'index de la boucle, commençant à 0 -->
+        <td>{{points}}</td>
       </tr>
       {% endfor %}
     </tbody>

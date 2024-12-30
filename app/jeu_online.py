@@ -27,11 +27,6 @@ def launch_game_online(game_id):
     session["id_partie"] = game_id
     board = reconstituer_plateau(bdd, game_id)
     session["board"] = board
-    id_joueur = joueurs_partie(bdd, game_id)
-    session["j1"] = id_joueur[0]
-    session["j2"] = id_joueur[1]
-    session["j3"] = id_joueur[2]
-    session["j4"] = id_joueur[3]
     session["num_tour"] = tour_actuel(bdd, game_id)
 
 

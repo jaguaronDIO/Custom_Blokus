@@ -27,11 +27,6 @@ def lancer_partie_local(id_partie):
     session["id_partie"] = id_partie
     board = reconstituer_plateau(bdd, id_partie)
     session["board"] = board
-    ids_joueurs = joueurs_partie(bdd, id_partie)
-    session["j1"] = ids_joueurs[0]
-    session["j2"] = ids_joueurs[1]
-    session["j3"] = ids_joueurs[2]
-    session["j4"] = ids_joueurs[3]
     session["num_tour"] = tour_actuel(bdd, id_partie)
 
 
@@ -206,6 +201,7 @@ def placer_local():
         elif joue_encore(bdd, session["id_partie"],((tour + 3) % 4) + 1):
             update_tour(bdd, session["id_partie"], ((tour + 3) % 4) + 1)
         else:
+            fin_partie_bdd(bdd, session["id_partie"])
             fin_partie_local(bdd, session["id_partie"])
 
     # on recupere les pieces restantes de chaque joueur
@@ -257,11 +253,14 @@ def fin_partie_local():
     """Affiche la page de fin de partie et attribue les points"""
     bdd = get_db()
     id_partie = session["id_partie"]
-    L_points = calculer_points_partie_local()
-    L_joueurs_couleur = []
-    L_j = joueurs_partie(bdd, id_partie)
-    L_c = [couleur_joueur(bdd, id_partie, i) for i in L_j]
-    L_p = [recuperer_pseudo_local(bdd, id_partie, i) for i in L_j]
-    for i in range(len(L_j)):
-        L_joueurs_couleur.append((L_p[i], L_c[i]))
-    return render_template("page_de_fin.html", id_partie=id_partie, pseudo=session["pseudo"], L_points=L_points, L_joueurs_couleur=L_joueurs_couleur)
+    L_points = calculer_points_partie_local()  # contient les points de chaque joueur sous forme de tuple (points, id_couleur_joueur)
+    L_points = sorted(L_points, key=lambda tup: tup[0], reverse=True)  # tri par points
+
+    L_joueurs_couleur_points = []
+    for elem in L_points:
+        couleur = elem[1]
+        id_joueur = id_joueur_from_couleur(bdd, id_partie, couleur)
+        pseudo = recuperer_pseudo_local(bdd, id_partie, id_joueur)
+        L_joueurs_couleur_points.append((pseudo, couleur, elem[0]))
+
+    return render_template("page_de_fin.html", id_partie=id_partie, pseudo=session["pseudo"], L_joueurs_couleur_points=L_joueurs_couleur_points)
