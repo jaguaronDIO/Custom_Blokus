@@ -12,7 +12,7 @@ def connexion_jeu(pseudo, mdp):
     m = hs.new("sha256")
     m.update(mdp.encode('utf-8'))
     mdp = m.hexdigest()
-
+    pseudo=pseudo.replace(" ", "")
     # Récupération de l'id d'un joueur en fonction de son pseudo
     id_joueur = id_joueur_from_pseudo(bdd, pseudo)
     if id_joueur == None:
