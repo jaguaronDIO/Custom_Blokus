@@ -40,3 +40,12 @@ def deconnexion():
     """cette route permet de déconnecter un utilisateur"""
     session.clear()
     return redirect("/")
+
+@compte_bp.route("/changement_parametres_compte", methods=["POST"])
+def changement_parametres_compte():
+    """Cette route permet de changer les paramètres du compte"""
+    mdp = request.form['mdp']
+    couleur_favorite = request.form['couleur_favorite']
+    ancienmdp = request.form['ancien_mdp']
+    couleur_favorite = request.form['couleur_favorite']
+    return changement_parametres_compte_bdd(mdp, ancienmdp, couleur_favorite)

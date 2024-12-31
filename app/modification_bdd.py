@@ -73,3 +73,15 @@ def ajout_niveau(bdd, id_joueur, niveau):
     niveau_actuel = recuperer_niveau(bdd, id_joueur)
     c.execute("UPDATE Joueurs SET niveau=(?) WHERE id_joueur=(?);", (niveau + niveau_actuel, id_joueur))
     bdd.commit()
+
+def modifier_mdp(bdd, id_joueur, mdp):
+    '''Modifie le mot de passe d'un joueur'''
+    c = bdd.cursor()
+    c.execute("UPDATE Connexion SET mot_de_passe=(?) WHERE id_joueur=(?);", (mdp, id_joueur))
+    bdd.commit()
+
+def modifier_couleur_favorite(bdd, id_joueur, couleur_favorite):
+    '''Modifie la couleur favorite d'un joueur'''
+    c = bdd.cursor()
+    c.execute("UPDATE Connexion SET couleur_favorite=(?) WHERE id_joueur=(?);", (couleur_favorite, id_joueur))
+    bdd.commit()

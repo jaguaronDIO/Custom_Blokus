@@ -108,3 +108,8 @@ def tutoriel():
     except:
         return render_template("tutoriel.html", niveau="/", pseudo="Non connecté")
     return render_template("tutoriel.html", niveau=session["niveau"], pseudo=session["pseudo"])
+
+@interface_bp.route("/parametres_compte")
+def parametres_compte():
+    """Cette route permet d'afficher les paramètres du compte"""
+    return render_template("parametres_compte.html", pseudo=session["pseudo"], niveau=session["niveau"])

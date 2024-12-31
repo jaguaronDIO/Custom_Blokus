@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Blokus - Paramètres du compte{% endblock %}
+{% block head %}
+  <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/parametres_compte.css') }}"
+  />
+{% endblock %}
+{% block header %}
+    <div class="head-elements">Niveau : {{ niveau }}</div>
+{% endblock %}
+
+{% block content %}
+<main class="conteneur">
+    <form method="POST" action="/changement_parametres_compte">
+        <div class="input-group">
+            <input type="password" name="ancien_mdp" id="ancien_mdp" placeholder="MonAncienMotDePasse">
+            <label for="ancien_mdp">Ancien mot de passe</label>
+        </div>
+        <div class="input-group">
+            <input type="password" name="mdp" id="mdp" placeholder="MonNouveauMotDePasse">
+            <label for="mdp">Nouveau mot de passe</label>
+        </div>
+        <div>
+            <label for="couleur_favorite">Couleur favorite</label>
+            <select name="couleur_favorite" id="couleur_favorite">
+              <option value=1>Rouge</option>
+              <option value=2 selected>Verte</option>
+              <option value=3>Jaune</option>
+              <option value=4>Bleue</option>
+            </select>
+        </div>
+        <button type="submit">Valider</button>
+        <div class="erreur">
+            <p>{{erreur}}</p>
+        </div>
+    </form>
+</main>
+{% endblock %}
