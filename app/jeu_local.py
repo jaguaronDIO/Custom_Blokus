@@ -6,6 +6,7 @@ from ajout_bdd import *
 from recuperation_bdd import *
 from modification_bdd import *
 from gestion import *
+from IA import *
 
 couleurs = {"r": 1, "v": 2, "j": 3, "b": 4}
 
@@ -27,8 +28,6 @@ def lancer_partie_local(id_partie):
     session["id_partie"] = id_partie
     board = reconstituer_plateau(bdd, id_partie)
     session["board"] = board
-    session["num_tour"] = recuperer_tour_actuel(bdd, id_partie)
-
 
 def creer_partie_local(rouge_ia, rouge_pseudo, vert_ia, vert_pseudo, jaune_ia, jaune_pseudo, bleu_ia, bleu_pseudo, difficulte):
     bdd = get_db()
@@ -160,7 +159,6 @@ def placer_local():
     player_id = id_joueur_from_couleur(bdd, game_id, num_player)
     piece = request.get_json()
     exploit = piece["piece"][0]
-    session["num_tour"] = indice_dernier_coup(bdd, game_id)
 
     orientation = piece["piece"][2]
 
@@ -173,7 +171,7 @@ def placer_local():
     case_coord = [int(x) for x in case_coord]
     x, y = case_coord[0], case_coord[1]
     session["board"] = [cell.copy() for cell in session["board_avant"]]
-    if session["num_tour"] + len(c_jouent_plus(bdd, session["id_partie"])) < 4:
+    if indice_dernier_coup(bdd, game_id) + len(c_jouent_plus(bdd, session["id_partie"])) < 4:
         premier_tour = True
     else:
         premier_tour = False
@@ -263,3 +261,27 @@ def fin_partie_local():
         L_joueurs_couleur_points.append((pseudo, couleur, elem[0]))
 
     return render_template("page_de_fin.html", id_partie=id_partie, pseudo=session["pseudo"], L_joueurs_couleur_points=L_joueurs_couleur_points)
+
+def jouer_coup_ia_local():
+    """Récupère le coup que va jouer l'IA"""
+    bdd = get_db()
+    # récupération des données pour pouvoir utiliser les fonctions de l'IA
+    id_partie = session["id_partie"]
+    tour_actuel = recuperer_tour_actuel(bdd, id_partie)
+    plateau = session["board"]
+    L_pieces_restantes = []
+    for i in range(1, 5):
+        L_pieces_restantes.append(pieces_restantes_joueur(bdd, id_partie, id_joueur_from_couleur(bdd, id_partie, i)))
+
+    difficulte = recuperer_difficulte(bdd, id_partie)
+    
+    if indice_dernier_coup(bdd, id_partie) < 4:
+        premier_coup = True
+    else:
+        premier_coup = False
+
+    coup = IA(plateau, L_pieces_restantes, tour_actuel, premier_coup, difficulte)
+
+    return jsonify(False)
+
+    

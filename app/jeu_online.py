@@ -27,9 +27,6 @@ def launch_game_online(game_id):
     session["id_partie"] = game_id
     board = reconstituer_plateau(bdd, game_id)
     session["board"] = board
-    session["num_tour"] = recuperer_tour_actuel(bdd, game_id)
-
-
 
 
 def preview_online():
@@ -82,8 +79,6 @@ def placer_online():
     player_id = id_joueur_from_couleur(bdd, game_id, num_player)
     piece = request.get_json()
     exploit = piece["piece"][0]
-    session["num_tour"] = indice_dernier_coup(bdd, game_id)
-
     orientation = piece["piece"][2]
 
     joueur = couleurs[exploit[0]]
@@ -95,7 +90,7 @@ def placer_online():
     case_coord = [int(x) for x in case_coord]
     x, y = case_coord[0], case_coord[1]
     session["board"] = [cell.copy() for cell in session["board_avant"]]
-    if session["num_tour"] + len(c_jouent_plus(bdd, session["id_partie"])) < 4:
+    if indice_dernier_coup(bdd, game_id) + len(c_jouent_plus(bdd, session["id_partie"])) < 4:
         premier_tour = True
     else:
         premier_tour = False

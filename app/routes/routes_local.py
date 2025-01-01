@@ -48,3 +48,9 @@ def fin_de_partie():
     if partie_terminee_ou_pas(bdd, id_partie):
         return fin_partie_local()
     return redirect("/")
+
+
+@local_bp.route("/jouer_coup_ia", methods=["POST"])
+def jouer_coup_ia():
+    """cette route permet de jouer un coup pour une IA"""
+    return jouer_coup_ia_local()

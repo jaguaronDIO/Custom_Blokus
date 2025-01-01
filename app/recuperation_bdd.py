@@ -247,7 +247,7 @@ def recuperer_couleur_favorite(bdd, id_joueur):
     try:
         couleur = c.fetchall()[0][0]
     except:
-        return 2  # vert par défaut car tout le monde doit aime le vert
+        return 2  # vert par défaut car tout le monde doit aimer le vert
     return couleur
 
 def recuperer_liste_couleurs_ia(bdd, id_partie):
@@ -259,3 +259,10 @@ def recuperer_liste_couleurs_ia(bdd, id_partie):
     for e in a:
         l.append(e[0])
     return l
+
+def recuperer_difficulte(bdd, id_partie):
+    """Renvoie la difficulté d'une partie"""
+    c = bdd.cursor()
+    c.execute("SELECT difficulte FROM Parties WHERE id_partie=(?)", (id_partie,))
+    a = c.fetchall()
+    return a[0][0]
