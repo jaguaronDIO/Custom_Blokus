@@ -7,6 +7,7 @@ let symétrie = 0; // état de la symétrie 0 à 1
 let bool_animation = true; // état de l'animation de rotation du plateau
 let etat_preview = true; // état de la preview des images des pièces
 let joueurs_fin = []; // stocke les joueurs ayant fini de jouer
+let IA_active = false; // état de l'IA : true si active, false sinon (vrai joueur)
 
 //chargement de la page
 document.addEventListener('DOMContentLoaded', function() {
@@ -40,7 +41,8 @@ function load(){
     type: "GET",
     contentType: "application/json;charset=UTF-8",
     success: function (response) {
-      tour_joueur = response;
+      IA_active = response[0];
+      tour_joueur = response[1];
       rotate_board_initial();
       chargement_joueurs();
     },
@@ -144,6 +146,20 @@ function MaJTour_bdd() {
   });
 }
 
+function verification_joueur_ou_ia(){
+  $.ajax({
+    url: "/tour",
+    type: "GET",
+    contentType: "application/json;charset=UTF-8",
+    success: function (response) {
+      IA_active = response[0];
+      tour_joueur = response[1];
+      chargement_joueurs();
+    },
+  });
+}
+
+
 function changement_joueurs() {
   // passe au joueur suivant et place les pièces au bon endroit
 
@@ -163,7 +179,8 @@ function changement_joueurs() {
     changement_joueurs();
   }
   else {
-    chargement_joueurs();
+    MaJTour_bdd();
+    verification_joueur_ou_ia();
   }
 }
 
@@ -171,28 +188,47 @@ function chargement_joueurs() {
   // place les pièces au bon endroit et on met à jour les infos
   if (tour_joueur == 1) {  // au rouge de jouer
     jv.className = "joueur-suivant";
-    jr.className = "joueur-actif";
+    if (IA_active) {
+      jr.className = "IA_active";
+    }
+    else {
+      jr.className = "joueur-actif";
+    }
     jj.className = "joueur-attente-1";
     jb.className = "joueur-attente-2";
   } else if (tour_joueur == 2) {  // au vert de jouer
     jj.className = "joueur-suivant";
-    jv.className = "joueur-actif";
+    if (IA_active) {
+      jv.className = "IA_active";
+    }
+    else {
+      jv.className = "joueur-actif";
+    }
     jb.className = "joueur-attente-1";
     jr.className = "joueur-attente-2";
   } else if (tour_joueur == 3) {  // au jaune de jouer
     jb.className = "joueur-suivant";
-    jj.className = "joueur-actif";
+    if (IA_active) {
+      jj.className = "IA_active";
+    }
+    else {
+      jj.className = "joueur-actif";
+    }
     jr.className = "joueur-attente-1";
     jv.className = "joueur-attente-2";
   } else {  // au bleu de jouer
     jr.className = "joueur-suivant";
-    jb.className = "joueur-actif";
+    if (IA_active) {
+      jb.className = "IA_active";
+    }
+    else {
+      jb.className = "joueur-actif";
+    }
     jv.className = "joueur-attente-1";
     jj.className = "joueur-attente-2";
   }
   MaJTourJoueurPseudo();
 }
-
 
 
 function deselect(x) {

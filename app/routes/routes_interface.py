@@ -26,7 +26,7 @@ def lancer_partie(id_partie):
     lancer_partie_local(id_partie)
     board = session["board"]
     session["board_avant"] = [cell.copy() for cell in board]
-    return render_template("main.html", game_id=id_partie, tab=board, pseudo=session["pseudo"])    
+    return render_template("main.html", game_id=id_partie, tab=board, pseudo=session["pseudo"])  
 
 @interface_bp.route("/nouvelle_partie")
 def nouvelle_partie():
