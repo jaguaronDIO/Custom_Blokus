@@ -153,6 +153,7 @@ def preview_local():
 
 
 def placer_local(id_piece, x, y, orientation, symetrie):
+    print('-------------------')
     print(id_piece, x, y, orientation, symetrie)
     bdd = get_db()
     id_partie = session["id_partie"]
@@ -270,22 +271,12 @@ def jouer_coup_ia_local():
     else:
         premier_coup = False
 
-    """plateau_IA, coup, passer_tour = IA(plateau, L_pieces_restantes, tour_actuel, premier_coup, difficulte)  # enlever le renvoie de plateau_IA
+    coup, passer_tour = Appel_IA(plateau, L_pieces_restantes, tour_actuel, premier_coup, difficulte)  # enlever le renvoie de plateau_IA
+    if passer_tour:
+        return jsonify(passer_tour=True)
     id_piece, x, y, orientation, symetrie = (
         coup  # récupère le coup en différentes variables
     )
-    x, y = int(x), int(y)"""
-    
-    passer_tour = False
-    if passer_tour:
-        return jsonify(passer_tour=True)
-    
+    x, y = int(x), int(y)
     # sinon placement de la pièce
-
-    # test
-    id_piece = 17
-    x = 17
-    y = 0
-    orientation = 3
-    symetrie = 0
     return placer_local(id_piece, x, y, orientation, symetrie)
