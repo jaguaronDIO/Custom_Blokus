@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block title %}Blokus - Tutoriel{% endblock %}
+{% block head %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/tutoriel.css') }}"
+/>
+{% endblock %}
+
+{% block header %}
+<div class="head-elements">Niveau : {{niveau}}</div>
+{% endblock %}
+
+  {% block content %}
+      <div class="tuto">
+
+        <h1>Bienvenue sur notre jeu de blokus !</h1>
+
+        <h2>Tutoriel</h2>
+
+        <p>
+          Vous retrouvez les règles complètes du jeu de blokus à cette adresse : 
+          <a href="https://www.regledujeu.fr/blokus/">Règles du jeu</a> !
+        </p>
+        
+        <h3>Les règles de base</h3>
+        <p>Objectif : poser un maximum de ses pièces sur le plateau et avoir plus de points que ses adversaires</p>
+        <p>Chaque joueur possède 21 pièces de formes différentes, étant composées de 1 à 5 carrés</p>
+        <p>Les pièces d'une même couleur ne peuvent pas se toucher par les bords, mais doivent se toucher par au moins un coin</p>
+        <table class="plateau_exemple">
+          <tr>
+            <td class="cell red"></td>
+            <td class="cell"></td>
+            <td class="cell"></td>
+            <td class="cell"></td>
+            <td class="cell"></td>
+          </tr>
+          <tr>
+            <td class="cell red"></td>
+            <td class="cell red"></td>
+            <td class="cell"></td>
+            <td class="cell"></td>
+            <td class="cell"></td>
+          </tr>
+          <tr>
+            <td class="cell"></td>
+            <td class="cell"></td>
+            <td class="cell red"></td>
+            <td class="cell"></td>
+            <td class="cell"></td>
+          </tr>
+          <tr>
+            <td class="cell"></td>
+            <td class="cell"></td>
+            <td class="cell red"></td>
+            <td class="cell"></td>
+            <td class="cell"></td>
+          </tr>
+          <tr>
+            <td class="cell"></td>
+            <td class="cell"></td>
+            <td class="cell red"></td>
+            <td class="cell red"></td>
+            <td class="cell"></td>
+          </tr>
+        </table>
+        <p class="exemple">Les pièces rouges se touchent par un coin et ne sont pas collées, ce placement est valide</p>
+        <p>Pour le premier coup, il faut placer une pièce sur un coin du plateau</p>
+        <p>Lorsqu'on ne peut plus placer de pièces, on perd 1 point par carrés composant nos pièces restantes</p>
+        <table class="plateau_exemple">
+          <tr>
+            <td class="cell red"></td>
+            <td class="cell"></td>
+            <td class="cell"></td>
+            <td class="cell red"></td>
+            <td class="cell red"></td>
+          </tr>
+          <tr>
+            <td class="cell red"></td>
+            <td class="cell red"></td>
+            <td class="cell"></td>
+            <td class="cell red"></td>
+            <td class="cell red"></td>
+          </tr>
+        </table>
+        <p class="exemple">-7 points si il nous reste ces 2 pièces à la fin de la partie</p>
+
+        <h3>Lancer une partie</h3>
+        <p>
+          Sur la page d'accueil, vous avez la possibilité de créer une partie en local (jusqu'à 4 joueurs sur le même ordinateur) ou en ligne (jusqu'à 4 joueurs sur 4 ordinateurs différents)
+        </p>
+    
+        <h3>
+          Comment jouer ? - Commandes
+        </h3>
+    
+        <ul>
+          <li>
+            Sélectionnez une pièce (vos pièces se situent à
+            gauche du plateau lorsque c'est votre tour), elle s'attachera a votre
+            curseur. Puis cliquer sur le plateau à l'endroit où vous souhaitez la placer.
+          </li>
+          <li class="important">
+            Si vous souhaitez faire tourner la pièce, il suffit d'appuyer sur la
+            touche "R" ou d'utiliser la molette de votre souris.
+          </li>
+          <li class="important">
+            Si vous souhaitez plutôt retourner la pièce il vous faudra alors appuyer
+            sur la touche "S" ou d'utiliser le clic de la molette.
+          </li>
+          <li>
+            Lorsque vous ne pouvez plus jouer, appuyez sur le bouton "Je ne peux plus placer de pièces"
+          </li>
+          <li>
+            En mode local, vous pouvez annuler un coup en appuyant sur le bouton "Annuler le dernier coup". Vous ne pouvez pas annuler un coup d'un ordinateur.
+          <li>
+            Vous pouvez également désactiver la rotation du plateau en appuyant sur le bouton correspondant.
+          </li>
+        </ul>
+    
+        <p>
+          Enfin si vous souhaitez accéder à un historique des coup de vos parties il
+          vous suffit de cliquer sur historique à coté du nom de la partie dans la
+          liste des parties ou depuis la barre de navigation.
+        </p>
+      </div>
+  {% endblock %}
+

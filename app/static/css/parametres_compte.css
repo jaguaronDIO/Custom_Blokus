@@ -1,0 +1,66 @@
+/* Changement paramètres compte */
+
+.conteneur {
+    justify-items: center;
+    align-items: center;
+    justify-content: center;
+    align-content: center; 
+    padding-top: 20px;
+}
+
+form {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 300px;
+    margin-bottom: 20px;
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.input-group label {
+    position: absolute;
+    top: -10px;
+    left: 10px;
+    background: #fff;
+    padding: 0 5px;
+    font-size: 12px;
+    color: #666;
+}
+
+button {
+    width: 100%;
+    margin-top: 5px;
+    padding: 10px;
+    background: #4a90e2;
+    border: none;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #357ab8;
+}
+
+.erreur {
+    color: red;
+    text-align: center;
+    margin-top: 10px;
+}

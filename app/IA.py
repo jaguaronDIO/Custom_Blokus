@@ -289,7 +289,7 @@ def possibiltes_placement(
 
     return endroits_placables
 
-
+@cached  # memoisation de la fonction
 def eval_grosseur_piece(id_piece: int) -> int:
     """renvoie la taille de la pièce
 

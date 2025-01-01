@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <title>{% block title %}Blokus - Titre{% endblock %}</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="{{ url_for('static', filename='images/blokus.png') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/body_head.css') }}"
+    />
+      {% block head %}
+      {% endblock %}
+  </head>
+  <body class="couleur_fav{{ session['couleur_favorite'] }}">
+  <!-- Bandeau du haut de page -->
+  <header class="head">
+    <div class="head-elements">Connecté : {{pseudo}}</div>
+    <div class="nav-bar">
+      <button onclick="window.location.href='/'">Accueil</button>
+      <button onclick="window.location.href='/affichage_parties'">Parties</button>
+      <button onclick="window.location.href='/historique'">Historique</button>
+      <button onclick="window.location.href='/deconnexion'">Déconnexion</button>
+    </div>
+    {% block header %}
+    {% endblock %}
+
+  </header>
+      {% block content %}
+      <!-- Le contenu des pages sera inséré ici (fin du header et body) -->
+      {% endblock %}
+  </body>
+</html>

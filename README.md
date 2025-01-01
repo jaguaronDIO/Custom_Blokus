@@ -18,11 +18,11 @@ Bienvenue dans le projet **PPII - Semestre S5**. Ce projet est réalisé dans le
 ## Membres du groupe
 Veuillez compléter cette section avec les noms des membres du groupe :
 
-- **Nom Prénom 1** - [email@example.com](mailto:email@example.com)
-- **Nom Prénom 2** - [email@example.com](mailto:email@example.com)
-- **Nom Prénom 3** - [email@example.com](mailto:email@example.com)
-- **Nom Prénom 4** - [email@example.com](mailto:email@example.com)
-- ...
+- **Léo Basin** - [leo.basin@telecomnancy.eu](mailto:leo.basin@telecomnancy.eu)
+- **Rémi Ferrato** - [remi.ferrato@telecomnancy.eu](mailto:remi.ferrato@telecomnancy.eu)
+- **Alexis Godard** - [alexis.godard@telecomnancy.eu](mailto:alexis.godard@telecomnancy.eu)
+- **Nathael Panel-Roques** - [nathael.panel-roques@telecomnancy.eu](mailto:nathael.panel-roques@telecomnancy.eum)
+
 
 
 ## Description du projet
@@ -31,36 +31,43 @@ Ajoutez ici une description du projet, ses objectifs, et toute autre information
 
 - **Sujet :** 
 - **Objectifs :**
-- **Technologies utilisées :**
+- **Technologies utilisées :** Flask, Web Socket
 
 
 ## Prérequis
 
 Listez les prérequis nécessaires pour utiliser ce projet (langages, dépendances, etc.) :
 
-- **Langage(s) :** Ex. Python 3.10
-- **Frameworks :** Ex. Flask, Django, etc.
-- **Dépendances :** Voir le fichier `requirements.txt` (si applicable).
-
+- **Langage(s) :** Ex. Python 3.10, Javascript
+- **Frameworks :** Ex. Flask, Jquery, Jinja2
+- **Dépendances :**  
+  - Dépendences python : Voir le fichier `requirements.txt`. 
+  - Dépendances Javascript : SocketIO
 
 ## Installation
 
-Expliquez comment installer le projet sur une machine locale.
 
 ### Étapes générales :
 
 1. Clonez ce dépôt :
    ```bash
    git clone https://gibson.telecomnancy.univ-lorraine.fr/projets/2425/ppii-s5/grpXX
-   cd grpXX
+   cd grp12
    ```
-
-2. Installez les dépendances (si applicable) :
+2. Aller dans le dossier `app`
+    ```bash
+    cd app
+    ```
+3. Crée un environnement python virtuel 
+    ```bash
+    python3 -m venv venv
+    ```
+    
+4. Installez les dépendances pythons :
     ```bash
     pip install -r requirements.txt
     ```
 
-3. Autres étapes spécifiques à votre projet.
 
 
 ## Exécution
@@ -70,7 +77,7 @@ Expliquez comment exécuter le projet.
 1. Lancer l'application :
 
     ```bash
-    python main.py
+    python3 app.py
     ```
 
-2. Autres instructions spécifiques à votre projet.
+

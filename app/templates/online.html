@@ -1,0 +1,178 @@
+
+{% extends "base.html" %}
+{% block title %}Blokus - Le jeu{% endblock %}
+{% block head %}
+  <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/main.css') }}"
+  />
+
+  <script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
+  <script src="{{ url_for('static', filename='js/jquery.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/online.js') }}"></script>
+
+{% endblock %}
+{% block header %}
+      <div class="head-elements">ID de la partie : {{game_id[0:5]}}</div>
+{% endblock %}
+
+{% block content %}
+<main>
+  <div class="espace-joueurs">
+    <div class="joueur-actif" onmouseover="back()" id="jr">
+      <!-- Espace du joueur 1 -->
+      {% for i in range(1,22) %}
+      <div
+        class="pièce-joueur"
+        onclick="keep(this)"
+        tabindex="-1"
+        id="r{{i}}"
+      >
+        <img
+          src="{{ url_for('static', filename='pieces/rouge/'+ i|string + 'r.svg') }}"
+          class="img-responsive"
+        />
+      </div>
+      {%endfor%}
+    </div>
+    {% if online -%}
+    <div class="joueur-actif-disabled" id="jd">
+      <!-- Espace du joueur 1 -->
+      {% for i in range(1,22) %}
+      <div
+        class="pièce-joueur disabled"
+        tabindex="-1"
+        id="d{{i}}"
+      >
+        <img
+          src="{{ url_for('static', filename='pieces/gris/'+ i|string + 'g.svg') }}"
+          class="img-responsive"
+        />
+      </div>
+      {%endfor%}
+    </div>
+    {%- endif %}
+    <div class="plateau_css" id="plateau_css" onmouseleave="back()">
+      <div class="plateau" id="plateau">
+        <!-- Plateau -->
+        {% for i in range(20) %} {% for j in range(20) %} {% set id = (i,j) %}
+        {% if tab[i][j] == 0 %}
+        <div
+          class="case"
+          style="background-color: white"
+          onclick="placer(this)"
+          onmouseover="preview(this)"
+          id="{{id}}"
+        ></div>
+        {% elif tab[i][j] == 1 %}
+        <div
+          class="case"
+          style="background-color: red"
+          onclick="placer(this)"
+          onmouseover="preview(this)"
+          id="{{id}}"
+        ></div>
+        {% elif tab[i][j] == 2 %}
+        <div
+          class="case"
+          style="background-color: green"
+          onclick="placer(this)"
+          onmouseover="preview(this)"
+          id="{{id}}"
+        ></div>
+        {% elif tab[i][j] == 3 %}
+        <div
+          class="case"
+          style="background-color: rgb(218, 218, 79)"
+          onclick="placer(this)"
+          onmouseover="preview(this)"
+          id="{{id}}"
+        ></div>
+        {% elif tab[i][j] == 4 %}
+        <div
+          class="case"
+          onclick="placer(this)"
+          onmouseover="preview(this)"
+          id="{{id}}"
+        ></div>
+        {% endif %} {% endfor %} {% endfor %}
+      </div>
+    </div>
+    <div id="joueur_actuel" class="joueur_actuel">
+      Au tour de : <span id="joueur_actuel_nom" class="rouge">---</span>
+    </div>
+
+    <div class="joueur-suivant" onmouseover="back()" id="jv">
+      <!-- Espace du joueur 2 -->
+      {% for i in range(1,22) %}
+      <div
+        class="pièce-joueur"
+        onclick="keep(this)"
+        tabindex="-1"
+        id="v{{i}}"
+      >
+        <img
+          src="{{ url_for('static', filename='pieces/vert/'+ i|string + 'v.svg') }}"
+          class="img-responsive"
+        />
+      </div>
+      {%endfor%}
+    </div>
+
+    <div class="joueur-actif-disabled" id="jd">
+      <!-- Espace du joueur 1 -->
+      {% for i in range(1,22) %}
+      <div
+        class="pièce-joueur disabled"
+        tabindex="-1"
+        id="d{{i}}"
+      >
+        <img
+          src="{{ url_for('static', filename='pieces/gris/'+ i|string + 'g.svg') }}"
+          class="img-responsive"
+        />
+      </div>
+      {%endfor%}
+    </div>
+
+    <div class="joueur-attente-1" onmouseover="back()" id="jj">
+      <!-- Espace du joueur 3 -->
+      {% for i in range(1,22)%}
+      <div
+        class="pièce-joueur"
+        onclick="keep(this)"
+        tabindex="-1"
+        id="j{{i}}"
+      >
+        <img
+          src="{{ url_for('static', filename='pieces/jaune/'+ i|string + 'j.svg') }}"
+          class="img-responsive"
+        />
+      </div>
+      {% endfor%}
+    </div>
+
+    <div class="joueur-attente-2" onmouseover="back()" id="jb">
+      <!-- Espace du joueur 4 -->
+      {% for i in range(1,22) %}
+      <div
+        class="pièce-joueur"
+        onclick="keep(this)"
+        tabindex="-1"
+        id="b{{i}}"
+      >
+        <img
+          src="{{ url_for('static', filename='pieces/bleu/'+ i|string + 'b.svg') }}"
+          class="img-responsive"
+        />
+      </div>
+      {%endfor%}
+    </div>
+    <div class = "parametres">
+      <button class="bouton_fin" onclick="finir_tour()">Je ne peux plus placer de pièce</button>
+      <button class="bouton_annuler_dc" onclick="annuler_dernier_coup()">Annuler dernier coup</button>
+      <button class="bouton_rotation" id="bouton_rotation" onclick="mode_animation()"></button>
+  </div>
+  <img id="piece-preview" class="hidden" />
+</main>
+{% endblock %}

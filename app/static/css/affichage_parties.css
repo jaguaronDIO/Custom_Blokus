@@ -1,0 +1,88 @@
+/* Style pour le bouton nouvelle partie */
+.nouvelle_partie {
+    display: block;
+    margin: 20px auto;
+    padding: 15px 25px;
+    font-size: 24px;
+    cursor: pointer;
+    background-color: #3b5e3b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    /* Effet de scintillement*/
+    transition: background-color 0.3s;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(255, 165, 0, 0.8);
+    animation: glow 1s infinite alternate;
+}
+
+.nouvelle_partie:hover {
+    background-color: #09dc13;
+}
+
+@keyframes glow {
+    0% {
+        box-shadow: 0 0 10px rgba(255, 165, 0, 0.5);
+    }
+    100% {
+        box-shadow: 0 0 30px rgb(255, 0, 0);
+    }
+}
+
+
+/* Style pour le tableau */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 18px;
+    text-align: left;
+}
+
+/* Style pour les en-têtes de colonne */
+table th, table td {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+}
+
+/* Style pour les lignes impaires */
+table tr:nth-child(even) {
+    background-color: #f3f3f3;
+}
+
+/* Style pour les lignes paires */
+table tr:nth-child(odd) {
+    background-color: #f3f3f386;
+}
+
+/* Style pour les en-têtes */
+table th {
+    background-color: #009879;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    border-bottom: 3px solid #ddd;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Style pour les liens d'action */
+.lancer-lien {
+    color: green;
+    text-decoration: none;
+    margin-right: 10px;
+}
+
+.supprimer-lien {
+    color: red;
+    text-decoration: none;
+}
+
+.historique-lien {
+    color: blue;
+    text-decoration: none;
+}
+
+.lancer-lien:hover, .supprimer-lien:hover, .historique-lien:hover {
+    text-decoration: underline;
+}

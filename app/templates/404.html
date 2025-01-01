@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Page introuvable{% endblock %}
+{% block head %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/error_404.css') }}"
+/>
+{% endblock %}
+
+{% block header %}
+<div class="head-elements">/</div>
+{% endblock %}
+
+{% block content %}
+  <main>
+    <div class="img_error">
+        <img src="{{ url_for('static', filename='images/error_404.png') }}">
+    </div>
+  </main>
+{% endblock %}

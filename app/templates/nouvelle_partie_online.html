@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}Blokus - Nouvelle partie Online{% endblock %}
+{% block head %}
+  <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/historique.css') }}"
+  />
+  <link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/nouvelle_partie.css') }}"
+  />
+  
+{% endblock %}
+{% block header %}
+    <div class="head-elements">Mode de jeu : En ligne</div>
+{% endblock %}
+
+{% block content %}
+<main>
+  <!-- Formulaire pour configurer les joueurs -->
+  <form action="/creer_partie" method="post" onsubmit="return validateForm()">
+    <div>
+    <select id="couleur_hote" name="couleur_hote" onchange="toggleIa()">
+      <option selected value="0">Choisir une couleur</option>
+      <option value=1>Rouge</option>
+      <option value=2>Vert</option>
+      <option value=3>Jaune</option>
+      <option value=4>Bleu</option>
+    </select>
+  </div>
+  <div id="ia_rouge">
+    <p>Bot</p>
+    <input id="checkbox_ia_rouge" type="checkbox">
+  </div>
+  <div id="ia_vert">
+    <p>Bot</p>
+    <input id="checkbox_ia_vert" type="checkbox">
+  </div>
+  <div id="ia_jaune">
+    <p>Bot</p>
+    <input id="checkbox_ia_jaune" type="checkbox">
+  </div>  
+  <div id="ia_bleu">
+    <p>Bot</p>
+    <input id="checkbox_ia_bleu" type="checkbox">
+  </div>
+ 
+  <div>
+    <label for="difficulte">Sélection de la difficulté :</label>
+    <select id="difficulte" name="difficulte">
+      <option value="0">Facile</option>
+      <option value="1">Moyen</option>
+      <option value="2">Difficile</option>
+      <option value="3">Expert</option>
+    </select>
+  </div>
+  <button type="submit">Créer une nouvelle partie</button>
+</form>
+
+<script>
+  document.getElementById("ia_rouge").style.display="none";
+  document.getElementById("ia_vert").style.display="none";
+  document.getElementById("ia_jaune").style.display="none";
+  document.getElementById("ia_bleu").style.display="none";
+
+  const selectElement = document.getElementById('couleur_hote');
+  function toggleIa(){
+    document.getElementById("ia_rouge").style.display="block";
+    document.getElementById("ia_vert").style.display="block";
+    document.getElementById("ia_bleu").style.display="block";
+    document.getElementById("ia_jaune").style.display="block";
+
+  if (selectElement.value == 1) {
+    document.getElementById("ia_rouge").style.display="none";
+    
+  }
+  if (selectElement.value == 2) {
+    document.getElementById("ia_vert").style.display="none";
+  }
+  if (selectElement.value == 3) {
+    document.getElementById("ia_jaune").style.display="none";
+  }
+  if (selectElement.value == 4) {
+    document.getElementById("ia_bleu").style.display="none";
+  }
+}
+  function validateForm() {
+    // vérifier que les champs pseudo sont bien remplis
+    const colors = ['rouge', 'vert', 'jaune', 'bleu'];
+    for (let color of colors) {
+      const iaCheckbox = document.getElementById(`${color}_ia`);
+      const pseudoInput = document.getElementById(`${color}_pseudo`);
+      if (!iaCheckbox.checked && pseudoInput.style.display !== 'none' && pseudoInput.value.trim() === '') {
+        alert(`Merci de renseigner les informations pour ${color}.`);
+        return false;
+      }
+    }
+    return true;
+  }
+</script>
+</main>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,93 @@
+/* formulaire de configuration des joueurs */
+
+form {
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    margin: 20px auto;
+    font-size: 18px;
+  }
+  
+  .label-rouge,
+  .label-vert,
+  .label-jaune,
+  .label-bleu {
+    font-family: Arial, sans-serif;
+    font-size: 24px;
+    font-weight: bold;
+  }
+  
+  .label-rouge {
+    color: red;
+  }
+  
+  .label-vert {
+    color: green;
+  }
+  
+  .label-jaune {
+    color: #00000098;
+  }
+  
+  .label-bleu {
+    color: blue;
+  }
+  
+  form div {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+  }
+  
+  form label {
+    flex: 0 0 100px;
+    margin-right: 10px;
+  }
+  
+  form input[type="checkbox"] {
+    margin-right: 5px;
+  }
+  
+  form input[type="text"],
+  form select {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 18px;
+  }
+  
+  form button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 18px;
+    display: block;
+    margin: 20px auto 0;
+  }
+  
+  form button:hover {
+    background-color: #45a049;
+  }
+
+  #ia_rouge{
+    color: #c61b1a;
+  }
+
+  #ia_vert{
+    color: #10c62c;
+  }
+
+  #ia_bleu{
+    color: #056ff0;
+  }
+
+  #ia_jaune{
+    color: #dada4f;
+  }
