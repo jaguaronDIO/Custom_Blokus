@@ -11,13 +11,21 @@ def annuler_dernier_coup():
 
 @local_bp.route("/placer", methods=["POST", "GET"])
 def placer():
-    """Construit le tableau de placement et dit si les règles sont respectées
-
-    Returns:
-        JSON(tab) : tableau de placement
-        JSON(bool) : True si règles respectées false sinon
+    """Essaye de placer la pièce sur le plateau
     """
-    return placer_local()
+    piece = request.get_json()
+    exploit = piece["piece"][0]
+    orientation = piece["piece"][2]
+    symetrie = piece["piece"][3]
+    type_piece = exploit[1 : len(exploit)]
+    id_piece = int(type_piece)
+    case_coord = piece["piece"][1]
+    case_coord = case_coord[1 : len(case_coord) - 1]
+    case_coord = case_coord.split(", ")
+    case_coord = [int(x) for x in case_coord]
+    x, y = case_coord[0], case_coord[1]
+    
+    return placer_local(id_piece, x, y, orientation, symetrie)
 
 @local_bp.route("/stop_jeu", methods=["POST"])
 def stop_jeu():

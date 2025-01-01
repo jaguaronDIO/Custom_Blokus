@@ -152,33 +152,23 @@ def preview_local():
 
 
 
-def placer_local():
+def placer_local(id_piece, x, y, orientation, symetrie):
+    print(id_piece, x, y, orientation, symetrie)
     bdd = get_db()
-    game_id = session["id_partie"]
-    num_player = recuperer_tour_actuel(bdd, game_id)
-    player_id = id_joueur_from_couleur(bdd, game_id, num_player)
-    piece = request.get_json()
-    exploit = piece["piece"][0]
+    id_partie = session["id_partie"]
+    num_joueur = recuperer_tour_actuel(bdd, id_partie)
+    id_joueur = id_joueur_from_couleur(bdd, id_partie, num_joueur)
 
-    orientation = piece["piece"][2]
-
-    joueur = couleurs[exploit[0]]
-    type_piece = exploit[1 : len(exploit)]
-    id_piece = int(type_piece)
-    case_coord = piece["piece"][1]
-    case_coord = case_coord[1 : len(case_coord) - 1]
-    case_coord = case_coord.split(", ")
-    case_coord = [int(x) for x in case_coord]
-    x, y = case_coord[0], case_coord[1]
     session["board"] = [cell.copy() for cell in session["board_avant"]]
-    if indice_dernier_coup(bdd, game_id) + len(c_jouent_plus(bdd, session["id_partie"])) < 4:
+
+    if indice_dernier_coup(bdd, id_partie) + len(c_jouent_plus(bdd, session["id_partie"])) < 4:
         premier_tour = True
     else:
         premier_tour = False
     # avant on fait la même chose que dans preview
-    symetrie = piece["piece"][3]
+    
     is_placed, pieces = placer_piece(
-        session["board"], id_piece, y, x, joueur, orientation, symetrie, premier_tour
+        session["board"], id_piece, y, x, num_joueur, orientation, symetrie, premier_tour
     )
 
     if is_placed:
@@ -188,8 +178,8 @@ def placer_local():
         # on ajoute la pièce dans la bdd et on change de tour
 
         ajout_piece_plateau(
-            bdd, game_id, player_id, id_piece, orientation, symetrie, pieces)
-        tour = recuperer_tour_actuel(bdd, game_id)
+            bdd, id_partie, id_joueur, id_piece, orientation, symetrie, pieces)
+        tour = recuperer_tour_actuel(bdd, id_partie)
         if joue_encore(bdd, session["id_partie"],(tour % 4) + 1):
             update_tour(bdd, session["id_partie"], ((tour) % 4) + 1)
         elif joue_encore(bdd, session["id_partie"],((tour + 1) % 4) + 1):
@@ -202,14 +192,14 @@ def placer_local():
             return jsonify(fin_partie=True)
 
     # on recupere les pieces restantes de chaque joueur
-    id_rouge = id_joueur_from_couleur(bdd, game_id, 1)
-    id_vert = id_joueur_from_couleur(bdd, game_id, 2)
-    id_jaune = id_joueur_from_couleur(bdd, game_id, 3)
-    id_bleu = id_joueur_from_couleur(bdd, game_id, 4)
-    pj1 = pieces_restantes_joueur(bdd, game_id, id_rouge)
-    pj2 = pieces_restantes_joueur(bdd, game_id, id_vert)
-    pj3 = pieces_restantes_joueur(bdd, game_id, id_jaune)
-    pj4 = pieces_restantes_joueur(bdd, game_id, id_bleu)
+    id_rouge = id_joueur_from_couleur(bdd, id_partie, 1)
+    id_vert = id_joueur_from_couleur(bdd, id_partie, 2)
+    id_jaune = id_joueur_from_couleur(bdd, id_partie, 3)
+    id_bleu = id_joueur_from_couleur(bdd, id_partie, 4)
+    pj1 = pieces_restantes_joueur(bdd, id_partie, id_rouge)
+    pj2 = pieces_restantes_joueur(bdd, id_partie, id_vert)
+    pj3 = pieces_restantes_joueur(bdd, id_partie, id_jaune)
+    pj4 = pieces_restantes_joueur(bdd, id_partie, id_bleu)
 
     return jsonify(
         tab=session["board"], pj1=pj1, pj2=pj2, pj3=pj3, pj4=pj4, bool=is_placed
@@ -280,8 +270,22 @@ def jouer_coup_ia_local():
     else:
         premier_coup = False
 
-    coup = IA(plateau, L_pieces_restantes, tour_actuel, premier_coup, difficulte)
-
-    return jsonify(False)
-
+    """plateau_IA, coup, passer_tour = IA(plateau, L_pieces_restantes, tour_actuel, premier_coup, difficulte)  # enlever le renvoie de plateau_IA
+    id_piece, x, y, orientation, symetrie = (
+        coup  # récupère le coup en différentes variables
+    )
+    x, y = int(x), int(y)"""
     
+    passer_tour = False
+    if passer_tour:
+        return jsonify(passer_tour=True)
+    
+    # sinon placement de la pièce
+
+    # test
+    id_piece = 17
+    x = 17
+    y = 0
+    orientation = 3
+    symetrie = 0
+    return placer_local(id_piece, x, y, orientation, symetrie)

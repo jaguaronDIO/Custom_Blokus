@@ -242,13 +242,16 @@ function jouer_coup_ia() {
     type: "POST",
     contentType: "application/json;charset=UTF-8",
     success: function (response) {
-      if (response.fin_de_tour == true) {
+      if (response.passer_tour == true) {
         finir_tour();
         return;
       }
-      //updateBoard(response.tab);
-      //updatePieces(response.pj1, response.pj2, response.pj3, response.pj4);
-      //changement_joueurs();
+      if (!response.bool) {
+        alert("L'IA a rencontré un problème.");
+      }
+      updateBoard(response.tab);
+      updatePieces(response.pj1, response.pj2, response.pj3, response.pj4);
+      changement_joueurs();
     },
   });
 }
