@@ -28,7 +28,7 @@ def inscription():
 
 
 @compte_bp.route("/pseudo_tour_actuel", methods=["POST", "GET"])
-def pseudo_tour_actuel():
+def pseudo_recuperer_tour_actuel():
     """cette route permet de renvoyer le pseudo du joueur dont c'est le tour et sa couleur"""
     bdd = get_db()
     id_partie = session["id_partie"]

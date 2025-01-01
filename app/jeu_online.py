@@ -27,7 +27,7 @@ def launch_game_online(game_id):
     session["id_partie"] = game_id
     board = reconstituer_plateau(bdd, game_id)
     session["board"] = board
-    session["num_tour"] = tour_actuel(bdd, game_id)
+    session["num_tour"] = recuperer_tour_actuel(bdd, game_id)
 
 
 
@@ -78,7 +78,7 @@ def preview_online():
 def placer_online():
     bdd = get_db()
     game_id = session["id_partie"]
-    num_player = tour_actuel(bdd, game_id)
+    num_player = recuperer_tour_actuel(bdd, game_id)
     player_id = id_joueur_from_couleur(bdd, game_id, num_player)
     piece = request.get_json()
     exploit = piece["piece"][0]
@@ -114,7 +114,7 @@ def placer_online():
         r = ajout_piece_plateau(
             bdd, game_id, player_id, id_piece, orientation, symetrie, pieces
         )
-        tour = tour_actuel(bdd, game_id)
+        tour = recuperer_tour_actuel(bdd, game_id)
         if joue_encore(bdd, session["id_partie"],(tour % 4) + 1):
             update_tour(bdd, game_id, ((tour) % 4) + 1)
         elif joue_encore(bdd, session["id_partie"],((tour+1) % 4) + 1):

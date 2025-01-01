@@ -124,7 +124,7 @@ def create_online_routes(socketio):
         """Appelle la base de donnée pour indiquer qu'un joueur ne joue plus"""
         bdd = get_db()
 
-        tour = tour_actuel(bdd, session["id_partie"])
+        tour = recuperer_tour_actuel(bdd, session["id_partie"])
         if tour == session["couleur"]:
             joueur_arrete_jouer(bdd, session["id_partie"], session["id_joueur"])
             if joue_encore(bdd, session["id_partie"],(tour % 4) + 1):

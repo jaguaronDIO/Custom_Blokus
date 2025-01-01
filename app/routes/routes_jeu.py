@@ -1,6 +1,7 @@
 from flask import *
 from jeu_local import *
 from jeu_online import *
+from recuperation_bdd import *
 
 jeu_bp = Blueprint('jeu', __name__)
 
@@ -28,11 +29,15 @@ def back():
 
 @jeu_bp.route("/tour")
 def tour():
-    """cette route permet de recuperer le numero du tour de la partie en cours"""
-    db = get_db()
-    num = tour_actuel(db, session["id_partie"])
-    return jsonify(num)
-
+    """cette route permet de recuperer le numero du tour de la partie en cours, et si c'est une IA"""
+    bdd = get_db()
+    id_partie = session["id_partie"]
+    num = recuperer_tour_actuel(bdd, id_partie)
+    L_ia = recuperer_liste_couleurs_ia(bdd, id_partie)
+    boolIA = False
+    if num in L_ia:
+        boolIA = True
+    return jsonify(boolIA, num)
 
 @jeu_bp.route("/get_piece")
 def get_piece():

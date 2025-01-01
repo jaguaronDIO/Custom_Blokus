@@ -35,6 +35,12 @@
 .joueur-actif-disabled{
   display: none;
 }
+
+.IA_active{
+  display: none;
+}
+
+
 .joueur-suivant {
   grid-column: 3;
   grid-row: 1 / span 2;

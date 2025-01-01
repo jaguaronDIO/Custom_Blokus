@@ -27,7 +27,7 @@ def lancer_partie_local(id_partie):
     session["id_partie"] = id_partie
     board = reconstituer_plateau(bdd, id_partie)
     session["board"] = board
-    session["num_tour"] = tour_actuel(bdd, id_partie)
+    session["num_tour"] = recuperer_tour_actuel(bdd, id_partie)
 
 
 def creer_partie_local(rouge_ia, rouge_pseudo, vert_ia, vert_pseudo, jaune_ia, jaune_pseudo, bleu_ia, bleu_pseudo, difficulte):
@@ -36,7 +36,7 @@ def creer_partie_local(rouge_ia, rouge_pseudo, vert_ia, vert_pseudo, jaune_ia, j
     # création de l'id de la partie
     id_partie = uuid.uuid4().hex
 
-    # déterminnation si ia ou joueurs invités, et affecte les bon ID
+    # détermination si ia ou joueurs invités, et affecte les bon ID
     ind_j = 1  # pour savoir combien de joueur non ia sont ajoutés
     if rouge_ia == "on":
         rouge_ia = True
@@ -156,7 +156,7 @@ def preview_local():
 def placer_local():
     bdd = get_db()
     game_id = session["id_partie"]
-    num_player = tour_actuel(bdd, game_id)
+    num_player = recuperer_tour_actuel(bdd, game_id)
     player_id = id_joueur_from_couleur(bdd, game_id, num_player)
     piece = request.get_json()
     exploit = piece["piece"][0]
@@ -191,7 +191,7 @@ def placer_local():
 
         ajout_piece_plateau(
             bdd, game_id, player_id, id_piece, orientation, symetrie, pieces)
-        tour = tour_actuel(bdd, game_id)
+        tour = recuperer_tour_actuel(bdd, game_id)
         if joue_encore(bdd, session["id_partie"],(tour % 4) + 1):
             update_tour(bdd, session["id_partie"], ((tour) % 4) + 1)
         elif joue_encore(bdd, session["id_partie"],((tour + 1) % 4) + 1):
@@ -241,7 +241,7 @@ def annuler_dernier_coup_local():
 
 def pseudo_tour_actuel_local(bdd, id_partie):
     """Renvoie le pseudo du joueur dont c'est le tour et sa couleur"""
-    num = tour_actuel(bdd, id_partie)
+    num = recuperer_tour_actuel(bdd, id_partie)
     id_joueur = id_joueur_from_couleur(bdd, id_partie, num)
     pseudo = recuperer_pseudo_local(bdd, id_partie, id_joueur)
     D_couleur = {1: "rouge", 2: "vert", 3: "jaune", 4: "bleu"}

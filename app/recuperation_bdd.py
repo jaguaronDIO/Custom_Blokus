@@ -101,7 +101,7 @@ def couleur_joueur(bdd, id_partie:str, id_joueur:str)->int:
     couleur = int(couleur)
     return couleur
 
-def tour_actuel(bdd, id_partie:str) -> int:
+def recuperer_tour_actuel(bdd, id_partie:str) -> int:
     '''Renvoie le numero de la couleur du joueur qui doit jouer'''
     c = bdd.cursor()
     c.execute("select tour_joueur from Parties where id_partie=(?);", (id_partie,))
@@ -249,3 +249,13 @@ def recuperer_couleur_favorite(bdd, id_joueur):
     except:
         return 2  # vert par défaut car tout le monde doit aime le vert
     return couleur
+
+def recuperer_liste_couleurs_ia(bdd, id_partie):
+    """Renvoie la liste des couleurs des IA dans une partie"""
+    c = bdd.cursor()
+    c.execute("SELECT couleur FROM Joueurs_Partie AS JP INNER JOIN Joueurs AS J ON J.id_joueur = JP.id_joueur WHERE id_partie=(?) AND bot= 1", (id_partie,))
+    a = c.fetchall()
+    l = []
+    for e in a:
+        l.append(e[0])
+    return l
