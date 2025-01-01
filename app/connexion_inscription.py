@@ -4,6 +4,7 @@ from bdd_connect import *
 import uuid
 from recuperation_bdd import *
 from ajout_bdd import *
+from modification_bdd import *
 
 
 def connexion_jeu(pseudo, mdp):
@@ -32,6 +33,7 @@ def inscription_jeu(pseudo, mdp, couleur_favorite):
     """Inscrit si possible un joueur dans la base de données"""
     bdd = get_db()
     mdp_sauvegarde = mdp
+    pseudo=pseudo.replace(" ", "")
     if len(pseudo) > 14:
         return render_template("inscription.html", erreur="Pseudo trop long")
     elif len(pseudo) < 3:
@@ -57,3 +59,29 @@ def inscription_jeu(pseudo, mdp, couleur_favorite):
         ajout_connexion_bdd(bdd, id_joueur, mdp, couleur_favorite)
         # sinon, inscription réussie, on se connecte
         return connexion_jeu(pseudo, mdp_sauvegarde)
+
+
+def changement_parametres_compte_bdd(mdp, ancienmdp, couleur_favorite):
+    """Change les paramètres du compte si possible"""
+    if mdp == "" and ancienmdp == "":  # changement uniquement de la couleur favorite
+        modifier_couleur_favorite(get_db(), session["id_joueur"], couleur_favorite)
+        session["couleur_favorite"] = couleur_favorite
+        return redirect("/")
+    
+    if len(mdp) < 6:
+        return render_template("parametres_compte.html", erreur="Mot de passe trop court", pseudo=session["pseudo"], niveau=session["niveau"])
+    bdd = get_db()
+    m = hs.new("sha256")
+    m.update(mdp.encode('utf-8'))
+    mdp = m.hexdigest()
+    m = hs.new("sha256")
+    m.update(ancienmdp.encode('utf-8'))
+    ancienmdp = m.hexdigest()
+    id_joueur = session["id_joueur"]
+    if recuperer_mdp(bdd, id_joueur) == ancienmdp:
+        modifier_mdp(bdd, id_joueur, mdp)
+        modifier_couleur_favorite(bdd, id_joueur, couleur_favorite)
+        session["couleur_favorite"] = couleur_favorite
+        return redirect("/")
+    else:
+        return render_template("parametres_compte.html", erreur="Mot de passe actuel incorrect", pseudo=session["pseudo"], niveau=session["niveau"])

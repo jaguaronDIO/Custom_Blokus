@@ -71,3 +71,21 @@
 .button_tuto:hover {
     background-color: #ab4a4a;
 }
+
+.button_param {
+    display: inline-block;
+    padding: 15px 30px;
+    margin: 10px;
+    font-size: 18px;
+    color: #fff;
+    background-color: #716e5f;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+}
+
+.button_param:hover {
+    background-color: #c18acc;
+}

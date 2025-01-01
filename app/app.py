@@ -1,6 +1,8 @@
 from flask import *
 from bdd_connect import close_connection
 from flask_socketio import SocketIO
+import webbrowser
+import os
 
 # Importation des routes
 from routes.routes_online import create_online_routes
@@ -50,4 +52,5 @@ def fermeture(exception):
     close_connection(exception)
 
 if __name__ == "__main__":
+    # webbrowser.open("http://127.0.0.1:5000")
     socketio.run(app, debug=True, host='0.0.0.0', use_reloader=True)
