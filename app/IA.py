@@ -73,7 +73,7 @@ def array_dans_tab(array: ndarray, tab: list[ndarray]) -> bool:
     return False
 
 
-def creer_pieces():
+def creer_pieces_ia():
     """remplit le dictionnaire dic_piece de toutes les pieces constructibles sans doublons ordonnées par id_piece"""
     for id_piece in range(1, 22):
         dic_piece[id_piece] = []
@@ -85,19 +85,95 @@ def creer_pieces():
                     dic_piec_or_sym[str(piece)] = (orientation, symetrie)
 
 
-def creer_plateau_vide_IA() -> ndarray:
-    """Créer un plateau IA vide
+def recuperer_cases_adjacentes_coins(plateau:ndarray, i: int, j: int) -> list[tuple]:
+    h = i - 1
+    b = i + 1
+    b_max = 19
+    g = j - 1
+    d = j + 1
+    d_max = 19
+    L_pos = []
+    if h >= 0:
+        if g >= 0 and plateau[h, g] <= 0:
+            L_pos.append((h, g))
+        if d <= d_max and plateau[h, d] <= 0:
+            L_pos.append((h, d))
+    if b <= b_max:
+        if g >= 0 and plateau[b, g] <= 0:
+            L_pos.append((b, g))
+        if d <= d_max and plateau[b, d] <= 0:
+            L_pos.append((b, d))
+    return L_pos
 
-    Returns:
-        ndarray: plateau IA
-    """
-    plateau = zeros((20, 20), dtype=int)
-    plateau[0, 0] = -15
-    plateau[0, 19] = -15
-    plateau[19, 0] = -15
-    plateau[19, 19] = -15
-    return plateau
 
+def recuperer_faux_coins_adjacentes_bords(plateau:ndarray, i: int, j: int) -> list[tuple]:
+    h = i - 1
+    b = i + 1
+    b_max = 19
+    g = j - 1
+    d = j + 1
+    d_max = 19
+    L_pos = []
+    if h >= 0 and plateau[h, j] <= 0:
+        L_pos.append((h, j))
+    if b <= b_max and plateau[b, j] <= 0:
+        L_pos.append((b, j))
+    if g >= 0 and plateau[i, g] <= 0:
+        L_pos.append((i, g))
+    if d <= d_max and plateau[i, d] <= 0:
+        L_pos.append((i, d))
+    return L_pos
+
+
+
+def creer_plateau_IA(plateau: ndarray) -> ndarray:
+    """Crée un plateau IA à partir d'un plateau normal"""
+    plateau_IA = zeros((20, 20), dtype=int)
+    # gestion des coins :
+    if plateau[0, 0] == 0:
+        plateau_IA[0, 0] = -15
+    if plateau[0, 19] == 0:
+        plateau_IA[0, 19] = -15
+    if plateau[19, 0] == 0:
+        plateau_IA[19, 0] = -15
+    if plateau[19, 19] == 0:
+        plateau_IA[19, 19] = -15
+    
+    # gestion des indices des pièces et ajout de tous les coins possibles
+    for i in range(20):
+        for j in range(20):
+            x = plateau[i, j]  # x indice du joueur, ou 0 = case vide
+            if x > 0:  # si c'est une pièce appartennant à un joueur d'indice x
+                plateau_IA[i, j] = x
+                L_pos = recuperer_cases_adjacentes_coins(plateau, i, j)
+                for pos in L_pos:
+                    a, b = pos
+                    if plateau[a, b] == 0:
+                        plateau_IA[a, b] = -x
+                    else:
+                        lst_joueur_poss = list(dic_plac[plateau_IA[a, b]])
+                        if x not in lst_joueur_poss:
+                            lst_joueur_poss.append(x)
+                            lst_joueur_poss.sort()
+                            plateau_IA[a, b] = dic_plac_inv[tuple(lst_joueur_poss)]
+                
+    for i in range(20):
+        for j in range(20):
+            x = plateau_IA[i, j]
+            if x > 0:  # si c'est une pièce appartennant à un joueur d'indice x
+                # suppresion des coins du joueur collés à cette case
+                L_pos = recuperer_faux_coins_adjacentes_bords(plateau, i, j)
+                for pos in L_pos:  # liste des cases dont on doit supprimer la possibilité de placer une pièce
+                    a, b = pos
+                    if plateau_IA[a, b] < 0:
+                        lst_joueur_poss = list(dic_plac[plateau_IA[a, b]])
+                        if x in lst_joueur_poss:
+                            lst_joueur_poss.remove(x)
+                            plateau_IA[a, b] = dic_plac_inv[tuple(lst_joueur_poss)]
+                
+                
+
+    return plateau_IA
 
 def prochains_emplacements_joueur(joueur: int, plateau: ndarray):
     """fais en sorte que les -joueur correspondent bien aux coins des pièces où seul le joueur joueur peut placer
@@ -175,32 +251,6 @@ def placer_piece_IA(
     prochains_emplacements_joueur(
         joueur, plateau
     )  # affine les endroits ou on peut placer ces pièces
-
-
-def placer_piece_joueur_plateau_IA(
-    plateau: list[list[int]],
-    id_piece: int,
-    x: int,
-    y: int,
-    joueur: int,
-    orientation: int,
-    symetrie: int,
-):
-    """Place une pièce sur le plateau IA en prenant les mêmes arguments que placer_piece (exepté le premier coup).
-       N'effectue aucune vérification
-
-    Args:
-        plateau (list[list[int]]): plateau IA
-        id_piece (int): identifiant de la piece
-        x (int): numéro de la colonne ou on veut placer la première case
-        y (int): numéro de la ligne ou on veut placer la première case
-        joueur (int): numéro du joueur
-        orientation (int): numéro d'orientation de la pièce
-        symetrie (int): numéro de symétrie de la pièce.
-    """
-    piece = array(recuperer_piece(id_piece, orientation, symetrie))
-    placer_piece_IA(plateau, piece, x, y, joueur)
-
 
 def placable(
     plateau: ndarray,
@@ -597,7 +647,7 @@ def monte_carlo(
         L_pieces_restantes[joueur - 1].append(17)
         return meill_coup
 
-    coup_poss = possibiltes_placement_list(
+    coup_poss = possibilites_placement_liste(
         joueur, L_pieces_restantes, plateau
     )  # il ne sert à rien de calculer les coups
     # possibles au fur et à mesure comme dans l'alpha beta
@@ -759,7 +809,7 @@ def score_fin_partie(L_pieces_restantes: list[list[int]]) -> list[int]:
 
 
 @cached  # memoisation de la fonction
-def possibiltes_placement_list(
+def possibilites_placement_liste(
     joueur: int,
     L_pieces_restantes: list[list[int]],
     plateau: ndarray,
@@ -819,21 +869,33 @@ def aleatoire(
         tuple: coup choisi aléatoirement
     """
 
-    coups_poss = possibiltes_placement_list(
+    coups_poss = possibilites_placement_liste(
         joueur, L_pieces_restantes, plateau, premier_coup
     )
     if coups_poss == []:
         return None
     return choice(coups_poss)
 
+def init_IA(plateau) -> ndarray:
+    """Initialise une partie où il y a une ou des IA
 
-def IA(
-    plateau_IA: ndarray,
+    Returns:
+        ndarray: plateau IA
+    """
+    plateau = array(plateau)
+    plateau_IA = creer_plateau_IA(plateau)
+    if dic_piece == {}:  # si le dictionnaire des pièces n'est pas encore initialisé
+        creer_pieces_ia()
+    return plateau_IA
+
+
+def Appel_IA(
+    plateau: ndarray,
     L_pieces_restantes: list[list[int]],
     joueur: int,
     premier_coup: bool,
     difficulte: int,
-) -> tuple[ndarray, tuple, bool]:
+) -> tuple[tuple, bool]:
     """Prends la situation actuelle du jeu et joue un coup en utilisant l'IA correspondant au niveau de difficulté choisi
 
     Args:
@@ -845,120 +907,33 @@ def IA(
         difficulte (int) : choisit l'IA qui va être jouée
 
     Returns:
-        tuple[ndarray, tuple, bool]: l'array du tuple correspond au plateau_IA modifié par le coup de l'IA
-                                 le tuple en deuxième élément corresponds au coup de l'IA sous la forme :
-                                 (id_piece, x, y, orientation, symetrie)
-                                 le booléen correspond à si l'IA passe son tour ou pas
+        le tuple correspond au coup de l'IA sous la forme :
+        (id_piece, x, y, orientation, symetrie)
+        le booléen correspond à si l'IA passe son tour ou pas
     """
+    plateau_IA = init_IA(plateau)
+    print(plateau_IA)
 
-    if difficulte == 1:
+    if difficulte == 0:
         meill_coup = aleatoire(plateau_IA, joueur, premier_coup, L_pieces_restantes)
-    elif difficulte == 2:
+    elif difficulte == 1:
         meill_coup, val_meill_coup = alpha_beta(
             plateau_IA, joueur, 1, premier_coup, L_pieces_restantes, 2, joueur
         )
-    elif difficulte == 3:
+    elif difficulte == 2:
         meill_coup, val_meill_coup = alpha_beta(
             plateau_IA, joueur, 1, premier_coup, L_pieces_restantes, 3, joueur
         )
-    elif difficulte == 4:
+    elif difficulte == 3:
         meill_coup = monte_carlo(
             plateau_IA, joueur, premier_coup, L_pieces_restantes, 4, 10
         )
 
     if meill_coup is None:
-        return plateau_IA, None, True
+        return None, True
     id_piece, (x, y), piece, ancrage = meill_coup
     orientation, symetrie = dic_piec_or_sym[str(piece)]
-    coup_placable = id_piece, y - ancrage[1], x - ancrage[0], orientation, symetrie
+    coup_placable = id_piece,  x - ancrage[0], y - ancrage[1], orientation, symetrie
     L_pieces_restantes[joueur - 1].remove(id_piece)
-    placer_piece_IA(plateau_IA, piece, y, x, joueur, ancrage)
-    return plateau_IA, coup_placable, False
+    return coup_placable, False
 
-
-def init_IA() -> ndarray:
-    """Initialise une partie où il y a une ou des IA
-
-    Returns:
-        ndarray: plateau IA
-    """
-    plateau_IA = creer_plateau_vide_IA()
-    creer_pieces()
-    return plateau_IA
-
-
-if __name__ == "__main__":
-    """tests"""
-
-    plateau_IA = init_IA()  # à mettre à jour
-    plateau = creer_plateau_vide()
-    coup = None
-
-    L_pieces_restantes = [
-        [i for i in range(1, 22)] for p in range(4)
-    ]  # représente les pj1, pj2, pj3, pj4 dans un seul et même tableau
-    # les fonctions IA fonctionnent que avec ça donc il faudra à la place de leur envoyer
-    # L_piece_restante leur envoyer [pj1, pj2, pj3, pj4]
-
-    passer_tour1 = False
-    passer_tour2 = False
-    passer_tour3 = False
-
-    difficulte1 = 2
-    difficulte2 = 2
-    difficulte3 = 2
-
-    plateau_IA, coup, passer_tour1 = IA(
-        plateau_IA, L_pieces_restantes, 1, True, difficulte1
-    )  # joue le coup de l'IA attachée au joueur 1 (met à jour le plateau IA aussi)
-    id_piece, x, y, orientation, symetrie = (
-        coup  # récupère le coup en différentes variables
-    )
-    joueur = 1
-    placer_piece(
-        plateau, id_piece, x, y, joueur, orientation, symetrie, True
-    )  # joue le coup sur le vrai plateau
-
-    plateau_IA, coup, passer_tour2 = IA(
-        plateau_IA, L_pieces_restantes, 2, True, difficulte2
-    )  # joue le coup de l'IA attachée au joueur 1 (met à jour le plateau IA aussi)
-    id_piece, x, y, orientation, symetrie = (
-        coup  # récupère le coup en différentes variables
-    )
-    joueur = 2
-    placer_piece(
-        plateau, id_piece, x, y, joueur, orientation, symetrie, True
-    )  # joue le coup sur le vrai plateau
-
-    plateau_IA, coup, passer_tour3 = IA(
-        plateau_IA, L_pieces_restantes, 3, True, difficulte3
-    )  # joue le coup de l'IA attachée au joueur 1 (met à jour le plateau IA aussi)
-    id_piece, x, y, orientation, symetrie = (
-        coup  # récupère le coup en différentes variables
-    )
-    joueur = 3
-    placer_piece(
-        plateau, id_piece, x, y, joueur, orientation, symetrie, True
-    )  # joue le coup sur le vrai plateau
-
-    joueur = 4
-    id_piece = 1
-    x, y = (19, 19)
-    orientation = 0
-    symetrie = 0
-    premier_coup = True
-    placer_piece(
-        plateau, id_piece, x, y, joueur, orientation, symetrie, premier_coup
-    )  # on imagine qu'un joueur joue ce coup
-    L_pieces_restantes[joueur - 1].remove(
-        id_piece
-    )  # on enlève la pièce des pièces pouvant être jouées,
-    # on fera certainement autrement avec les pj1, pj2...
-
-    placer_piece_joueur_plateau_IA(
-        plateau_IA, id_piece, x, y, joueur, orientation, symetrie
-    )  # voilà comment on met à jour le plateau IA une fois qu'un joueur à joué son coup
-
-    print(plateau_IA)
-    afficher_plateau_console(plateau)
-    # les deux derniers print sont juste là pour voir ce qu'il s'est passé
