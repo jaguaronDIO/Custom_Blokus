@@ -132,6 +132,7 @@ def placer_piece_IA(
 ):
     """Place la piece comme décris en entrée de fonction et mets aux coins des carrés placés des -joueur si les cases
         valaient 0 des -5 si les cases étaient déja négatives et ne place rien sinon
+        Ne fais aucune vérification
 
     Args:
         plateau (ndarray): plateau IA
@@ -174,6 +175,31 @@ def placer_piece_IA(
     prochains_emplacements_joueur(
         joueur, plateau
     )  # affine les endroits ou on peut placer ces pièces
+
+
+def placer_piece_joueur_plateau_IA(
+    plateau: list[list[int]],
+    id_piece: int,
+    x: int,
+    y: int,
+    joueur: int,
+    orientation: int,
+    symetrie: int,
+):
+    """Place une pièce sur le plateau IA en prenant les mêmes arguments que placer_piece (exepté le premier coup).
+       N'effectue aucune vérification
+
+    Args:
+        plateau (list[list[int]]): plateau IA
+        id_piece (int): identifiant de la piece
+        x (int): numéro de la colonne ou on veut placer la première case
+        y (int): numéro de la ligne ou on veut placer la première case
+        joueur (int): numéro du joueur
+        orientation (int): numéro d'orientation de la pièce
+        symetrie (int): numéro de symétrie de la pièce.
+    """
+    piece = array(recuperer_piece(id_piece, orientation, symetrie))
+    placer_piece_IA(plateau, piece, x, y, joueur)
 
 
 def placable(
@@ -864,53 +890,75 @@ def init_IA() -> ndarray:
 if __name__ == "__main__":
     """tests"""
 
-    it = 1  # nombre de simulations de parties IA vs IA que vous voulez (attention les IA associées aux difficultés 3 et 4 sont longues)
+    plateau_IA = init_IA()  # à mettre à jour
+    plateau = creer_plateau_vide()
+    coup = None
 
-    score_moy = array([0, 0, 0, 0])
+    L_pieces_restantes = [
+        [i for i in range(1, 22)] for p in range(4)
+    ]  # représente les pj1, pj2, pj3, pj4 dans un seul et même tableau
+    # les fonctions IA fonctionnent que avec ça donc il faudra à la place de leur envoyer
+    # L_piece_restante leur envoyer [pj1, pj2, pj3, pj4]
 
-    for _ in range(it):
+    passer_tour1 = False
+    passer_tour2 = False
+    passer_tour3 = False
 
-        plateau_IA = init_IA()
-        coup = None
+    difficulte1 = 2
+    difficulte2 = 2
+    difficulte3 = 2
 
-        L_pieces_restantes = [[i for i in range(1, 22)] for p in range(4)]
+    plateau_IA, coup, passer_tour1 = IA(
+        plateau_IA, L_pieces_restantes, 1, True, difficulte1
+    )  # joue le coup de l'IA attachée au joueur 1 (met à jour le plateau IA aussi)
+    id_piece, x, y, orientation, symetrie = (
+        coup  # récupère le coup en différentes variables
+    )
+    joueur = 1
+    placer_piece(
+        plateau, id_piece, x, y, joueur, orientation, symetrie, True
+    )  # joue le coup sur le vrai plateau
 
-        passer_tour1 = False
-        passer_tour2 = False
-        passer_tour3 = False
-        passer_tour4 = False
+    plateau_IA, coup, passer_tour2 = IA(
+        plateau_IA, L_pieces_restantes, 2, True, difficulte2
+    )  # joue le coup de l'IA attachée au joueur 1 (met à jour le plateau IA aussi)
+    id_piece, x, y, orientation, symetrie = (
+        coup  # récupère le coup en différentes variables
+    )
+    joueur = 2
+    placer_piece(
+        plateau, id_piece, x, y, joueur, orientation, symetrie, True
+    )  # joue le coup sur le vrai plateau
 
-        difficulte1 = 1
-        difficulte2 = 1
-        difficulte3 = 1
-        difficulte4 = 1
+    plateau_IA, coup, passer_tour3 = IA(
+        plateau_IA, L_pieces_restantes, 3, True, difficulte3
+    )  # joue le coup de l'IA attachée au joueur 1 (met à jour le plateau IA aussi)
+    id_piece, x, y, orientation, symetrie = (
+        coup  # récupère le coup en différentes variables
+    )
+    joueur = 3
+    placer_piece(
+        plateau, id_piece, x, y, joueur, orientation, symetrie, True
+    )  # joue le coup sur le vrai plateau
 
-        plateau_IA, coup, passer_tour1 = IA(
-            plateau_IA, L_pieces_restantes, 1, True, difficulte1
-        )
-        print("tour 1 :")
-        print("coup", coup)
-        print(plateau_IA)
-        print('----------------------')
-        plateau_IA, coup, passer_tour2 = IA(
-            plateau_IA, L_pieces_restantes, 2, True, difficulte2
-        )
-        print("tour 2 :")
-        print("coup", coup)
-        print(plateau_IA)
-        print('----------------------')
-        plateau_IA, coup, passer_tour3 = IA(
-            plateau_IA, L_pieces_restantes, 3, True, difficulte3
-        )
-        print("tour 3 :")
-        print("coup", coup)
-        print(plateau_IA)
-        print('----------------------')
-        plateau_IA, coup, passer_tour4 = IA(
-            plateau_IA, L_pieces_restantes, 4, True, difficulte4
-        )
-        print("tour 4 :")
-        print("coup", coup)
-        print(plateau_IA)
-        print('----------------------')
+    joueur = 4
+    id_piece = 1
+    x, y = (19, 19)
+    orientation = 0
+    symetrie = 0
+    premier_coup = True
+    placer_piece(
+        plateau, id_piece, x, y, joueur, orientation, symetrie, premier_coup
+    )  # on imagine qu'un joueur joue ce coup
+    L_pieces_restantes[joueur - 1].remove(
+        id_piece
+    )  # on enlève la pièce des pièces pouvant être jouées,
+    # on fera certainement autrement avec les pj1, pj2...
 
+    placer_piece_joueur_plateau_IA(
+        plateau_IA, id_piece, x, y, joueur, orientation, symetrie
+    )  # voilà comment on met à jour le plateau IA une fois qu'un joueur à joué son coup
+
+    print(plateau_IA)
+    afficher_plateau_console(plateau)
+    # les deux derniers print sont juste là pour voir ce qu'il s'est passé
