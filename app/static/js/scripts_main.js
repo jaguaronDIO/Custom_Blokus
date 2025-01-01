@@ -126,6 +126,7 @@ function mode_animation() {
   if (bool_animation) {
     bool_animation = false;
     bouton_rotation.style.backgroundColor = "#d13434";
+    plateau_css.style.transform = "rotate(0deg)"
   } else {
     bool_animation = true;
     bouton_rotation.style.backgroundColor = "#4CAF50";
@@ -228,8 +229,29 @@ function chargement_joueurs() {
     jj.className = "joueur-attente-2";
   }
   MaJTourJoueurPseudo();
+  if (IA_active) {
+    jouer_coup_ia();
+  }
 }
 
+
+function jouer_coup_ia() {
+  // fait jouer l'IA
+  $.ajax({
+    url: "/jouer_coup_ia",
+    type: "POST",
+    contentType: "application/json;charset=UTF-8",
+    success: function (response) {
+      if (response.fin_de_tour == true) {
+        finir_tour();
+        return;
+      }
+      //updateBoard(response.tab);
+      //updatePieces(response.pj1, response.pj2, response.pj3, response.pj4);
+      //changement_joueurs();
+    },
+  });
+}
 
 function deselect(x) {
   // déselectionne la pièce selectionnée si on clique ailleurs que sur une pièce
@@ -244,14 +266,19 @@ function deselect(x) {
 
 function keep(x) {
   // selectionne une pièce et prend sa géométrie par défaut en fonction de la rotation du plateau
-  if (tour_joueur == 1) {
+  if (bool_animation) {
+    if (tour_joueur == 1) {
+      orientationPiece = 0;
+    } else if (tour_joueur == 2) {
+      orientationPiece = 3;
+    } else if (tour_joueur == 3) {
+      orientationPiece = 2;
+    } else {
+      orientationPiece = 1;
+    }
+  }
+  else {
     orientationPiece = 0;
-  } else if (tour_joueur == 2) {
-    orientationPiece = 3;
-  } else if (tour_joueur == 3) {
-    orientationPiece = 2;
-  } else {
-    orientationPiece = 1;
   }
   symétrie = 0;
   x.focus();
