@@ -141,7 +141,7 @@ def preview_local():
         session["board"], id_piece, y, x, joueur, orientation, symetrie, True, True
     )
 
-    if session["board"] == session["board_avant"]:
+    if session["board"] == session["board_avant"]:  # si le plateau n'a pas changé, la piece n'est pas prévisualisée, donc on renvoit false
         return jsonify(tab=session["board"], bool=False)
 
     if not is_placed:

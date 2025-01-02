@@ -30,6 +30,7 @@
         />
       </div>
       {%endfor%}
+      <div id="finjr" class="fin-joueur" style="display: none;">Ne joue plus</div>
     </div>
     {% if online -%}
     <div class="joueur-actif-disabled" id="jd">
@@ -112,6 +113,7 @@
         />
       </div>
       {%endfor%}
+      <div id="finjv" class="fin-joueur" style="display: none;">Ne joue plus</div>
     </div>
     <div class="joueur-attente-1" onmouseover="back()" id="jj">
       <!-- Espace du joueur 3 -->
@@ -128,6 +130,7 @@
         />
       </div>
       {% endfor%}
+      <div id="finjj" class="fin-joueur" style="display: none;">Ne joue plus</div>
     </div>
 
     <div class="joueur-attente-2" onmouseover="back()" id="jb">
@@ -145,6 +148,7 @@
         />
       </div>
       {%endfor%}
+      <div id="finjb" class="fin-joueur" style="display: none;">Ne joue plus</div>
     </div>
     <div class = "parametres">
       <button class="bouton_fin" onclick="finir_tour_humain()">Je ne peux plus placer de pièce</button>
