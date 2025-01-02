@@ -182,6 +182,7 @@ function changement_joueurs() {
   else {
     MaJTour_bdd();
     verification_joueur_ou_ia();
+    chargement_joueurs();
   }
 }
 
@@ -197,6 +198,7 @@ function chargement_joueurs() {
     }
     jj.className = "joueur-attente-1";
     jb.className = "joueur-attente-2";
+
   } else if (tour_joueur == 2) {  // au vert de jouer
     jj.className = "joueur-suivant";
     if (IA_active) {
@@ -207,6 +209,7 @@ function chargement_joueurs() {
     }
     jb.className = "joueur-attente-1";
     jr.className = "joueur-attente-2";
+
   } else if (tour_joueur == 3) {  // au jaune de jouer
     jb.className = "joueur-suivant";
     if (IA_active) {
@@ -217,6 +220,7 @@ function chargement_joueurs() {
     }
     jr.className = "joueur-attente-1";
     jv.className = "joueur-attente-2";
+
   } else {  // au bleu de jouer
     jr.className = "joueur-suivant";
     if (IA_active) {
@@ -227,7 +231,22 @@ function chargement_joueurs() {
     }
     jv.className = "joueur-attente-1";
     jj.className = "joueur-attente-2";
+  }  
+
+  // indique les joueurs ayant fini de jouer
+  if (joueurs_fin.includes(1)) {
+    finjr.style.display = "block";
   }
+  if (joueurs_fin.includes(2)) {
+    finjv.style.display = "block";
+  }
+  if (joueurs_fin.includes(3)) {
+    finjj.style.display = "block";
+  }
+  if (joueurs_fin.includes(4)) {
+    finjb.style.display = "block";
+  }
+
   MaJTourJoueurPseudo();
   if (IA_active) {
     jouer_coup_ia();
