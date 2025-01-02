@@ -153,8 +153,6 @@ def preview_local():
 
 
 def placer_local(id_piece, x, y, orientation, symetrie):
-    print('-------------------')
-    print(id_piece, x, y, orientation, symetrie)
     bdd = get_db()
     id_partie = session["id_partie"]
     num_joueur = recuperer_tour_actuel(bdd, id_partie)

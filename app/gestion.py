@@ -8,7 +8,7 @@ def traiter_donnees_liste_parties(mode):
     id_joueur = session["id_joueur"]
     L_donnees = liste_parties_j(bdd, id_joueur, mode)
     L_infos_parties = []
-    D_dif = {0:"Facile", 1:"Moyen", 2:"Difficile", 3:"Expert"}
+    D_dif = {0:"Touriste", 1:"Facile", 2:"Moyen", 3:"Difficile"}
     D_etat = {0:"En cours", 1:"Terminée"}
     for i in range(len(L_donnees)):  # formatage des données
         id_partie, difficulte, etat, date = L_donnees[i]

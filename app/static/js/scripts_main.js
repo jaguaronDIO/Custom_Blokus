@@ -251,7 +251,7 @@ function jouer_coup_ia() {
       }
       updateBoard(response.tab);
       updatePieces(response.pj1, response.pj2, response.pj3, response.pj4);
-      changement_joueurs();
+      setTimeout(changement_joueurs, 500);  // délai pour éviter les bugs lorsque le calul du coup est trop rapide
     },
   });
 }
@@ -530,6 +530,15 @@ function finir_tour() {
     },
   });
   changement_joueurs();
+}
+
+function finir_tour_humain() {
+  // Verifie si une ia est en train de jouer
+  if (IA_active) {
+    alert("Vous ne pouvez pas décider à la place de l'IA :)");
+    return;
+  }
+  finir_tour();
 }
 
 function redirection_fin_de_partie() {
