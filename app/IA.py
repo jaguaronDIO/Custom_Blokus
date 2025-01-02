@@ -145,10 +145,10 @@ def creer_plateau_IA(plateau: ndarray) -> ndarray:
             x = plateau[i, j]  # x indice du joueur, ou 0 = case vide
             if x > 0:  # si c'est une pièce appartennant à un joueur d'indice x
                 plateau_IA[i, j] = x
-                L_pos = recuperer_cases_adjacentes_coins(plateau, i, j)
+                L_pos = recuperer_cases_adjacentes_coins(plateau_IA, i, j)
                 for pos in L_pos:
                     a, b = pos
-                    if plateau[a, b] == 0:
+                    if plateau_IA[a, b] == 0:
                         plateau_IA[a, b] = -x
                     else:
                         lst_joueur_poss = list(dic_plac[plateau_IA[a, b]])
@@ -162,7 +162,7 @@ def creer_plateau_IA(plateau: ndarray) -> ndarray:
             x = plateau_IA[i, j]
             if x > 0:  # si c'est une pièce appartennant à un joueur d'indice x
                 # suppresion des coins du joueur collés à cette case
-                L_pos = recuperer_faux_coins_adjacentes_bords(plateau, i, j)
+                L_pos = recuperer_faux_coins_adjacentes_bords(plateau_IA, i, j)
                 for pos in L_pos:  # liste des cases dont on doit supprimer la possibilité de placer une pièce
                     a, b = pos
                     if plateau_IA[a, b] < 0:
