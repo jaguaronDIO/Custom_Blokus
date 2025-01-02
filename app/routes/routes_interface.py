@@ -73,7 +73,7 @@ def info_partie():
     jaune_pseudo = request.args.get("jaune_pseudo", type=str)
     bleu_pseudo = request.args.get("bleu_pseudo", type=str)
     difficulte = request.args.get("difficulte", type=str)
-    Dd = {"0": "Facile", "1": "Moyen", "2": "Difficile", "3": "Expert"}
+    Dd = {"0": "Touriste", "1": "Facile", "2": "Moyen", "3": "Difficile"}
     difficulte = Dd[difficulte]
     return render_template("info_partie.html", id_partie=id_partie, rouge_pseudo=rouge_pseudo, vert_pseudo=vert_pseudo, jaune_pseudo=jaune_pseudo, bleu_pseudo=bleu_pseudo, difficulte=difficulte)
 

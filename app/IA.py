@@ -912,7 +912,6 @@ def Appel_IA(
         le booléen correspond à si l'IA passe son tour ou pas
     """
     plateau_IA = init_IA(plateau)
-    print(plateau_IA)
 
     if difficulte == 0:
         meill_coup = aleatoire(plateau_IA, joueur, premier_coup, L_pieces_restantes)
