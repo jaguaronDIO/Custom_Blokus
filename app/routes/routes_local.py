@@ -55,7 +55,7 @@ def fin_de_partie():
     id_partie = session["id_partie"]
     if partie_terminee_ou_pas(bdd, id_partie):
         return fin_partie_local()
-    return redirect("/")
+    return redirect("/historique")
 
 
 @local_bp.route("/jouer_coup_ia", methods=["POST"])
