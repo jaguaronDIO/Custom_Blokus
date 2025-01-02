@@ -157,8 +157,9 @@ function verification_joueur_ou_ia(){
     success: function (response) {
       IA_active = response[0];
       tour_joueur = response[1];
-      chargement_joueurs();
     },
+  }).done(function() {  // bien attendre la fin de la requête pour recharger le jeu
+    chargement_joueurs();
   });
 }
 
@@ -184,7 +185,6 @@ function changement_joueurs() {
   else {
     MaJTour_bdd();
     verification_joueur_ou_ia();
-    chargement_joueurs();
   }
 }
 

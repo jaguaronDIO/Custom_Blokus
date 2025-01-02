@@ -1,4 +1,5 @@
 from flask import *
+from IA import Appel_IA
 from bdd_connect import *
 import uuid
 from plateau import *
@@ -6,7 +7,6 @@ from ajout_bdd import *
 from recuperation_bdd import *
 from modification_bdd import *
 from gestion import *
-from IA import *
 
 couleurs = {"r": 1, "v": 2, "j": 3, "b": 4}
 
@@ -275,6 +275,7 @@ def jouer_coup_ia_local():
     coup, passer_tour = Appel_IA(plateau, L_pieces_restantes, tour_actuel, premier_coup, difficulte)  # enlever le renvoie de plateau_IA
     if passer_tour:
         return jsonify(passer_tour=True)
+    
     id_piece, x, y, orientation, symetrie = (
         coup  # récupère le coup en différentes variables
     )
