@@ -141,6 +141,9 @@ def preview_local():
         session["board"], id_piece, y, x, joueur, orientation, symetrie, True, True
     )
 
+    if session["board"] == session["board_avant"]:
+        return jsonify(tab=session["board"], bool=False)
+
     if not is_placed:
         session["board"] = [
             cell.copy() for cell in session["board_avant"]

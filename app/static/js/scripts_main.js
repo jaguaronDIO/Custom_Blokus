@@ -251,7 +251,7 @@ function jouer_coup_ia() {
       }
       updateBoard(response.tab);
       updatePieces(response.pj1, response.pj2, response.pj3, response.pj4);
-      setTimeout(changement_joueurs, 500);  // délai pour éviter les bugs lorsque le calul du coup est trop rapide
+      setTimeout(changement_joueurs, 1000);  // délai pour éviter les bugs lorsque le calul du coup est trop rapide
     },
   });
 }
@@ -318,7 +318,6 @@ function placer(x) {
 function preview(x) {
   // fait la preview d'un pièce sélectionnée
   if (is_keep[0]) {
-    etat_preview = false;
     element = x;
     piece = [is_keep[1], x.id, orientationPiece, symétrie];
     $.ajax({
@@ -329,6 +328,7 @@ function preview(x) {
       success: function (response) {
         if (response.bool) {
           updateBoard(response.tab);
+          etat_preview = false;
         } else {
           back();
         }
