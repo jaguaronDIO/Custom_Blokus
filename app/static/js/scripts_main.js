@@ -125,9 +125,11 @@ function mode_animation() {
   // change l'état de l'animation
   if (bool_animation) {
     bool_animation = false;
+    plateau_css.style.transition = 'none';  // enlève la transition pour éviter que le plateau fasse mal aux yeux
     bouton_rotation.style.backgroundColor = "#d13434";
-    plateau_css.style.transform = "rotate(0deg)"
+    plateau_css.style.transform = "rotate(0deg)";
   } else {
+    plateau_css.style.transition = 'transform 0.75s ease-in-out';
     bool_animation = true;
     bouton_rotation.style.backgroundColor = "#4CAF50";
     // remet le plateau à la rotation actuelle
