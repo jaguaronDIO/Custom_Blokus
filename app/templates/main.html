@@ -24,7 +24,7 @@
         tabindex="-1"
         id="r{{i}}"
         draggable="false"
-        ondragstart="return false;"
+        ondragstart="document.activeElement.blur(); return false;"
       >
         <img
           src="{{ url_for('static', filename='pieces/rouge/'+ i|string + 'r.svg') }}"
@@ -43,7 +43,7 @@
         tabindex="-1"
         id="d{{i}}"
         draggable="false"
-        ondragstart="return false;"
+        ondragstart="document.activeElement.blur(); return false;"
       >
         <img
           src="{{ url_for('static', filename='pieces/gris/'+ i|string + 'g.svg') }}"
@@ -130,7 +130,7 @@
         tabindex="-1"
         id="j{{i}}"
         draggable="false"
-        ondragstart="return false;"
+        ondragstart="document.activeElement.blur(); return false;"
       >
         <img
           src="{{ url_for('static', filename='pieces/jaune/'+ i|string + 'j.svg') }}"
@@ -150,7 +150,7 @@
         tabindex="-1"
         id="b{{i}}"
         draggable="false"
-        ondragstart="return false;"
+        ondragstart="document.activeElement.blur(); return false;"
       >
         <img
           src="{{ url_for('static', filename='pieces/bleu/'+ i|string + 'b.svg') }}"
