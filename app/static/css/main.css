@@ -99,9 +99,6 @@
   background: linear-gradient(145deg, #e6e6e6, #ffffff); /* Dégradé pour l'effet plastique */
   border: 1px solid #ccc;
   border-radius: 15px; /* Coins arrondis */
-  box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2), /* Ombre externe */
-              inset 2px 2px 5px rgba(255, 255, 255, 0.5), /* Ombre interne pour l'effet de profondeur */
-              inset -2px -2px 5px rgba(0, 0, 0, 0.1); /* Ombre interne pour l'effet de profondeur */
   padding: 20px;
   margin: 0px;
   transition: transform 0.75s ease-in-out;
