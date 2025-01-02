@@ -23,6 +23,8 @@
         onclick="keep(this)"
         tabindex="-1"
         id="r{{i}}"
+        draggable="false"
+        ondragstart="return false;"
       >
         <img
           src="{{ url_for('static', filename='pieces/rouge/'+ i|string + 'r.svg') }}"
@@ -40,6 +42,8 @@
         class="pièce-joueur disabled"
         tabindex="-1"
         id="d{{i}}"
+        draggable="false"
+        ondragstart="return false;"
       >
         <img
           src="{{ url_for('static', filename='pieces/gris/'+ i|string + 'g.svg') }}"
@@ -106,6 +110,8 @@
         onclick="keep(this)"
         tabindex="-1"
         id="v{{i}}"
+        draggable="false"
+        ondragstart="return false;"
       >
         <img
           src="{{ url_for('static', filename='pieces/vert/'+ i|string + 'v.svg') }}"
@@ -123,6 +129,8 @@
         onclick="keep(this)"
         tabindex="-1"
         id="j{{i}}"
+        draggable="false"
+        ondragstart="return false;"
       >
         <img
           src="{{ url_for('static', filename='pieces/jaune/'+ i|string + 'j.svg') }}"
@@ -141,6 +149,8 @@
         onclick="keep(this)"
         tabindex="-1"
         id="b{{i}}"
+        draggable="false"
+        ondragstart="return false;"
       >
         <img
           src="{{ url_for('static', filename='pieces/bleu/'+ i|string + 'b.svg') }}"

@@ -550,7 +550,7 @@ function finir_tour() {
       }
     },
   });
-  changement_joueurs();
+  setTimeout(changement_joueurs, 100);  // délai pour éviter les bugs lorsque le calul du coup est trop rapide
 }
 
 function finir_tour_humain() {
