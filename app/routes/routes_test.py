@@ -1,11 +1,11 @@
 from flask import *
-from jeu_local import *
-from jeu_online import *
+# from jeu_local import *
+# from jeu_online import *
 
 from flask_socketio import SocketIO, join_room, leave_room
-from historique import *
+# from historique import *
 import hashlib as hs
-from gestion import *
+# from gestion import *
 
 test_bp = Blueprint('test', __name__)
 
