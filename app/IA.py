@@ -305,7 +305,7 @@ def placable(
 
 
 @cached  # memoisation de la fonction
-def possibiltes_placement(
+def possibilites_placement_piece(
     joueur: int, id_piece: int, plateau: ndarray, premier_coup=False
 ) -> list[tuple]:
     """Calcule l'ensemble des coups possibles de la pièce id_piece du joueur joueur
@@ -440,7 +440,7 @@ def alpha_beta(
     if (
         premier_coup
     ):  # le premier coup est hardcodé vu que c'est celui qui a la meilleure évaluation au début
-        coup_poss = possibiltes_placement(joueur, 17, plateau, premier_coup)
+        coup_poss = possibilites_placement_piece(joueur, 17, plateau, premier_coup)
         L_pieces_restantes[joueur - 1].remove(17)
         val_meill_coup = -float("inf")
         meill_coup = None
@@ -625,7 +625,7 @@ def monte_carlo(
     if (
         premier_coup
     ):  # le premier coup est hardcodé vu que c'est celui qui a la meilleure évaluation au début
-        coup_poss = possibiltes_placement(joueur, 17, plateau, premier_coup)
+        coup_poss = possibilites_placement_piece(joueur, 17, plateau, premier_coup)
         L_pieces_restantes[joueur - 1].remove(17)
         val_meill_coup = -float("inf")
         meill_coup = None
@@ -647,7 +647,7 @@ def monte_carlo(
         L_pieces_restantes[joueur - 1].append(17)
         return meill_coup
 
-    coup_poss = possibilites_placement_liste(
+    coup_poss = possibilites_placement_joueur(
         joueur, L_pieces_restantes, plateau
     )  # il ne sert à rien de calculer les coups
     # possibles au fur et à mesure comme dans l'alpha beta
@@ -809,7 +809,7 @@ def score_fin_partie(L_pieces_restantes: list[list[int]]) -> list[int]:
 
 
 @cached  # memoisation de la fonction
-def possibilites_placement_liste(
+def possibilites_placement_joueur(
     joueur: int,
     L_pieces_restantes: list[list[int]],
     plateau: ndarray,
@@ -869,7 +869,7 @@ def aleatoire(
         tuple: coup choisi aléatoirement
     """
 
-    coups_poss = possibilites_placement_liste(
+    coups_poss = possibilites_placement_joueur(
         joueur, L_pieces_restantes, plateau, premier_coup
     )
     if coups_poss == []:
