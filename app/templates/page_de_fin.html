@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Blokus - Fin de partie{% endblock %}
+{% block head %}
+  <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/page_de_fin.css') }}"
+  />
+{% endblock %}
+{% block header %}
+    <div class="head-elements">ID de la partie : {{id_partie[0:5]}}</div>
+{% endblock %}
+
+{% block content %}
+<main>
+  <h1>Fin de partie</h1>
+  <table class="recap-points">
+    <thead>
+      <tr>
+        <th>Classement</th>
+        <th>Joueur</th>
+        <th>Points</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for pseudo, couleur, points in L_joueurs_couleur_points %}
+      <tr>
+        <td>{{loop.index0 + 1}}</td>  <!-- index de la boucle en partant de 0 -->
+        <td class="nom_j_{{couleur}}">{{pseudo}}</td>
+        <td>{{points}}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</main>
+{% endblock %}

@@ -1,0 +1,51 @@
+/* Tutoriel */
+
+.tuto {
+    margin: 20px;
+    padding: 20px;
+    background-color: #f9f9f984;
+    font-family: 'Arial', sans-serif;
+    color: #333;
+}
+
+.exemple {
+    font-style: italic;
+}
+
+.plateau_exemple {
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+.cell {
+    width: 30px;
+    height: 30px;
+    border: 1px solid black;
+}
+
+.cell.red {
+    background-color: red;
+}
+
+h1, h2, h3 {
+    color: #333;
+}
+
+p, ul {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: #0066cc;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.important {
+    color: rgb(0, 4, 123);
+    font-weight: bold;
+}

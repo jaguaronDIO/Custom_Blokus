@@ -1,0 +1,244 @@
+/* Conteneur principal */
+.espace-joueurs {
+  display: grid;
+  grid-template-columns: 2fr auto 1fr 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 10px;
+  padding-top: 10px;
+  justify-items: center;
+  align-items: center;
+  justify-content: center;
+  align-content: center; 
+}
+
+/* Styles pour les ensembles de pièces des joueurs */
+.joueur-actif, .joueur-actif-disabled {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  display: grid;
+  background-color: transparent;
+  grid-template-columns: 11vh 11vh;
+  grid-template-rows: repeat(11, 8vh);
+  border: 0.4vh solid rgb(0, 0, 0);
+  padding-top: 10px;
+  width: 25vh;
+  padding-left: 2vh;
+}
+.joueur-actif img{
+  width: auto;
+  height: auto;
+  transform: scale(1.5); /* Agrandit l'image de x fois sa taille d'origine */
+  object-fit: contain;
+  justify-content: center;
+  align-items: center;
+}
+.joueur-actif-disabled{
+  display: none;
+}
+
+.IA_active{
+  display: none;
+}
+
+
+.joueur-suivant {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  display: grid;
+  background-color: transparent;
+  grid-template-columns: 8vh 8vh;
+  grid-template-rows: repeat(11, 6vh);
+  pointer-events: none;
+}
+
+.joueur-attente-1, .joueur-attente-2 {
+  display: grid;
+  background-color: transparent;
+  grid-template-columns: 8vh 8vh;
+  grid-template-rows: repeat(11, 6vh);
+  pointer-events: none;
+}
+
+.joueur-attente-1 {
+  grid-column: 4;
+  grid-row: 1 / span 2;
+}
+
+.joueur-attente-2 {
+  grid-column: 5;
+  grid-row: 1 / span 2;
+}
+
+/* Styles pour les pièces des joueurs */
+.pièce-joueur {
+  width: 10vh;
+  height: 7vh;
+  background-color: transparent;
+  text-align: center;
+  object-fit: contain;
+}
+
+.pièce-joueur:not(.disabled):hover .img-responsive,
+.pièce-joueur:not(.disabled):focus .img-responsive {
+  border: 0.5vh solid rgb(0, 0, 0);
+  transform: scale(1.8);
+  transition: transform 0.2s;
+}
+.img-responsive {
+  text-align: center;
+  object-fit: scale-down;
+  max-width: 100%;
+  max-height: 100%;
+  border: 0.1vh solid transparent;
+}
+
+/* Styles pour le plateau de jeu */
+.plateau_css {
+  grid-column: 2;
+  grid-row: 1;
+  background: linear-gradient(145deg, #e6e6e6, #ffffff); /* Dégradé pour l'effet plastique */
+  border: 1px solid #ccc;
+  border-radius: 15px; /* Coins arrondis */
+  padding: 20px;
+  margin: 0px;
+  transition: transform 0.75s ease-in-out;
+}
+
+.plateau {
+  display: grid;
+  grid-template-columns: repeat(20, 3.75vh);
+  grid-template-rows: repeat(20, 3.75vh);
+  gap: 0px;
+  margin: 0;
+  max-width: 80vh;
+  max-height: 80vh;
+  background-color: #f0f0f0;
+}
+
+.case {
+  border: 0.2vh solid black;
+}
+
+.hidden {
+  display: none;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+#piece-preview {  /*Pour la pièce sélectionnée avant sa mise en place sur le plateau*/
+  position: absolute;
+  pointer-events: none;
+  z-index: 10;
+  width: 100px;
+  height: 100px;
+}
+
+/* Styles pour les boutons des paramètres*/
+.parametres {
+  grid-column: 3 / span 5;
+  grid-row: 2;
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  background-color: rgba(255, 255, 255, 0.8);
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.bouton_rotation {
+  background-color: #4CAF50; /* Couleur de fond en fonction de état de rotation */
+  border: none;
+  cursor: pointer;
+  border-radius: 12px;
+  padding: 10px 24px;
+  background-image: url('../images/rotate.png');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain; 
+}
+
+.bouton_annuler_dc {
+  background-color: #f44336;
+  border: none;
+  color: white;
+  font-size: 16px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  cursor: pointer;
+  border-radius: 12px;
+  transition: background-color 0.3s ease;
+}
+
+.bouton_annuler_dc:hover {
+  background-color: rgb(94, 0, 0);
+  color: black;
+}
+
+.bouton_fin {
+  background-color: #166cb3;
+  border: none;
+  color: white;
+  font-size: 16px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  cursor: pointer;
+  border-radius: 12px;
+  transition: background-color 0.3s ease;
+}
+
+.bouton_fin:hover {
+  background-color: #141be5;
+}
+
+/* Styles pour l'affichage du tour du joueur actuel */
+.joueur_actuel {
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  margin-top: 20px;
+  padding: 10px;
+  border: 2px solid #000;
+  border-radius: 12px;
+  background-color: #f0f0f0;
+}
+
+.joueur_actuel_nom {
+  font-size: 28px;
+}
+
+.rouge {
+  color: red;
+}
+
+.vert {
+  color: green;
+}
+
+.jaune {
+  color: #00000098;
+}
+
+.bleu {
+  color: blue;
+}
+
+.fin-joueur {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+  font-weight: bold;
+  color: white;
+  background-color: #b96e6e;
+  border-radius: 8px;
+  margin-top: 10px;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}

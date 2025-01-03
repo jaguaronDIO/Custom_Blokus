@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+    <head></head>
+    <body>
+        <form method="POST" action="partie_online">
+            <select name="num_joueur">
+                <option value=1 selected>1</option>
+                <option value=2>2</option>
+                <option value=3>3</option>
+                <option value=4>4</option>
+            </select>
+            <select name="game_id">
+            {% for i in game_ids %}
+            <option value="{{i}}">{{i[0]}}</option>
+            {% endfor %}
+            </select>
+            <input type="submit">
+        </form>
+    </body>
+</html>

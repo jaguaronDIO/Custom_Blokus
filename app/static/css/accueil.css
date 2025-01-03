@@ -1,0 +1,91 @@
+/* Accueil */
+
+.container {
+    text-align: center;
+    margin: 40px;
+    padding: 20px;
+    background-color: #f8f9faa5;
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.accueil_titre {
+    font-size: 48px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #343a40;
+}
+
+.accueil_sous_titre {
+    font-size: 24px;
+    margin-bottom: 40px;
+    color: #6c757d;
+}
+
+.button-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.button {
+    display: inline-block;
+    padding: 20px 40px;
+    margin: 10px;
+    font-size: 20px;
+    color: #fff;
+    background-color: #007bff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+}
+
+.button:hover {
+    background-color: #0056b3;
+}
+
+.tuto_sous_titre {
+    font-size: 22px;
+    font-weight: bold;
+    color: #343a40;
+    margin-bottom: 20px;
+}
+
+.button_tuto {
+    display: inline-block;
+    padding: 15px 30px;
+    margin: 10px;
+    font-size: 18px;
+    color: #fff;
+    background-color: #c8ab18;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+}
+
+.button_tuto:hover {
+    background-color: #ab4a4a;
+}
+
+.button_param {
+    display: inline-block;
+    padding: 15px 30px;
+    margin: 10px;
+    font-size: 18px;
+    color: #fff;
+    background-color: #716e5f;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+}
+
+.button_param:hover {
+    background-color: #c18acc;
+}

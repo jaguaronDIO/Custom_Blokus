@@ -1,7 +1,9 @@
 CREATE TABLE IF NOT EXISTS "Joueurs" (
     "id_joueur" TEXT PRIMARY KEY NOT NULL,
     "pseudo" TEXT NOT NULL,
-    "niveau" INTEGER
+    "niveau" INTEGER,
+    "bot" INTEGER NOT NULL,
+    CONSTRAINT "bool_bot" CHECK (bot IN (0,1))
 );
 
 CREATE TABLE IF NOT EXISTS "Historique" (
@@ -20,8 +22,11 @@ CREATE TABLE IF NOT EXISTS "Joueurs_Partie" (
     "id_partie" TEXT NOT NULL,
     "id_joueur" TEXT NOT NULL,
     "couleur" INTEGER NOT NULL,
+    "playing" INTEGER NOT NULL,
+    "pseudo_local" TEXT NOT NULL,
     CONSTRAINT "informations_joueur_pk" PRIMARY KEY("id_partie", "id_joueur"),
     CONSTRAINT "nb_couleur" CHECK (couleur BETWEEN 1 AND 4),
+    CONSTRAINT "bool_playing" CHECK (playing IN (0,1)),
     FOREIGN KEY (id_joueur) REFERENCES Joueurs(id_joueur),
     FOREIGN KEY (id_partie) REFERENCES Parties(id_partie)
 );
@@ -31,8 +36,13 @@ CREATE TABLE IF NOT EXISTS "Parties" (
     "partie_finie" INTEGER NOT NULL,
     "tour_joueur" INTEGER NOT NULL,
     "date" DATE NOT NULL,
+    "difficulte" INTEGER NOT NULL DEFAULT 0,
+    "online" INTEGER NOT NULL DEFAULT 0,
+    "createur" TEXT NOT NULL,
     CONSTRAINT "parties_pk" PRIMARY KEY("id_partie"),
     CONSTRAINT "bool_partie" CHECK (partie_finie IN (0,1)),
+    CONSTRAINT "type_difficulte" CHECK (difficulte IN (0,1,2,3)),
+    CONSTRAINT "bool_online" CHECK (online IN (0,1)),
     CONSTRAINT "nb_joueur" CHECK (tour_joueur BETWEEN 1 AND 4)
 );
 
@@ -65,4 +75,14 @@ CREATE TABLE IF NOT EXISTS "Plateau" (
     FOREIGN KEY (id_partie) REFERENCES Parties(id_partie),
     FOREIGN KEY (id_joueur) REFERENCES Joueurs(id_joueur),
     FOREIGN KEY (id_piece) REFERENCES Pieces(id_piece)
+);
+
+CREATE TABLE IF NOT EXISTS "Connexion" (
+    "id_joueur" TEXT NOT NULL,
+    "mot_de_passe" TEXT NOT NULL,
+    "date_inscription" DATE NOT NULL,
+    "couleur_favorite" INTEGER NOT NULL DEFAULT 1,
+    CONSTRAINT "id_joueur_pk" PRIMARY KEY("id_joueur"),
+    FOREIGN KEY (id_joueur) REFERENCES Joueurs(id_joueur),
+    CONSTRAINT "couleur_favorite" CHECK (couleur_favorite IN (1,2,3,4))
 );

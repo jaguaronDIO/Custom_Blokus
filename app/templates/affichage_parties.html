@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Blokus - Liste des parties{% endblock %}
+{% block head %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/affichage_parties.css') }}"
+/>
+{% endblock %}
+
+{% block header %}
+<div class="head-elements">Mode de jeu : {{modeD}}</div>
+{% endblock %}
+
+{% block content %}
+  <main>
+    <button class="nouvelle_partie" onclick="window.location.href='/nouvelle_partie'">Nouvelle partie</button>
+    <table>
+        <thead>
+        <tr>
+            <th>ID de la partie</th>
+            <th>Difficulté</th>
+            <th>Etat partie</th>
+            <th>Date de création</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for info_partie in L_infos_parties %}
+        <tr>
+            <td>{{info_partie[0][0:5]}}</td>
+            <td>{{info_partie[1]}}</td>
+            <td>{{info_partie[2]}}</td>
+            <td>{{info_partie[3]}}</td>
+            <td>
+              {% if info_partie[2] == "En cours" %}
+                {% if mode == 0 %}
+                <a href="/lancer_partie/{{info_partie[0]}}" class="lancer-lien">Lancer</a>
+                {% endif %}
+                {% if mode == 1 %}
+                <a href="/waiting/{{info_partie[0]}}" class="lancer-lien">Lancer</a>
+                {% endif %}
+              {% endif %}
+                <a href="/historique_lien/{{info_partie[0]}}" class="historique-lien">Historique</a>
+                <a href="/supprimer_partie/{{info_partie[0]}}" class="supprimer-lien" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette partie ?');">Supprimer</a>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+  </main>
+  {% endblock %}

@@ -1,0 +1,58 @@
+/* Styles pour la page de fin de partie */
+main {
+    text-align: center;
+    margin: 20px;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+  
+  .recap-points {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 18px;
+    text-align: left;
+  }
+  
+  .recap-points th, .recap-points td {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+  }
+  
+  .recap-points th {
+    background-color: #009879;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+  }
+  
+  .recap-points tr:nth-child(even) {
+    background-color: #f3f3f3;
+  }
+  
+  .recap-points tr:nth-child(odd) {
+    background-color: #ffffff;
+  }
+  
+  .nom_j_1 {
+    color: red;
+  }
+  
+  .nom_j_2 {
+    color: green;
+  }
+  
+  .nom_j_3 {
+    color: #00000098;
+  }
+  
+  .nom_j_4 {
+    color: blue;
+  }

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Blokus - Choisir sa couleur{% endblock %}
+{% block head %}
+<script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
+<script src="{{ url_for('static', filename='js/jquery.js') }}"></script>
+
+<link
+rel="stylesheet"
+href="{{ url_for('static', filename='css/choix_mode.css') }}"
+/>
+<script>
+  const socket = io();
+  $.ajax({
+    url: "/get_id_partie",
+    type: "GET",
+    contentType: "application/json;charset=UTF-8",
+    success: function (response) {
+      id_partie = response
+    },
+  });
+  function choix_couleur(couleur){
+    socket.emit('choix_couleur', { couleur: couleur});
+    location.href = "/rejoindre_partie/{{id_partie}}/"+couleur
+  }
+  // Rejoindre la page
+
+  // Écouter les mises à jour des utilisateurs
+  socket.on('maj_couleur', (data) => {
+
+    if (id_partie == data["id_partie"]){
+    let C1 = document.getElementById("C1");
+    let C2 = document.getElementById("C2");
+    let C3 = document.getElementById("C3");
+    let C4 = document.getElementById("C4");
+    if (C1){
+      C1.style.display="none";
+    }
+    if (C2){
+      C2.style.display="none";
+    }
+    if (C3){
+      C3.style.display="none";
+    }
+    if (C4){
+      C4.style.display="none";
+    }
+
+    data["couleurs_dispo"].forEach(couleur => {
+      console.log(couleur)
+          document.getElementById("C"+couleur).style.display="inline";
+      });
+  }});
+
+</script>
+{% endblock %}
+{% block header %}
+<div class="head-elements">Mode de jeu : {{modeDD}}</div>
+{% endblock %}
+
+{% block content %}
+
+<main>
+    {% if 1 in couleurs_dispo %}
+    <button class="btn" onclick="choix_couleur(1)" id="C1">1</button>
+    {% endif %}
+    {% if 2 in couleurs_dispo %}
+    <button class="btn" onclick="choix_couleur(2)" id="C2">2</button>
+    {% endif %}
+    {% if 3 in couleurs_dispo %}
+    <button class="btn" onclick="choix_couleur(3)" id="C3">3</button>
+    {% endif %}
+    {% if 4 in couleurs_dispo %}
+    <button class="btn" onclick="choix_couleur(4)" id="C4">4</button>
+
+    {% endif %}
+</main>
+{% endblock %}
+
+ 

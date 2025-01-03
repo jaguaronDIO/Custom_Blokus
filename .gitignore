@@ -367,7 +367,7 @@ $RECYCLE.BIN/
 # End of https://www.toptal.com/developers/gitignore/api/linux,windows,macos,visualstudiocode,python,venv,flask
 
 #bdd 
-bdd.db
+app/data/bdd.db
 
 #test
 test_remi.py

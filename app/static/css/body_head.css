@@ -1,0 +1,58 @@
+/* Styles généraux */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+
+.couleur_fav1{
+    background: linear-gradient(to right, #c1c1c1, #e77e7e); /* Dégradé de couleurs */
+}
+.couleur_fav2{
+  background: linear-gradient(to right, #c1c1c1, #c9f5a7);
+}
+.couleur_fav3{
+  background: linear-gradient(to right, #c1c1c1, #c6c600);
+}
+.couleur_fav4{
+  background: linear-gradient(to right, #c1c1c1, #6d9ce2);
+}
+  
+  /* Styles pour le header */
+  .head {
+    background-color: #333;
+    color: white;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .head-elements {
+    font-size: 20px;
+    font-weight: bold;
+  }
+  
+  /* Styles pour la barre de navigation */
+
+  .nav-bar {
+    display: flex;
+    justify-content: center;
+    margin: 10px 0;
+  }
+  
+  .nav-bar button {
+    margin: 0 10px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+  }
+  
+  .nav-bar button:hover {
+    background-color: #27632a;
+  }

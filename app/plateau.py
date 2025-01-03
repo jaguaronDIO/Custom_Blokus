@@ -133,7 +133,7 @@ def placer_piece(
             if piece[i][j] == 1:  # une case de la pièce est a placer sur le plateau
                 if y + i > 19 or x + j > 19:  # en dehors du plateau
                     plateau = restaurer_plateau(plateau)
-                    return False
+                    return False, []
                 if preview:
                     if plateau[y + i][x + j] != 0:
                         noir = True

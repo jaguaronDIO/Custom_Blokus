@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Blokus - Accueil{% endblock %}
+{% block head %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/accueil.css') }}"
+/>
+{% endblock %}
+
+{% block header %}
+<div class="head-elements">Niveau : {{niveau}}</div>
+{% endblock %}
+
+  {% block content %}
+      <div class="container">
+          <p class="accueil_titre">Blokus</p>
+          <p class="accueil_sous_titre">Choisissez votre mode de jeu :</p>
+          <div class="button-container">
+              <button class="button" onclick="window.location.href='/choix_mode/local'">Jeu local</button>
+              <button class="button" onclick="window.location.href='/choix_mode/online'">Jeu en ligne</button>
+          </div>
+            <p class="tuto_sous_titre">Comment jouer ?</p>
+            <button class="button_tuto" onclick="window.location.href='/tutoriel'">Tutoriel</button>
+            <p class="tuto_sous_titre">Paramètres du compte</p>
+            <button class="button_param" onclick="window.location.href='/parametres_compte'">Paramètres du compte</button>
+      </div>
+  {% endblock %}

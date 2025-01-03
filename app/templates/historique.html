@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Blokus - Historique{% endblock %}
+{% block head %}
+  <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/historique.css') }}"
+  />
+  <script src="{{ url_for('static', filename='js/jquery.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/scripts_historique.js') }}"></script>
+{% endblock %}
+{% block header %}
+    <div class="head-elements">ID de la partie : {{id_partie[0:5]}}</div>
+{% endblock %}
+
+{% block content %}
+<main onload="load()">
+  <div class="conteneur">
+  <!-- Rectangle des actions -->
+    <div class="historique">
+      <h2>Historique</h2>
+      <div class="boutons">
+        <button onclick="precedent()">Précédent</button>
+        <button onclick="suivant()">Suivant</button>
+      </div>
+      <div class="slider">
+        <label for="slider">Défiler les coups :</label>
+        <input
+          type="range"
+          id="slider"
+          min="0"
+          max="{{indice_max}}"
+          value="{{indice_max}}"
+          step="1"
+          oninput="defilement_historique(this.value)"
+        />
+      </div>
+
+      <div class="infos">
+        <div class="joueur">
+          <h3>Liste des joueurs :</h3>
+          {% for nom_joueur, couleur in L_joueurs_couleur %}
+          <p class=nom_j_{{couleur}}>{{nom_joueur}}</p>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="classement">
+        <button class="classement_button"  onclick="window.location.href='/fin_de_partie'">Voir le classement</button>
+      </div>
+    </div>
+
+  <!-- Plateau de jeu -->
+    <div class="plateau_css">
+      <div class="plateau" id="plateau">
+        {% for i in range(20) %} {% for j in range(20) %} {% set id = (i,j) %}
+        {% if plateau[i][j] == 0 %}
+        <div class="case" style="background-color: white" id="{{id}}"></div>
+        {% elif plateau[i][j] == 1 %}
+        <div class="case" style="background-color: red" id="{{id}}"></div>
+        {% elif plateau[i][j] == 2 %}
+        <div class="case" style="background-color: green" id="{{id}}"></div>
+        {% elif plateau[i][j] == 3 %}
+        <div class="case" style="background-color: rgb(218, 218, 79)" id="{{id}}"></div>
+        {% elif plateau[i][j] == 4 %}
+        <div class="case" style="background-color: blue" id="{{id}}"></div>
+        {% endif %} {% endfor %} {% endfor %}
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock %}
