@@ -116,8 +116,38 @@ def recuperer_cases_adjacentes_coins(plateau:ndarray, i: int, j: int) -> list[tu
             L_pos.append((b, d))
     return L_pos
 
+def verifier_si_coin_pos(plateau:ndarray, i:int, j:int, x:int) -> bool:
+    """Vérifie si la case (i, j) est un coin possible pour le joueur x
 
+    Args:
+        plateau (ndarray): plateau IA
+        i (int): ligne
+        j (int): colonne
+        x (int): numéro du joueur
 
+    Returns:
+        bool: True si la case est un coin pour le joueur x, False sinon
+    """
+    h = i - 1
+    b = i + 1
+    b_max = 19
+    g = j - 1
+    d = j + 1
+    d_max = 19
+    # Regarde si une case adjacente (en bord) est occupée par le joueur x, si oui ça ne peut être un coin valide
+    if h >= 0:
+        if plateau[h, j] == x:
+            return False
+    if b <= b_max:
+        if plateau[b, j] == x:
+            return False
+    if g >= 0:
+        if plateau[i, g] == x:
+            return False
+    if d <= d_max:
+        if plateau[i, d] == x:
+            return False
+    return True
 
 def creer_plateau_IA(plateau: ndarray) -> ndarray:
     """Crée un plateau IA à partir d'un plateau normal
@@ -148,15 +178,15 @@ def creer_plateau_IA(plateau: ndarray) -> ndarray:
                 L_pos = recuperer_cases_adjacentes_coins(plateau, i, j)  # on récupère les cases au coin vides
                 for pos in L_pos:
                     a, b = pos
-                    if plateau_IA[a, b] == 0:
-                    if plateau_IA[a, b] == 0:
-                        plateau_IA[a, b] = -x
-                    else:
-                        lst_joueur_poss = list(dic_plac[plateau_IA[a, b]])
-                        if x not in lst_joueur_poss:
-                            lst_joueur_poss.append(x)
-                            lst_joueur_poss.sort()
-                            plateau_IA[a, b] = dic_plac_inv[tuple(lst_joueur_poss)]
+                    if verifier_si_coin_pos(plateau, a, b, x):
+                        if plateau_IA[a, b] == 0:
+                            plateau_IA[a, b] = -x
+                        else:
+                            lst_joueur_poss = list(dic_plac[plateau_IA[a, b]])
+                            if x not in lst_joueur_poss:
+                                lst_joueur_poss.append(x)
+                                lst_joueur_poss.sort()
+                                plateau_IA[a, b] = dic_plac_inv[tuple(lst_joueur_poss)]
 
     return plateau_IA
 
