@@ -31,40 +31,49 @@ def test_Appel_IA():
     joueurs_passent = [False for _ in range(4)]
     
     joueur = 1
-    difficulte = joueur
+    difficulte = joueur-1
     (id_piece, x, y, orientation, symetrie), passe = Appel_IA(plateau, L_pieces_restantes, joueur, premier_coup, difficulte)
     placer_piece(plateau, id_piece, x, y, joueur, orientation, symetrie, premier_coup)
     joueurs_passent[joueur-1] = passe
-    L_pieces_restantes[joueur-1].remove(id_piece)
+
     joueur = 2
+    difficulte = joueur-1
     (id_piece, x, y, orientation, symetrie), passe = Appel_IA(plateau, L_pieces_restantes, joueur, premier_coup, difficulte)
     placer_piece(plateau, id_piece, x, y, joueur, orientation, symetrie, premier_coup)
     joueurs_passent[joueur-1] = passe
-    L_pieces_restantes[joueur-1].remove(id_piece)
+
     joueur = 3
+    difficulte = joueur-1
     (id_piece, x, y, orientation, symetrie), passe = Appel_IA(plateau, L_pieces_restantes, joueur, premier_coup, difficulte)
     placer_piece(plateau, id_piece, x, y, joueur, orientation, symetrie, premier_coup)
     joueurs_passent[joueur-1] = passe
-    L_pieces_restantes[joueur-1].remove(id_piece)
+
     joueur = 4
+    difficulte = joueur-1
     (id_piece, x, y, orientation, symetrie), passe = Appel_IA(plateau, L_pieces_restantes, joueur, premier_coup, difficulte)
     placer_piece(plateau, id_piece, x, y, joueur, orientation, symetrie, premier_coup)
     joueurs_passent[joueur-1] = passe
-    L_pieces_restantes[joueur-1].remove(id_piece)
+
+    premier_coup = False
     
     while not(joueurs_passent == [True for _ in range(4)]):
         if joueur == 4:
             joueur = 1
         else:
             joueur += 1
-        difficulte = joueur
+        difficulte = joueur-1
         if not joueurs_passent[joueur-1]:
-            (id_piece, x, y, orientation, symetrie), passe = Appel_IA(plateau, L_pieces_restantes, joueur, premier_coup, difficulte)
-            placer_piece(plateau, id_piece, x, y, joueur, orientation, symetrie, premier_coup)
+            coup, passe = Appel_IA(plateau, L_pieces_restantes, joueur, premier_coup, difficulte)
+            if coup is not None:
+                id_piece, x, y, orientation, symetrie = coup
+                placer_piece(plateau, id_piece, x, y, joueur, orientation, symetrie, premier_coup)
+            
             joueurs_passent[joueur-1] = passe
-            L_pieces_restantes[joueur-1].remove(id_piece)
+                
+    plateau_IA = init_IA(plateau)
+    assert possibilites_placement_joueur(1, L_pieces_restantes, plateau_IA) == []
+    assert possibilites_placement_joueur(2, L_pieces_restantes, plateau_IA) == []
+    assert possibilites_placement_joueur(3, L_pieces_restantes, plateau_IA) == []
+    assert possibilites_placement_joueur(4, L_pieces_restantes, plateau_IA) == []
     
-    assert possibilites_placement_joueur(1, L_pieces_restantes, plateau) == []
-    assert possibilites_placement_joueur(2, L_pieces_restantes, plateau) == []
-    assert possibilites_placement_joueur(3, L_pieces_restantes, plateau) == []
-    assert possibilites_placement_joueur(4, L_pieces_restantes, plateau) == []
+    print(plateau)
