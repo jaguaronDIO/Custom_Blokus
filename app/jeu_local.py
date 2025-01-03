@@ -1,4 +1,5 @@
 from flask import *
+from IA import Appel_IA
 from bdd_connect import *
 import uuid
 from plateau import *
@@ -6,7 +7,6 @@ from ajout_bdd import *
 from recuperation_bdd import *
 from modification_bdd import *
 from gestion import *
-from IA import *
 
 couleurs = {"r": 1, "v": 2, "j": 3, "b": 4}
 
@@ -141,6 +141,9 @@ def preview_local():
         session["board"], id_piece, y, x, joueur, orientation, symetrie, True, True
     )
 
+    if session["board"] == session["board_avant"]:  # si le plateau n'a pas changé, la piece n'est pas prévisualisée, donc on renvoit false
+        return jsonify(tab=session["board"], bool=False)
+
     if not is_placed:
         session["board"] = [
             cell.copy() for cell in session["board_avant"]
@@ -153,8 +156,6 @@ def preview_local():
 
 
 def placer_local(id_piece, x, y, orientation, symetrie):
-    print('-------------------')
-    print(id_piece, x, y, orientation, symetrie)
     bdd = get_db()
     id_partie = session["id_partie"]
     num_joueur = recuperer_tour_actuel(bdd, id_partie)
@@ -274,6 +275,7 @@ def jouer_coup_ia_local():
     coup, passer_tour = Appel_IA(plateau, L_pieces_restantes, tour_actuel, premier_coup, difficulte)  # enlever le renvoie de plateau_IA
     if passer_tour:
         return jsonify(passer_tour=True)
+    
     id_piece, x, y, orientation, symetrie = (
         coup  # récupère le coup en différentes variables
     )

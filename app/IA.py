@@ -103,29 +103,24 @@ def recuperer_cases_adjacentes_coins(plateau:ndarray, i: int, j: int) -> list[tu
     d = j + 1
     d_max = 19
     L_pos = []
+    # test si la case est sur le plateau et qu'elle est vide
     if h >= 0:
-        if g >= 0 and plateau[h, g] <= 0:
+        if g >= 0 and plateau[h, g] == 0:
             L_pos.append((h, g))
-        if d <= d_max and plateau[h, d] <= 0:
+        if d <= d_max and plateau[h, d] == 0:
             L_pos.append((h, d))
     if b <= b_max:
-        if g >= 0 and plateau[b, g] <= 0:
+        if g >= 0 and plateau[b, g] == 0:
             L_pos.append((b, g))
-        if d <= d_max and plateau[b, d] <= 0:
+        if d <= d_max and plateau[b, d] == 0:
             L_pos.append((b, d))
     return L_pos
 
 
-def recuperer_faux_coins_adjacentes_bords(plateau:ndarray, i: int, j: int) -> list[tuple]:
-    """ récupère les coordonnées des cases adjacentes de la case de coordonnées (i,j)
 
-    Args:
-        plateau (ndarray): plateau_IA
-        i (int): numéro de la ligne de la case en question
-        j (int): numéro de la colonne de la case en question
+def verifier_si_coin_pos(plateau:ndarray, i:int, j:int, x:int) -> bool:
+    """Vérifie si la case (i, j) est un coin possible pour le joueur x
 
-    Returns:
-        list[tuple]: Liste des coordonnées des cases adjacentes à la case considérée
     """
     h = i - 1
     b = i + 1
@@ -133,18 +128,20 @@ def recuperer_faux_coins_adjacentes_bords(plateau:ndarray, i: int, j: int) -> li
     g = j - 1
     d = j + 1
     d_max = 19
-    L_pos = []
-    if h >= 0 and plateau[h, j] <= 0:
-        L_pos.append((h, j))
-    if b <= b_max and plateau[b, j] <= 0:
-        L_pos.append((b, j))
-    if g >= 0 and plateau[i, g] <= 0:
-        L_pos.append((i, g))
-    if d <= d_max and plateau[i, d] <= 0:
-        L_pos.append((i, d))
-    return L_pos
-
-
+    # Regarde si une case adjacente (en bord) est occupée par le joueur x, si oui ça ne peut être un coin valide
+    if h >= 0:
+        if plateau[h, j] == x:
+            return False
+    if b <= b_max:
+        if plateau[b, j] == x:
+            return False
+    if g >= 0:
+        if plateau[i, g] == x:
+            return False
+    if d <= d_max:
+        if plateau[i, d] == x:
+            return False
+    return True
 
 def creer_plateau_IA(plateau: ndarray) -> ndarray:
     """Crée un plateau IA à partir d'un plateau normal
@@ -170,35 +167,20 @@ def creer_plateau_IA(plateau: ndarray) -> ndarray:
     for i in range(20):
         for j in range(20):
             x = plateau[i, j]  # x indice du joueur, ou 0 = case vide
-            if x > 0:  # si c'est une pièce appartennant à un joueur d'indice x
+            if x > 0:
                 plateau_IA[i, j] = x
-                L_pos = recuperer_cases_adjacentes_coins(plateau_IA, i, j)
+                L_pos = recuperer_cases_adjacentes_coins(plateau, i, j)  # on récupère les cases au coin vides
                 for pos in L_pos:
                     a, b = pos
-                    if plateau_IA[a, b] == 0:
-                        plateau_IA[a, b] = -x
-                    else:
-                        lst_joueur_poss = list(dic_plac[plateau_IA[a, b]])
-                        if x not in lst_joueur_poss:
-                            lst_joueur_poss.append(x)
-                            lst_joueur_poss.sort()
-                            plateau_IA[a, b] = dic_plac_inv[tuple(lst_joueur_poss)]
-                
-    for i in range(20):
-        for j in range(20):
-            x = plateau_IA[i, j]
-            if x > 0:  # si c'est une pièce appartennant à un joueur d'indice x
-                # suppresion des coins du joueur collés à cette case
-                L_pos = recuperer_faux_coins_adjacentes_bords(plateau_IA, i, j)
-                for pos in L_pos:  # liste des cases dont on doit supprimer la possibilité de placer une pièce
-                    a, b = pos
-                    if plateau_IA[a, b] < 0:
-                        lst_joueur_poss = list(dic_plac[plateau_IA[a, b]])
-                        if x in lst_joueur_poss:
-                            lst_joueur_poss.remove(x)
-                            plateau_IA[a, b] = dic_plac_inv[tuple(lst_joueur_poss)]
-                
-                
+                    if verifier_si_coin_pos(plateau, a, b, x):
+                        if plateau_IA[a, b] == 0:
+                            plateau_IA[a, b] = -x
+                        else:
+                            lst_joueur_poss = list(dic_plac[plateau_IA[a, b]])
+                            if x not in lst_joueur_poss:
+                                lst_joueur_poss.append(x)
+                                lst_joueur_poss.sort()
+                                plateau_IA[a, b] = dic_plac_inv[tuple(lst_joueur_poss)]
 
     return plateau_IA
 
@@ -962,4 +944,3 @@ def Appel_IA(
     coup_placable = id_piece,  x - ancrage[0], y - ancrage[1], orientation, symetrie
     L_pieces_restantes[joueur - 1].remove(id_piece)
     return coup_placable, False
-

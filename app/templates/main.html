@@ -23,6 +23,8 @@
         onclick="keep(this)"
         tabindex="-1"
         id="r{{i}}"
+        draggable="false"
+        ondragstart="document.activeElement.blur(); return false;"
       >
         <img
           src="{{ url_for('static', filename='pieces/rouge/'+ i|string + 'r.svg') }}"
@@ -30,6 +32,7 @@
         />
       </div>
       {%endfor%}
+      <div id="finjr" class="fin-joueur" style="display: none;">Ne joue plus</div>
     </div>
     {% if online -%}
     <div class="joueur-actif-disabled" id="jd">
@@ -39,6 +42,8 @@
         class="pièce-joueur disabled"
         tabindex="-1"
         id="d{{i}}"
+        draggable="false"
+        ondragstart="document.activeElement.blur(); return false;"
       >
         <img
           src="{{ url_for('static', filename='pieces/gris/'+ i|string + 'g.svg') }}"
@@ -105,6 +110,8 @@
         onclick="keep(this)"
         tabindex="-1"
         id="v{{i}}"
+        draggable="false"
+        ondragstart="return false;"
       >
         <img
           src="{{ url_for('static', filename='pieces/vert/'+ i|string + 'v.svg') }}"
@@ -112,6 +119,7 @@
         />
       </div>
       {%endfor%}
+      <div id="finjv" class="fin-joueur" style="display: none;">Ne joue plus</div>
     </div>
     <div class="joueur-attente-1" onmouseover="back()" id="jj">
       <!-- Espace du joueur 3 -->
@@ -121,6 +129,8 @@
         onclick="keep(this)"
         tabindex="-1"
         id="j{{i}}"
+        draggable="false"
+        ondragstart="document.activeElement.blur(); return false;"
       >
         <img
           src="{{ url_for('static', filename='pieces/jaune/'+ i|string + 'j.svg') }}"
@@ -128,6 +138,7 @@
         />
       </div>
       {% endfor%}
+      <div id="finjj" class="fin-joueur" style="display: none;">Ne joue plus</div>
     </div>
 
     <div class="joueur-attente-2" onmouseover="back()" id="jb">
@@ -138,6 +149,8 @@
         onclick="keep(this)"
         tabindex="-1"
         id="b{{i}}"
+        draggable="false"
+        ondragstart="document.activeElement.blur(); return false;"
       >
         <img
           src="{{ url_for('static', filename='pieces/bleu/'+ i|string + 'b.svg') }}"
@@ -145,9 +158,10 @@
         />
       </div>
       {%endfor%}
+      <div id="finjb" class="fin-joueur" style="display: none;">Ne joue plus</div>
     </div>
     <div class = "parametres">
-      <button class="bouton_fin" onclick="finir_tour()">Je ne peux plus placer de pièce</button>
+      <button class="bouton_fin" onclick="finir_tour_humain()">Je ne peux plus placer de pièce</button>
       <button class="bouton_annuler_dc" onclick="annuler_dernier_coup()">Annuler dernier coup</button>
       <button class="bouton_rotation" id="bouton_rotation" onclick="mode_animation()"></button>
   </div>

@@ -125,9 +125,11 @@ function mode_animation() {
   // change l'état de l'animation
   if (bool_animation) {
     bool_animation = false;
+    plateau_css.style.transition = 'none';  // enlève la transition pour éviter que le plateau fasse mal aux yeux
     bouton_rotation.style.backgroundColor = "#d13434";
-    plateau_css.style.transform = "rotate(0deg)"
+    plateau_css.style.transform = "rotate(0deg)";
   } else {
+    plateau_css.style.transition = 'transform 0.75s ease-in-out';
     bool_animation = true;
     bouton_rotation.style.backgroundColor = "#4CAF50";
     // remet le plateau à la rotation actuelle
@@ -155,8 +157,9 @@ function verification_joueur_ou_ia(){
     success: function (response) {
       IA_active = response[0];
       tour_joueur = response[1];
-      chargement_joueurs();
     },
+  }).done(function() {  // bien attendre la fin de la requête pour recharger le jeu
+    chargement_joueurs();
   });
 }
 
@@ -197,6 +200,7 @@ function chargement_joueurs() {
     }
     jj.className = "joueur-attente-1";
     jb.className = "joueur-attente-2";
+
   } else if (tour_joueur == 2) {  // au vert de jouer
     jj.className = "joueur-suivant";
     if (IA_active) {
@@ -207,6 +211,7 @@ function chargement_joueurs() {
     }
     jb.className = "joueur-attente-1";
     jr.className = "joueur-attente-2";
+
   } else if (tour_joueur == 3) {  // au jaune de jouer
     jb.className = "joueur-suivant";
     if (IA_active) {
@@ -217,6 +222,7 @@ function chargement_joueurs() {
     }
     jr.className = "joueur-attente-1";
     jv.className = "joueur-attente-2";
+
   } else {  // au bleu de jouer
     jr.className = "joueur-suivant";
     if (IA_active) {
@@ -227,7 +233,22 @@ function chargement_joueurs() {
     }
     jv.className = "joueur-attente-1";
     jj.className = "joueur-attente-2";
+  }  
+
+  // indique les joueurs ayant fini de jouer
+  if (joueurs_fin.includes(1)) {
+    finjr.style.display = "block";
   }
+  if (joueurs_fin.includes(2)) {
+    finjv.style.display = "block";
+  }
+  if (joueurs_fin.includes(3)) {
+    finjj.style.display = "block";
+  }
+  if (joueurs_fin.includes(4)) {
+    finjb.style.display = "block";
+  }
+
   MaJTourJoueurPseudo();
   if (IA_active) {
     jouer_coup_ia();
@@ -251,7 +272,7 @@ function jouer_coup_ia() {
       }
       updateBoard(response.tab);
       updatePieces(response.pj1, response.pj2, response.pj3, response.pj4);
-      changement_joueurs();
+      setTimeout(changement_joueurs, 1000);  // délai pour éviter les bugs lorsque le calul du coup est trop rapide
     },
   });
 }
@@ -318,7 +339,6 @@ function placer(x) {
 function preview(x) {
   // fait la preview d'un pièce sélectionnée
   if (is_keep[0]) {
-    etat_preview = false;
     element = x;
     piece = [is_keep[1], x.id, orientationPiece, symétrie];
     $.ajax({
@@ -329,6 +349,7 @@ function preview(x) {
       success: function (response) {
         if (response.bool) {
           updateBoard(response.tab);
+          etat_preview = false;
         } else {
           back();
         }
@@ -529,7 +550,16 @@ function finir_tour() {
       }
     },
   });
-  changement_joueurs();
+  setTimeout(changement_joueurs, 100);  // délai pour éviter les bugs lorsque le calul du coup est trop rapide
+}
+
+function finir_tour_humain() {
+  // Verifie si une ia est en train de jouer
+  if (IA_active) {
+    alert("Vous ne pouvez pas décider à la place de l'IA :)");
+    return;
+  }
+  finir_tour();
 }
 
 function redirection_fin_de_partie() {
