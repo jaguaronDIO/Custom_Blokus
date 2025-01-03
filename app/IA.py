@@ -926,7 +926,7 @@ def Appel_IA(
     """Prends la situation actuelle du jeu et joue un coup en utilisant l'IA correspondant au niveau de difficulté choisi
 
     Args:
-        plateau_IA (ndarray): le plateau uniquement utilisé par l'IA (doit être initialisé au début de la partie par creer_plateau_vide_IA)
+        plateau (ndarray): le plateau classique (pas IA)
         L_pieces_restantes (list[list[int]]): liste contenant quatres liste d'entiers correspondant chacune aux id_pieces restant pour chaque joueur
         par exemple L_pieces_restantes[0] renvoie la liste des id_pieces restant au joueur 1
         joueur (int): numéro du joueur
