@@ -9,7 +9,8 @@
   rel="stylesheet"
   href="{{ url_for('static', filename='css/nouvelle_partie.css') }}"
   />
-  
+  <script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
+
 {% endblock %}
 {% block header %}
     <div class="head-elements">Mode de jeu : En ligne</div>
@@ -18,7 +19,7 @@
 {% block content %}
 <main>
   <!-- Formulaire pour configurer les joueurs -->
-  <form action="/creer_partie" method="post" onsubmit="return validateForm()">
+  <form action="/creer_partie" method="post" onsubmit="validateForm()">
     <div>
     <select id="couleur_hote" name="couleur_hote" onchange="toggleIa()">
       <option selected value="0">Choisir une couleur</option>
@@ -58,6 +59,8 @@
 </form>
 
 <script>
+  const socket = io();
+
   document.getElementById("ia_rouge").style.display="none";
   document.getElementById("ia_vert").style.display="none";
   document.getElementById("ia_jaune").style.display="none";
@@ -85,17 +88,8 @@
   }
 }
   function validateForm() {
-    // vérifier que les champs pseudo sont bien remplis
-    const colors = ['rouge', 'vert', 'jaune', 'bleu'];
-    for (let color of colors) {
-      const iaCheckbox = document.getElementById(`${color}_ia`);
-      const pseudoInput = document.getElementById(`${color}_pseudo`);
-      if (!iaCheckbox.checked && pseudoInput.style.display !== 'none' && pseudoInput.value.trim() === '') {
-        alert(`Merci de renseigner les informations pour ${color}.`);
-        return false;
-      }
-    }
-    return true;
+    socket.emit('register');
+    console.log("ée")
   }
 </script>
 </main>

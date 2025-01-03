@@ -1,7 +1,6 @@
 from flask import *
 from bdd_connect import close_connection
-from flask_socketio import SocketIO
-
+from flask_socketio import SocketIO, join_room, leave_room, emit
 # Importation des routes
 from routes.routes_online import create_online_routes
 from routes.routes_test import test_bp
@@ -25,8 +24,6 @@ app.register_blueprint(historique_bp)
 app.register_blueprint(jeu_bp)
 app.register_blueprint(interface_bp)
 app.register_blueprint(compte_bp)
-
-
 
 @app.route("/")
 def main():

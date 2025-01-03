@@ -124,6 +124,12 @@ def joueurs_partie(bdd, id_partie:str)->list[str]:
     id_joueurs = c.fetchall()
     return [i[0] for i in id_joueurs] #on traite les ID pour les renvoyer dans une liste 
 
+def pseudo_joueurs_partie(bdd, id_partie:str)->list[str]:
+    """Renvoie les pseudos des joueurs d'une partie"""
+    c = bdd.cursor()
+    c.execute("select pseudo from Joueurs natural join Joueurs_Partie where id_partie=(?);", (id_partie,))
+    pseudos = c.fetchall()
+    return [i[0] for i in pseudos] #on traite les pseudos pour les renvoyer dans une liste 
 
 def liste_parties_j(bdd, id_joueur, online)-> list[str]:
     """Renvoie tous les IDs de chaque partie locale/online où un joueur est présent"""
