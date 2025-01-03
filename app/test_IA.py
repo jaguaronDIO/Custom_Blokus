@@ -33,28 +33,36 @@ def test_Appel_IA():
     joueur = 1
     difficulte = joueur-1
     (id_piece, x, y, orientation, symetrie), passe = Appel_IA(plateau, L_pieces_restantes, joueur, premier_coup, difficulte)
-    placer_piece(plateau, id_piece, x, y, joueur, orientation, symetrie, premier_coup)
+    placer_piece(plateau, id_piece, y, x, joueur, orientation, symetrie, premier_coup)
     joueurs_passent[joueur-1] = passe
+    
 
     joueur = 2
     difficulte = joueur-1
     (id_piece, x, y, orientation, symetrie), passe = Appel_IA(plateau, L_pieces_restantes, joueur, premier_coup, difficulte)
-    placer_piece(plateau, id_piece, x, y, joueur, orientation, symetrie, premier_coup)
+    placer_piece(plateau, id_piece, y, x, joueur, orientation, symetrie, premier_coup)
     joueurs_passent[joueur-1] = passe
 
+
+    
     joueur = 3
     difficulte = joueur-1
     (id_piece, x, y, orientation, symetrie), passe = Appel_IA(plateau, L_pieces_restantes, joueur, premier_coup, difficulte)
-    placer_piece(plateau, id_piece, x, y, joueur, orientation, symetrie, premier_coup)
+    placer_piece(plateau, id_piece, y, x, joueur, orientation, symetrie, premier_coup)
     joueurs_passent[joueur-1] = passe
+
 
     joueur = 4
     difficulte = joueur-1
     (id_piece, x, y, orientation, symetrie), passe = Appel_IA(plateau, L_pieces_restantes, joueur, premier_coup, difficulte)
-    placer_piece(plateau, id_piece, x, y, joueur, orientation, symetrie, premier_coup)
+    placer_piece(plateau, id_piece, y, x, joueur, orientation, symetrie, premier_coup)
     joueurs_passent[joueur-1] = passe
+    
+
 
     premier_coup = False
+    
+    assert joueurs_passent == [False for _ in range(4)]
     
     while not(joueurs_passent == [True for _ in range(4)]):
         if joueur == 4:
@@ -66,7 +74,7 @@ def test_Appel_IA():
             coup, passe = Appel_IA(plateau, L_pieces_restantes, joueur, premier_coup, difficulte)
             if coup is not None:
                 id_piece, x, y, orientation, symetrie = coup
-                placer_piece(plateau, id_piece, x, y, joueur, orientation, symetrie, premier_coup)
+                placer_piece(plateau, id_piece, y, x, joueur, orientation, symetrie, premier_coup)
             
             joueurs_passent[joueur-1] = passe
                 
