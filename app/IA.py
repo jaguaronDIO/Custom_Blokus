@@ -945,7 +945,7 @@ def Appel_IA(
         meill_coup = aleatoire(plateau_IA, joueur, premier_coup, L_pieces_restantes)
     elif difficulte == 1:
         meill_coup, val_meill_coup = alpha_beta(
-            plateau_IA, joueur, 1, premier_coup, L_pieces_restantes, 3, joueur
+            plateau_IA, joueur, 1, premier_coup, L_pieces_restantes, 2, joueur
         )
     elif difficulte == 2:
         meill_coup, val_meill_coup = alpha_beta(
@@ -953,7 +953,7 @@ def Appel_IA(
         )
     elif difficulte == 3:
         meill_coup = monte_carlo(
-            plateau_IA, joueur, premier_coup, L_pieces_restantes, 5, 15
+            plateau_IA, joueur, premier_coup, L_pieces_restantes, 4, 10
         )
 
     if meill_coup is None:
