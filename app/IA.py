@@ -86,6 +86,16 @@ def creer_pieces_ia():
 
 
 def recuperer_cases_adjacentes_coins(plateau:ndarray, i: int, j: int) -> list[tuple]:
+    """récupère les coordonnées des cases aux coins de la case de coordonnées (i,j)
+
+    Args:
+        plateau (ndarray): plateau_IA 
+        i (int): numéro de la ligne de la case en question
+        j (int): numéro de la colonne de la case en question
+
+    Returns:
+        list[tuple]: Liste des coordonnées des cases situées aux coins de la case considérée
+    """
     h = i - 1
     b = i + 1
     b_max = 19
@@ -107,6 +117,16 @@ def recuperer_cases_adjacentes_coins(plateau:ndarray, i: int, j: int) -> list[tu
 
 
 def recuperer_faux_coins_adjacentes_bords(plateau:ndarray, i: int, j: int) -> list[tuple]:
+    """ récupère les coordonnées des cases adjacentes de la case de coordonnées (i,j)
+
+    Args:
+        plateau (ndarray): plateau_IA
+        i (int): numéro de la ligne de la case en question
+        j (int): numéro de la colonne de la case en question
+
+    Returns:
+        list[tuple]: Liste des coordonnées des cases adjacentes à la case considérée
+    """
     h = i - 1
     b = i + 1
     b_max = 19
@@ -127,7 +147,14 @@ def recuperer_faux_coins_adjacentes_bords(plateau:ndarray, i: int, j: int) -> li
 
 
 def creer_plateau_IA(plateau: ndarray) -> ndarray:
-    """Crée un plateau IA à partir d'un plateau normal"""
+    """Crée un plateau IA à partir d'un plateau normal
+
+    Args:
+        plateau (ndarray): plateau
+
+    Returns:
+        ndarray: plateau_IA
+    """
     plateau_IA = zeros((20, 20), dtype=int)
     # gestion des coins :
     if plateau[0, 0] == 0:
@@ -176,8 +203,7 @@ def creer_plateau_IA(plateau: ndarray) -> ndarray:
     return plateau_IA
 
 def prochains_emplacements_joueur(joueur: int, plateau: ndarray):
-    """fais en sorte que les -joueur correspondent bien aux coins des pièces où seul le joueur joueur peut placer
-       des pièces
+    """Enlève tous les endroits ou le joueur ne pourra pas jouer le petit carré 
 
     Args:
         joueur (int): numéro du joueur
@@ -206,8 +232,9 @@ def placer_piece_IA(
     joueur: int,
     ancrage=(0, 0),
 ):
-    """Place la piece comme décris en entrée de fonction et mets aux coins des carrés placés des -joueur si les cases
-        valaient 0 des -5 si les cases étaient déja négatives et ne place rien sinon
+    """Place la piece comme décris en entrée de fonction et mets aux coins des carrés placés des nombres négatifs
+       correspondant à qui peu jouer le petit carré ici (les liens entres nombres négatifs et qui peut jouer sont
+       faits dans les dic_plac)
         Ne fais aucune vérification
 
     Args:
@@ -378,7 +405,7 @@ def eval_placement_centre(x: int, y: int) -> int:
 def eval_situation(
     plateau: ndarray, L_pieces_restantes: list[list[int]], joueur: int
 ) -> int:
-    """fonction d'évaluation de l'alpha beta, évalue la situation en entrée
+    """fonction d'évaluation, évalue la situation en entrée
 
     Args:
         plateau (ndarray): plateau actuel (celui spécial IA avec les entiers négatifs)
@@ -815,7 +842,7 @@ def possibilites_placement_joueur(
     plateau: ndarray,
     premier_coup=False,
 ) -> list[tuple]:
-    """calcule l'ensemble des coup possibles à partir d'une situation
+    """calcule l'ensemble des coup possibles pour un joueur à partir d'une situation
 
     Args:
         joueur (int): numéro de joueur
