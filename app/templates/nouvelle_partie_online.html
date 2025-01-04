@@ -19,7 +19,7 @@
 {% block content %}
 <main>
   <!-- Formulaire pour configurer les joueurs -->
-  <form action="/creer_partie" method="post" onsubmit="validateForm()">
+  <form action="/creer_partie" method="post">
     <div>
     <select id="couleur_hote" name="couleur_hote" onchange="toggleIa()">
       <option selected value="0">Choisir une couleur</option>
@@ -87,9 +87,7 @@
     document.getElementById("ia_bleu").style.display="none";
   }
 }
-  function validateForm() {
-    console.log("ée")
-  }
+
 </script>
 </main>
 {% endblock %}

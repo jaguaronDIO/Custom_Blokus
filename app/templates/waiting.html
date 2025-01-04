@@ -47,7 +47,6 @@ document.addEventListener('DOMContentLoaded', function() {
     const nb_joueurs = document.getElementById('nb_joueurs');
 
     socket.on('ready_out', (data) => {
-      console.log("e")
       maj_joueurs(data["joueurs"])
       nb_joueurs.innerHTML = 'Nombre de personnes :'+data["nombre_joueurs_ready"]+"/4"; 
       
