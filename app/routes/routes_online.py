@@ -55,6 +55,7 @@ def create_online_routes(socketio):
 
     @socketio.on("ready")
     def ready():
+        print(user_sessions)
         bdd=get_db()
         id_joueur = session["id_joueur"]
         id_partie = session["id_partie"]
@@ -63,10 +64,6 @@ def create_online_routes(socketio):
             utilisateur_ready[id_partie] = {}
 
         utilisateur_ready[id_partie][sid] = session["pseudo"]
-        user_sessions[sid] = id_partie
-
-        join_room(id_partie)
-
         nombre_joueurs_ready=len([i for i in utilisateur_ready[id_partie]])
         l_joueurs_ready = list(utilisateur_ready[id_partie].values())
         joueurs={}
@@ -76,6 +73,7 @@ def create_online_routes(socketio):
                     joueurs[e]=True
                 else:
                     joueurs[e]=False
+
         socketio.emit("ready_out", data={"nombre_joueurs_ready": nombre_joueurs_ready, "joueurs":joueurs}, room=id_partie)
 
 
@@ -122,9 +120,9 @@ def create_online_routes(socketio):
                         joueurs[e]=True
                     else:
                         joueurs[e]=False
-                print(nombre_joueurs_ready)
+                print(joueurs)
                 socketio.emit("ready_out", data={"nombre_joueurs_ready": nombre_joueurs_ready, "joueurs":joueurs}, room=id_partie)
-                socketio.emit('maj_couleur', data={"couleurs_dispo" : couleurs_dispo}, room=session["id_partie"])
+                socketio.emit('maj_couleur', data={"couleurs_dispo" : couleurs_dispo}, room=id_partie)
                 return redirect("/waiting/"+id_partie)
 
     @online_bp.route("/launch_online_game")
@@ -181,7 +179,7 @@ def create_online_routes(socketio):
     def handle_register():
         user_sessions[session["id_joueur"]] = request.sid
         join_room(session["id_partie"])
-
+        
 
         
     @socketio.on('disconnect')
@@ -223,6 +221,7 @@ def create_online_routes(socketio):
                 "pj3":pj3,
                 "pj4":pj4,
         }}
+        print(user_sessions, "ee")
         socketio.emit('change_tour', data, room=session["id_partie"])
 
     @socketio.on("stop_jouer_joueur_online")
@@ -242,8 +241,8 @@ def create_online_routes(socketio):
             elif joue_encore(bdd, session["id_partie"],((tour + 3) % 4) + 1):
                 update_tour(bdd, session["id_partie"], ((tour + 3) % 4) + 1)
             else:
-                fin_partie(bdd, session["id_partie"])
-                socketio.emit("fin_partie", room=id_partie)
+                fin_partie_bdd(bdd, session["id_partie"])
+                socketio.emit("fin_partie", room=session["id_partie"])
             socketio.emit("stop_jouer_joueur_online_out", data={"couleur": session["couleur"]}, room=session["id_partie"])
 
 

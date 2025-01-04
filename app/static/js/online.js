@@ -9,6 +9,7 @@ const socket = io();
 
 document.addEventListener('DOMContentLoaded', function() {
   load();
+  socket.emit("register");
 });
 
 
@@ -133,9 +134,9 @@ function load(){
     contentType: "application/json;charset=UTF-8",
     success: function (response) {
       console.log("uuu")
-      console.log(response)
+      console.log(response[1])
       console.log(num_joueur)
-      if (response!=num_joueur){
+      if (response[1]!=num_joueur){
           document.getElementsByClassName("joueur-actif")[0].style.display = "none";
           document.getElementsByClassName("joueur-actif-disabled")[0].style.display = "grid";
       }
@@ -339,11 +340,11 @@ function passer_tour(){
     contentType: "application/json;charset=UTF-8",
     success: function (response) { //activation et desactivation des pieces
       console.log(document.getElementsByClassName("joueur-actif")[0], num_joueur)
-      if (response!==num_joueur){
+      if (response[1]!==num_joueur){
           document.getElementsByClassName("joueur-actif")[0].style.display = "none";
           document.getElementsByClassName("joueur-actif-disabled")[0].style.display = "grid";
       }
-      if (response===num_joueur){
+      if (response[1]===num_joueur){
         document.getElementsByClassName("joueur-actif")[0].style.display = "grid";
         document.getElementsByClassName("joueur-actif-disabled")[0].style.display = "none";
     }

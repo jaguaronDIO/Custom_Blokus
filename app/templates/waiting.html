@@ -32,6 +32,10 @@
     window.addEventListener('beforeunload', () => {
     socket.emit('disconnect');
 });
+document.addEventListener('DOMContentLoaded', function() {
+    socket.emit('register');
+});
+
     $.ajax({
     url: "/get_id_partie",
     type: "GET",
@@ -43,8 +47,10 @@
     const nb_joueurs = document.getElementById('nb_joueurs');
 
     socket.on('ready_out', (data) => {
+      console.log("e")
       maj_joueurs(data["joueurs"])
-      nb_joueurs.innerHTML = 'Nombre de personnes :'+data["nombre_joueurs_ready"]+"/4"; // Vider la liste existante
+      nb_joueurs.innerHTML = 'Nombre de personnes :'+data["nombre_joueurs_ready"]+"/4"; 
+      
     });
     
     function maj_joueurs(joueurs){
@@ -81,7 +87,6 @@
       document.getElementById("ready").style.display="block";
 
     }
-    socket.emit("register")
 
   </script> 
 {% endblock %}

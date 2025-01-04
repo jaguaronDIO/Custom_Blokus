@@ -11,16 +11,11 @@ href="{{ url_for('static', filename='css/choix_mode.css') }}"
 <script>
   
   const socket = io();
-  $.ajax({
-    url: "/get_id_partie",
-    type: "GET",
-    contentType: "application/json;charset=UTF-8",
-    success: function (response) {
-      id_partie = response
-    },
-  });
-  function choix_couleur(couleur){
+  document.addEventListener('DOMContentLoaded', function() {
     socket.emit('register');
+});
+
+  function choix_couleur(couleur){
 
     socket.emit('choix_couleur', { couleur: couleur});
     
