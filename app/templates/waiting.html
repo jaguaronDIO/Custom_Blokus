@@ -64,10 +64,9 @@
     }
 
     socket.on('launch_game', (data) => {
-      if (id_partie == data){
       location.href = "/partie_online";
   
-    }});
+    });
 
     function ready(){
       socket.emit("ready")

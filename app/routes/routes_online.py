@@ -76,7 +76,7 @@ def create_online_routes(socketio):
                     joueurs[e]=True
                 else:
                     joueurs[e]=False
-        socketio.emit("ready_out", data={"id_partie":id_partie, "nombre_joueurs_ready": nombre_joueurs_ready, "joueurs":joueurs}, room=id_partie)
+        socketio.emit("ready_out", data={"nombre_joueurs_ready": nombre_joueurs_ready, "joueurs":joueurs}, room=id_partie)
 
 
     @online_bp.route('/rejoindre_partie/<string:id_partie>', defaults={'couleur': None})
@@ -89,6 +89,7 @@ def create_online_routes(socketio):
         couleurs_dispo=[x for x in [1,2,3,4] if x not in couleurs_prises]
         session["couleurs_dispo"] = couleurs_dispo
         if verifier_existence_joueur_partie(bdd, id_partie, session["id_joueur"]):
+            session["couleur"]=couleur_joueur(bdd, id_partie, session["id_joueur"])
             return redirect("/waiting/"+id_partie)
         if not(couleur):
             session["id_partie"] = id_partie
@@ -122,8 +123,8 @@ def create_online_routes(socketio):
                     else:
                         joueurs[e]=False
                 print(nombre_joueurs_ready)
-                socketio.emit("ready_out", data={"id_partie":id_partie, "nombre_joueurs_ready": nombre_joueurs_ready, "joueurs":joueurs}, room=id_partie)
-                socketio.emit('maj_couleur', data={"couleurs_dispo" : couleurs_dispo, "id_partie":session["id_partie"]})
+                socketio.emit("ready_out", data={"nombre_joueurs_ready": nombre_joueurs_ready, "joueurs":joueurs}, room=id_partie)
+                socketio.emit('maj_couleur', data={"couleurs_dispo" : couleurs_dispo}, room=session["id_partie"])
                 return redirect("/waiting/"+id_partie)
 
     @online_bp.route("/launch_online_game")
@@ -173,7 +174,7 @@ def create_online_routes(socketio):
                     else:
                         joueurs[e]=False
             print(joueurs)
-            socketio.emit("ready_out", data={"id_partie":id_partie, "nombre_joueurs_ready": nombre_joueurs_ready, "joueurs":joueurs}, room=id_partie)
+            socketio.emit("ready_out", data={"nombre_joueurs_ready": nombre_joueurs_ready, "joueurs":joueurs}, room=id_partie)
 
 
     @socketio.on('register')
@@ -202,7 +203,7 @@ def create_online_routes(socketio):
                         joueurs[e]=True
                     else:
                         joueurs[e]=False
-            socketio.emit("ready_out", data={"id_partie":id_partie, "nombre_joueurs_ready": nombre_joueurs_ready, "joueurs":joueurs}, room=id_partie)
+            socketio.emit("ready_out", data={"nombre_joueurs_ready": nombre_joueurs_ready, "joueurs":joueurs}, room=id_partie)
         # Nettoyer la session de l'utilisateur
         user_sessions.pop(sid, None)
 
@@ -215,7 +216,6 @@ def create_online_routes(socketio):
         session["board_avant"] = [cell.copy() for cell in board]
         pj1, pj2, pj3, pj4 = get_piece_local()
         data={
-            "id_partie": session["id_partie"],
             "tab":board,
             "pieces":{
                 "pj1":pj1,
@@ -223,7 +223,7 @@ def create_online_routes(socketio):
                 "pj3":pj3,
                 "pj4":pj4,
         }}
-        socketio.emit('change_tour', data)
+        socketio.emit('change_tour', data, room=session["id_partie"])
 
     @socketio.on("stop_jouer_joueur_online")
     def MaJTour_bdd():
@@ -243,8 +243,8 @@ def create_online_routes(socketio):
                 update_tour(bdd, session["id_partie"], ((tour + 3) % 4) + 1)
             else:
                 fin_partie(bdd, session["id_partie"])
-                socketio.emit("fin_partie", data=session["id_partie"])
-            socketio.emit("stop_jouer_joueur_online_out", data={"id_partie": session["id_partie"], "couleur": session["couleur"]})
+                socketio.emit("fin_partie", room=id_partie)
+            socketio.emit("stop_jouer_joueur_online_out", data={"couleur": session["couleur"]}, room=session["id_partie"])
 
 
 
@@ -256,7 +256,7 @@ def create_online_routes(socketio):
                 createur = createur_partie(bdd, session["id_partie"])
                 print(createur, session["id_joueur"])
                 if createur == session["id_joueur"]:
-                    socketio.emit("launch_game", data=session["id_partie"])
+                    socketio.emit("launch_game", room=session["id_partie"])
 
     return online_bp
 

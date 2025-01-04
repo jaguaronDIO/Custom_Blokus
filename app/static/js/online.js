@@ -8,7 +8,6 @@ let joueurs_fin = []; // stocke les joueurs ayant fini de jouer
 const socket = io();
 
 document.addEventListener('DOMContentLoaded', function() {
-  // Code de la fonction à exécuter
   load();
 });
 
@@ -52,6 +51,7 @@ function rotate_board() {
 }
 
 function changement_joueurs() {
+  console.log(num_joueur)
   // change de joueur qui peut jouer
   if (num_joueur == 1) {
     jv.className = "joueur-suivant";
@@ -132,8 +132,9 @@ function load(){
     type: "GET",
     contentType: "application/json;charset=UTF-8",
     success: function (response) {
+      console.log("uuu")
       console.log(response)
-
+      console.log(num_joueur)
       if (response!=num_joueur){
           document.getElementsByClassName("joueur-actif")[0].style.display = "none";
           document.getElementsByClassName("joueur-actif-disabled")[0].style.display = "grid";
@@ -353,7 +354,6 @@ function passer_tour(){
 
 
 socket.on('change_tour', (data) => {
-  if (id_partie == data["id_partie"]){
 
   const goutteAudio = new Audio('static/sons/goutte.mp3');
 
@@ -363,13 +363,12 @@ socket.on('change_tour', (data) => {
     updatePieces(data["pieces"]["pj1"], data["pieces"]["pj2"], data["pieces"]["pj3"], data["pieces"]["pj4"]);
     updateBoard(data["tab"])
     passer_tour()
-}});
+});
 
 socket.on('stop_jouer_joueur_online_out', (data) => {
-  if (id_partie == data["id_partie"]){
     joueurs_fin.push(data["couleur"]);
     passer_tour()
-  }
+  
 
 });
 
@@ -379,9 +378,5 @@ function finir_tour() {
 }
 
 socket.on("fin_partie", (data) => {
-  console.log(id_partie, data)
-  if (id_partie==data){
-    console.log(id_partie)
     window.location.href="fin";
-  }
 });
