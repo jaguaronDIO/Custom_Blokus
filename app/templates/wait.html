@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Users in Page</title>
+    <script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
+</head>
+<body>
+    <h1>Liste des utilisateurs sur cette page</h1>
+    <ul id="user-list"></ul>
+
+    <script>
+        // Détecter la fermeture de l'onglet et informer le serveur
+window.addEventListener('beforeunload', () => {
+    socket.emit('leave_page', { username: username, page: page });
+});
+        const socket = io();
+        const username = prompt("Quel est votre nom ?");
+        const page = "page1"; // Changez selon la page ou URL actuelle
+
+        // Rejoindre la page
+        socket.emit('join_page', { username: username, page: page });
+
+        // Écouter les mises à jour des utilisateurs
+        socket.on('update_users', (users) => {
+            const userList = document.getElementById('user-list');
+            userList.innerHTML = ''; // Vider la liste existante
+            users.forEach(user => {
+                const li = document.createElement('li');
+                li.textContent = user;
+                userList.appendChild(li);
+            });
+        });
+
+        // Quitter la page avant de fermer
+        window.addEventListener('beforeunload', () => {
+            socket.emit('leave_page', { username: username, page: page });
+        });
+    </script>
+</body>
+</html>

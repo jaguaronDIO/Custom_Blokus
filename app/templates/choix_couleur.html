@@ -9,6 +9,7 @@ rel="stylesheet"
 href="{{ url_for('static', filename='css/choix_mode.css') }}"
 />
 <script>
+  
   const socket = io();
   $.ajax({
     url: "/get_id_partie",
@@ -19,12 +20,12 @@ href="{{ url_for('static', filename='css/choix_mode.css') }}"
     },
   });
   function choix_couleur(couleur){
+    socket.emit('register');
+
     socket.emit('choix_couleur', { couleur: couleur});
+    
     location.href = "/rejoindre_partie/{{id_partie}}/"+couleur
   }
-  // Rejoindre la page
-
-  // Écouter les mises à jour des utilisateurs
   socket.on('maj_couleur', (data) => {
 
     if (id_partie == data["id_partie"]){
