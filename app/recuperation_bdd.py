@@ -493,3 +493,13 @@ def recuperer_difficulte(bdd, id_partie:str)->int:
     c.execute("SELECT difficulte FROM Parties WHERE id_partie=(?)", (id_partie,))
     a = c.fetchall()
     return a[0][0]
+
+def recuperer_pseudos_ia_partie(bdd, id_partie):
+    """Renvoie la liste des pseudos des IA dans une partie"""
+    c = bdd.cursor()
+    c.execute("SELECT pseudo FROM Joueurs_Partie AS JP INNER JOIN Joueurs AS J ON J.id_joueur = JP.id_joueur WHERE id_partie=(?) AND bot= 1", (id_partie,))
+    a = c.fetchall()
+    l = []
+    for e in a:
+        l.append(e[0])
+    return l

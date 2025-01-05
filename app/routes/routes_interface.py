@@ -58,6 +58,8 @@ def creer_partie():
 
     else:  # Mode online
         couleur_hote = request.form.get('couleur_hote')
+        if couleur_hote == "0":
+            return redirect("/nouvelle_partie")
         id_partie, couleur_hote, difficulte = creer_partie_online(rouge_ia, vert_ia, jaune_ia, bleu_ia, couleur_hote, difficulte)
         session["couleur"] = couleur_hote
         session["id_partie"] = id_partie
