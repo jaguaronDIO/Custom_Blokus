@@ -22,7 +22,6 @@ href="{{ url_for('static', filename='css/choix_mode.css') }}"
     location.href = "/rejoindre_partie/{{id_partie}}/"+couleur
   }
   socket.on('maj_couleur', (data) => {
-    console.log("e")
     let C1 = document.getElementById("C1");
     let C2 = document.getElementById("C2");
     let C3 = document.getElementById("C3");
@@ -41,7 +40,6 @@ href="{{ url_for('static', filename='css/choix_mode.css') }}"
     }
 
     data["couleurs_dispo"].forEach(couleur => {
-      console.log(couleur)
           document.getElementById("C"+couleur).style.display="inline";
       });
   });
