@@ -6,7 +6,8 @@ from ajout_bdd import *
 from recuperation_bdd import *
 from bdd_connect import *
 from modification_bdd import *
-
+from flask_socketio import SocketIO, join_room, leave_room, emit
+from jeu_local import *
 couleurs = {"r": 1, "v": 2, "j": 3, "b": 4}
 
 def get_piece_online():
@@ -74,30 +75,20 @@ def preview_online():
 
 def placer_online():
     bdd = get_db()
-    game_id = session["id_partie"]
-    num_player = recuperer_tour_actuel(bdd, game_id)
-    player_id = id_joueur_from_couleur(bdd, game_id, num_player)
-    piece = request.get_json()
-    exploit = piece["piece"][0]
-    orientation = piece["piece"][2]
+    id_partie = session["id_partie"]
+    num_joueur = recuperer_tour_actuel(bdd, id_partie)
+    id_joueur = id_joueur_from_couleur(bdd, id_partie, num_joueur)
 
-    joueur = couleurs[exploit[0]]
-    type_piece = exploit[1 : len(exploit)]
-    id_piece = int(type_piece)
-    case_coord = piece["piece"][1]
-    case_coord = case_coord[1 : len(case_coord) - 1]
-    case_coord = case_coord.split(", ")
-    case_coord = [int(x) for x in case_coord]
-    x, y = case_coord[0], case_coord[1]
     session["board"] = [cell.copy() for cell in session["board_avant"]]
-    if indice_dernier_coup(bdd, game_id) + len(c_jouent_plus(bdd, session["id_partie"])) < 4:
+
+    if indice_dernier_coup(bdd, id_partie) + len(c_jouent_plus(bdd, session["id_partie"])) < 4:
         premier_tour = True
     else:
         premier_tour = False
     # avant on fait la même chose que dans preview
-    symetrie = piece["piece"][3]
+
     is_placed, pieces = placer_piece(
-        session["board"], id_piece, y, x, joueur, orientation, symetrie, premier_tour
+        session["board"], id_piece, y, x, num_joueur, orientation, symetrie, premier_tour
     )
 
     if is_placed:
@@ -106,32 +97,19 @@ def placer_online():
         ]  # si la pièce est placée on change session['board_avant'] on ne pourra donc plus retourner en arrière
         # on ajoute la pièce dans la bdd et on change de tour
 
-        r = ajout_piece_plateau(
-            bdd, game_id, player_id, id_piece, orientation, symetrie, pieces
-        )
-        tour = recuperer_tour_actuel(bdd, game_id)
+        ajout_piece_plateau(
+            bdd, id_partie, id_joueur, id_piece, orientation, symetrie, pieces)
+        tour = recuperer_tour_actuel(bdd, id_partie)
         if joue_encore(bdd, session["id_partie"],(tour % 4) + 1):
-            update_tour(bdd, game_id, ((tour) % 4) + 1)
-        elif joue_encore(bdd, session["id_partie"],((tour+1) % 4) + 1):
-            update_tour(bdd, game_id, ((tour + 1) % 4) + 1)
+            update_tour(bdd, session["id_partie"], ((tour) % 4) + 1)
+        elif joue_encore(bdd, session["id_partie"],((tour + 1) % 4) + 1):
+            update_tour(bdd, session["id_partie"], ((tour + 1) % 4) + 1)
         elif joue_encore(bdd, session["id_partie"],((tour + 2) % 4) + 1):
-            update_tour(bdd, game_id, ((tour + 2) % 4) + 1)
+            update_tour(bdd, session["id_partie"], ((tour + 2) % 4) + 1)
         elif joue_encore(bdd, session["id_partie"],((tour + 3) % 4) + 1):
-            update_tour(bdd, game_id, ((tour + 3) % 4) + 1)
-
-    # on recupere les pieces restantes de chaque joueur
-    id_rouge = id_joueur_from_couleur(bdd, game_id, 1)
-    id_vert = id_joueur_from_couleur(bdd, game_id, 2)
-    id_jaune = id_joueur_from_couleur(bdd, game_id, 3)
-    id_bleu = id_joueur_from_couleur(bdd, game_id, 4)
-    pj1 = pieces_restantes_joueur(bdd, game_id, id_rouge)
-    pj2 = pieces_restantes_joueur(bdd, game_id, id_vert)
-    pj3 = pieces_restantes_joueur(bdd, game_id, id_jaune)
-    pj4 = pieces_restantes_joueur(bdd, game_id, id_bleu)
-
-    return jsonify(
-        tab=session["board"], pj1=pj1, pj2=pj2, pj3=pj3, pj4=pj4, bool=is_placed
-    )
+            update_tour(bdd, session["id_partie"], ((tour + 3) % 4) + 1)
+        else:
+            return jsonify(fin_partie=True)
 
 
 def creer_partie_online(rouge_ia, vert_ia, jaune_ia, bleu_ia, couleur_hote, difficulte):
@@ -158,18 +136,15 @@ def creer_partie_online(rouge_ia, vert_ia, jaune_ia, bleu_ia, couleur_hote, diff
         print("Erreur")
 
 
-    # Id du joueur connecté
-    idJ1 = session["id_joueur"]
+
 
     s, err = creer_partie_bdd(bdd, id_partie, session["id_joueur"], difficulte, 1)
-    print(jaune_ia)
     # déterminnation si ia ou joueurs invités
     if rouge_ia == "on":
         rouge_ia = True
         rouge_pseudo = "Rougeotte (IA)"
         idJ1 = id_joueur_from_pseudo(bdd, rouge_pseudo)
         ajouter_joueur_partie(bdd, idJ1, id_partie, 1, rouge_pseudo)
-
 
 
     if vert_ia == "on":
@@ -184,7 +159,6 @@ def creer_partie_online(rouge_ia, vert_ia, jaune_ia, bleu_ia, couleur_hote, diff
         jaune_pseudo = "Jaunette (IA)"
         idJ3 = id_joueur_from_pseudo(bdd, jaune_pseudo)
         ajouter_joueur_partie(bdd, idJ3, id_partie, 3, jaune_pseudo)
-        print("eeeeeeeeeee")
 
     if bleu_ia == "on":
         bleu_ia = True
@@ -192,7 +166,8 @@ def creer_partie_online(rouge_ia, vert_ia, jaune_ia, bleu_ia, couleur_hote, diff
         idJ4 = id_joueur_from_pseudo(bdd, bleu_pseudo)
         ajouter_joueur_partie(bdd, idJ4, id_partie, 4, bleu_pseudo)
 
-
+    # Id du joueur connecté
+    idJ1 = session["id_joueur"]
 
     ajouter_joueur_partie(bdd, idJ1, id_partie, couleur_hote, session["pseudo"])
 
@@ -202,3 +177,60 @@ def creer_partie_online(rouge_ia, vert_ia, jaune_ia, bleu_ia, couleur_hote, diff
 
 
     
+def online_ready(socketio, utilisateur_ready, id_joueur):
+    bdd=get_db()
+    id_partie = session["id_partie"]
+    sid = request.sid 
+    if id_partie not in utilisateur_ready:
+        utilisateur_ready[id_partie] = {}
+
+    utilisateur_ready[id_partie][sid] = session["pseudo"]
+    createur = createur_partie(bdd, session["id_partie"])
+    i=0
+    if createur == session["id_joueur"]:
+        for pseudo in recuperer_pseudos_ia_partie(bdd, id_partie):
+            utilisateur_ready[id_partie][sid+str(i)] = pseudo
+            i+=1
+
+
+    nombre_joueurs_ready=len([i for i in utilisateur_ready[id_partie]])
+    l_joueurs_ready = list(utilisateur_ready[id_partie].values())
+    joueurs={}
+    l_joueurs= pseudo_joueurs_partie(bdd, id_partie)
+    for e in l_joueurs:
+            if e in l_joueurs_ready:
+                joueurs[e]=True
+            else:
+                joueurs[e]=False
+
+    socketio.emit("ready_out", data={"nombre_joueurs_ready": nombre_joueurs_ready, "joueurs":joueurs}, room=id_partie)
+
+
+def jouer_coup_ia_online():
+    """Récupère le coup que va jouer l'IA"""
+    bdd = get_db()
+    # récupération des données pour pouvoir utiliser les fonctions de l'IA
+    id_partie = session["id_partie"]
+    tour_actuel = recuperer_tour_actuel(bdd, id_partie)
+    plateau = session["board"]
+    L_pieces_restantes = []
+    for i in range(1, 5):
+        L_pieces_restantes.append(pieces_restantes_joueur(bdd, id_partie, id_joueur_from_couleur(bdd, id_partie, i)))
+
+    difficulte = recuperer_difficulte(bdd, id_partie)
+    
+    if indice_dernier_coup(bdd, id_partie) < 4:
+        premier_coup = True
+    else:
+        premier_coup = False
+
+    coup, passer_tour = Appel_IA(plateau, L_pieces_restantes, tour_actuel, premier_coup, difficulte)  # enlever le renvoie de plateau_IA
+    if passer_tour:
+        return jsonify(passer_tour=True)
+    
+    id_piece, x, y, orientation, symetrie = (
+        coup  # récupère le coup en différentes variables
+    )
+    x, y = int(x), int(y)
+    # sinon placement de la pièce
+    return placer_local(id_piece, x, y, orientation, symetrie)

@@ -173,7 +173,7 @@ function placer(x) {
   if (is_keep[0]) {
     piece = [is_keep[1], x.id, orientationation, symétrie];
     $.ajax({
-      url: "/placer",
+      url: "/placer-online",
       type: "POST",
       contentType: "application/json;charset=UTF-8",
       data: JSON.stringify({ piece }),

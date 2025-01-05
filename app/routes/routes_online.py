@@ -9,6 +9,7 @@ from flask_socketio import SocketIO, join_room, leave_room, emit
 from historique import *
 import hashlib as hs
 from gestion import *
+
 utilisateur_ready={}
 utilisateur_connecte={}
 user_sessions={}
@@ -29,6 +30,9 @@ def create_online_routes(socketio):
     def waiting(id_partie):
         session["id_partie"]=id_partie
         bdd = get_db()
+        
+
+  
 
         is_createur = False
         createur = createur_partie(bdd, id_partie)
@@ -55,26 +59,9 @@ def create_online_routes(socketio):
 
     @socketio.on("ready")
     def ready():
-        bdd=get_db()
-        id_joueur = session["id_joueur"]
-        id_partie = session["id_partie"]
-        sid = request.sid 
-        if id_partie not in utilisateur_ready:
-            utilisateur_ready[id_partie] = {}
 
-        utilisateur_ready[id_partie][sid] = session["pseudo"]
-        nombre_joueurs_ready=len([i for i in utilisateur_ready[id_partie]])
-        l_joueurs_ready = list(utilisateur_ready[id_partie].values())
-        joueurs={}
-        l_joueurs= pseudo_joueurs_partie(bdd, id_partie)
-        for e in l_joueurs:
-                if e in l_joueurs_ready:
-                    joueurs[e]=True
-                else:
-                    joueurs[e]=False
-
-        socketio.emit("ready_out", data={"nombre_joueurs_ready": nombre_joueurs_ready, "joueurs":joueurs}, room=id_partie)
-
+            
+        online_ready(socketio, utilisateur_ready, session["id_joueur"])
 
     @online_bp.route('/rejoindre_partie/<string:id_partie>', defaults={'couleur': None})
     @online_bp.route('/rejoindre_partie/<string:id_partie>/<int:couleur>')
@@ -119,6 +106,7 @@ def create_online_routes(socketio):
                         joueurs[e]=True
                     else:
                         joueurs[e]=False
+                        
                 socketio.emit("ready_out", data={"nombre_joueurs_ready": nombre_joueurs_ready, "joueurs":joueurs}, room=id_partie)
                 socketio.emit('maj_couleur', data={"couleurs_dispo" : couleurs_dispo}, room=id_partie)
                 return redirect("/waiting/"+id_partie)
@@ -149,6 +137,25 @@ def create_online_routes(socketio):
 
         return render_template("online.html", game_id=session["id_partie"], tab=board, online=True, pseudo=session["pseudo"])
     
+    @online_bp.route("/placer-online", methods=["POST", "GET"])
+    def placer_online():
+        """Essaye de placer la pièce sur le plateau
+        """
+        piece = request.get_json()
+        exploit = piece["piece"][0]
+        orientation = piece["piece"][2]
+        symetrie = piece["piece"][3]
+        type_piece = exploit[1 : len(exploit)]
+        id_piece = int(type_piece)
+        case_coord = piece["piece"][1]
+        case_coord = case_coord[1 : len(case_coord) - 1]
+        case_coord = case_coord.split(", ")
+        case_coord = [int(x) for x in case_coord]
+        x, y = case_coord[0], case_coord[1]
+        
+        return placer_local(id_piece, x, y, orientation, symetrie)
+
+
     @socketio.on("unready")
     def unready():
         bdd=get_db()
@@ -206,7 +213,24 @@ def create_online_routes(socketio):
     @socketio.on('place')
     def place(data):
         bdd = get_db()
-        board = reconstituer_plateau(bdd, session["id_partie"])
+        id_partie = session["id_partie"]
+        board = reconstituer_plateau(bdd, id_partie)
+        session["board"] = board
+        session["board_avant"] = [cell.copy() for cell in board]
+        num = recuperer_tour_actuel(bdd, id_partie)
+        L_ia = recuperer_liste_couleurs_ia(bdd, id_partie)
+        if num in L_ia:
+            jouer_coup_ia_online()
+            num = recuperer_tour_actuel(bdd, id_partie)
+            L_ia = recuperer_liste_couleurs_ia(bdd, id_partie)
+            if num in L_ia:
+                jouer_coup_ia_online()
+                num = recuperer_tour_actuel(bdd, id_partie)
+                L_ia = recuperer_liste_couleurs_ia(bdd, id_partie)
+                if num in L_ia:
+                    jouer_coup_ia_online()
+
+        board = reconstituer_plateau(bdd, id_partie)
         session["board"] = board
         session["board_avant"] = [cell.copy() for cell in board]
         pj1, pj2, pj3, pj4 = get_piece_local()
@@ -218,7 +242,7 @@ def create_online_routes(socketio):
                 "pj3":pj3,
                 "pj4":pj4,
         }}
-        socketio.emit('change_tour', data, room=session["id_partie"])
+        socketio.emit('change_tour', data, room=id_partie)
 
     @socketio.on("stop_jouer_joueur_online")
     def MaJTour_bdd():
@@ -250,6 +274,20 @@ def create_online_routes(socketio):
             if len(list(utilisateur_ready[session["id_partie"]].values())) == 4:
                 createur = createur_partie(bdd, session["id_partie"])
                 if createur == session["id_joueur"]:
+                    L_ia = recuperer_liste_couleurs_ia(bdd, session["id_partie"])
+                    if 1 in L_ia:
+                        board = reconstituer_plateau(bdd, session["id_partie"])
+                        session["board"] = board
+                        session["board_avant"] = [cell.copy() for cell in board]
+                        jouer_coup_ia_online()
+                        num = recuperer_tour_actuel(bdd, session["id_partie"])
+                        L_ia = recuperer_liste_couleurs_ia(bdd, session["id_partie"])
+                        if num in L_ia:
+                            jouer_coup_ia_online()
+                            num = recuperer_tour_actuel(bdd, session["id_partie"])
+                            L_ia = recuperer_liste_couleurs_ia(bdd, session["id_partie"])
+                            if num in L_ia:
+                                jouer_coup_ia_online()
                     socketio.emit("launch_game", room=session["id_partie"])
 
     return online_bp
