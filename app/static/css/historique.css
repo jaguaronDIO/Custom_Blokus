@@ -1,6 +1,7 @@
-  /* Conteneur principal */
+  /* Page de l'historique */
+
 .conteneur {
-    gap: 0px; /* Espace supplémentaire entre le plateau et l'historique */
+    gap: 0px;
     display: flex;
   
   }
@@ -13,8 +14,8 @@
     margin: 20px;
     text-align: center;
     width: 200px;
-    border-radius: 15px; /* Bords arrondis */
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Ombre pour un effet de profondeur */
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     transition: transform 0.3s ease; /* Transition pour l'effet au survol */
 }
 

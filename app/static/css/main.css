@@ -151,7 +151,7 @@
 }
 
 .bouton_rotation {
-  background-color: #4CAF50; /* Couleur de fond en fonction de état de rotation */
+  background-color: #4CAF50;
   border: none;
   cursor: pointer;
   border-radius: 12px;

@@ -3,8 +3,15 @@ from recuperation_bdd import *
 from bdd_connect import *
 
 
-def chargement_hist_initial(id_partie):
-    """Prépare la page de l'historique"""
+def chargement_hist_initial(id_partie:str):
+    """Prépare la page de l'historique
+    
+    Args:
+        id_partie: identifiant de la partie
+
+    Returns:
+        str: template de la page de l'historique avec les informations nécessaires
+    """
     bdd = get_db()
     pseudo = session["pseudo"]
     plateau = reconstituer_plateau(bdd, id_partie)

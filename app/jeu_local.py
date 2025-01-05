@@ -11,6 +11,11 @@ from gestion import *
 couleurs = {"r": 1, "v": 2, "j": 3, "b": 4}
 
 def get_piece_local():
+    """Renvoie la liste des pièces restantes des 4 joueurs
+    
+    Returns:
+        tuple: pièces restantes des 4 joueurs
+    """
     bdd = get_db()
     game_id = session["id_partie"]
     id_rouge = id_joueur_from_couleur(bdd, game_id, 1)
@@ -23,13 +28,31 @@ def get_piece_local():
     pj4 = pieces_restantes_joueur(bdd, game_id, id_bleu)
     return pj1, pj2, pj3, pj4
 
-def lancer_partie_local(id_partie):
+def lancer_partie_local(id_partie:str):
+    """Lance une partie locale
+    """
     bdd = get_db()
     session["id_partie"] = id_partie
     board = reconstituer_plateau(bdd, id_partie)
     session["board"] = board
 
-def creer_partie_local(rouge_ia, rouge_pseudo, vert_ia, vert_pseudo, jaune_ia, jaune_pseudo, bleu_ia, bleu_pseudo, difficulte):
+def creer_partie_local(rouge_ia:str, rouge_pseudo:str, vert_ia:str, vert_pseudo:str, jaune_ia:str, jaune_pseudo:str, bleu_ia:str, bleu_pseudo:str, difficulte:str):
+    """Crée une partie locale
+    
+    Args:
+        rouge_ia: on si le joueur rouge est une IA, off sinon
+        rouge_pseudo: pseudo du joueur rouge
+        vert_ia: on si le joueur vert est une IA, off sinon
+        vert_pseudo: pseudo du joueur vert
+        jaune_ia: on si le joueur jaune est une IA, off sinon
+        jaune_pseudo: pseudo du joueur jaune
+        bleu_ia: on si le joueur bleu est une IA, off sinon
+        bleu_pseudo: pseudo du joueur bleu
+        difficulte: difficulté de l'IA
+
+    Returns:
+        tuple: id de la partie, pseudos et difficulté
+    """
     bdd = get_db()
 
     # création de l'id de la partie
@@ -55,7 +78,7 @@ def creer_partie_local(rouge_ia, rouge_pseudo, vert_ia, vert_pseudo, jaune_ia, j
         if ind_j == 1:
             idJ2 = session["id_joueur"]
         else:
-            idJ2 = session["id_joueur"] + "-" + str(ind_j)
+            idJ2 = session["id_joueur"] + "-" + str(ind_j)  # utilisation des compes invités
         ind_j += 1
 
     if jaune_ia == "on":
@@ -110,6 +133,11 @@ def creer_partie_local(rouge_ia, rouge_pseudo, vert_ia, vert_pseudo, jaune_ia, j
     return id_partie, rouge_pseudo, vert_pseudo, jaune_pseudo, bleu_pseudo, difficulte
 
 def preview_local():
+    """Prévisualise le placement d'une pièce sur le plateau
+    
+    Returns:
+        tuple: plateau modifé et si la pièce a été placée
+    """
     session["board"] = [
         cell.copy() for cell in session["board_avant"]
     ]  # passe au tableau d'avant la preview d'avant celle-ci
@@ -119,16 +147,16 @@ def preview_local():
 
     orientation = piece["piece"][
         2
-    ]  # prends la partie des données ajax liée à l'orientation
+    ]  # prend la partie des données ajax liée à l'orientation
 
     joueur = couleurs[
         exploit[0]
-    ]  # prends la partie des données ajax liée à l'orientation et la transforme en int
+    ]  # prend la partie des données ajax liée à l'orientation et la transforme en int
 
     type_piece = exploit[1:len(exploit)]  # prends la partie des données ajax liée au type de pièce
     id_piece = int(type_piece)  # la met sous le bon format
 
-    case_coord = piece["piece"][1]  # prends la partie des données ajax liée aux coordonnées de la case sur laquelle on veut faie la preview
+    case_coord = piece["piece"][1]  # prend la partie des données ajax liée aux coordonnées de la case sur laquelle on veut faire la preview
     case_coord = case_coord[1:len(case_coord) - 1]
     case_coord = case_coord.split(", ")
     case_coord = [int(x) for x in case_coord]
@@ -156,6 +184,18 @@ def preview_local():
 
 
 def placer_local(id_piece, x, y, orientation, symetrie):
+    """Place une pièce sur le plateau
+
+    Args:
+        id_piece: id de la pièce
+        x: coordonnée x
+        y: coordonnée y
+        orientation: orientation de la pièce
+        symetrie: symétrie de la pièce
+
+    Returns:
+        tuple: plateau modifié et si la pièce a été placée OU si fin de partie
+    """
     bdd = get_db()
     id_partie = session["id_partie"]
     num_joueur = recuperer_tour_actuel(bdd, id_partie)
@@ -208,7 +248,11 @@ def placer_local(id_piece, x, y, orientation, symetrie):
     )
 
 def annuler_dernier_coup_local():
-    """Renvoie le plateau à l'état précédent"""
+    """Renvoie le plateau à l'état précédent
+    
+    Returns:
+        tuple: plateau modifié et si le coup a été annulé
+    """
     bdd = get_db()
     id_partie = session["id_partie"]
     reussite = False
@@ -230,7 +274,15 @@ def annuler_dernier_coup_local():
         tab=session["board"], reussite = reussite, message=message, pj1=pj1, pj2=pj2, pj3=pj3, pj4=pj4)
 
 def pseudo_tour_actuel_local(bdd, id_partie):
-    """Renvoie le pseudo du joueur dont c'est le tour et sa couleur"""
+    """Renvoie le pseudo du joueur dont c'est le tour et sa couleur
+    
+    Args:
+        bdd: connexion à la base de données
+        id_partie: identifiant de la partie
+
+    Returns:
+        tuple: pseudo et couleur du joueur
+    """
     num = recuperer_tour_actuel(bdd, id_partie)
     id_joueur = id_joueur_from_couleur(bdd, id_partie, num)
     pseudo = recuperer_pseudo_local(bdd, id_partie, id_joueur)
@@ -239,11 +291,15 @@ def pseudo_tour_actuel_local(bdd, id_partie):
 
 
 def fin_partie_local():
-    """Affiche la page de fin de partie et attribue les points"""
+    """Affiche la page de fin de partie et attribue les points
+    
+    Returns:
+        template: page de fin de partie avec les points de chaque joueur
+    """
     bdd = get_db()
     id_partie = session["id_partie"]
     L_points = calculer_points_partie_local()  # contient les points de chaque joueur sous forme de tuple (points, id_couleur_joueur)
-    L_points = sorted(L_points, key=lambda tup: tup[0], reverse=True)  # tri par points
+    L_points = sorted(L_points, key=lambda tup: tup[0], reverse=True)  # tri par points en fonction du premier élément du tuple
 
     L_joueurs_couleur_points = []
     for elem in L_points:
@@ -255,7 +311,11 @@ def fin_partie_local():
     return render_template("page_de_fin.html", id_partie=id_partie, pseudo=session["pseudo"], L_joueurs_couleur_points=L_joueurs_couleur_points)
 
 def jouer_coup_ia_local():
-    """Récupère le coup que va jouer l'IA"""
+    """Récupère le coup que va jouer l'IA
+    
+    Returns:
+        redirection vers placer_local si la pièce est placée, sinon renvoie passer_tour=True
+    """
     bdd = get_db()
     # récupération des données pour pouvoir utiliser les fonctions de l'IA
     id_partie = session["id_partie"]

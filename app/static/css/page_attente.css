@@ -1,0 +1,95 @@
+/* Page d'attente */
+
+.infos_joueurs_co {
+  margin-bottom: 20px;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 10px;
+}
+
+#user-list {
+  list-style-type: none;
+  padding: 0;
+}
+
+#user-list li {
+  background-color: #e0e0e0;
+  margin: 5px 0;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+#nb_joueurs {
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 10px;
+  margin-left: 20px;
+}
+
+.actions {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  margin-left: 20px;
+  font-size: 16px;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 0.3s, transform 0.2s;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+.btnbleu {
+  background-color: #007bff;
+}
+
+.btnbleu:hover {
+  background-color: #023c7b;
+}
+
+.btnvert {
+  background-color: #28a745;
+}
+
+.btnvert:hover {
+  background-color: #176928;
+}
+
+.btnrouge {
+  background-color: #dc3545;
+}
+
+.btnrouge:hover {
+  background-color: #88121e;
+}
+
+.lien {
+  display: block;
+  margin-top: 20px;
+  font-size: large;
+  text-decoration: none;
+  margin-left: 20px;
+}
+
+a {
+  display: block;
+  color: #007bff;
+  text-decoration: none;
+  margin-left: 20px;
+}
+
+a:hover {
+  text-decoration: underline;
+}

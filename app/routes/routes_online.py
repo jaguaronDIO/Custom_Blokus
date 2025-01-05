@@ -51,7 +51,7 @@ def create_online_routes(socketio):
                     joueurs[e]=True
                 else:
                     joueurs[e]=False
-        return render_template("waiting.html", pseudo=session["pseudo"], id_partie=session["id_partie"][:5], id_partie_l = session["id_partie"], is_createur=is_createur, nombre_joueurs_ready = nombre_joueurs_ready, joueurs=joueurs)
+        return render_template("waiting.html", pseudo=session["pseudo"], id_partie=session["id_partie"], is_createur=is_createur, nombre_joueurs_ready = nombre_joueurs_ready, joueurs=joueurs)
 
     @socketio.on("ready")
     def ready():
@@ -79,6 +79,8 @@ def create_online_routes(socketio):
     @online_bp.route('/rejoindre_partie/<string:id_partie>', defaults={'couleur': None})
     @online_bp.route('/rejoindre_partie/<string:id_partie>/<int:couleur>')
     def rejoindre_partie(id_partie, couleur):
+        try:session["mode"]
+        except:session["mode"]=1
         bdd = get_db()
         if not("id_joueur" in session):
             return redirect("/connexion")

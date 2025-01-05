@@ -3,7 +3,8 @@ from bdd_connect import close_connection
 import webbrowser
 import os
 
-from flask_socketio import SocketIO, join_room, leave_room, emit
+from flask_socketio import SocketIO
+
 # Importation des routes
 from routes.routes_online import create_online_routes
 from routes.routes_test import test_bp
@@ -43,12 +44,14 @@ def main():
 
 @app.errorhandler(404)
 def not_found(e):
+    """cette route permet de gérer les erreurs 404"""
     return render_template("404.html")
 
 @app.teardown_appcontext
 def fermeture(exception):
+    """Ferme la connexion à la base de données"""
     close_connection(exception)
 
 if __name__ == "__main__":
-    # webbrowser.open("http://127.0.0.1:5000")
+    # webbrowser.open("http://127.0.0.1:5000")  # ouverture automatique du navigateur avec la racine du serveur
     socketio.run(app, debug=True, host='0.0.0.0', use_reloader=True)
