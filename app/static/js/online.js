@@ -52,7 +52,6 @@ function rotate_board() {
 }
 
 function changement_joueurs() {
-  console.log(num_joueur)
   // change de joueur qui peut jouer
   if (num_joueur == 1) {
     jv.className = "joueur-suivant";
@@ -115,7 +114,6 @@ function load(){
       num_joueur = response
       changement_joueurs();
       rotate_board();
-      console.log(num_joueur);
     },
   });
 
@@ -133,9 +131,6 @@ function load(){
     type: "GET",
     contentType: "application/json;charset=UTF-8",
     success: function (response) {
-      console.log("uuu")
-      console.log(response[1])
-      console.log(num_joueur)
       if (response[1]!=num_joueur){
           document.getElementsByClassName("joueur-actif")[0].style.display = "none";
           document.getElementsByClassName("joueur-actif-disabled")[0].style.display = "grid";
@@ -339,7 +334,6 @@ function passer_tour(){
     type: "GET",
     contentType: "application/json;charset=UTF-8",
     success: function (response) { //activation et desactivation des pieces
-      console.log(document.getElementsByClassName("joueur-actif")[0], num_joueur)
       if (response[1]!==num_joueur){
           document.getElementsByClassName("joueur-actif")[0].style.display = "none";
           document.getElementsByClassName("joueur-actif-disabled")[0].style.display = "grid";

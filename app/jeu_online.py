@@ -185,7 +185,6 @@ def creer_partie_online(rouge_ia, vert_ia, jaune_ia, bleu_ia, couleur_hote, diff
     ajouter_joueur_partie(db, idJ1, id_partie, couleur_hote, session["pseudo"])
 
     initialisation_pieces_joueur(db, id_partie, idJ1)
-    print("ch", couleur_hote)
 
     return id_partie, couleur_hote, difficulte
 
