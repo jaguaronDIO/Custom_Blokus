@@ -7,7 +7,6 @@ from flask_socketio import SocketIO
 
 # Importation des routes
 from routes.routes_online import create_online_routes
-from routes.routes_test import test_bp
 from routes.routes_historique import historique_bp
 from routes.routes_jeu import jeu_bp
 from routes.routes_compte import compte_bp
@@ -23,7 +22,6 @@ socketio = SocketIO(app)
 # Enregistrement des Blueprints
 app.register_blueprint(local_bp)
 app.register_blueprint(create_online_routes(socketio))
-app.register_blueprint(test_bp)
 app.register_blueprint(historique_bp)
 app.register_blueprint(jeu_bp)
 app.register_blueprint(interface_bp)
