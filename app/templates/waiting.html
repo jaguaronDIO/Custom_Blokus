@@ -1,91 +1,37 @@
 {% extends "base.html" %}
-{% block title %} Blokus - Waiting  {% endblock %}
+{% block title %} Blokus - Page d'attente  {% endblock %}
 {% block head %}
 <script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
 <script src="{{ url_for('static', filename='js/jquery.js') }}"></script>
-
-
+<script src="{{ url_for('static', filename='js/waiting.js') }}"></script>
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/page_attente.css') }}"
+/>
 {% endblock %}
 {% block header %}
-    <div class="head-elements">{{id_partie}}</div>
+    <div class="head-elements">{{id_partie[:5]}}</div>
 {% endblock %}
 {% block content %}
   <main>
-    <ul id="user-list">
-      {% for pseudo, etat in joueurs.items() %}
-      <li>{{pseudo}}-{{etat}}</li>
-      {% endfor %}
-    </ul>
-    <p id="nb_joueurs">Nombre de personnes :{{nombre_joueurs_ready}}/4</p> 
-    <button onclick="ready()" id="ready">Je suis prêt</button>
-    <button onclick="unready()" id="unready" style="display: none">Je ne suis pas prêt</button>
-    <ul id="user-list-ready">
-    </ul>
+    <div class="infos_joueurs_co">
+      <ul id="user-list">
+        {% for pseudo, etat in joueurs.items() %}
+        <li>{{pseudo}}-{{etat}}</li>
+        {% endfor %}
+      </ul>
+      <p id="nb_joueurs">Nombre de personnes prêtes :{{nombre_joueurs_ready}}/4</p>
+    </div>
 
-    {% if is_createur %}
-    <button onclick="launch_game()">Launch</button>
-    {% endif %}
-    <a href="http://127.0.0.1:5000/rejoindre_partie/{{id_partie_l}}">http://127.0.0.1:5000/rejoindre_partie/{{id_partie_l}}</a>
-  </main>
-  <script>
-    const socket = io();
-    window.addEventListener('beforeunload', () => {
-    socket.emit('disconnect');
-});
-document.addEventListener('DOMContentLoaded', function() {
-    socket.emit('register');
-});
-
-    $.ajax({
-    url: "/get_id_partie",
-    type: "GET",
-    contentType: "application/json;charset=UTF-8",
-    success: function (response) {
-      id_partie = response
-    },
-    });
-    const nb_joueurs = document.getElementById('nb_joueurs');
-
-    socket.on('ready_out', (data) => {
-      maj_joueurs(data["joueurs"])
-      nb_joueurs.innerHTML = 'Nombre de personnes :'+data["nombre_joueurs_ready"]+"/4"; 
-      
-    });
+    <div class="actions">
+      <button class="btn btnvert" onclick="ready()" id="ready">Je suis prêt</button>
+      <button class="btn btnrouge" onclick="unready()" id="unready" style="display: none">Je ne suis pas prêt</button>
+    </div>
     
-    function maj_joueurs(joueurs){
-      const userList = document.getElementById('user-list');
-            userList.innerHTML = ''; // Vider la liste existante
-            for (const [key, value] of Object.entries(joueurs)) {
-
-                const li = document.createElement('li');
-                li.textContent = key+"-"+value;
-                userList.appendChild(li);
-            }
-    }
-
-
-    function launch_game(){
-      socket.emit("launch_game");
-    }
-
-    socket.on('launch_game', (data) => {
-      location.href = "/partie_online";
-  
-    });
-
-    function ready(){
-      socket.emit("ready")
-      document.getElementById("ready").style.display="none";
-      document.getElementById("unready").style.display="block";
-
-      
-    }
-    function unready(){
-      socket.emit("unready")
-      document.getElementById("unready").style.display="none";
-      document.getElementById("ready").style.display="block";
-
-    }
-
-  </script> 
+    {% if is_createur %}
+    <button class="btn btnbleu" onclick="launch_game()">Démarrer la partie</button>
+    {% endif %}
+    <p class="lien">Partagez ce lien pour inviter vos amis :</p>
+    <a href="http://127.0.0.1:5000/rejoindre_partie/{{id_partie}}">http://127.0.0.1:5000/rejoindre_partie/{{id_partie}}</a>
+  </main>
 {% endblock %}
