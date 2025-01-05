@@ -16,7 +16,6 @@ Bienvenue dans le projet **PPII - Semestre S5**. Ce projet est réalisé dans le
 
 
 ## Membres du groupe
-Veuillez compléter cette section avec les noms des membres du groupe :
 
 - **Léo Basin** - [leo.basin@telecomnancy.eu](mailto:leo.basin@telecomnancy.eu)
 - **Rémi Ferrato** - [remi.ferrato@telecomnancy.eu](mailto:remi.ferrato@telecomnancy.eu)
@@ -27,16 +26,12 @@ Veuillez compléter cette section avec les noms des membres du groupe :
 
 ## Description du projet
 
-Ajoutez ici une description du projet, ses objectifs, et toute autre information pertinente :
-
-- **Sujet :** 
-- **Objectifs :**
-- **Technologies utilisées :** Flask, Web Socket
+- **Sujet :** Réaliser le jeu de société Blokus sous forme d'application web.
+- **Objectifs :** Implémentation de structures de base et d'algorithmes avancés et application pratique des connaissances en base de données et programmation Web.
+- **Technologies utilisées :** Flask, Web Socket, Jacascript, SQLite3
 
 
 ## Prérequis
-
-Listez les prérequis nécessaires pour utiliser ce projet (langages, dépendances, etc.) :
 
 - **Langage(s) :** Ex. Python 3.10, Javascript
 - **Frameworks :** Ex. Flask, Jquery, Jinja2
@@ -54,16 +49,25 @@ Listez les prérequis nécessaires pour utiliser ce projet (langages, dépendanc
    git clone https://gibson.telecomnancy.univ-lorraine.fr/projets/2425/ppii-s5/grpXX
    cd grp12
    ```
-2. Aller dans le dossier `app`
+2. Allez dans le dossier `app`
     ```bash
     cd app
     ```
-3. Crée un environnement python virtuel 
+3. Créez un environnement python virtuel 
     ```bash
     python3 -m venv venv
     ```
+
+4. Activez l'environnement
+    ```bash
+    source venv/bin/activate
+    ```
+    Sous windows :
+    ```bash
+    .\venv\Scripts\activate
+    ```
     
-4. Installez les dépendances pythons :
+5. Installez les dépendances pythons :
     ```bash
     pip install -r requirements.txt
     ```
@@ -71,8 +75,6 @@ Listez les prérequis nécessaires pour utiliser ce projet (langages, dépendanc
 
 
 ## Exécution
-
-Expliquez comment exécuter le projet.
 
 1. Lancer l'application :
 
