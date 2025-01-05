@@ -1,10 +1,6 @@
 const socket = io();
-const nb_joueurs = document.getElementById('nb_joueurs');
 
 
-window.addEventListener('beforeunload', () => {
-    socket.emit('disconnect');
-});
 document.addEventListener('DOMContentLoaded', function() {
     socket.emit('register');
 });
@@ -20,6 +16,7 @@ $.ajax({
 
 socket.on('ready_out', (data) => {
     maj_joueurs(data["joueurs"])
+    const nb_joueurs = document.getElementById('nb_joueurs');
     nb_joueurs.innerHTML = 'Nombre de personnes :'+data["nombre_joueurs_ready"]+"/4"; 
     
 });
