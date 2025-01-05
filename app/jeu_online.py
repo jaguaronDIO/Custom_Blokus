@@ -135,32 +135,12 @@ def placer_online():
 
 
 def creer_partie_online(rouge_ia, vert_ia, jaune_ia, bleu_ia, couleur_hote, difficulte):
-    db = get_db()
+    bdd = get_db()
 
     # création de l'id de la partie
     id_partie = uuid.uuid4().hex
 
-    # déterminnation si ia ou joueurs invités
-    if rouge_ia == "on":
-        rouge_ia = True
-        rouge_pseudo = "Rougeotte"
-    else:
-        rouge_ia = False
-    if vert_ia == "on":
-        vert_ia = True
-        vert_pseudo = "Vertex"
-    else:
-        vert_ia = False
-    if jaune_ia == "on":
-        jaune_ia = True
-        jaune_pseudo = "Jaunette"
-    else:
-        jaune_ia = False
-    if bleu_ia == "on":
-        bleu_ia = True
-        bleu_pseudo = "Bleuette"
-    else:
-        bleu_ia = False
+    
 
     # détermination de la difficulté
     if difficulte == "1":
@@ -181,10 +161,42 @@ def creer_partie_online(rouge_ia, vert_ia, jaune_ia, bleu_ia, couleur_hote, diff
     # Id du joueur connecté
     idJ1 = session["id_joueur"]
 
-    s, err = creer_partie_bdd(db, id_partie, session["id_joueur"], difficulte, 1)
-    ajouter_joueur_partie(db, idJ1, id_partie, couleur_hote, session["pseudo"])
+    s, err = creer_partie_bdd(bdd, id_partie, session["id_joueur"], difficulte, 1)
+    print(jaune_ia)
+    # déterminnation si ia ou joueurs invités
+    if rouge_ia == "on":
+        rouge_ia = True
+        rouge_pseudo = "Rougeotte (IA)"
+        idJ1 = id_joueur_from_pseudo(bdd, rouge_pseudo)
+        ajouter_joueur_partie(bdd, idJ1, id_partie, 1, rouge_pseudo)
 
-    initialisation_pieces_joueur(db, id_partie, idJ1)
+
+
+    if vert_ia == "on":
+        vert_ia = True
+        vert_pseudo = "Vertex (IA)"
+        idJ2 = id_joueur_from_pseudo(bdd, vert_pseudo)
+        ajouter_joueur_partie(bdd, idJ2, id_partie, 2, vert_pseudo)
+
+
+    if jaune_ia == "on":
+        jaune_ia = True
+        jaune_pseudo = "Jaunette (IA)"
+        idJ3 = id_joueur_from_pseudo(bdd, jaune_pseudo)
+        ajouter_joueur_partie(bdd, idJ3, id_partie, 3, jaune_pseudo)
+        print("eeeeeeeeeee")
+
+    if bleu_ia == "on":
+        bleu_ia = True
+        bleu_pseudo = "Bleuette (IA)"
+        idJ4 = id_joueur_from_pseudo(bdd, bleu_pseudo)
+        ajouter_joueur_partie(bdd, idJ4, id_partie, 4, bleu_pseudo)
+
+
+
+    ajouter_joueur_partie(bdd, idJ1, id_partie, couleur_hote, session["pseudo"])
+
+    initialisation_pieces_joueur(bdd, id_partie, idJ1)
 
     return id_partie, couleur_hote, difficulte
 
