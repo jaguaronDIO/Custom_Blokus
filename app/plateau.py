@@ -2,6 +2,9 @@ from pieces import *
 def creer_plateau_vide() -> list[list[int]]:
     """
     Crée un plateau de jeu vide de 20x20 cases
+
+    Returns:
+    list[list[int]]: plateau de jeu vide
     """
     return [[0] * 20 for _ in range(20)]
 
@@ -9,14 +12,28 @@ def creer_plateau_vide() -> list[list[int]]:
 def afficher_plateau_console(plateau: list[list[int]]) -> None:
     """
     Affiche le plateau de jeu dans la console
+
+    Args:
+    plateau (list[list[int]]): plateau de jeu
+
+    Returns:
+    None
     """
     for ligne in plateau:
         print(ligne)
 
 
-def recuperer_piece(id_piece: int, orientation: int, symetrie) -> list[list[int]]:
+def recuperer_piece(id_piece: int, orientation: int, symetrie: int) -> list[list[int]]:
     """
     Récupère la géométrie d'une pièce à partir de son identifiant et de son orientation
+
+    Args:
+    id_piece (int): identifiant de la pièce
+    orientation (int): orientation de la pièce (0, 1, 2 ou 3)
+    Symetrie (int): symetrie de la pièce (0 ou 1)
+
+    Returns:
+    list[list[int]]: géométrie de la pièce transformée
     """
     piece = transformation_piece(id_piece, orientation, symetrie)
     if piece is None:
@@ -27,6 +44,15 @@ def recuperer_piece(id_piece: int, orientation: int, symetrie) -> list[list[int]
 def verifier_regle1(plateau: list[list[int]], x: int, y: int, joueur: int) -> bool:
     """
     Vérifie la règle : la pièce ne doit pas toucher une pièce de même couleur par un côté.
+
+    Args:
+    plateau (list[list[int]]): plateau de jeu
+    x (int): abscisse de la case à vérifier
+    y (int): ordonnée de la case à vérifier
+    joueur (int): numéro du joueur
+
+    Returns:
+    bool: True si la pièce ne touche pas une pièce de même couleur par un côté, False sinon
     """
 
     L_pos_verif = [
@@ -56,6 +82,16 @@ def verifier_regle2(
 ) -> bool:
     """
     Vérifie la règle : la pièce doit être connectée à un coin d'une pièce de même couleur par un côté (sauf première pièce).
+
+    Args:
+    plateau (list[list[int]]): plateau de jeu
+    x (int): abscisse de la case à vérifier
+    y (int): ordonnée de la case à vérifier
+    joueur (int): numéro du joueur
+    premier_coup (bool): True si c'est le premier coup du joueur, False sinon
+
+    Returns:
+    bool: True si la pièce est connectée à un coin d'une pièce de même couleur, False sinon
     """
 
     if premier_coup:  # première pièce doit être placée sur un coin du plateau
@@ -81,10 +117,18 @@ def verifier_regle2(
 
 
 
-def valider_placement(plateau: list[list[int]], joueur: int, noir) -> list[list[int]]:
+def valider_placement(plateau: list[list[int]], joueur: int, noir:bool) -> list[list[int]]:
     """
     Valide le placement temporaire d'une pièce sur le plateau (remplace les 5 par le numéro du joueur)
     Aucune vérfication n'est effectuée
+
+    Args:
+    plateau (list[list[int]]): plateau de jeu
+    joueur (int): numéro du joueur
+    noir (bool): si la pièce est en noir ou non (pour la preview)
+
+    Returns:
+    list[list[int]]: plateau de jeu avec la pièce validée
     """
     for i in range(20):
         for j in range(20):
@@ -99,6 +143,12 @@ def valider_placement(plateau: list[list[int]], joueur: int, noir) -> list[list[
 def restaurer_plateau(plateau: list[list[int]]) -> list[list[int]]:
     """
     Enlève le placement temporaire de la pièce (remplacement des 5 par des 0)
+
+    Args:
+    plateau (list[list[int]]): plateau de jeu
+
+    Returns:
+    list[list[int]]: plateau de jeu sans le placement temporaire
     """
     for i in range(20):
         for j in range(20):
@@ -120,6 +170,20 @@ def placer_piece(
 ) -> bool:
     """
     Place une pièce sur le plateau de jeu à partir du point d'ancrage (x,y) correspondant à la case en haut à gauche de la pièce (peut être vide)
+    
+    Args:
+    plateau (list[list[int]]): plateau de jeu
+    id_piece (int): identifiant de la pièce
+    x (int): abscisse du point d'ancrage
+    y (int): ordonnée du point d'ancrage
+    joueur (int): numéro du joueur
+    orientation (int): orientation de la pièce (0, 1, 2 ou 3)
+    symetrie (int): symétrie de la pièce (0 ou 1)
+    premier_coup (bool): True si c'est le premier coup du joueur, False sinon
+    preview (bool): True si c'est une prévisualisation, False sinon
+
+    Returns:
+    bool: True si la pièce a pu être placée, False sinon
     """
     piece = recuperer_piece(id_piece, orientation, symetrie)  # récupérer la géométrie de la pièce
     L_cases = []  # liste des cases recouvertes par la pièce (x, y)

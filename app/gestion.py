@@ -2,8 +2,15 @@ from flask import *
 from recuperation_bdd import *
 from bdd_connect import *
 
-def traiter_donnees_liste_parties(mode):
-    """Renvoie les informations des parties d'un joueur."""
+def traiter_donnees_liste_parties(mode:int)->list:
+    """Renvoie les informations des parties d'un joueur.
+    
+    Args:
+        mode: mode de jeu, local ou en ligne
+    
+    Returns:
+        list: liste des informations des parties
+    """
     bdd = get_db()
     id_joueur = session["id_joueur"]
     L_donnees = liste_parties_j(bdd, id_joueur, mode)
@@ -21,7 +28,11 @@ def calculer_points_partie_local():
     """Renvoie le nombre de points des 4 joueurs dans une partie.
     -1 points par cube des pièces restantes
     + 15 points si toutes les pièces ont été placées
-    + 5 points si la pièce 1 a été placée en dernier """
+    + 5 points si la pièce 1 a été placée en dernier
+    
+    Returns:
+        list: liste des points des joueurs dans l'ordre
+    """
     bdd = get_db()
     id_partie = session["id_partie"]
     id_j1 = id_joueur_from_couleur(bdd, id_partie, 1)

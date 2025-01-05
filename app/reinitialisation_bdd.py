@@ -3,10 +3,11 @@ import sqlite3
 import uuid
 
 def creer_bdd():
+    """Création automatique de la base de données"""
     # Création des chemins
     base_dir = os.path.dirname(os.path.abspath(__file__))
     db_path = os.path.join(base_dir, 'data', 'bdd.db')
-    schema_path = os.path.join(base_dir, 'data', 'schema bdd.txt')
+    schema_path = os.path.join(base_dir, 'data', 'schema bdd.sql')
 
     # Supprimer le fichier bdd.db s'il existe
     if os.path.exists(db_path):

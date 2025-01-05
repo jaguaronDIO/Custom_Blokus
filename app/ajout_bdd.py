@@ -3,7 +3,16 @@ from recuperation_bdd import *
 
 def ajout_joueur_bdd(bdd, id_joueur:str, pseudo:str, bot=0)->tuple[bool, str]:
     """Ajoute ci-possible un joueur à la base de données.
-    Renvoie un booléen selon la réussite et un message associé"""
+    
+    args:
+        bdd: connexion à la base de données
+        id_joueur: identifiant du joueur
+        pseudo: pseudo du joueur
+        bot: booléen indiquant si le joueur est un bot
+    returns:
+        bool: réussite de l'ajout ou pas
+        str: message associé
+    """
     c = bdd.cursor()
     c.execute("select pseudo from Joueurs;")
     for tpl in c.fetchall():
@@ -19,7 +28,16 @@ def ajout_joueur_bdd(bdd, id_joueur:str, pseudo:str, bot=0)->tuple[bool, str]:
     
 def ajout_connexion_bdd(bdd, id_joueur:str, mot_de_passe:str, couleur_favorite=1)->tuple[bool, str]:
     """Ajoute ci-possible un joueur ses paramètres de connexion à la base de données.
-    Renvoie un booléen selon la réussite et un message associé"""
+    
+    Args:
+        bdd: connexion à la base de données
+        id_joueur: identifiant du joueur
+        mot_de_passe: mot de passe du joueur
+        couleur_favorite: couleur favorite du joueur
+    Returns:
+        bool: réussite de l'ajout ou pas
+        str: message associé
+    """
     c = bdd.cursor()
     c.execute("select id_joueur from Connexion;")
     for tpl in c.fetchall():
@@ -35,7 +53,17 @@ def ajout_connexion_bdd(bdd, id_joueur:str, mot_de_passe:str, couleur_favorite=1
 
 def creer_partie_bdd(bdd, id_partie:str, createur:str, difficulte=0, online=0)->tuple[bool, str]:
     """Créer ci-possible une partie à la base de données.
-    Renvoie un booléen selon la réussite et un message associé"""
+    
+    Args:
+        bdd: connexion à la base de données
+        id_partie: identifiant de la partie
+        createur: identifiant du joueur créateur
+        difficulte: difficulté de la partie
+        online: booléen indiquant si la partie est en ligne
+    Returns:
+        bool: réussite de la création ou pas
+        str: message associé
+    """
     date = time.strftime("%Y-%m-%d %H:%M:%S")
     c = bdd.cursor()
     c.execute("select id_partie from Parties;")
@@ -52,7 +80,17 @@ def creer_partie_bdd(bdd, id_partie:str, createur:str, difficulte=0, online=0)->
 
 def ajouter_joueur_partie(bdd, id_joueur:str, id_partie:str, couleur:int, pseudo_local)->tuple[bool, str]:
     """Associe un joueur à une partie dans la base de données.
-    Renvoie un booléen selon la réussite et un message associé"""
+    
+    Args:
+        bdd: connexion à la base de données
+        id_joueur: identifiant du joueur
+        id_partie: identifiant de la partie
+        couleur: couleur du joueur
+        pseudo_local: pseudo du joueur
+    Returns:
+        bool: réussite de l'ajout ou pas
+        str: message associé
+    """
     c = bdd.cursor()
     if not verifier_existence_partie(bdd, id_partie):
         return False, "Cette partie n'existe pas"
@@ -72,7 +110,20 @@ def ajouter_joueur_partie(bdd, id_joueur:str, id_partie:str, couleur:int, pseudo
         return False, erreur
 
 def ajout_piece_plateau(bdd, id_partie:str, id_joueur:str, id_piece:str, orientation:int, symetrie:int, cases:list[tuple[int, int]])->tuple[bool, str]:
-    """Ajoute à la table plateau les cases recouverte par la pièce"""
+    """Ajoute à la table plateau les cases recouverte par la pièce
+    
+    Args:
+        bdd: connexion à la base de données
+        id_partie: identifiant de la partie
+        id_joueur: identifiant du joueur
+        id_piece: identifiant de la pièce
+        orientation: orientation de la pièce
+        symetrie: symétrie de la pièce
+        cases: liste des cases recouvertes par la pièce
+    Returns:
+        bool: réussite de l'ajout ou pas
+        str: message associé
+    """
     if not verifier_existence_partie(bdd, id_partie):
         return False, "Id partie incorrect"
     if not verifier_existence_joueur_partie(bdd, id_partie, id_joueur):
@@ -107,7 +158,16 @@ def ajout_piece_plateau(bdd, id_partie:str, id_joueur:str, id_piece:str, orienta
     return True, "La pièce a été posée"
 
 def initialisation_pieces_joueur(bdd, id_partie:str, id_joueur:str)->bool:
-    """Initalise les pièces d'un joueur (place=0)"""
+    """Initalise les pièces d'un joueur (place=0)
+    
+    Args:
+        bdd: connexion à la base de données
+        id_partie: identifiant de la partie
+        id_joueur: identifiant du joueur
+    Returns:
+        bool: réussite de l'initialisation ou pas
+        str: message associé
+    """
     c = bdd.cursor()
     for i in range(1, 22):
         try:
