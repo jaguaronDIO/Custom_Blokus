@@ -1,0 +1,52 @@
+/* Style pour la séletion des couleurs en online */
+h1 {
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.btn {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    margin: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #0056b3;
+}
+
+#C1 {
+    background-color: #ff4d4d;
+}
+
+#C1:hover {
+    background-color: #cc0000;
+}
+
+#C2 {
+    background-color: #28a745;
+}
+
+#C2:hover {
+    background-color: #1e7e34;
+}
+
+#C3 {
+    background-color: #ffc107;
+}
+
+#C3:hover {
+    background-color: #e0a800;
+}
+
+#C4 {
+    background-color: #007bff;
+}
+
+#C4:hover {
+    background-color: #0056b3;
+}

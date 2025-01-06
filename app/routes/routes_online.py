@@ -235,7 +235,7 @@ def create_online_routes(socketio):
         board = reconstituer_plateau(bdd, id_partie)
         session["board"] = board
         session["board_avant"] = [cell.copy() for cell in board]
-        pj1, pj2, pj3, pj4 = get_piece_local()
+        pj1, pj2, pj3, pj4 = recuperer_piece_local()
         data={
             "tab":board,
             "pieces":{

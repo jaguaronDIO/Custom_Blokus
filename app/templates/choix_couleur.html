@@ -6,7 +6,7 @@
 
 <link
 rel="stylesheet"
-href="{{ url_for('static', filename='css/choix_mode.css') }}"
+href="{{ url_for('static', filename='css/choix_couleur.css') }}"
 />
 <script>
   
@@ -53,18 +53,18 @@ href="{{ url_for('static', filename='css/choix_mode.css') }}"
 {% block content %}
 
 <main>
+    <h1>Choisissez votre couleur</h1>
     {% if 1 in couleurs_dispo %}
-    <button class="btn" onclick="choix_couleur(1)" id="C1">1</button>
+    <button class="btn" onclick="choix_couleur(1)" id="C1">Rouge</button>
     {% endif %}
     {% if 2 in couleurs_dispo %}
-    <button class="btn" onclick="choix_couleur(2)" id="C2">2</button>
+    <button class="btn" onclick="choix_couleur(2)" id="C2">Vert</button>
     {% endif %}
     {% if 3 in couleurs_dispo %}
-    <button class="btn" onclick="choix_couleur(3)" id="C3">3</button>
+    <button class="btn" onclick="choix_couleur(3)" id="C3">Jaune</button>
     {% endif %}
     {% if 4 in couleurs_dispo %}
-    <button class="btn" onclick="choix_couleur(4)" id="C4">4</button>
-
+    <button class="btn" onclick="choix_couleur(4)" id="C4">Bleu</button>
     {% endif %}
 </main>
 {% endblock %}

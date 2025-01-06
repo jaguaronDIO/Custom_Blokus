@@ -10,17 +10,17 @@ from flask_socketio import SocketIO, join_room, leave_room, emit
 from jeu_local import *
 couleurs = {"r": 1, "v": 2, "j": 3, "b": 4}
 
-def get_piece_online():
+def recuperer_piece_online():
     bdd = get_db()
-    game_id = session["id_partie"]
-    id_rouge = id_joueur_from_couleur(bdd, game_id, 1)
-    id_vert = id_joueur_from_couleur(bdd, game_id, 2)
-    id_jaune = id_joueur_from_couleur(bdd, game_id, 3)
-    id_bleu = id_joueur_from_couleur(bdd, game_id, 4)
-    pj1 = pieces_restantes_joueur(bdd, game_id, id_rouge)
-    pj2 = pieces_restantes_joueur(bdd, game_id, id_vert)
-    pj3 = pieces_restantes_joueur(bdd, game_id, id_jaune)
-    pj4 = pieces_restantes_joueur(bdd, game_id, id_bleu)
+    id_partie = session["id_partie"]
+    id_rouge = id_joueur_from_couleur(bdd, id_partie, 1)
+    id_vert = id_joueur_from_couleur(bdd, id_partie, 2)
+    id_jaune = id_joueur_from_couleur(bdd, id_partie, 3)
+    id_bleu = id_joueur_from_couleur(bdd, id_partie, 4)
+    pj1 = pieces_restantes_joueur(bdd, id_partie, id_rouge)
+    pj2 = pieces_restantes_joueur(bdd, id_partie, id_vert)
+    pj3 = pieces_restantes_joueur(bdd, id_partie, id_jaune)
+    pj4 = pieces_restantes_joueur(bdd, id_partie, id_bleu)
     return pj1, pj2, pj3, pj4
 
 def launch_game_online(game_id):
