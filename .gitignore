@@ -371,3 +371,4 @@ app/data/bdd.db
 
 #test
 test_remi.py
+env/
