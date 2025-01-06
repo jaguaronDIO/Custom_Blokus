@@ -138,7 +138,7 @@ function load(){
     },
   });
   $.ajax({
-    url: "/get_piece",
+    url: "/recuperer_piece",
     type: "GET",
     contentType: "application/json;charset=UTF-8",
     success: function (response) {
@@ -247,7 +247,7 @@ function updateBoard(tab) {
         } else if (tab[i][j] === 2) {
           cell.style.backgroundColor = "green";
         } else if (tab[i][j] === 3) {
-          cell.style.backgroundColor = "yellow";
+          cell.style.backgroundColor = "rgb(218, 218, 79)";
         } else if (tab[i][j] === 4) {
           cell.style.backgroundColor = "blue";
         } else if (tab[i][j] === -1) {

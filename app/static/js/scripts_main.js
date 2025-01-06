@@ -48,7 +48,7 @@ function load(){
     },
   });
   $.ajax({
-    url: "/get_piece",
+    url: "/recuperer_piece",
     type: "GET",
     contentType: "application/json;charset=UTF-8",
     success: function (response) {
