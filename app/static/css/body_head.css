@@ -56,3 +56,8 @@ body {
   .nav-bar button:hover {
     background-color: #27632a;
   }
+
+.logo {
+  max-width: 100%;
+  height: 40px;
+}

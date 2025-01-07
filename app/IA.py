@@ -27,7 +27,7 @@ dic_plac = {
     -12: (2, 3, 4),
     -13: (1, 3, 4),
     -14: (1, 2, 4),
-    -15: (1, 2, 3, 4),
+    -15: (1, 2, 3, 4),  # -15 signifie que le joueur 1, 2, 3 et 4 peuvent placer une pièce ici
 }
 
 dic_plac_inv = {
@@ -46,14 +46,14 @@ dic_plac_inv = {
     (2, 3, 4): -12,
     (1, 3, 4): -13,
     (1, 2, 4): -14,
-    (1, 2, 3, 4): -15,
+    (1, 2, 3, 4): -15,  # si les joueurs (1, 2, 3, 4) peuvent placer une pièce ici, l'indice de la case est -15
 }
 
 dic_plac_j = {
     1: (-1, -5, -6, -7, -11, -13, -14, -15),
     2: (-2, -5, -8, -9, -11, -12, -14, -15),
     3: (-3, -6, -8, -10, -11, -12, -13, -15),
-    4: (-4, -7, -9, -10, -12, -13, -14, -15),
+    4: (-4, -7, -9, -10, -12, -13, -14, -15),  # le joueur 4 peut placer des pièces sur des cases ayant comme indice -4, -7, -9, -10, -12, -13, -14, -15
 }
 
 
@@ -74,7 +74,7 @@ def array_dans_tab(array: ndarray, tab: list[ndarray]) -> bool:
 
 
 def creer_pieces_ia():
-    """remplit le dictionnaire dic_piece de toutes les pieces constructibles sans doublons ordonnées par id_piece"""
+    """Remplit le dictionnaire dic_piece de toutes les pieces constructibles sans doublons ordonnées par id_piece"""
     for id_piece in range(1, 22):
         dic_piece[id_piece] = []
         for orientation in range(4):
@@ -86,7 +86,7 @@ def creer_pieces_ia():
 
 
 def recuperer_cases_adjacentes_coins(plateau:ndarray, i: int, j: int) -> list[tuple]:
-    """récupère les coordonnées des cases aux coins de la case de coordonnées (i,j)
+    """Récupère les coordonnées des cases aux coins de la case de coordonnées (i,j)
 
     Args:
         plateau (ndarray): plateau_IA 
@@ -121,6 +121,14 @@ def recuperer_cases_adjacentes_coins(plateau:ndarray, i: int, j: int) -> list[tu
 def verifier_si_coin_pos(plateau:ndarray, i:int, j:int, x:int) -> bool:
     """Vérifie si la case (i, j) est un coin possible pour le joueur x
 
+    Args:
+        plateau (ndarray): plateau_IA
+        i (int): numéro de la ligne de la case
+        j (int): numéro de la colonne de la case
+        x (int): numéro du joueur
+
+    Returns:
+        bool: True si la case est un coin possible pour le joueur x, False sinon
     """
     h = i - 1
     b = i + 1
@@ -216,8 +224,7 @@ def placer_piece_IA(
 ):
     """Place la piece comme décris en entrée de fonction et mets aux coins des carrés placés des nombres négatifs
        correspondant à qui peu jouer le petit carré ici (les liens entres nombres négatifs et qui peut jouer sont
-       faits dans les dic_plac)
-        Ne fais aucune vérification
+       faits dans les dic_plac). Ne fais aucune vérification
 
     Args:
         plateau (ndarray): plateau IA
@@ -289,7 +296,7 @@ def placable(
     coin_valide = False  # variable vérifiant si la pièce est connectée à un coin d'une pièce de même couleur
     for i in range(len(piece)):
         for j in range(len(piece[i])):
-            if piece[i][j] == 1:  # une case de la pièce est a placer sur le plateau
+            if piece[i][j] == 1:  # une case de la pièce est à placer sur le plateau
                 i_ancrage = i - x_ancrage
                 j_ancrage = j - y_ancrage
                 if (
@@ -924,17 +931,20 @@ def Appel_IA(
 
     if difficulte == 0:
         meill_coup = aleatoire(plateau_IA, joueur, premier_coup, L_pieces_restantes)
+
     elif difficulte == 1:
         meill_coup, val_meill_coup = alpha_beta(
             plateau_IA, joueur, 1, premier_coup, L_pieces_restantes, 2, joueur
         )
+
     elif difficulte == 2:
         meill_coup, val_meill_coup = alpha_beta(
             plateau_IA, joueur, 1, premier_coup, L_pieces_restantes, 3, joueur
         )
+
     elif difficulte == 3:
         meill_coup = monte_carlo(
-            plateau_IA, joueur, premier_coup, L_pieces_restantes, 4, 10
+            plateau_IA, joueur, premier_coup, L_pieces_restantes, 5, 15
         )
 
     if meill_coup is None:

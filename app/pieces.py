@@ -4,6 +4,9 @@ import numpy
 def creer_pieces() -> dict[str, dict[int, list[list[int]]]]:
     """
     Créé un dictionnaire des différentes pièces du jeu blokus
+
+    Returns:
+    dict[str, dict[int, list[list[int]]]]: dictionnaire des pièces du jeu blokus, clé = identifiant de la pièce (voir discord)
     """
     Dpieces = {}
 
@@ -101,7 +104,17 @@ Dpieces = creer_pieces()
 
 def transformation_piece(id_piece:int, rotation:int, symetrie:int) -> list[list[int]]:
     """Renvoie la rotation de la pièce / sa symetrie axiale
-    n = nord (0°) = indice 0, e = est (90°) = indice 1, s = sud (180°) = indice 2, o = ouest (270°) = indice 3"""
+    n = nord (0°) = indice 0, e = est (90°) = indice 1, s = sud (180°) = indice 2, o = ouest (270°) = indice 3
+    
+    Args:
+       id_piece (int): identifiant de la pièce
+       rotation (int): rotation de la pièce (0, 1, 2 ou 3)
+       symetrie (int): symétrie axiale verticale (0 ou 1)
+
+       Returns:
+       list[list[int]]: pièce transformée
+
+    """
     global Dpieces
     if id_piece not in Dpieces:
         return None

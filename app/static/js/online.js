@@ -8,8 +8,8 @@ let joueurs_fin = []; // stocke les joueurs ayant fini de jouer
 const socket = io();
 
 document.addEventListener('DOMContentLoaded', function() {
-  // Code de la fonction à exécuter
   load();
+  socket.emit("register");
 });
 
 
@@ -114,9 +114,11 @@ function load(){
       num_joueur = response
       changement_joueurs();
       rotate_board();
-      console.log(num_joueur);
     },
   });
+
+  MaJTourJoueurPseudo()
+
 
   $.ajax({
     url: "/couleur_jouent_plus",
@@ -132,16 +134,14 @@ function load(){
     type: "GET",
     contentType: "application/json;charset=UTF-8",
     success: function (response) {
-      console.log(response)
-
-      if (response!=num_joueur){
+      if (response[1]!=num_joueur){
           document.getElementsByClassName("joueur-actif")[0].style.display = "none";
           document.getElementsByClassName("joueur-actif-disabled")[0].style.display = "grid";
       }
     },
   });
   $.ajax({
-    url: "/get_piece",
+    url: "/recuperer_piece",
     type: "GET",
     contentType: "application/json;charset=UTF-8",
     success: function (response) {
@@ -176,7 +176,7 @@ function placer(x) {
   if (is_keep[0]) {
     piece = [is_keep[1], x.id, orientationation, symétrie];
     $.ajax({
-      url: "/placer",
+      url: "/placer-online",
       type: "POST",
       contentType: "application/json;charset=UTF-8",
       data: JSON.stringify({ piece }),
@@ -250,7 +250,7 @@ function updateBoard(tab) {
         } else if (tab[i][j] === 2) {
           cell.style.backgroundColor = "green";
         } else if (tab[i][j] === 3) {
-          cell.style.backgroundColor = "yellow";
+          cell.style.backgroundColor = "rgb(218, 218, 79)";
         } else if (tab[i][j] === 4) {
           cell.style.backgroundColor = "blue";
         } else if (tab[i][j] === -1) {
@@ -337,12 +337,11 @@ function passer_tour(){
     type: "GET",
     contentType: "application/json;charset=UTF-8",
     success: function (response) { //activation et desactivation des pieces
-      console.log(document.getElementsByClassName("joueur-actif")[0], num_joueur)
-      if (response!==num_joueur){
+      if (response[1]!==num_joueur){
           document.getElementsByClassName("joueur-actif")[0].style.display = "none";
           document.getElementsByClassName("joueur-actif-disabled")[0].style.display = "grid";
       }
-      if (response===num_joueur){
+      if (response[1]===num_joueur){
         document.getElementsByClassName("joueur-actif")[0].style.display = "grid";
         document.getElementsByClassName("joueur-actif-disabled")[0].style.display = "none";
     }
@@ -351,9 +350,22 @@ function passer_tour(){
   });
 }
 
-
+function MaJTourJoueurPseudo() {
+  // met à jour le pseudo du joueur actuel
+  $.ajax({
+    url: "/pseudo_tour_actuel",
+    type: "POST",
+    contentType: "application/json;charset=UTF-8",
+    success: function (response) {
+      const pseudo = response[0];
+      const couleur = response[1];
+      const joueur_actuel_nom = document.getElementById("joueur_actuel_nom");
+      joueur_actuel_nom.textContent = pseudo;
+      joueur_actuel_nom.className = couleur;
+    },
+  });
+}
 socket.on('change_tour', (data) => {
-  if (id_partie == data["id_partie"]){
 
   const goutteAudio = new Audio('static/sons/goutte.mp3');
 
@@ -363,13 +375,14 @@ socket.on('change_tour', (data) => {
     updatePieces(data["pieces"]["pj1"], data["pieces"]["pj2"], data["pieces"]["pj3"], data["pieces"]["pj4"]);
     updateBoard(data["tab"])
     passer_tour()
-}});
+    MaJTourJoueurPseudo()
+});
 
 socket.on('stop_jouer_joueur_online_out', (data) => {
-  if (id_partie == data["id_partie"]){
     joueurs_fin.push(data["couleur"]);
     passer_tour()
-  }
+    MaJTourJoueurPseudo()
+  
 
 });
 
@@ -379,9 +392,5 @@ function finir_tour() {
 }
 
 socket.on("fin_partie", (data) => {
-  console.log(id_partie, data)
-  if (id_partie==data){
-    console.log(id_partie)
-    window.location.href="fin";
-  }
+    window.location.href="fin_de_partie";
 });

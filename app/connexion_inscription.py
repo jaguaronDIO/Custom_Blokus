@@ -7,8 +7,14 @@ from ajout_bdd import *
 from modification_bdd import *
 
 
-def connexion_jeu(pseudo, mdp):
-    """Connecte si possible un joueur et le redirige vers la page d'accueil"""
+def connexion_jeu(pseudo:str, mdp:str):
+    """Connecte si possible un joueur et le redirige vers la page d'accuei
+    Args:
+        pseudo: pseudo du joueur
+        mdp: mot de passe du joueur
+    Returns:
+        str: template de la page d'accueil avec les informations nécessaires
+    """
     bdd = get_db()
     m = hs.new("sha256")
     m.update(mdp.encode('utf-8'))
@@ -29,8 +35,16 @@ def connexion_jeu(pseudo, mdp):
         return render_template("connexion.html", erreur="Mot de passe incorrect")
 
 
-def inscription_jeu(pseudo, mdp, couleur_favorite):
-    """Inscrit si possible un joueur dans la base de données"""
+def inscription_jeu(pseudo:str, mdp:str, couleur_favorite:str):
+    """Inscrit si possible un joueur dans la base de données
+    
+    Args:
+        pseudo: pseudo du joueur
+        mdp: mot de passe du joueur
+        couleur_favorite: couleur favorite du joueur
+    Returns:
+        str: template de la page d'accueil avec les informations nécessaires OU page inscription avec message d'erreur
+    """
     bdd = get_db()
     mdp_sauvegarde = mdp
     pseudo=pseudo.replace(" ", "")
@@ -61,8 +75,18 @@ def inscription_jeu(pseudo, mdp, couleur_favorite):
         return connexion_jeu(pseudo, mdp_sauvegarde)
 
 
-def changement_parametres_compte_bdd(mdp, ancienmdp, couleur_favorite):
-    """Change les paramètres du compte si possible"""
+def changement_parametres_compte_bdd(mdp:str, ancienmdp:str, couleur_favorite:str):
+    """Change les paramètres du compte si possible
+    
+    Args:
+        mdp: nouveau mot de passe
+        ancienmdp: ancien mot de passe
+        couleur_favorite: nouvelle couleur favorite
+
+    Returns:
+        str: template de la page d'accueil avec les informations nécessaires OU page paramètres avec message d'erreur
+    """
+    couleur_favorite = int(couleur_favorite)
     if mdp == "" and ancienmdp == "":  # changement uniquement de la couleur favorite
         modifier_couleur_favorite(get_db(), session["id_joueur"], couleur_favorite)
         session["couleur_favorite"] = couleur_favorite
