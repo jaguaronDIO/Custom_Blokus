@@ -2,7 +2,7 @@ from flask import *
 from bdd_connect import close_connection
 import webbrowser
 import os
-
+from dotenv import load_dotenv
 from flask_socketio import SocketIO
 
 # Importation des routes
@@ -15,8 +15,9 @@ from routes.routes_local import local_bp
 
 # Configuration de l'application
 app = Flask(__name__)
-app.config['SECRET_KEY'] = 'sjcHTça5l(11!ù)/fd4BG"'
-app.secret_key = "sjcHTça5l(11!ù)/fd4BG"
+load_dotenv()
+app.config['SECRET_KEY'] = os.getenv("SECRET")
+app.secret_key = os.getenv("SECRET")
 socketio = SocketIO(app)
 
 # Enregistrement des Blueprints
@@ -51,5 +52,4 @@ def fermeture(exception):
     close_connection(exception)
 
 if __name__ == "__main__":
-    # webbrowser.open("http://127.0.0.1:5000")  # ouverture automatique du navigateur avec la racine du serveur
-    socketio.run(app, debug=True, host='0.0.0.0', use_reloader=True)
+    socketio.run(app, debug=os.getenv("DEBUG"), host= os.getenv("HOST"), port= os.getenv("PORT"))

@@ -31,7 +31,7 @@ function maj_joueurs(joueurs){
         for (const [key, value] of Object.entries(joueurs)) {
 
             const li = document.createElement('li');
-            li.textContent = key+"-"+value;
+            li.textContent = key+" - "+value;
             userList.appendChild(li);
         }
 }

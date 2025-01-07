@@ -27,8 +27,6 @@
         onclick="keep(this)"
         tabindex="-1"
         id="r{{i}}"
-        draggable="false"
-        ondragstart="document.activeElement.blur(); return false;"
       >
         <img
           src="{{ url_for('static', filename='pieces/rouge/'+ i|string + 'r.svg') }}"
@@ -45,8 +43,6 @@
         class="pièce-joueur disabled"
         tabindex="-1"
         id="d{{i}}"
-        draggable="false"
-        ondragstart="document.activeElement.blur(); return false;"
       >
         <img
           src="{{ url_for('static', filename='pieces/gris/'+ i|string + 'g.svg') }}"
@@ -95,7 +91,6 @@
         {% elif tab[i][j] == 4 %}
         <div
           class="case"
-          style="background-color: blue"
           onclick="placer(this)"
           onmouseover="preview(this)"
           id="{{id}}"
@@ -115,8 +110,6 @@
         onclick="keep(this)"
         tabindex="-1"
         id="v{{i}}"
-        draggable="false"
-        ondragstart="document.activeElement.blur(); return false;"
       >
         <img
           src="{{ url_for('static', filename='pieces/vert/'+ i|string + 'v.svg') }}"
@@ -133,8 +126,6 @@
         class="pièce-joueur disabled"
         tabindex="-1"
         id="d{{i}}"
-        draggable="false"
-        ondragstart="document.activeElement.blur(); return false;"
       >
         <img
           src="{{ url_for('static', filename='pieces/gris/'+ i|string + 'g.svg') }}"
@@ -152,8 +143,6 @@
         onclick="keep(this)"
         tabindex="-1"
         id="j{{i}}"
-        draggable="false"
-        ondragstart="document.activeElement.blur(); return false;"
       >
         <img
           src="{{ url_for('static', filename='pieces/jaune/'+ i|string + 'j.svg') }}"
@@ -171,8 +160,6 @@
         onclick="keep(this)"
         tabindex="-1"
         id="b{{i}}"
-        draggable="false"
-        ondragstart="document.activeElement.blur(); return false;"
       >
         <img
           src="{{ url_for('static', filename='pieces/bleu/'+ i|string + 'b.svg') }}"
