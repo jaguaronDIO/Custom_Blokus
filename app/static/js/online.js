@@ -381,6 +381,7 @@ socket.on('change_tour', (data) => {
 socket.on('stop_jouer_joueur_online_out', (data) => {
     joueurs_fin.push(data["couleur"]);
     passer_tour()
+    MaJTourJoueurPseudo()
   
 
 });
