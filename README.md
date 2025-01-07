@@ -46,7 +46,7 @@ Bienvenue dans le projet **PPII - Semestre S5**. Ce projet est réalisé dans le
 
 1. Clonez ce dépôt :
    ```bash
-   git clone https://gibson.telecomnancy.univ-lorraine.fr/projets/2425/ppii-s5/grpXX
+   git clone https://gibson.telecomnancy.univ-lorraine.fr/projets/2425/ppii-s5/grp12
    cd grp12
    ```
 2. Allez dans le dossier `app`
@@ -66,8 +66,22 @@ Bienvenue dans le projet **PPII - Semestre S5**. Ce projet est réalisé dans le
     ```bash
     .\venv\Scripts\activate
     ```
-    
-5. Installez les dépendances pythons :
+5. Ajouter les variables d'environnement dans un fichier .env   
+    Exemple :
+    ```
+    IP=127.0.0.1
+    PORT=5000
+    SECRET=VOTRE_SECRET
+    HOST=0.0.0.0
+    DEBUG=False
+    ```
+
+6. Revenir à la racine 
+    ```bash
+    cd ..
+    ```
+
+7. Installez les dépendances pythons :
     ```bash
     pip install -r requirements.txt
     ```
@@ -79,7 +93,7 @@ Bienvenue dans le projet **PPII - Semestre S5**. Ce projet est réalisé dans le
 1. Lancer l'application :
 
     ```bash
-    python3 app.py
+    python3 app/app.py
     ```
 
 

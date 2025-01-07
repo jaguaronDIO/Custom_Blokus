@@ -52,5 +52,4 @@ def fermeture(exception):
     close_connection(exception)
 
 if __name__ == "__main__":
-    # webbrowser.open("http://127.0.0.1:5000")  # ouverture automatique du navigateur avec la racine du serveur
-    socketio.run(app, debug= os.getenv("DEBUG"), host= os.getenv("HOST"), port= os.getenv("PORT"))
+    socketio.run(app, debug=os.getenv("DEBUG"), host= os.getenv("HOST"), port= os.getenv("PORT"))
