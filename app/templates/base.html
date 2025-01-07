@@ -19,6 +19,7 @@
   <header class="head">
     <div class="head-elements">Connecté : {{pseudo}}</div>
     <div class="nav-bar">
+      <img class="logo" src="{{ url_for('static', filename='images/logo.png') }}" alt="Blokus" onclick="window.location.href='/'" />
       <button onclick="window.location.href='/'">Accueil</button>
       <button onclick="window.location.href='/affichage_parties'">Parties</button>
       <button onclick="window.location.href='/historique'">Historique</button>

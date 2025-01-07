@@ -39,10 +39,10 @@ def tour():
         boolIA = True
     return jsonify(boolIA, num)
 
-@jeu_bp.route("/get_piece")
-def get_piece():
+@jeu_bp.route("/recuperer_piece")
+def recuperer_piece():
     """cette route permet de recuperer les pièces restantes de chaque joueurs de la partie en cours"""
-    pj1, pj2, pj3, pj4 = get_piece_local()
+    pj1, pj2, pj3, pj4 = recuperer_piece_local()
     return jsonify(pj1, pj2, pj3, pj4)
 
 
