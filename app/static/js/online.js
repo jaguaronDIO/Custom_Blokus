@@ -117,6 +117,9 @@ function load(){
     },
   });
 
+  MaJTourJoueurPseudo()
+
+
   $.ajax({
     url: "/couleur_jouent_plus",
     type: "GET",
@@ -347,7 +350,21 @@ function passer_tour(){
   });
 }
 
-
+function MaJTourJoueurPseudo() {
+  // met à jour le pseudo du joueur actuel
+  $.ajax({
+    url: "/pseudo_tour_actuel",
+    type: "POST",
+    contentType: "application/json;charset=UTF-8",
+    success: function (response) {
+      const pseudo = response[0];
+      const couleur = response[1];
+      const joueur_actuel_nom = document.getElementById("joueur_actuel_nom");
+      joueur_actuel_nom.textContent = pseudo;
+      joueur_actuel_nom.className = couleur;
+    },
+  });
+}
 socket.on('change_tour', (data) => {
 
   const goutteAudio = new Audio('static/sons/goutte.mp3');
@@ -358,6 +375,7 @@ socket.on('change_tour', (data) => {
     updatePieces(data["pieces"]["pj1"], data["pieces"]["pj2"], data["pieces"]["pj3"], data["pieces"]["pj4"]);
     updateBoard(data["tab"])
     passer_tour()
+    MaJTourJoueurPseudo()
 });
 
 socket.on('stop_jouer_joueur_online_out', (data) => {

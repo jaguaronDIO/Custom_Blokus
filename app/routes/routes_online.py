@@ -128,7 +128,11 @@ def create_online_routes(socketio):
     def get_id_partie():
         return jsonify(session["id_partie"])
 
-
+    @online_bp.route("/get_pseudo_actuel")
+    def get_pseudo_actuel():
+        bdd=get_db()
+        num=recuperer_tour_actuel(bdd, session["id_partie"])
+        return jsonify(pseudo_joueur(bdd, id_joueur_from_couleur(bdd, session["id_partie"], num)))
     @online_bp.route("/partie_online", methods=["POST", "GET"])
     def partie_online():
         '''Cette route permet de jouer à une partie'''
@@ -237,6 +241,7 @@ def create_online_routes(socketio):
         session["board_avant"] = [cell.copy() for cell in board]
         pj1, pj2, pj3, pj4 = get_piece_local()
         data={
+            "pseudo":pseudo_joueur(bdd, id_joueur_from_couleur(bdd, id_partie, num)),
             "tab":board,
             "pieces":{
                 "pj1":pj1,
