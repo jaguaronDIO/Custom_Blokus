@@ -49,16 +49,13 @@ Bienvenue dans le projet **PPII - Semestre S5**. Ce projet est réalisé dans le
    git clone https://gibson.telecomnancy.univ-lorraine.fr/projets/2425/ppii-s5/grp12
    cd grp12
    ```
-2. Allez dans le dossier `app`
-    ```bash
-    cd app
-    ```
-3. Créez un environnement python virtuel 
+
+2. Créez un environnement python virtuel 
     ```bash
     python3 -m venv venv
     ```
 
-4. Activez l'environnement
+3. Activez l'environnement
     ```bash
     source venv/bin/activate
     ```
@@ -66,6 +63,12 @@ Bienvenue dans le projet **PPII - Semestre S5**. Ce projet est réalisé dans le
     ```bash
     .\venv\Scripts\activate
     ```
+
+4. Allez dans le dossier `app`
+    ```bash
+    cd app
+    ```
+    
 5. Ajoutez les variables d'environnement dans un fichier .env   
     Exemple (app/.env):
     ```
@@ -94,6 +97,21 @@ Bienvenue dans le projet **PPII - Semestre S5**. Ce projet est réalisé dans le
 
     ```bash
     python3 app/app.py
+    ```
+
+2. Depuis un navigateur, accèder à l'adresse du serveur (indiquée dans le .env créé à l'étape 5 )
+
+    Exemple ( http://ip:port ) :
+    ```
+    http://127.0.0.1:5000
+    ```
+
+## Autre
+
+1. Pour réinitialiser la base de données, lancez le script reinitialisation_bdd.py :
+
+    ```bash
+    python3 app/reinitialisation_bdd.py
     ```
 
 
