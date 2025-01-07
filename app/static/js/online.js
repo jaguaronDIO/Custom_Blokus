@@ -391,5 +391,5 @@ function finir_tour() {
 }
 
 socket.on("fin_partie", (data) => {
-    window.location.href="fin";
+    window.location.href="fin_de_partie";
 });
