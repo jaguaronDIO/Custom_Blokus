@@ -468,6 +468,10 @@ function restorePieces(pj1, pj2, pj3, pj4) {
 
 function annuler_dernier_coup() {
   // annule le dernier coup
+  if (IA_active) {
+    alert("Une IA est en train de réfléchir, ne gâchez pas ses plans.");
+    return;
+  }
   $.ajax({
     url: "/annuler_dernier_coup",
     type: "POST",

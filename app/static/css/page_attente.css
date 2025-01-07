@@ -93,3 +93,9 @@ a {
 a:hover {
   text-decoration: underline;
 }
+
+.info-lien {
+  margin-top: 20px;
+  margin-left: 20px;
+  font-style: italic;
+}

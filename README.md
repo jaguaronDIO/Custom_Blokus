@@ -66,8 +66,8 @@ Bienvenue dans le projet **PPII - Semestre S5**. Ce projet est réalisé dans le
     ```bash
     .\venv\Scripts\activate
     ```
-5. Ajouter les variables d'environnement dans un fichier .env   
-    Exemple :
+5. Ajoutez les variables d'environnement dans un fichier .env   
+    Exemple (app/.env):
     ```
     IP=127.0.0.1
     PORT=5000
@@ -76,7 +76,7 @@ Bienvenue dans le projet **PPII - Semestre S5**. Ce projet est réalisé dans le
     DEBUG=False
     ```
 
-6. Revenir à la racine 
+6. Revenez à la racine 
     ```bash
     cd ..
     ```
@@ -90,7 +90,7 @@ Bienvenue dans le projet **PPII - Semestre S5**. Ce projet est réalisé dans le
 
 ## Exécution
 
-1. Lancer l'application :
+1. Pour lancer l'application :
 
     ```bash
     python3 app/app.py
