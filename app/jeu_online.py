@@ -73,44 +73,6 @@ def preview_online():
 
 
 
-def placer_online():
-    bdd = get_db()
-    id_partie = session["id_partie"]
-    num_joueur = recuperer_tour_actuel(bdd, id_partie)
-    id_joueur = id_joueur_from_couleur(bdd, id_partie, num_joueur)
-
-    session["board"] = [cell.copy() for cell in session["board_avant"]]
-
-    if indice_dernier_coup(bdd, id_partie) + len(c_jouent_plus(bdd, session["id_partie"])) < 4:
-        premier_tour = True
-    else:
-        premier_tour = False
-    # avant on fait la même chose que dans preview
-
-    is_placed, pieces = placer_piece(
-        session["board"], id_piece, y, x, num_joueur, orientation, symetrie, premier_tour
-    )
-
-    if is_placed:
-        session["board_avant"] = [
-            cell.copy() for cell in session["board"]
-        ]  # si la pièce est placée on change session['board_avant'] on ne pourra donc plus retourner en arrière
-        # on ajoute la pièce dans la bdd et on change de tour
-
-        ajout_piece_plateau(
-            bdd, id_partie, id_joueur, id_piece, orientation, symetrie, pieces)
-        tour = recuperer_tour_actuel(bdd, id_partie)
-        if joue_encore(bdd, session["id_partie"],(tour % 4) + 1):
-            update_tour(bdd, session["id_partie"], ((tour) % 4) + 1)
-        elif joue_encore(bdd, session["id_partie"],((tour + 1) % 4) + 1):
-            update_tour(bdd, session["id_partie"], ((tour + 1) % 4) + 1)
-        elif joue_encore(bdd, session["id_partie"],((tour + 2) % 4) + 1):
-            update_tour(bdd, session["id_partie"], ((tour + 2) % 4) + 1)
-        elif joue_encore(bdd, session["id_partie"],((tour + 3) % 4) + 1):
-            update_tour(bdd, session["id_partie"], ((tour + 3) % 4) + 1)
-        else:
-            return jsonify(fin_partie=True)
-
 
 def creer_partie_online(rouge_ia, vert_ia, jaune_ia, bleu_ia, couleur_hote, difficulte):
     bdd = get_db()
@@ -199,9 +161,9 @@ def online_ready(socketio, utilisateur_ready, id_joueur):
     l_joueurs= pseudo_joueurs_partie(bdd, id_partie)
     for e in l_joueurs:
             if e in l_joueurs_ready:
-                joueurs[e]=True
+                joueurs[e]="Prêt"
             else:
-                joueurs[e]=False
+                joueurs[e]="Pas prêt"
 
     socketio.emit("ready_out", data={"nombre_joueurs_ready": nombre_joueurs_ready, "joueurs":joueurs}, room=id_partie)
 

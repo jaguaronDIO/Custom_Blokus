@@ -52,9 +52,9 @@ def create_online_routes(socketio):
         l_joueurs= pseudo_joueurs_partie(bdd, id_partie)
         for e in l_joueurs:
                 if e in l_joueurs_ready:
-                    joueurs[e]=True
+                    joueurs[e]="Prêt"
                 else:
-                    joueurs[e]=False
+                    joueurs[e]="Pas prêt"
         return render_template("waiting.html", pseudo=session["pseudo"], id_partie=session["id_partie"], is_createur=is_createur, nombre_joueurs_ready = nombre_joueurs_ready, joueurs=joueurs)
 
     @socketio.on("ready")
@@ -105,9 +105,9 @@ def create_online_routes(socketio):
                 l_joueurs= pseudo_joueurs_partie(bdd, id_partie)
                 for e in l_joueurs:
                     if e in l_joueurs_ready:
-                        joueurs[e]=True
+                        joueurs[e]="Prêt"
                     else:
-                        joueurs[e]=False
+                        joueurs[e]="Pas prêt"
                         
                 socketio.emit("ready_out", data={"nombre_joueurs_ready": nombre_joueurs_ready, "joueurs":joueurs}, room=id_partie)
                 socketio.emit('maj_couleur', data={"couleurs_dispo" : couleurs_dispo}, room=id_partie)
@@ -179,9 +179,9 @@ def create_online_routes(socketio):
             l_joueurs= pseudo_joueurs_partie(bdd, id_partie)
             for e in l_joueurs:
                     if e in l_joueurs_ready:
-                        joueurs[e]=True
+                        joueurs[e]="Prêt"
                     else:
-                        joueurs[e]=False
+                        joueurs[e]="Pas prêt"
             socketio.emit("ready_out", data={"nombre_joueurs_ready": nombre_joueurs_ready, "joueurs":joueurs}, room=id_partie)
 
 
@@ -208,9 +208,9 @@ def create_online_routes(socketio):
             l_joueurs= pseudo_joueurs_partie(bdd, id_partie)
             for e in l_joueurs:
                     if e in l_joueurs_ready:
-                        joueurs[e]=True
+                        joueurs[e]="e"
                     else:
-                        joueurs[e]=False
+                        joueurs[e]="r"
             socketio.emit("ready_out", data={"nombre_joueurs_ready": nombre_joueurs_ready, "joueurs":joueurs}, room=id_partie)
         # Nettoyer la session de l'utilisateur
         user_sessions.pop(sid, None)
