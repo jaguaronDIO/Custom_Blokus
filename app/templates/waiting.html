@@ -31,7 +31,7 @@
     {% if is_createur %}
     <button class="btn btnbleu" onclick="launch_game()">Démarrer la partie</button>
     {% endif %}
-    <p class="lien">Partagez ce lien pour inviter vos amis :</p>
+    <p class="lien">Partagez ce lien pour inviter vos amis ( ils doivent être connectés sur le même réseau local) :</p>
     <a href="http://127.0.0.1:5000/rejoindre_partie/{{id_partie}}">http://127.0.0.1:5000/rejoindre_partie/{{id_partie}}</a>
   </main>
 {% endblock %}
